@@ -1,0 +1,1 @@
+search Image IN ("*\\powershell.exe", "*\\pwsh.exe") CommandLine="*EncodedCommand*" NOT (ParentImage IN ("*\\powershell.exe", "*\\pwsh.exe", "*\\corpmgmt.exe"))

@@ -1,0 +1,45 @@
+id: aws-guardduty
+name: AWS GuardDuty Findings
+provider: Amazon Web Services
+product: GuardDuty
+event_classes:
+- finding
+- detector_change
+schema_version: '1.0'
+status: ingested
+owner: detection-engineering
+event_time_field: createdAt
+ingest_time_field: ingest_time
+timezone: UTC
+ordering: unordered
+dedup_key:
+- id
+required_fields:
+- id
+- createdAt
+- type
+- severity
+- accountId
+- region
+sensitive_fields:
+- resource
+- service
+expected_volume: Tenant or fleet dependent; the lab sample is intentionally small.
+expected_latency: Seconds to minutes depending on the provider export pipeline.
+retention: Provider dependent; the lab retains normalized events until reset.
+cost: Provider dependent; the lab uses synthetic events only.
+late_arrival: Expected; use event time and synthetic ingest time.
+duplicates: Possible; deduplicate with the declared key.
+known_gaps:
+- Synthetic findings only; no AWS account or detector is connected.
+- Detector configuration changes are normally visible in CloudTrail, not GuardDuty
+  findings; the lab models detector_change as a source event for the suppression exercise.
+- Finding severity and resource detail vary by finding type.
+sample_data:
+  path: lab/datasets/synthetic/aws-guardduty/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: e3a9191f14c4e2f513c8c6a1765a634870015e4fbcc5e7dea8b97e22ef4113b7
+notes: Cloud source contract for AWS GuardDuty findings and modeled detector changes.

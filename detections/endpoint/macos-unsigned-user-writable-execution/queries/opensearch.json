@@ -1,0 +1,30 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "source": "macos-endpoint"
+          }
+        },
+        {
+          "term": {
+            "event_class": "process_exec"
+          }
+        },
+        {
+          "term": {
+            "process.code_signed": false
+          }
+        },
+        {
+          "wildcard": {
+            "process.path": {
+              "value": "/Users/*/Library/Caches/*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

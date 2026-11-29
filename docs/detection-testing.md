@@ -221,3 +221,45 @@ edl detection test --id DET-IDN-001
 ```
 
 The template is a contract reference. `DET-IDN-001` is the first real detection with a 15-event corpus, runbook, and committed metrics.
+
+## Holdout, mutation, and shadow
+
+Production candidates carry evidence beyond the authoring fixtures:
+
+```bash
+edl shadow run --id DET-END-005
+edl shadow promote --id DET-END-005 --yes
+```
+
+The shadow run executes the authoring fixtures, a sealed holdout corpus, and eight
+mutation classes. Promotion also requires quality metrics with prevalence, confidence
+intervals, holdout size, and mutation count. See [Quality](quality.md).
+
+## Backend conformance
+
+A representative event-level slice executes on OpenSearch, DuckDB, and the Kusto
+emulator:
+
+```bash
+edl backend conformance
+```
+
+Every Sigma rule is translated to Splunk SPL and Elasticsearch Lucene:
+
+```bash
+edl translation build
+edl translation check
+```
+
+See [Backends](backends.md).
+
+## Replay and drift
+
+```bash
+edl backtest run
+edl drift run
+edl drift health
+```
+
+The backtest writes `reports/backtest.md`. Drift writes `reports/drift-results.md` and
+`reports/telemetry-health.md`.

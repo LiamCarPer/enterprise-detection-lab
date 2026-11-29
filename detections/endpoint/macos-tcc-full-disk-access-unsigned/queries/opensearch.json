@@ -1,0 +1,33 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "source": "macos-endpoint"
+          }
+        },
+        {
+          "term": {
+            "event_class": "tcc"
+          }
+        },
+        {
+          "term": {
+            "tcc.service": "kTCCServiceSystemPolicyAllFiles"
+          }
+        },
+        {
+          "term": {
+            "tcc.auth_value": 2
+          }
+        },
+        {
+          "term": {
+            "process.code_signed": false
+          }
+        }
+      ]
+    }
+  }
+}

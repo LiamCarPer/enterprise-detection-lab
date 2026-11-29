@@ -1,0 +1,7 @@
+Events
+| where doc["source"] == "aws-cloudtrail"
+| where doc["service"] == "iam.amazonaws.com"
+| where doc["action"] == "CreateAccessKey"
+| where doc["result"] == "success"
+| project case_id
+| order by case_id asc

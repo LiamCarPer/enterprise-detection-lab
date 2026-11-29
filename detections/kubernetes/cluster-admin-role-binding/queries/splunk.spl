@@ -1,0 +1,1 @@
+search verb IN ("create", "patch", "update") objectRef.resource IN ("rolebindings", "clusterrolebindings") requestObject.roleRef.name="cluster-admin"

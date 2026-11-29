@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "eventSource:iam.amazonaws.com AND eventName:CreateAccessKey AND errorCode:\"\""
+    }
+  }
+}

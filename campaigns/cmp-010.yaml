@@ -1,0 +1,32 @@
+id: CMP-010
+name: Insider data exfiltration
+description: High-sensitivity download, external delivery, DLP match, and approval bypass.
+steps:
+- id: S01
+  technique: T1567.002
+  description: High-sensitivity file download
+  expected_detections:
+  - DET-SAA-012
+  evidence:
+  - INV-016:e1
+- id: S02
+  technique: T1048.003
+  description: External delivery
+  expected_detections:
+  - DET-SAA-007
+  evidence:
+  - INV-016:e2
+- id: S03
+  technique: T1048.003
+  description: DLP-confirmed delivery
+  expected_detections:
+  - DET-SAA-008
+  evidence:
+  - INV-016:e3
+- id: S04
+  technique: T1048.003
+  description: Denied approval bypass
+  expected_detections:
+  - DET-SAA-009
+  evidence:
+  - INV-016:e4

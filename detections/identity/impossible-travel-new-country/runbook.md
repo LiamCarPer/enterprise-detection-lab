@@ -1,4 +1,4 @@
-# Runbook — Interactive Sign-In Followed by Risky Sign-In From a New Country
+# Runbook, Interactive Sign-In Followed by Risky Sign-In From a New Country
 
 ## Alert meaning
 
@@ -54,5 +54,5 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 ## References
 
 - Microsoft Entra ID sign-in logs and location fields
-- MITRE ATT&CK T1078 — Valid Accounts
-- MITRE ATT&CK T1550.001 — Use Alternate Authentication Material: Application Access Token
+- MITRE ATT&CK T1078, Valid Accounts
+- MITRE ATT&CK T1550.001, Use Alternate Authentication Material: Application Access Token

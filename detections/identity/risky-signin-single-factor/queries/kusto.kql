@@ -1,0 +1,8 @@
+Events
+| where doc["source"] == "entra-signin"
+| where doc["result"] == "success"
+| where doc["risk_level"] in ("medium", "high")
+| where doc["auth_requirement"] == "singleFactorAuthentication"
+| where doc["is_interactive"] == true
+| project case_id
+| order by case_id asc

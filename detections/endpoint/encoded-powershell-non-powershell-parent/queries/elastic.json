@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "((Image:(*\\\\powershell.exe OR *\\\\pwsh.exe)) AND CommandLine:*EncodedCommand*) AND (NOT (ParentImage:(*\\\\powershell.exe OR *\\\\pwsh.exe OR *\\\\corpmgmt.exe)))"
+    }
+  }
+}

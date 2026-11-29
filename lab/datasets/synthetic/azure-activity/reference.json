@@ -1,0 +1,79 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Authorization/roleAssignments/ra-1",
+    "eventTimestamp": "2026-11-30T10:00:00Z",
+    "operationName": "Microsoft.Authorization/roleAssignments/write",
+    "category": "Administrative",
+    "resourceId": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/ra-1",
+    "caller": "admin@example.test",
+    "callerIpAddress": "203.0.113.10",
+    "resultType": "Success",
+    "tenantId": "00000000-0000-4000-8000-000000000010",
+    "subscriptionId": "00000000-0000-4000-8000-000000000001",
+    "properties": {
+      "statusCode": "OK",
+      "requestbody": "{\"properties\": {\"roleDefinitionId\": \"/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\", \"principalId\": \"00000000-0000-4000-8000-000000000020\", \"scope\": \"/subscriptions/00000000-0000-4000-8000-000000000001\", \"roleAssignmentType\": \"Active\"}}"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Authorization/roleAssignments/ra-2",
+    "eventTimestamp": "2026-11-30T10:05:00Z",
+    "operationName": "Microsoft.Authorization/roleAssignments/write",
+    "category": "Administrative",
+    "resourceId": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/ra-2",
+    "caller": "pim@example.test",
+    "callerIpAddress": "198.51.100.20",
+    "resultType": "Success",
+    "tenantId": "00000000-0000-4000-8000-000000000010",
+    "subscriptionId": "00000000-0000-4000-8000-000000000001",
+    "properties": {
+      "statusCode": "OK",
+      "requestbody": "{\"properties\": {\"roleDefinitionId\": \"/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\", \"principalId\": \"00000000-0000-4000-8000-000000000021\", \"scope\": \"/subscriptions/00000000-0000-4000-8000-000000000001\", \"roleAssignmentType\": \"Eligible\"}}"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Insights/diagnosticSettings/ds-1",
+    "eventTimestamp": "2026-11-30T10:10:00Z",
+    "operationName": "Microsoft.Insights/diagnosticSettings/delete",
+    "category": "Administrative",
+    "resourceId": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/lab/providers/Microsoft.Insights/diagnosticSettings/ds-1",
+    "caller": "admin@example.test",
+    "callerIpAddress": "203.0.113.10",
+    "resultType": "Success",
+    "tenantId": "00000000-0000-4000-8000-000000000010",
+    "subscriptionId": "00000000-0000-4000-8000-000000000001",
+    "properties": {
+      "statusCode": "OK"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Authorization/policyAssignments/pa-1",
+    "eventTimestamp": "2026-11-30T10:15:00Z",
+    "operationName": "Microsoft.Authorization/policyAssignments/write",
+    "category": "Policy",
+    "resourceId": "/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Authorization/policyAssignments/pa-1",
+    "caller": "admin@example.test",
+    "callerIpAddress": "203.0.113.10",
+    "resultType": "Success",
+    "tenantId": "00000000-0000-4000-8000-000000000010",
+    "subscriptionId": "00000000-0000-4000-8000-000000000001",
+    "properties": {
+      "statusCode": "OK"
+    }
+  },
+  {
+    "id": "/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Resources/deployments/d-1",
+    "eventTimestamp": "2026-11-30T10:20:00Z",
+    "operationName": "Microsoft.Resources/deployments/write",
+    "category": "Administrative",
+    "resourceId": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/lab/providers/Microsoft.Resources/deployments/d-1",
+    "caller": "deployer@example.test",
+    "callerIpAddress": "198.51.100.21",
+    "resultType": "Success",
+    "tenantId": "00000000-0000-4000-8000-000000000010",
+    "subscriptionId": "00000000-0000-4000-8000-000000000001",
+    "properties": {
+      "statusCode": "OK"
+    }
+  }
+]

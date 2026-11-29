@@ -7,6 +7,8 @@ severity: high
 hypothesis: Enabling public access on an S3 bucket can expose stored data, allow unauthorized uploads, or create a durable exfiltration path.
 description: Detects a successful S3 PutBucketAcl, PutBucketPolicy, DeletePublicAccessBlock, or PutPublicAccessBlock operation that enables public ACLs, a public bucket policy, or disables public-access blocking.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-29"
 updated: "2026-11-29"
 attack:

@@ -1,4 +1,4 @@
-# INV-001 — Identity Persistence to Cloud Credential Access
+# INV-001, Identity Persistence to Cloud Credential Access
 
 ## Scenario
 
@@ -31,11 +31,11 @@ The observed events are synthetic lab records. The attacker narrative is an infe
 
 ## Detections linked
 
-- `DET-IDN-001` — successful risky sign-in with single-factor authentication
-- `DET-IDN-002` — owner added to a service principal
-- `DET-CLD-001` — IAM access key created
-- `DET-CLD-002` — CloudTrail logging stopped
-- `DET-CLD-003` — IAM role trust policy changed to external principal
+- `DET-IDN-001`, successful risky sign-in with single-factor authentication
+- `DET-IDN-002`, owner added to a service principal
+- `DET-CLD-001`, IAM access key created
+- `DET-CLD-002`, CloudTrail logging stopped
+- `DET-CLD-003`, IAM role trust policy changed to external principal
 
 ## Query
 

@@ -1,0 +1,76 @@
+id: DET-IDN-013
+title: MFA Fatigue Followed by Successful Sign-In
+version: 1.0.0
+status: tested
+domain: identity
+severity: high
+hypothesis: Repeated denied or timed-out MFA pushes followed by a successful sign-in can indicate push
+  bombing and account takeover.
+description: Correlates a failed Okta Verify push challenge with a successful sign-in for the same user
+  within ten minutes.
+owner: identity-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1621
+- T1078
+tags:
+- identity
+- okta
+- mfa
+- correlation
+telemetry:
+- source: okta-system-log
+  event_class: mfa
+  required_fields:
+  - uuid
+  - published
+  - eventType
+  - actor
+  - outcome
+- source: okta-system-log
+  event_class: sign_in
+  required_fields:
+  - uuid
+  - published
+  - eventType
+  - actor
+  - outcome
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 9
+  negative: 5
+  benign: 4
+false_positives:
+- A user who mistyped a password and then authenticated normally.
+- A shared device with multiple interactive users.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 600
+  group_by:
+  - user
+  steps:
+  - source: okta-system-log
+    event_class: mfa
+    filters:
+      all:
+        result: failure
+  - source: okta-system-log
+    event_class: mfa
+    filters:
+      all:
+        result: failure
+    match_fields:
+    - user
+  - source: okta-system-log
+    event_class: sign_in
+    filters:
+      all:
+        result: success
+    match_fields:
+    - user

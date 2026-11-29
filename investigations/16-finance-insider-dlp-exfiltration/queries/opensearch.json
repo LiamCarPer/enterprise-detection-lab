@@ -1,0 +1,30 @@
+{
+  "size": 50,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "range": {
+            "event_time": {
+              "gte": "2026-11-01T00:00:00Z",
+              "lte": "2026-12-31T23:59:59Z"
+            }
+          }
+        }
+      ],
+      "should": [
+        {
+          "terms": {
+            "source": [
+              "m365-audit",
+              "exchange-message-trace",
+              "m365-dlp",
+              "servicenow-approval"
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

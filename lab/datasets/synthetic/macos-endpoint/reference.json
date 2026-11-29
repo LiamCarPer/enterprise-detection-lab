@@ -1,0 +1,91 @@
+[
+  {
+    "event_id": "mac-0001",
+    "timestamp": "2026-11-30T13:00:00Z",
+    "host": "MAC-01",
+    "user": "analyst",
+    "event_type": "process_exec",
+    "process": {
+      "name": "Updater",
+      "path": "/Users/analyst/Library/Caches/Updater",
+      "command_line": "/Users/analyst/Library/Caches/Updater --run",
+      "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+      "code_signed": false,
+      "team_id": null
+    },
+    "session": {
+      "browser": "Safari"
+    }
+  },
+  {
+    "event_id": "mac-0002",
+    "timestamp": "2026-11-30T13:01:00Z",
+    "host": "MAC-01",
+    "user": "analyst",
+    "event_type": "file_open",
+    "process": {
+      "name": "Updater",
+      "path": "/Users/analyst/Library/Caches/Updater",
+      "command_line": "/Users/analyst/Library/Caches/Updater --run",
+      "code_signed": false
+    },
+    "file": {
+      "path": "/Users/analyst/Library/Application Support/Google/Chrome/Default/Login Data",
+      "operation": "open",
+      "sensitive": true
+    },
+    "session": {
+      "browser": "Chrome"
+    }
+  },
+  {
+    "event_id": "mac-0003",
+    "timestamp": "2026-11-30T13:02:00Z",
+    "host": "MAC-01",
+    "user": "analyst",
+    "event_type": "launchd_load",
+    "process": {
+      "name": "launchd",
+      "path": "/sbin/launchd",
+      "code_signed": true
+    },
+    "launchd": {
+      "label": "com.example.updater",
+      "path": "/Users/analyst/Library/LaunchAgents/com.example.updater.plist",
+      "program": "/Users/analyst/Library/Caches/Updater"
+    }
+  },
+  {
+    "event_id": "mac-0004",
+    "timestamp": "2026-11-30T13:03:00Z",
+    "host": "MAC-01",
+    "user": "analyst",
+    "event_type": "tcc_modify",
+    "process": {
+      "name": "Updater",
+      "path": "/Users/analyst/Library/Caches/Updater",
+      "code_signed": false
+    },
+    "tcc": {
+      "service": "kTCCServiceSystemPolicyAllFiles",
+      "client": "/Users/analyst/Library/Caches/Updater",
+      "auth_value": 2
+    }
+  },
+  {
+    "event_id": "mac-0005",
+    "timestamp": "2026-11-30T13:04:00Z",
+    "host": "MAC-01",
+    "user": "analyst",
+    "event_type": "gatekeeper_event",
+    "process": {
+      "name": "Updater",
+      "path": "/Users/analyst/Library/Caches/Updater",
+      "code_signed": false
+    },
+    "gatekeeper": {
+      "assessment": "rejected",
+      "reason": "unnotarized developer id"
+    }
+  }
+]

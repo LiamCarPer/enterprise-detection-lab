@@ -1,4 +1,4 @@
-# Runbook — Anomalous Token Sign-In Followed by Mail Access
+# Runbook, Anomalous Token Sign-In Followed by Mail Access
 
 ## Alert meaning
 
@@ -55,5 +55,5 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 
 - Microsoft Entra ID sign-in logs and identity protection risk detections
 - Microsoft 365 unified audit log `MailItemsAccessed`
-- MITRE ATT&CK T1528 — Steal Application Access Token
-- MITRE ATT&CK T1114.002 — Remote Email Collection
+- MITRE ATT&CK T1528, Steal Application Access Token
+- MITRE ATT&CK T1114.002, Remote Email Collection

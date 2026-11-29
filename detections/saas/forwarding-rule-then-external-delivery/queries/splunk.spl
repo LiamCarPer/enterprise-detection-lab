@@ -1,0 +1,1 @@
+search Operation IN ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules") ResultStatus="Success" Parameters="*ForwardTo*"

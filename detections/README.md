@@ -13,7 +13,10 @@ detections/<domain>/<slug>/
 ├── queries/
 │   ├── opensearch.json
 │   ├── sentinel.kql
-│   └── splunk.spl
+│   ├── splunk.spl
+│   ├── elastic.json
+│   ├── duckdb.sql
+│   └── kusto.kql
 ├── fixtures/
 │   ├── positive.json
 │   ├── negative.json
@@ -47,7 +50,7 @@ The working reference artifact is `detections/endpoint/_template`. Use `edl new 
 - Positive, negative, and benign fixtures pass in `edl detection test`.
 - False positives and tuning notes are documented.
 - Runbook covers triage, evidence, escalation, and containment.
-- Metrics are generated from fixture replay and include limitations.
+- Metrics include prevalence, confidence intervals, holdout, mutation, and limitations.
 - CI is green.
 - No secrets, PII, or production data.
 

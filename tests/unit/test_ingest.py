@@ -819,6 +819,7 @@ def test_load_identity_sources_defaults_and_filters() -> None:
     assert [source.id for source in load_identity_sources()] == [
         "entra-signin",
         "entra-audit",
+        "okta-system-log",
     ]
     assert [source.id for source in load_identity_sources(requested=("entra-audit",))] == [
         "entra-audit"
@@ -840,14 +841,20 @@ def test_load_identity_sources_rejects_non_identity() -> None:
 
 def test_ingest_identity_dry_run_uses_repository_samples() -> None:
     results = ingest_identity(dry_run=True)
-    assert [result.source for result in results] == ["entra-signin", "entra-audit"]
+    assert [result.source for result in results] == [
+        "entra-signin",
+        "entra-audit",
+        "okta-system-log",
+    ]
     assert {result.source: result.read for result in results} == {
         "entra-signin": 7,
         "entra-audit": 6,
+        "okta-system-log": 5,
     }
     assert {result.source: result.unique for result in results} == {
         "entra-signin": 7,
         "entra-audit": 6,
+        "okta-system-log": 5,
     }
     assert all(result.written == 0 for result in results)
 
@@ -869,7 +876,7 @@ def test_ingest_identity_opens_client_when_missing(
         ingest_time=datetime(2026, 11, 22, tzinfo=UTC),
         index_prefix="edl-events-test",
     )
-    assert len(results) == 2
+    assert len(results) == 3
     assert all(result.mode == "ingested" for result in results)
     assert all(result.counts for result in results)
 
@@ -1223,6 +1230,7 @@ def test_load_endpoint_sources_defaults_and_filters() -> None:
     assert [source.id for source in load_endpoint_sources()] == [
         "sysmon",
         "windows-security",
+        "macos-endpoint",
     ]
     assert [source.id for source in load_endpoint_sources(requested=("sysmon",))] == ["sysmon"]
 
@@ -1239,11 +1247,16 @@ def test_load_domain_sources_rejects_unknown_domain() -> None:
 
 def test_ingest_endpoint_dry_run_uses_repository_samples() -> None:
     results = ingest_endpoint(dry_run=True)
-    assert [result.source for result in results] == ["sysmon", "windows-security"]
-    assert all(result.read == 2 for result in results)
-    assert all(result.unique == 2 for result in results)
+    assert [result.source for result in results] == [
+        "sysmon",
+        "windows-security",
+        "macos-endpoint",
+    ]
+    assert [result.read for result in results] == [2, 2, 5]
+    assert [result.unique for result in results] == [2, 2, 5]
     assert results[0].indices == ("edl-events-sysmon-2026.11.01",)
     assert results[1].indices == ("edl-events-windows-security-2026.11.01",)
+    assert results[2].indices == ("edl-events-macos-endpoint-2026.11.30",)
 
 
 def test_ingest_domain_dry_run_accepts_endpoint() -> None:
@@ -1268,7 +1281,7 @@ def test_ingest_endpoint_opens_client_when_missing(
         ingest_time=datetime(2026, 11, 22, tzinfo=UTC),
         index_prefix="edl-events-test",
     )
-    assert len(results) == 2
+    assert len(results) == 3
     assert all(result.mode == "ingested" for result in results)
     assert all(result.counts for result in results)
 
@@ -1934,7 +1947,12 @@ def test_normalize_event_cloudtrail_uses_declared_key_and_event_class() -> None:
 
 
 def test_load_cloud_sources_defaults_and_filters() -> None:
-    assert [source.id for source in load_cloud_sources()] == ["aws-cloudtrail"]
+    assert [source.id for source in load_cloud_sources()] == [
+        "aws-cloudtrail",
+        "azure-activity",
+        "gcp-audit",
+        "aws-guardduty",
+    ]
     assert [source.id for source in load_cloud_sources(requested=("aws-cloudtrail",))] == [
         "aws-cloudtrail"
     ]
@@ -1947,10 +1965,18 @@ def test_load_cloud_sources_rejects_non_cloud() -> None:
 
 def test_ingest_cloud_dry_run_uses_repository_sample() -> None:
     results = ingest_cloud(dry_run=True)
-    assert [result.source for result in results] == ["aws-cloudtrail"]
-    assert results[0].read == 3
-    assert results[0].unique == 3
+    assert [result.source for result in results] == [
+        "aws-cloudtrail",
+        "azure-activity",
+        "gcp-audit",
+        "aws-guardduty",
+    ]
+    assert [result.read for result in results] == [3, 5, 5, 5]
+    assert [result.unique for result in results] == [3, 5, 5, 5]
     assert results[0].indices == ("edl-events-aws-cloudtrail-2026.11.01",)
+    assert results[1].indices == ("edl-events-azure-activity-2026.11.30",)
+    assert results[2].indices == ("edl-events-gcp-audit-2026.11.30",)
+    assert results[3].indices == ("edl-events-aws-guardduty-2026.11.30",)
 
 
 def test_ingest_cloud_opens_client_when_missing(
@@ -1970,8 +1996,8 @@ def test_ingest_cloud_opens_client_when_missing(
         ingest_time=datetime(2026, 11, 22, tzinfo=UTC),
         index_prefix="edl-events-test",
     )
-    assert len(results) == 1
-    assert results[0].mode == "ingested"
+    assert len(results) == 4
+    assert all(result.mode == "ingested" for result in results)
     assert results[0].counts
 
 

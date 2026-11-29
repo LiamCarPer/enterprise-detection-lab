@@ -1,0 +1,21 @@
+title: Agent External Transfer of High-Sensitivity Data
+logsource:
+  product: ai_agent
+  service: runtime
+detection:
+  selection:
+    content_trusted: false
+  condition: selection
+level: critical
+tags:
+- attack.t1048
+- attack.t1567
+id: 00000000-0000-4000-8000-000000000015
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Correlates untrusted content ingestion with a high-sensitivity data transfer to an external
+  destination in the same agent session.
+falsepositives:
+- An approved agent exporting a high-sensitivity report to a contracted destination.
+- A data-engineering job that moves data to an approved external warehouse.

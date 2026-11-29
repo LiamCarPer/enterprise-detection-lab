@@ -1,0 +1,75 @@
+id: DET-AGT-006
+title: Agent External Transfer of High-Sensitivity Data
+version: 1.0.0
+status: production
+domain: agent
+severity: critical
+hypothesis: An agent that ingests untrusted content and then transfers high-sensitivity data to an external
+  destination can indicate exfiltration through tool abuse.
+description: Correlates untrusted content ingestion with a high-sensitivity data transfer to an external
+  destination in the same agent session.
+owner: ai-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1048
+- T1567
+tags:
+- agent
+- ai
+- exfiltration
+- correlation
+telemetry:
+- source: ai-agent-runtime
+  event_class: content_ingest
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+- source: ai-agent-runtime
+  event_class: data_transfer
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 5
+  benign: 4
+false_positives:
+- An approved agent exporting a high-sensitivity report to a contracted destination.
+- A data-engineering job that moves data to an approved external warehouse.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 600
+  group_by:
+  - session_id
+  steps:
+  - source: ai-agent-runtime
+    event_class: content_ingest
+    filters:
+      all:
+        content_trusted: false
+  - source: ai-agent-runtime
+    event_class: data_transfer
+    filters:
+      all:
+        data_sensitivity: high
+        destination_external: true
+    match_fields:
+    - session_id
+quality:
+  prevalence_assumption: 0.001
+  holdout_size: 15
+  mutation_cases: 8
+  drift_status: clean

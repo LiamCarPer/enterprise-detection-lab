@@ -1,4 +1,4 @@
-# Runbook — Risky Sign-In Followed by Service Principal Ownership Change
+# Runbook, Risky Sign-In Followed by Service Principal Ownership Change
 
 ## Alert meaning
 
@@ -53,5 +53,5 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 ## References
 
 - Microsoft Entra ID sign-in and audit logs
-- MITRE ATT&CK T1078 — Valid Accounts
-- MITRE ATT&CK T1098.002 — Additional Cloud Roles
+- MITRE ATT&CK T1078, Valid Accounts
+- MITRE ATT&CK T1098.002, Additional Cloud Roles

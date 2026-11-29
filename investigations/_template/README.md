@@ -1,4 +1,4 @@
-# Reference Investigation — Synthetic Identity to Cloud
+# Reference Investigation, Synthetic Identity to Cloud
 
 This is a reference artifact used by `edl new investigation`. It is synthetic and not a production incident.
 

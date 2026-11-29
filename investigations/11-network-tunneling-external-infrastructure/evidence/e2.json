@@ -1,0 +1,14 @@
+{
+  "_path": "ssl",
+  "ts": 1795608180.0,
+  "uid": "C4d5e6f7a8b9c0",
+  "id.orig_h": "10.0.0.5",
+  "id.orig_p": 49156,
+  "id.resp_h": "198.51.100.25",
+  "id.resp_p": 443,
+  "proto": "tcp",
+  "service": "ssl",
+  "server_name": "intranet.example.test",
+  "version": "TLSv12",
+  "cipher": "TLS_AES_256_GCM_SHA384"
+}

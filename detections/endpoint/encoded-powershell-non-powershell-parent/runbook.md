@@ -1,4 +1,4 @@
-# Runbook — Encoded PowerShell From Non-PowerShell Parent
+# Runbook, Encoded PowerShell From Non-PowerShell Parent
 
 ## Alert meaning
 
@@ -55,6 +55,6 @@ Record the decoded command, parent process, user intent, related endpoint activi
 
 ## References
 
-- Microsoft Sysmon Event ID 1 — Process creation
-- MITRE ATT&CK T1059.001 — PowerShell
-- MITRE ATT&CK T1027 — Obfuscated Files or Information
+- Microsoft Sysmon Event ID 1, Process creation
+- MITRE ATT&CK T1059.001, PowerShell
+- MITRE ATT&CK T1027, Obfuscated Files or Information

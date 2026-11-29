@@ -1,0 +1,107 @@
+[
+  {
+    "event": {
+      "id": "az-p0",
+      "eventTimestamp": "2026-12-01T10:00:00Z",
+      "operationName": "Microsoft.Authorization/roleAssignments/write",
+      "category": "Administrative",
+      "resourceId": "/subscriptions/lab/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/ra",
+      "caller": "admin@example.test",
+      "callerIpAddress": "203.0.113.10",
+      "resultType": "Success",
+      "tenantId": "00000000-0000-4000-8000-000000000010",
+      "subscriptionId": "00000000-0000-4000-8000-000000000001",
+      "properties": {
+        "statusCode": "OK",
+        "requestbody": "{\"properties\": {\"roleDefinitionId\": \"/subscriptions/lab/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\", \"principalId\": \"00000000-0000-4000-8000-000000000020\", \"scope\": \"/subscriptions/lab\", \"roleAssignmentType\": \"Active\"}}"
+      }
+    },
+    "source": "azure-activity",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "id": "az-p1",
+      "eventTimestamp": "2026-12-01T10:01:00Z",
+      "operationName": "Microsoft.Authorization/roleAssignments/write",
+      "category": "Administrative",
+      "resourceId": "/subscriptions/lab/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/ra",
+      "caller": "admin@example.test",
+      "callerIpAddress": "203.0.113.10",
+      "resultType": "Success",
+      "tenantId": "00000000-0000-4000-8000-000000000010",
+      "subscriptionId": "00000000-0000-4000-8000-000000000001",
+      "properties": {
+        "statusCode": "OK",
+        "requestbody": "{\"properties\": {\"roleDefinitionId\": \"/subscriptions/lab/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\", \"principalId\": \"00000000-0000-4000-8000-000000000020\", \"scope\": \"/subscriptions/lab\", \"roleAssignmentType\": \"Active\"}}"
+      }
+    },
+    "source": "azure-activity",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "id": "az-p2",
+      "eventTimestamp": "2026-12-01T10:02:00Z",
+      "operationName": "Microsoft.Authorization/roleAssignments/write",
+      "category": "Administrative",
+      "resourceId": "/subscriptions/lab/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/ra",
+      "caller": "admin@example.test",
+      "callerIpAddress": "203.0.113.10",
+      "resultType": "Success",
+      "tenantId": "00000000-0000-4000-8000-000000000010",
+      "subscriptionId": "00000000-0000-4000-8000-000000000001",
+      "properties": {
+        "statusCode": "OK",
+        "requestbody": "{\"properties\": {\"roleDefinitionId\": \"/subscriptions/lab/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\", \"principalId\": \"00000000-0000-4000-8000-000000000020\", \"scope\": \"/subscriptions/lab\", \"roleAssignmentType\": \"Active\"}}"
+      }
+    },
+    "source": "azure-activity",
+    "synthetic": true,
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "id": "az-p3",
+      "eventTimestamp": "2026-12-01T10:03:00Z",
+      "operationName": "Microsoft.Authorization/roleAssignments/write",
+      "category": "Administrative",
+      "resourceId": "/subscriptions/lab/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/ra",
+      "caller": "admin@example.test",
+      "callerIpAddress": "203.0.113.10",
+      "resultType": "Success",
+      "tenantId": "00000000-0000-4000-8000-000000000010",
+      "subscriptionId": "00000000-0000-4000-8000-000000000001",
+      "properties": {
+        "statusCode": "OK",
+        "requestbody": "{\"properties\": {\"roleDefinitionId\": \"/subscriptions/lab/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\", \"principalId\": \"00000000-0000-4000-8000-000000000020\", \"scope\": \"/subscriptions/lab\", \"roleAssignmentType\": \"Active\"}}"
+      }
+    },
+    "source": "azure-activity",
+    "synthetic": true,
+    "scenario": "pos-4"
+  },
+  {
+    "event": {
+      "id": "az-p4",
+      "eventTimestamp": "2026-12-01T10:04:00Z",
+      "operationName": "Microsoft.Authorization/roleAssignments/write",
+      "category": "Administrative",
+      "resourceId": "/subscriptions/lab/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/ra",
+      "caller": "admin@example.test",
+      "callerIpAddress": "203.0.113.10",
+      "resultType": "Success",
+      "tenantId": "00000000-0000-4000-8000-000000000010",
+      "subscriptionId": "00000000-0000-4000-8000-000000000001",
+      "properties": {
+        "statusCode": "OK",
+        "requestbody": "{\"properties\": {\"roleDefinitionId\": \"/subscriptions/lab/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\", \"principalId\": \"00000000-0000-4000-8000-000000000020\", \"scope\": \"/subscriptions/lab\", \"roleAssignmentType\": \"Active\"}}"
+      }
+    },
+    "source": "azure-activity",
+    "synthetic": true,
+    "scenario": "pos-5"
+  }
+]

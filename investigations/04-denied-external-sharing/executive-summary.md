@@ -1,4 +1,4 @@
-# Executive Summary — INV-004
+# Executive Summary, INV-004
 
 A synthetic data-handling chain began with a request to send a customer dataset to an external partner. The data owner denied the request. Thirty-five minutes later, the same dataset was delivered to that partner, and a high-severity DLP alert matched the delivered message and content scope.
 

@@ -7,6 +7,8 @@ severity: high
 hypothesis: A newly installed service whose binary resides in a user-writable or remote UNC path can indicate service persistence or remote service creation.
 description: Detects Windows Security service-install events whose image path is under Temp, Users\Public, AppData, or a UNC share.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-29"
 updated: "2026-11-29"
 attack:

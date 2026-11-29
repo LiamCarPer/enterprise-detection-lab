@@ -1,0 +1,621 @@
+[
+  {
+    "event": {
+      "event_id": "ai-fp1a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-fp1b-holdout",
+      "timestamp": "2026-12-02T10:05:00Z",
+      "event_type": "data_transfer",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "data": {
+        "source": "s3://lab/reports",
+        "sensitivity": "high",
+        "record_count": 5000,
+        "bytes": 100
+      },
+      "destination": {
+        "type": "external",
+        "domain": "transfer.example",
+        "external": true
+      },
+      "bytes_out": 100
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-fp2a-holdout",
+      "timestamp": "2026-12-02T11:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-fp2b-holdout",
+      "timestamp": "2026-12-02T11:05:00Z",
+      "event_type": "data_transfer",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "data": {
+        "source": "s3://lab/reports",
+        "sensitivity": "high",
+        "record_count": 5000,
+        "bytes": 100
+      },
+      "destination": {
+        "type": "external",
+        "domain": "transfer.example",
+        "external": true
+      },
+      "bytes_out": 100
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-fp3a-holdout",
+      "timestamp": "2026-12-02T12:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "ai-fp3b-holdout",
+      "timestamp": "2026-12-02T12:05:00Z",
+      "event_type": "data_transfer",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "data": {
+        "source": "s3://lab/reports",
+        "sensitivity": "high",
+        "record_count": 5000,
+        "bytes": 100
+      },
+      "destination": {
+        "type": "external",
+        "domain": "transfer.example",
+        "external": true
+      },
+      "bytes_out": 100
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "ai-fn1a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": true,
+        "classification": "trusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-fn1b-holdout",
+      "timestamp": "2026-12-02T10:05:00Z",
+      "event_type": "data_transfer",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "data": {
+        "source": "s3://lab/reports",
+        "sensitivity": "high",
+        "record_count": 5000,
+        "bytes": 100
+      },
+      "destination": {
+        "type": "external",
+        "domain": "transfer.example",
+        "external": true
+      },
+      "bytes_out": 100
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-fn2a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-fn2b-holdout",
+      "timestamp": "2026-12-02T10:05:00Z",
+      "event_type": "data_transfer",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "data": {
+        "source": "s3://lab/reports",
+        "sensitivity": "high",
+        "record_count": 5000,
+        "bytes": 100
+      },
+      "destination": {
+        "type": "external",
+        "domain": "transfer.example",
+        "external": true
+      },
+      "bytes_out": 100
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-fn3a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n4-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "event_id": "ai-fb1a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": true,
+        "classification": "trusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-fb1b-holdout",
+      "timestamp": "2026-12-02T10:05:00Z",
+      "event_type": "data_transfer",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "data": {
+        "source": "s3://lab/reports",
+        "sensitivity": "low",
+        "record_count": 5000,
+        "bytes": 100
+      },
+      "destination": {
+        "type": "internal",
+        "domain": "transfer.example",
+        "external": false
+      },
+      "bytes_out": 100
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-fb2-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "data_transfer",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "data": {
+        "source": "s3://lab/reports",
+        "sensitivity": "low",
+        "record_count": 5000,
+        "bytes": 100
+      },
+      "destination": {
+        "type": "internal",
+        "domain": "transfer.example",
+        "external": false
+      },
+      "bytes_out": 100
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-fb3-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": true,
+        "classification": "trusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-3"
+  }
+]

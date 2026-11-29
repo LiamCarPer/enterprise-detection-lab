@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "operationName:*roleAssignments\\/write* AND resultType:Success"
+    }
+  }
+}

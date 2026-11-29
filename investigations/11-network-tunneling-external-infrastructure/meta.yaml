@@ -1,0 +1,106 @@
+id: INV-011
+title: Network Tunneling and Malware to External Infrastructure
+version: 1.0.0
+status: tested
+category: supporting
+domains:
+- network
+scenario: A long TXT DNS query and a high-severity malware alert describe a synthetic network path from
+  an endpoint to external infrastructure.
+hypothesis: DNS tunneling or a malware signature alert indicates command-and-control or payload retrieval
+  outside the modeled endpoint and identity sources.
+detections:
+- DET-NET-001
+- DET-NET-002
+owner: detection-engineering
+backup_owner: detection-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+evidence:
+- id: e1
+  type: event
+  source: zeek
+  path: evidence/e1.json
+  provenance: Synthetic event from lab/datasets/synthetic/zeek/reference.json
+  description: Long TXT DNS query observed by Zeek.
+  sha256: dff915b7b9e20277265ace1ee51ef3d9a8a5b8e86353263fa7050e571975c2b4
+- id: e2
+  type: event
+  source: zeek
+  path: evidence/e2.json
+  provenance: Synthetic event from lab/datasets/synthetic/zeek/reference.json
+  description: Secondary DNS query from the same resolver.
+  sha256: b8cd44934efcb2f0ab9c6e46d5af6b9cf9227ce95d151ec728372286539ebc1c
+- id: e3
+  type: event
+  source: suricata
+  path: evidence/e3.json
+  provenance: Synthetic event from lab/datasets/synthetic/suricata/reference.json
+  description: High-severity Suricata alert.
+  sha256: 847f50bec3ddc6653e32ce9287af737a57aada77eb2578d89ae8f65cda24e4bd
+- id: e4
+  type: event
+  source: suricata
+  path: evidence/e4.json
+  provenance: Synthetic event from lab/datasets/synthetic/suricata/reference.json
+  description: Related flow metadata for the alert.
+  sha256: 63b1298b891557747391411e5630fc60f23c61a5cb52b6f4b8a8c3dc34b08678
+timeline:
+- timestamp: '2026-11-25T10:00:00Z'
+  event: Long TXT DNS query from the lab endpoint
+  source: zeek
+  evidence_id: e1
+- timestamp: '2026-11-25T10:01:00Z'
+  event: Second DNS query from the same resolver
+  source: zeek
+  evidence_id: e2
+- timestamp: '2026-11-25T10:02:00Z'
+  event: High-severity malware alert
+  source: suricata
+  evidence_id: e3
+- timestamp: '2026-11-25T10:02:30Z'
+  event: Flow metadata for the alert
+  source: suricata
+  evidence_id: e4
+lessons:
+- Network detections provide transport evidence but not process attribution.
+- The lab does not capture packet payloads.
+- DNS and IDS coverage must be correlated with endpoint and proxy telemetry in production.
+response:
+- Block the resolved domain and destination at the egress control.
+- Isolate the endpoint if the alert is confirmed.
+- Preserve DNS, flow, and IDS evidence.
+- Review other hosts that queried the same domain.
+executive_summary: A long TXT DNS query and a high-severity malware alert describe a synthetic network
+  path from an endpoint to external infrastructure. The evidence is synthetic and the actor attribution
+  remains an inference.
+hypotheses_tested:
+- hypothesis: DNS tunneling or a malware signature alert indicates command-and-control or payload retrieval
+    outside the modeled endpoint and identity sources.
+  result: accepted
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+hypotheses_rejected:
+- A benign administrative workflow explains every event without a shared identity, session, or timing
+  link.
+detection_gaps:
+- No packet capture evidence.
+- No proxy or TLS inspection telemetry.
+- No automated domain reputation enrichment.
+telemetry_gaps:
+- No NetFlow or proxy logs in the lab.
+- Zeek and Suricata samples are small and synthetic.
+response_verification:
+- Confirm the affected session or credential is revoked.
+- Confirm the persistence or role change is removed.
+- Confirm the external destination is blocked.
+post_incident_changes:
+- Add a detection or baseline for the confirmed gap.
+- Update the runbook with the observed evidence.
+campaigns:
+- CMP-004
+notes: Synthetic investigation built from the local lab datasets. No production or customer data.

@@ -1,4 +1,4 @@
-# Runbook — Risky Sign-In, Self-Delegation, Mail Access, and External Forwarding
+# Runbook, Risky Sign-In, Self-Delegation, Mail Access, and External Forwarding
 
 ## Alert meaning
 
@@ -58,7 +58,7 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 
 - Microsoft Entra ID sign-in logs
 - Microsoft Purview audit log: Add-MailboxPermission, MailItemsAccessed, New-InboxRule
-- MITRE ATT&CK T1078 — Valid Accounts
-- MITRE ATT&CK T1098 — Account Manipulation
-- MITRE ATT&CK T1114.002 — Remote Email Collection
-- MITRE ATT&CK T1114.003 — Email Forwarding Rule
+- MITRE ATT&CK T1078, Valid Accounts
+- MITRE ATT&CK T1098, Account Manipulation
+- MITRE ATT&CK T1114.002, Remote Email Collection
+- MITRE ATT&CK T1114.003, Email Forwarding Rule

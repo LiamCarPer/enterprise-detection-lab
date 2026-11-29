@@ -1,4 +1,4 @@
-# INV-007 — Interactive Session Reused From a New IP
+# INV-007, Interactive Session Reused From a New IP
 
 ## Scenario
 
@@ -28,8 +28,8 @@ The observed events are synthetic lab records. The session ID is the direct link
 
 ## Detections linked
 
-- `DET-IDN-001` — successful risky sign-in with single-factor authentication
-- `DET-IDN-006` — interactive session reused from a new IP
+- `DET-IDN-001`, successful risky sign-in with single-factor authentication
+- `DET-IDN-006`, interactive session reused from a new IP
 
 ## Query
 

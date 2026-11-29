@@ -7,6 +7,8 @@ severity: high
 hypothesis: A Microsoft Office application spawning PowerShell, cmd, or a script host can indicate a malicious document or a compromised add-in.
 description: Detects Office applications creating common scripting and command interpreters.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 attack:

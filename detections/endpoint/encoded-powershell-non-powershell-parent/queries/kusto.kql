@@ -1,0 +1,8 @@
+Events
+| where doc["source"] == "sysmon"
+| where doc["event_code"] == 1
+| where doc["process"]["name"] in ("powershell.exe", "pwsh.exe")
+| where doc["process"]["command_line"] contains "EncodedCommand"
+| where doc["process"]["parent_name"] !in ("powershell.exe", "pwsh.exe", "corpmgmt.exe")
+| project case_id
+| order by case_id asc

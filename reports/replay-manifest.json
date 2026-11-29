@@ -1,0 +1,29 @@
+{
+  "days": 30,
+  "duplicates": 36,
+  "events": 736,
+  "injected": 16,
+  "late": 13,
+  "sources": [
+    "ai-agent-runtime",
+    "aws-cloudtrail",
+    "aws-guardduty",
+    "azure-activity",
+    "entra-audit",
+    "entra-signin",
+    "exchange-message-trace",
+    "falco",
+    "gcp-audit",
+    "github-audit",
+    "kubernetes-audit",
+    "m365-audit",
+    "m365-dlp",
+    "macos-endpoint",
+    "okta-system-log",
+    "servicenow-approval",
+    "suricata",
+    "sysmon",
+    "windows-security",
+    "zeek"
+  ]
+}

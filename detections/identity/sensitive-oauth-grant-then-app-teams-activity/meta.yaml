@@ -7,6 +7,8 @@ severity: high
 hypothesis: A consent or OAuth permission grant to an unapproved application with Teams scopes and offline access, followed by Teams activity by that application, can indicate consent phishing and application abuse.
 description: Correlates a successful Entra audit consent or OAuth permission grant to an application outside the approved inventory with a sensitive Teams scope and offline access, followed by successful Microsoft 365 Teams activity by the same application within 60 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-28"
 updated: "2026-11-28"
 attack:

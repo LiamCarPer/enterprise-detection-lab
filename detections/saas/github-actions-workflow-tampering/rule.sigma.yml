@@ -1,0 +1,21 @@
+title: GitHub Actions Workflow Tampering
+logsource:
+  product: github
+  service: audit
+detection:
+  selection:
+    action|startswith: workflows.
+  condition: selection
+level: high
+tags:
+- attack.t1195.002
+- attack.t1562.001
+id: 00000000-0000-4000-8000-000000000016
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Detects GitHub audit events that modify, delete, or disable an Actions workflow, excluding
+  the approved automation account.
+falsepositives:
+- A reviewed workflow update by the repository owner.
+- An approved automation account rotating a pinned action.

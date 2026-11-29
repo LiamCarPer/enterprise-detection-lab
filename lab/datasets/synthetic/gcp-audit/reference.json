@@ -1,0 +1,141 @@
+[
+  {
+    "insertId": "gcp-0001",
+    "timestamp": "2026-11-30T11:00:00Z",
+    "logName": "projects/lab-project/logs/cloudaudit.googleapis.com%2Factivity",
+    "severity": "NOTICE",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "principalEmail": "admin@example.test"
+      },
+      "requestMetadata": {
+        "callerIp": "203.0.113.10",
+        "callerSuppliedUserAgent": "google-cloud-sdk"
+      },
+      "serviceName": "iam.googleapis.com",
+      "methodName": "google.iam.admin.v1.CreateServiceAccountKey",
+      "resourceName": "projects/lab-project/serviceAccounts/lab-sa@lab-project.iam.gserviceaccount.com",
+      "status": {
+        "code": 0
+      },
+      "request": {
+        "name": "projects/lab-project/serviceAccounts/lab-sa@lab-project.iam.gserviceaccount.com"
+      },
+      "authorizationInfo": [
+        {
+          "permission": "iam.serviceAccountKeys.create",
+          "granted": true
+        }
+      ]
+    }
+  },
+  {
+    "insertId": "gcp-0002",
+    "timestamp": "2026-11-30T11:05:00Z",
+    "logName": "projects/lab-project/logs/cloudaudit.googleapis.com%2Factivity",
+    "severity": "NOTICE",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "principalEmail": "admin@example.test"
+      },
+      "requestMetadata": {
+        "callerIp": "203.0.113.10"
+      },
+      "serviceName": "cloudresourcemanager.googleapis.com",
+      "methodName": "SetIamPolicy",
+      "resourceName": "projects/lab-project",
+      "status": {
+        "code": 0
+      },
+      "authorizationInfo": [
+        {
+          "permission": "resourcemanager.projects.setIamPolicy",
+          "granted": true
+        }
+      ]
+    }
+  },
+  {
+    "insertId": "gcp-0003",
+    "timestamp": "2026-11-30T11:10:00Z",
+    "logName": "projects/lab-project/logs/cloudaudit.googleapis.com%2Factivity",
+    "severity": "NOTICE",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "principalEmail": "admin@example.test"
+      },
+      "requestMetadata": {
+        "callerIp": "203.0.113.10"
+      },
+      "serviceName": "logging.googleapis.com",
+      "methodName": "google.logging.v2.ConfigServiceV2.DeleteSink",
+      "resourceName": "projects/lab-project/sinks/lab-sink",
+      "status": {
+        "code": 0
+      },
+      "authorizationInfo": [
+        {
+          "permission": "logging.sinks.delete",
+          "granted": true
+        }
+      ]
+    }
+  },
+  {
+    "insertId": "gcp-0004",
+    "timestamp": "2026-11-30T11:15:00Z",
+    "logName": "projects/lab-project/logs/cloudaudit.googleapis.com%2Fdata_access",
+    "severity": "INFO",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "principalEmail": "analyst@example.test"
+      },
+      "requestMetadata": {
+        "callerIp": "198.51.100.20"
+      },
+      "serviceName": "storage.googleapis.com",
+      "methodName": "storage.objects.get",
+      "resourceName": "projects/_/buckets/lab-bucket/objects/report.csv",
+      "status": {
+        "code": 0
+      },
+      "authorizationInfo": [
+        {
+          "permission": "storage.objects.get",
+          "granted": true
+        }
+      ]
+    }
+  },
+  {
+    "insertId": "gcp-0005",
+    "timestamp": "2026-11-30T11:20:00Z",
+    "logName": "projects/lab-project/logs/cloudaudit.googleapis.com%2Factivity",
+    "severity": "NOTICE",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "principalEmail": "deployer@example.test"
+      },
+      "requestMetadata": {
+        "callerIp": "198.51.100.21"
+      },
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v1.Services.ReplaceService",
+      "resourceName": "projects/lab-project/locations/europe-west1/services/lab-api",
+      "status": {
+        "code": 0
+      },
+      "authorizationInfo": [
+        {
+          "permission": "run.services.update",
+          "granted": true
+        }
+      ]
+    }
+  }
+]

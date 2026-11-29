@@ -1,4 +1,4 @@
-# Runbook — Risky Sign-In Followed by OAuth Consent Grant
+# Runbook, Risky Sign-In Followed by OAuth Consent Grant
 
 ## Alert meaning
 
@@ -56,5 +56,5 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 
 - Microsoft Entra ID sign-in and audit logs
 - Microsoft Entra application consent and permission grants
-- MITRE ATT&CK T1078 — Valid Accounts
-- MITRE ATT&CK T1528 — Steal Application Access Token
+- MITRE ATT&CK T1078, Valid Accounts
+- MITRE ATT&CK T1528, Steal Application Access Token

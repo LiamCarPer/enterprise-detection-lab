@@ -1,0 +1,22 @@
+id: HUNT-005
+title: Azure PIM Bypass
+status: complete
+owner: cloud-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: An active Azure role assignment outside PIM can grant standing privilege.
+data_sources:
+- azure-activity
+outcome: converted
+findings:
+- Synthetic Azure Activity events distinguish active and eligible role assignments.
+- The active assignment pattern was converted into an event detection.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'
+converted_detection: DET-CLD-008

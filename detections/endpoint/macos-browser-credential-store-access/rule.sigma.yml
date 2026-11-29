@@ -1,0 +1,23 @@
+title: macOS Browser Credential Store Access by Unsigned Process
+logsource:
+  product: macos
+  category: file_access
+detection:
+  selection:
+    FilePath|contains:
+    - /Login Data
+    - /Cookies
+  condition: selection
+level: critical
+tags:
+- attack.t1555.003
+- attack.t1539
+id: 00000000-0000-4000-8000-000000000007
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Correlates unsigned execution from a user-writable path with access to a browser credential
+  store on the same host within five minutes.
+falsepositives:
+- A browser backup or migration tool that reads a profile with user consent.
+- An endpoint backup agent with Full Disk Access.

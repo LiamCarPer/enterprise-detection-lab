@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-29T12:10:24.802940Z",
+  "commit": "701aba6e6562a2899aace04a30892fc1ddca8661",
+  "status": "simulated_rolled_back",
+  "steps": [
+    {
+      "status": "simulated_rolled_back",
+      "step": "disable the current release manifest"
+    },
+    {
+      "status": "simulated_rolled_back",
+      "step": "restore the previous detection package set"
+    },
+    {
+      "status": "simulated_rolled_back",
+      "step": "restore the previous index templates"
+    },
+    {
+      "status": "simulated_rolled_back",
+      "step": "verify replay and alerting health"
+    }
+  ],
+  "version": "1.0.0"
+}

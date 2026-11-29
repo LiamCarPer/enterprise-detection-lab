@@ -1,0 +1,67 @@
+id: DET-AGT-005
+title: Agent Identity Privilege Change
+version: 1.0.0
+status: tested
+domain: agent
+severity: high
+hypothesis: A privilege change on an agent identity can enable broader cloud or SaaS access than the agent
+  was approved to use.
+description: Correlates an approved agent session with a privilege change on the agent identity.
+owner: ai-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1098.003
+tags:
+- agent
+- ai
+- identity
+- privilege
+telemetry:
+- source: ai-agent-runtime
+  event_class: session
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+- source: ai-agent-runtime
+  event_class: identity_change
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 5
+  benign: 4
+false_positives:
+- A documented agent onboarding that grants a scoped role before first use.
+- A platform migration that requires a temporary role addition.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 600
+  group_by:
+  - session_id
+  steps:
+  - source: ai-agent-runtime
+    event_class: session
+    filters:
+      all:
+        agent_approved: true
+  - source: ai-agent-runtime
+    event_class: identity_change
+    filters:
+      all:
+        privilege_change: true
+    match_fields:
+    - session_id

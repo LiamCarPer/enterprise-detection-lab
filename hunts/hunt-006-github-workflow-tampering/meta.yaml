@@ -1,0 +1,22 @@
+id: HUNT-006
+title: GitHub Workflow Tampering
+status: complete
+owner: cicd-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: A workflow file change by a non-approved actor can inject code into CI/CD.
+data_sources:
+- github-audit
+outcome: converted
+findings:
+- Synthetic GitHub audit events include workflow update actions.
+- The workflow change pattern was converted into a detection.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'
+converted_detection: DET-SAA-010

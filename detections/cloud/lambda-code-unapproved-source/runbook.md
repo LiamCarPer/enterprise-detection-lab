@@ -1,4 +1,4 @@
-# Runbook — Lambda Function Code From Unapproved Source
+# Runbook, Lambda Function Code From Unapproved Source
 
 ## Alert meaning
 
@@ -58,5 +58,5 @@ Record the source, function, code version, digest or checksum, approval referenc
 
 - AWS CloudTrail CreateFunction and UpdateFunctionCode
 - AWS Lambda deployment packages and container images
-- MITRE ATT&CK T1098 — Account Manipulation
-- MITRE ATT&CK T1525 — Implant Internal Image
+- MITRE ATT&CK T1098, Account Manipulation
+- MITRE ATT&CK T1525, Implant Internal Image

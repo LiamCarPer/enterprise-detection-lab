@@ -1,0 +1,71 @@
+id: DET-IDN-014
+title: Unmanaged Device Sign-In Followed by Admin Role Grant
+version: 1.0.0
+status: tested
+domain: identity
+severity: high
+hypothesis: A sign-in from an unmanaged device followed by an administrative role grant can indicate account
+  takeover or privilege abuse.
+description: Correlates a successful Okta sign-in from an unmanaged device with a successful admin privilege
+  grant for the same user within thirty minutes.
+owner: identity-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1078
+- T1098
+tags:
+- identity
+- okta
+- admin
+- correlation
+telemetry:
+- source: okta-system-log
+  event_class: sign_in
+  required_fields:
+  - uuid
+  - published
+  - eventType
+  - actor
+  - outcome
+- source: okta-system-log
+  event_class: admin
+  required_fields:
+  - uuid
+  - published
+  - eventType
+  - actor
+  - outcome
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 6
+  benign: 4
+false_positives:
+- A documented administrative onboarding workflow from an unmanaged device.
+- A break-glass administrator using a temporary workstation.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 1800
+  group_by:
+  - user
+  steps:
+  - source: okta-system-log
+    event_class: sign_in
+    filters:
+      all:
+        result: success
+        device.managed: false
+  - source: okta-system-log
+    event_class: admin
+    filters:
+      all:
+        result: success
+        action: user.account.privilege.grant
+    match_fields:
+    - user

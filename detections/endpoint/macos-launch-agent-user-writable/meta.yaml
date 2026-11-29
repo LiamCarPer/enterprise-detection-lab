@@ -1,0 +1,41 @@
+id: DET-END-007
+title: macOS Launch Agent Persistence From User-Writable Path
+version: 1.0.0
+status: tested
+domain: endpoint
+severity: high
+hypothesis: A launch agent that points to a binary in a user-writable path can provide persistence for
+  an infostealer or loader.
+description: Detects a launchd load for a user LaunchAgents property list whose program path is under
+  a user-writable directory.
+owner: macos-platform
+backup_owner: endpoint-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1543.001
+tags:
+- endpoint
+- macos
+- persistence
+telemetry:
+- source: macos-endpoint
+  event_class: persistence
+  required_fields:
+  - event_id
+  - timestamp
+  - host
+  - event_type
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A developer tool that installs a user launch agent for an approved workflow.
+- An MDM-managed user agent with a documented path.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

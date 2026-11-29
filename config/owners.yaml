@@ -1,0 +1,52 @@
+version: 1
+owners:
+  - id: detection-engineering
+    name: Detection Engineering
+    contact: detection-engineering@example.test
+    backup: detection-platform
+    review_cadence_days: 90
+  - id: detection-platform
+    name: Detection Platform
+    contact: detection-platform@example.test
+    backup: detection-engineering
+    review_cadence_days: 90
+  - id: endpoint-platform
+    name: Endpoint Platform
+    contact: endpoint-platform@example.test
+    backup: detection-engineering
+    review_cadence_days: 90
+  - id: identity-platform
+    name: Identity Platform
+    contact: identity-platform@example.test
+    backup: detection-engineering
+    review_cadence_days: 90
+  - id: cloud-platform
+    name: Cloud Platform
+    contact: cloud-platform@example.test
+    backup: detection-engineering
+    review_cadence_days: 90
+  - id: collaboration-platform
+    name: Collaboration Platform
+    contact: collaboration-platform@example.test
+    backup: detection-engineering
+    review_cadence_days: 90
+  - id: macos-platform
+    name: macOS Platform
+    contact: macos-platform@example.test
+    backup: endpoint-platform
+    review_cadence_days: 90
+  - id: ai-platform
+    name: AI Platform
+    contact: ai-platform@example.test
+    backup: detection-engineering
+    review_cadence_days: 60
+  - id: cicd-platform
+    name: CI/CD Platform
+    contact: cicd-platform@example.test
+    backup: cloud-platform
+    review_cadence_days: 90
+  - id: insider-risk
+    name: Insider Risk
+    contact: insider-risk@example.test
+    backup: collaboration-platform
+    review_cadence_days: 90

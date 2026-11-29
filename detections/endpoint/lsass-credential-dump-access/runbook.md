@@ -1,4 +1,4 @@
-# Runbook — LSASS Process Access With Credential-Dumping Rights
+# Runbook, LSASS Process Access With Credential-Dumping Rights
 
 ## Alert meaning
 
@@ -59,4 +59,4 @@ Record the source process, access mask, user, host, tool approval, dump activity
 ## References
 
 - Microsoft Sysmon Event ID 10
-- MITRE ATT&CK T1003.001 — OS Credential Dumping: LSASS Memory
+- MITRE ATT&CK T1003.001, OS Credential Dumping: LSASS Memory

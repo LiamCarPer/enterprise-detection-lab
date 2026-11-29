@@ -156,7 +156,7 @@ def render_metrics_report(metrics: Sequence[DetectionMetrics]) -> str:
     for item in metrics:
         lines.extend(
             [
-                f"### {item.detection_id} — {item.title}",
+                f"### {item.detection_id}: {item.title}",
                 "",
                 f"- Method: {item.method}",
                 f"- Unit: {item.evaluation_unit}",

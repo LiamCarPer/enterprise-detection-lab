@@ -1,0 +1,1 @@
+search eventSource="s3.amazonaws.com" eventName IN ("PutBucketAcl", "PutBucketPolicy", "DeletePublicAccessBlock", "PutPublicAccessBlock")

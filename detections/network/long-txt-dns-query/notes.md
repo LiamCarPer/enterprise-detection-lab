@@ -1,4 +1,4 @@
-# Detection Notes — DET-NET-001
+# Detection Notes, DET-NET-001
 
 ## Hypothesis
 

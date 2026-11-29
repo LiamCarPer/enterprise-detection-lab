@@ -1,4 +1,4 @@
-# INV-009 — Anomalous Token Sign-In to Mail Collection
+# INV-009, Anomalous Token Sign-In to Mail Collection
 
 ## Scenario
 
@@ -29,7 +29,7 @@ The observed events are synthetic lab records. The sign-in risk detection and mi
 
 ## Detections linked
 
-- `DET-IDN-008` — anomalous token sign-in followed by mail access
+- `DET-IDN-008`, anomalous token sign-in followed by mail access
 
 ## Query
 

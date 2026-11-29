@@ -1,4 +1,4 @@
-# Runbook — Owner Added to Service Principal
+# Runbook, Owner Added to Service Principal
 
 ## Alert meaning
 
@@ -53,4 +53,4 @@ Record the change ticket or approval, the application owner validation, related 
 ## References
 
 - Microsoft Entra ID audit logs
-- MITRE ATT&CK T1098.002 — Additional Cloud Roles
+- MITRE ATT&CK T1098.002, Additional Cloud Roles

@@ -1,0 +1,102 @@
+[
+  {
+    "event": {
+      "event_id": "mac-p0",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool0/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool0/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-p1",
+      "timestamp": "2026-12-01T10:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool1/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool1/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-p2",
+      "timestamp": "2026-12-01T10:02:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool2/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool2/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "mac-p3",
+      "timestamp": "2026-12-01T10:03:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool3/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool3/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-4"
+  },
+  {
+    "event": {
+      "event_id": "mac-p4",
+      "timestamp": "2026-12-01T10:04:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool4/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool4/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-5"
+  }
+]

@@ -1,4 +1,4 @@
-# Runbook — IAM Access Key Created
+# Runbook, IAM Access Key Created
 
 ## Alert meaning
 
@@ -54,5 +54,5 @@ Record the business justification, target user, key ID, related activity, contai
 ## References
 
 - AWS CloudTrail CreateAccessKey
-- MITRE ATT&CK T1098.001 — Additional Cloud Credentials
-- MITRE ATT&CK T1136.003 — Create Account: Cloud Account
+- MITRE ATT&CK T1098.001, Additional Cloud Credentials
+- MITRE ATT&CK T1136.003, Create Account: Cloud Account

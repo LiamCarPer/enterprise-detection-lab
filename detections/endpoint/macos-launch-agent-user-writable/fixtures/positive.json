@@ -1,0 +1,127 @@
+[
+  {
+    "event": {
+      "event_id": "mac-lp0",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "launchd_load",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "launchd": {
+        "label": "com.example.updater",
+        "path": "/Users/analyst/Library/LaunchAgents/com.example.agent0.plist",
+        "program": "/Users/analyst/Library/Caches/agent0"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-lp1",
+      "timestamp": "2026-12-01T10:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "launchd_load",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "launchd": {
+        "label": "com.example.updater",
+        "path": "/Users/analyst/Library/LaunchAgents/com.example.agent1.plist",
+        "program": "/Users/analyst/Library/Caches/agent1"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-lp2",
+      "timestamp": "2026-12-01T10:02:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "launchd_load",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "launchd": {
+        "label": "com.example.updater",
+        "path": "/Users/analyst/Library/LaunchAgents/com.example.agent2.plist",
+        "program": "/Users/analyst/Library/Caches/agent2"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "mac-lp3",
+      "timestamp": "2026-12-01T10:03:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "launchd_load",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "launchd": {
+        "label": "com.example.updater",
+        "path": "/Users/analyst/Library/LaunchAgents/com.example.agent3.plist",
+        "program": "/Users/analyst/Library/Caches/agent3"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-4"
+  },
+  {
+    "event": {
+      "event_id": "mac-lp4",
+      "timestamp": "2026-12-01T10:04:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "launchd_load",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "launchd": {
+        "label": "com.example.updater",
+        "path": "/Users/analyst/Library/LaunchAgents/com.example.agent4.plist",
+        "program": "/Users/analyst/Library/Caches/agent4"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-5"
+  }
+]

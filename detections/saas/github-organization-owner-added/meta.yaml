@@ -7,6 +7,8 @@ severity: high
 hypothesis: Promoting an account to GitHub organization owner gives it control over repositories, secrets, membership, and audit settings, which supports persistence and privilege escalation.
 description: Detects a user joining a GitHub organization as an owner or being promoted to owner.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

@@ -7,6 +7,8 @@ severity: high
 hypothesis: A mailbox forwarding rule followed by an external delivery confirms that mail left the tenant.
 description: Correlates a successful Microsoft 365 inbox forwarding rule with a successful external Exchange Online message-trace delivery for the same mailbox within 60 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

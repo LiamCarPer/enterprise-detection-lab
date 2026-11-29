@@ -1,4 +1,4 @@
-# Detection Notes — DET-SAA-006
+# Detection Notes, DET-SAA-006
 
 ## Hypothesis
 

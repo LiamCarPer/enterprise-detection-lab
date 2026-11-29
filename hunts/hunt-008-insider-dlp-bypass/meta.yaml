@@ -1,0 +1,24 @@
+id: HUNT-008
+title: Insider DLP Bypass
+status: complete
+owner: insider-risk
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: A denied external-sharing request followed by delivery and a DLP match can indicate an approval
+  bypass.
+data_sources:
+- servicenow-approval
+- exchange-message-trace
+- m365-dlp
+outcome: inconclusive
+findings:
+- Approval, delivery, and DLP records share a message identifier in the synthetic corpus.
+- The outcome is inconclusive because recipient-side confirmation is unavailable.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'

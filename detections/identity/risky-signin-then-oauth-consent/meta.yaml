@@ -1,12 +1,14 @@
 id: DET-IDN-004
 title: Risky Sign-In Followed by OAuth Consent Grant
 version: 1.1.0
-status: tested
+status: production
 domain: identity
 severity: high
 hypothesis: A risky single-factor sign-in followed by user consent to an application with offline access can indicate consent phishing and durable access to mail or files.
 description: Correlates a successful elevated-risk single-factor sign-in with a successful user consent grant to an application outside the approved inventory that includes offline_access for the same user within 30 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-27"
 attack:
@@ -78,3 +80,8 @@ false_positives:
 runbook: runbook.md
 metrics: metrics.json
 notes: notes.md
+quality:
+  prevalence_assumption: 0.001
+  holdout_size: 16
+  mutation_cases: 8
+  drift_status: clean

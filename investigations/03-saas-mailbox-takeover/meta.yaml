@@ -2,6 +2,7 @@ id: INV-003
 title: SaaS Mailbox Takeover to External Forwarding
 version: 1.0.0
 status: tested
+category: supporting
 domains:
   - identity
   - saas
@@ -15,6 +16,8 @@ detections:
   - DET-SAA-007
   - DET-SAA-008
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 evidence:

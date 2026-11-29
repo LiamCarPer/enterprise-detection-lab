@@ -1,4 +1,4 @@
-# Runbook — GitHub Organization Owner Added
+# Runbook, GitHub Organization Owner Added
 
 ## Alert meaning
 
@@ -55,4 +55,4 @@ Record the business justification, approver, actor and token identity, related a
 ## References
 
 - GitHub organization audit log: org.add_member, org.update_member
-- MITRE ATT&CK T1098 — Account Manipulation
+- MITRE ATT&CK T1098, Account Manipulation

@@ -93,7 +93,7 @@ def test_load_detection_package_normalizes_fixtures() -> None:
         ingest_time=datetime(2026, 11, 22, tzinfo=UTC),
     )
     assert package.detection_id == "DET-END-000"
-    assert package.title == "Reference Detection — Whoami Execution"
+    assert package.title == "Reference Detection, Whoami Execution"
     assert package.query["query"]
     assert [case.kind for case in package.cases] == ["positive", "negative", "benign"]
     assert all(case.source == "sysmon" for case in package.cases)
@@ -178,7 +178,7 @@ def test_load_detection_package_rejects_bad_fixture_shape(
     ("old", "new", "message"),
     [
         ("id: DET-END-000", "id: ''", "meta.id"),
-        ("title: Reference Detection — Whoami Execution", "title: ''", "meta.title"),
+        ("title: Reference Detection, Whoami Execution", "title: ''", "meta.title"),
     ],
 )
 def test_load_detection_package_requires_identity(
@@ -489,7 +489,32 @@ def test_run_detections_includes_templates_when_requested() -> None:
         latency_runs=2,
     )
     assert {result.detection_id for result in results} == {
+        "DET-AGT-001",
+        "DET-AGT-002",
+        "DET-AGT-003",
+        "DET-AGT-004",
+        "DET-AGT-005",
+        "DET-AGT-006",
+        "DET-CLD-001",
+        "DET-CLD-002",
+        "DET-CLD-003",
+        "DET-CLD-004",
+        "DET-CLD-005",
+        "DET-CLD-006",
+        "DET-CLD-007",
+        "DET-CLD-008",
+        "DET-CLD-009",
+        "DET-CLD-010",
         "DET-END-000",
+        "DET-END-001",
+        "DET-END-002",
+        "DET-END-003",
+        "DET-END-004",
+        "DET-END-005",
+        "DET-END-006",
+        "DET-END-007",
+        "DET-END-008",
+        "DET-END-009",
         "DET-IDN-001",
         "DET-IDN-002",
         "DET-IDN-003",
@@ -502,24 +527,15 @@ def test_run_detections_includes_templates_when_requested() -> None:
         "DET-IDN-010",
         "DET-IDN-011",
         "DET-IDN-012",
-        "DET-END-001",
-        "DET-END-003",
-        "DET-END-004",
-        "DET-END-002",
-        "DET-CLD-001",
-        "DET-CLD-002",
-        "DET-CLD-003",
-        "DET-CLD-004",
-        "DET-CLD-005",
-        "DET-CLD-006",
-        "DET-CLD-007",
-        "DET-SAA-001",
-        "DET-SAA-002",
+        "DET-IDN-013",
+        "DET-IDN-014",
+        "DET-K8S-001",
+        "DET-K8S-002",
+        "DET-K8S-003",
         "DET-NET-001",
         "DET-NET-002",
-        "DET-K8S-001",
-        "DET-K8S-003",
-        "DET-K8S-002",
+        "DET-SAA-001",
+        "DET-SAA-002",
         "DET-SAA-003",
         "DET-SAA-004",
         "DET-SAA-005",
@@ -527,6 +543,9 @@ def test_run_detections_includes_templates_when_requested() -> None:
         "DET-SAA-007",
         "DET-SAA-008",
         "DET-SAA-009",
+        "DET-SAA-010",
+        "DET-SAA-011",
+        "DET-SAA-012",
     }
     assert all(result.passed for result in results)
 

@@ -1,4 +1,4 @@
-# Runbook — Risky Sign-In Followed by Mail Forwarding Rule
+# Runbook, Risky Sign-In Followed by Mail Forwarding Rule
 
 ## Alert meaning
 
@@ -56,5 +56,5 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 
 - Microsoft Entra ID sign-in logs
 - Microsoft Purview audit log: New-InboxRule, Set-InboxRule
-- MITRE ATT&CK T1078 — Valid Accounts
-- MITRE ATT&CK T1114.003 — Email Collection: Email Forwarding Rule
+- MITRE ATT&CK T1078, Valid Accounts
+- MITRE ATT&CK T1114.003, Email Collection: Email Forwarding Rule

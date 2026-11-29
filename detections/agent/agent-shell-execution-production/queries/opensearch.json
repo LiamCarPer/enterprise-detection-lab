@@ -1,0 +1,56 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "session"
+                }
+              },
+              {
+                "term": {
+                  "environment": "production"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "tool_invocation"
+                }
+              },
+              {
+                "term": {
+                  "action": "shell_exec"
+                }
+              },
+              {
+                "term": {
+                  "result": "success"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

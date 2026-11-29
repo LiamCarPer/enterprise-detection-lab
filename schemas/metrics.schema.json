@@ -71,6 +71,159 @@
         "event",
         "scenario"
       ]
+    },
+    "prevalence_assumption": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "holdout_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mutation_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "alerts_per_10k_events": {
+      "type": "number",
+      "minimum": 0
+    },
+    "estimated_alerts_per_day": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cost_per_alert_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "drift_status": {
+      "type": "string",
+      "enum": [
+        "clean",
+        "watch",
+        "drifted",
+        "unknown"
+      ]
+    },
+    "lifecycle_state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "tested",
+        "shadow",
+        "production",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "confidence_intervals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "precision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "level",
+            "lower",
+            "upper"
+          ],
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "wilson",
+                "bootstrap"
+              ]
+            },
+            "level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "lower": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "upper": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "recall": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "level",
+            "lower",
+            "upper"
+          ],
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "wilson",
+                "bootstrap"
+              ]
+            },
+            "level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "lower": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "upper": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "false_positive_rate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "level",
+            "lower",
+            "upper"
+          ],
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "wilson",
+                "bootstrap"
+              ]
+            },
+            "level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "lower": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "upper": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
     }
   }
 }

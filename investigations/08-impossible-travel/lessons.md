@@ -1,4 +1,4 @@
-# Lessons — INV-008
+# Lessons, INV-008
 
 ## Detection gaps
 

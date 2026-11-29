@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(verb:(create OR patch OR update)) AND (objectRef.resource:(rolebindings OR clusterrolebindings)) AND requestObject.roleRef.name:cluster\\-admin"
+    }
+  }
+}

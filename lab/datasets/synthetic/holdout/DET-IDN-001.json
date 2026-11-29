@@ -1,0 +1,317 @@
+[
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001101-holdout",
+      "createdDateTime": "2026-11-04T08:10:00Z",
+      "userPrincipalName": "analyst@example.test",
+      "appDisplayName": "Office 365",
+      "ipAddress": "203.0.113.41",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "medium",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Edge"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "positive"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001102-holdout",
+      "createdDateTime": "2026-11-04T08:25:00Z",
+      "userPrincipalName": "finance@example.test",
+      "appDisplayName": "Azure Portal",
+      "ipAddress": "198.51.100.77",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "high",
+      "deviceDetail": {
+        "operatingSystem": "Linux",
+        "browser": "Firefox"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "positive"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001103-holdout",
+      "createdDateTime": "2026-11-04T09:00:00Z",
+      "userPrincipalName": "admin@example.test",
+      "appDisplayName": "Exchange Online",
+      "ipAddress": "192.0.2.55",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "medium",
+      "deviceDetail": {
+        "operatingSystem": "macOS",
+        "browser": "Safari"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "positive"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001104-holdout",
+      "createdDateTime": "2026-11-04T09:15:00Z",
+      "userPrincipalName": "analyst@example.test",
+      "appDisplayName": "Microsoft Teams",
+      "ipAddress": "203.0.113.88",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "high",
+      "deviceDetail": {
+        "operatingSystem": "Android",
+        "browser": "Chrome"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "positive"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001105-holdout",
+      "createdDateTime": "2026-11-04T09:30:00Z",
+      "userPrincipalName": "contractor@example.test",
+      "appDisplayName": "SharePoint Online",
+      "ipAddress": "198.51.100.99",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "medium",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Chrome"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "positive"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001201-holdout",
+      "createdDateTime": "2026-11-05T08:10:00Z",
+      "userPrincipalName": "analyst@example.test",
+      "appDisplayName": "Office 365",
+      "ipAddress": "203.0.113.42",
+      "status": "success",
+      "authenticationRequirement": "multiFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "high",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Edge"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "negative"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001202-holdout",
+      "createdDateTime": "2026-11-05T08:20:00Z",
+      "userPrincipalName": "finance@example.test",
+      "appDisplayName": "Azure Portal",
+      "ipAddress": "198.51.100.78",
+      "status": "failure",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "medium",
+      "deviceDetail": {
+        "operatingSystem": "Linux",
+        "browser": "Firefox"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "negative"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001203-holdout",
+      "createdDateTime": "2026-11-05T08:30:00Z",
+      "userPrincipalName": "admin@example.test",
+      "appDisplayName": "Exchange Online",
+      "ipAddress": "192.0.2.56",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": false,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "medium",
+      "deviceDetail": {
+        "operatingSystem": "Windows Server",
+        "browser": "None"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "negative"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001204-holdout",
+      "createdDateTime": "2026-11-05T08:40:00Z",
+      "userPrincipalName": "analyst@example.test",
+      "appDisplayName": "Microsoft Teams",
+      "ipAddress": "203.0.113.43",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "low",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Edge"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "negative"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001205-holdout",
+      "createdDateTime": "2026-11-05T08:50:00Z",
+      "userPrincipalName": "contractor@example.test",
+      "appDisplayName": "SharePoint Online",
+      "ipAddress": "198.51.100.100",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "none",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Chrome"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "negative"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001301-holdout",
+      "createdDateTime": "2026-11-06T07:10:00Z",
+      "userPrincipalName": "traveller@example.test",
+      "appDisplayName": "Office 365",
+      "ipAddress": "203.0.113.50",
+      "status": "success",
+      "authenticationRequirement": "multiFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "medium",
+      "deviceDetail": {
+        "operatingSystem": "iOS",
+        "browser": "Safari"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "benign"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001302-holdout",
+      "createdDateTime": "2026-11-06T07:20:00Z",
+      "userPrincipalName": "analyst@example.test",
+      "appDisplayName": "Office 365",
+      "ipAddress": "203.0.113.10",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "low",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Edge"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "benign"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001303-holdout",
+      "createdDateTime": "2026-11-06T07:30:00Z",
+      "userPrincipalName": "sync@example.test",
+      "appDisplayName": "Exchange Online",
+      "ipAddress": "192.0.2.60",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": false,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "medium",
+      "deviceDetail": {
+        "operatingSystem": "Windows Server",
+        "browser": "None"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "benign"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001304-holdout",
+      "createdDateTime": "2026-11-06T07:40:00Z",
+      "userPrincipalName": "admin@example.test",
+      "appDisplayName": "Azure Portal",
+      "ipAddress": "198.51.100.80",
+      "status": "success",
+      "authenticationRequirement": "multiFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "high",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Chrome"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "benign"
+  },
+  {
+    "event": {
+      "id": "00000000-0000-4000-8000-000000001305-holdout",
+      "createdDateTime": "2026-11-06T07:50:00Z",
+      "userPrincipalName": "contractor@example.test",
+      "appDisplayName": "SharePoint Online",
+      "ipAddress": "203.0.113.60",
+      "status": "success",
+      "authenticationRequirement": "singleFactorAuthentication",
+      "isInteractive": true,
+      "conditionalAccessStatus": "success",
+      "riskLevelDuringSignIn": "none",
+      "deviceDetail": {
+        "operatingSystem": "Windows 11",
+        "browser": "Chrome"
+      }
+    },
+    "source": "entra-signin",
+    "synthetic": true,
+    "kind": "benign"
+  }
+]

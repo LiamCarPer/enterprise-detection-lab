@@ -1,0 +1,32 @@
+id: PB-001
+name: Identity compromise containment
+description: Suspend sessions and credentials for a compromised identity, verify the effect, and provide rollback guidance. All actions are simulated.
+approval:
+  required: true
+  role: identity-incident-commander
+  token_ttl_seconds: 900
+actions:
+  - id: A01
+    type: revoke_sessions
+    description: Revoke all active sessions for the affected identity.
+    destructive: false
+    verification: Confirm the session inventory no longer lists the affected identity.
+    rollback: Reissue access through the normal authentication workflow.
+  - id: A02
+    type: disable_user
+    description: Disable the affected identity until the investigation completes.
+    destructive: true
+    verification: Confirm the identity cannot authenticate and the account state is disabled.
+    rollback: Re-enable the identity after the incident commander approves recovery.
+  - id: A03
+    type: rotate_secret
+    description: Rotate credentials associated with the identity.
+    destructive: true
+    verification: Confirm old credentials fail and new credentials are issued to the owner.
+    rollback: Restore the previous credential only if the rotation is proven incorrect.
+  - id: A04
+    type: block_destination
+    description: Block any confirmed external destination tied to the session.
+    destructive: false
+    verification: Confirm the destination is blocked at the egress control.
+    rollback: Remove the block after the investigation closes.

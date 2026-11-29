@@ -1,0 +1,2 @@
+search _path="dns" qtype_name="TXT"
+| regex query="^.{40,}$"

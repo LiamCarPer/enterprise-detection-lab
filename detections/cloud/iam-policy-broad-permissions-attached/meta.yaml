@@ -7,6 +7,8 @@ severity: high
 hypothesis: Attaching an administrator policy or an inline policy with wildcard actions and resources can provide privilege escalation or durable persistence.
 description: Detects a successful IAM Attach or Put policy operation that attaches the AWS AdministratorAccess policy or an inline policy allowing wildcard actions and wildcard resources.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-29"
 updated: "2026-11-29"
 attack:

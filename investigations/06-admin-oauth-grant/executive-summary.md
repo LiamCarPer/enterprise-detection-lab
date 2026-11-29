@@ -1,4 +1,4 @@
-# Executive Summary — INV-006
+# Executive Summary, INV-006
 
 A synthetic identity chain shows an administrator granting consent to an external application with an unverified publisher and untrusted redirect URI. Five minutes later, a tenant-wide OAuth permission grant is recorded for the same application.
 

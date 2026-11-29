@@ -7,6 +7,8 @@ severity: medium
 hypothesis: Adding an owner to a service principal can grant persistence or privilege over an application without changing its credentials.
 description: Detects a successful addition of an owner to an Entra ID service principal.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 attack:

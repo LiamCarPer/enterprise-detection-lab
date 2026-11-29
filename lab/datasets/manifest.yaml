@@ -1,303 +1,399 @@
 version: 1
 datasets:
-  - id: synthetic-entra-signin-reference
-    source: entra-signin
-    path: lab/datasets/synthetic/entra-signin/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: c1f5e5a8b0f94df0d67884225e9e4c27fe963399c7f4a5d9440df3296fbf1aa5
-  - id: synthetic-entra-audit-reference
-    source: entra-audit
-    path: lab/datasets/synthetic/entra-audit/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 7e2824799723a16396f442447eef8b66c18d588de33a8bc38f14d0d82dffa727
-  - id: synthetic-sysmon-reference
-    source: sysmon
-    path: lab/datasets/synthetic/sysmon/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts or users.
-    sha256: aa1da4571b0c806e9adbadaffa5872deed7abe1d8202b00ad320ee7c22ac9e3d
-  - id: synthetic-windows-security-reference
-    source: windows-security
-    path: lab/datasets/synthetic/windows-security/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts or users.
-    sha256: 51a4963cb0454b88d13f1cdbf6ce43d54281cac176800f1244c02d1e5d12af1c
-  - id: synthetic-aws-cloudtrail-reference
-    source: aws-cloudtrail
-    path: lab/datasets/synthetic/aws-cloudtrail/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real accounts, principals, or keys.
-    sha256: 38769e3db372b05bcc962cb08df34fbe38ad1fc25afe5f8cc1c26f35d04ca8e0
-  - id: synthetic-m365-audit-reference
-    source: m365-audit
-    path: lab/datasets/synthetic/m365-audit/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 5d15638c85680267efa4c7a5813b99c1029c009aa21a836983312358d2589d1f
-  - id: synthetic-exchange-message-trace-reference
-    source: exchange-message-trace
-    path: lab/datasets/synthetic/exchange-message-trace/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: b95d41c6c38b7ef5b20cef15886bc1ecc282ecba2cd6f28a629b880ca4afa59e
-  - id: synthetic-github-audit-reference
-    source: github-audit
-    path: lab/datasets/synthetic/github-audit/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real organizations, users, or IPs.
-    sha256: f3a896e8b3cbef02d3dc5857d8106dd6e8174c21563992d39642d925e432b073
-  - id: synthetic-zeek-reference
-    source: zeek
-    path: lab/datasets/synthetic/zeek/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts, addresses, or traffic.
-    sha256: a2f7b007660928471b950f1de29c1f140d167a28229ea5f422ebaba1734e974b
-  - id: synthetic-suricata-reference
-    source: suricata
-    path: lab/datasets/synthetic/suricata/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts, addresses, or traffic.
-    sha256: e9ba1c2562c058cc6c7f61bdcc84dd1b9e19db08fca64e07aa05e6a681c49d2e
-  - id: synthetic-endpoint-benign-baseline
-    source: sysmon
-    path: lab/datasets/synthetic/benign-baseline/endpoint.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts or users.
-    sha256: 2eec6f0f3bf08df00a2b05596f1af86eac584c31d38cfc4c234b3379e8915c87
-  - id: synthetic-windows-security-benign-baseline
-    source: windows-security
-    path: lab/datasets/synthetic/benign-baseline/windows-security.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts or users.
-    sha256: 4bc7b6af5275cae92964a3da83975e394f7b6fdea8071af59efa8ab25aeca51f
-  - id: synthetic-identity-signin-benign-baseline
-    source: entra-signin
-    path: lab/datasets/synthetic/benign-baseline/identity-signin.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 943ca7d72b86723c859ef7de5fa48bfcc8d6814b13c27c723684616b13e1793d
-  - id: synthetic-identity-audit-benign-baseline
-    source: entra-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-audit.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 698132ea1ff4e8253bab641223fb1f86089d409382720bbe6fb59a0eb66ccf16
-  - id: synthetic-cloudtrail-benign-baseline
-    source: aws-cloudtrail
-    path: lab/datasets/synthetic/benign-baseline/cloudtrail.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real accounts, principals, or keys.
-    sha256: 9460e1443eea48595adfcb3037e61f418c9df1653e64a25dafb1e2c3b1f587f4
-  - id: synthetic-identity-correlation-benign-baseline
-    source: entra-signin+entra-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-correlation.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 880218632d275fe2ae4c3695fec2a0bc74834872cb5da9c9640b2944894e5061
-  - id: synthetic-m365-audit-benign-baseline
-    source: m365-audit
-    path: lab/datasets/synthetic/benign-baseline/m365-audit.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: c025a06707466a2d8b452c6096c0275c62d219cd549635d0154734ee722ca74c
-  - id: synthetic-github-audit-benign-baseline
-    source: github-audit
-    path: lab/datasets/synthetic/benign-baseline/github-audit.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real organizations, users, or IPs.
-    sha256: 95f5178c6fc93fe1a92f8b484d72c0f22ec87cf57c69fe1ac136491aa6047558
-  - id: synthetic-zeek-dns-benign-baseline
-    source: zeek
-    path: lab/datasets/synthetic/benign-baseline/zeek-dns.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts, addresses, or traffic.
-    sha256: 8da6a381c0995d8450f09e765ea627df1a27a039d3221fb70cf13a1c2693ef9b
-  - id: synthetic-suricata-alerts-benign-baseline
-    source: suricata
-    path: lab/datasets/synthetic/benign-baseline/suricata-alerts.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real hosts, addresses, or traffic.
-    sha256: ec8780d5c569adaf9f1b588c2011b0f0c0a84c2a181b52d10707a94df47bf40c
-  - id: synthetic-kubernetes-audit-reference
-    source: kubernetes-audit
-    path: lab/datasets/synthetic/kubernetes-audit/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real clusters, users, or workloads.
-    sha256: fea15d3fe29c60445424d7e6ce77d017262d1180134048e89938910906a6efb0
-  - id: synthetic-falco-reference
-    source: falco
-    path: lab/datasets/synthetic/falco/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real clusters, users, or workloads.
-    sha256: b41acab816c5e5a826de2028b80e8ad8194dfad0af8bacff7ae268dc4c8827f3
-  - id: synthetic-kubernetes-audit-benign-baseline
-    source: kubernetes-audit
-    path: lab/datasets/synthetic/benign-baseline/kubernetes-audit.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real clusters, users, or workloads.
-    sha256: e4634a5dde6dc60f94298bf9a3e856232df2e17b771d13e744b0d6860ce72e3f
-  - id: synthetic-falco-benign-baseline
-    source: falco
-    path: lab/datasets/synthetic/benign-baseline/falco.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real clusters, users, or workloads.
-    sha256: 6bfad318aa2c3a21a943905493f06a760cb184be73e2f9eb3f16f2842ab301f5
-  - id: synthetic-identity-saas-correlation-benign-baseline
-    source: entra-signin+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-saas-correlation.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 8d4ad2b1ec1b08883a2302068c34e8bdb52dbc3a12fdd9ca8e50fedb70c26d64
-  - id: synthetic-m365-forwarding-benign-baseline
-    source: m365-audit
-    path: lab/datasets/synthetic/benign-baseline/m365-forwarding.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: afb513cafd751275910e1d600cb66d482c83c29d8f35b7bff0a0ea399b101071
-  - id: synthetic-identity-saas-delegation-benign-baseline
-    source: entra-signin+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-saas-delegation.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 047e844722a3ad04575bb889846d95372270642502a182e97c48c9ab4ceaef06
-  - id: synthetic-identity-saas-mail-access-benign-baseline
-    source: entra-signin+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-saas-mail-access.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 63d994a9ab06c7c82bf6abbea99021cad7d8dfe710933dc246786c50509a191a
-  - id: synthetic-identity-saas-forwarding-chain-benign-baseline
-    source: entra-signin+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-saas-forwarding-chain.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 97d7c329f3f02b989e5200026601abac48963b6f523b0e0623d85fbc224c5003
-  - id: synthetic-forwarding-delivery-benign-baseline
-    source: m365-audit+exchange-message-trace
-    path: lab/datasets/synthetic/benign-baseline/forwarding-delivery.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 1231ef776820031917d25d604023f4174a4dddc9720cae92c27b08ab3547e2d7
-  - id: synthetic-m365-dlp-reference
-    source: m365-dlp
-    path: lab/datasets/synthetic/m365-dlp/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or messages.
-    sha256: 4c092b0547953a368ab06958fc8718b828b55f9a1db6ceb5caccec3bb8e60133
-  - id: synthetic-external-delivery-dlp-benign-baseline
-    source: exchange-message-trace+m365-dlp
-    path: lab/datasets/synthetic/benign-baseline/external-delivery-dlp.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or messages.
-    sha256: 6bbea43964bbfeb7dd72fb91f549c1d31eae0f1c8dc552a9fa6ef8848638012a
-  - id: synthetic-servicenow-approval-reference
-    source: servicenow-approval
-    path: lab/datasets/synthetic/servicenow-approval/reference.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or requests.
-    sha256: 7e1e4949aa2dd654fc665aced186561aac46c848389e82c9538488f4e703eb2f
-  - id: synthetic-denied-exception-delivery-benign-baseline
-    source: servicenow-approval+exchange-message-trace+m365-dlp
-    path: lab/datasets/synthetic/benign-baseline/denied-exception-delivery.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or messages.
-    sha256: 4f9e268e0ca16d4af826bbdeda832ddc90fc1daf009cbcdb50b539e6246acca1
-  - id: synthetic-identity-oauth-consent-benign-baseline
-    source: entra-signin+entra-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-oauth-consent.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 540e76a683efa2765ab463c656df4684505e7424f512cfe1c1303e03064ab20b
-  - id: synthetic-identity-oauth-admin-consent-benign-baseline
-    source: entra-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-oauth-admin-consent.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: c5a0df404adf57c4d068c938f6dde46ad84dadb70410260dfd77826d53d3ec6a
-  - id: synthetic-identity-oauth-app-mail-access-benign-baseline
-    source: entra-audit+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-oauth-app-mail-access.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: a2afdf37ffb677940afc01b2a6bb5a7bf514da3d4aa757d38a0f05d0d2b0029b
-  - id: synthetic-identity-oauth-app-file-access-benign-baseline
-    source: entra-audit+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-oauth-app-file-access.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 99fceeba7a7848161dc24f0bad5e7c2b8223c6b1e5b712a4ffde4bc39eb26e67
-  - id: synthetic-identity-oauth-app-teams-activity-benign-baseline
-    source: entra-audit+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-oauth-app-teams-activity.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 8d017fe0751bfc116a7f2f7a36c3f9f5e848cb1d4160498cf71c553c40037db6
-  - id: synthetic-identity-unused-oauth-grant-benign-baseline
-    source: entra-audit+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-unused-oauth-grant.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: c420bf5e9635d3de24b81588bd395e52bc5cd564e8759047d8f8c89ca2af6d85
-  - id: synthetic-identity-session-replay-benign-baseline
-    source: entra-signin
-    path: lab/datasets/synthetic/benign-baseline/identity-session-replay.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: fe6ad7e6b21fd9d1bbca375ad8a82fb982dc0823f72843614682f558af5ea0d7
-  - id: synthetic-identity-impossible-travel-benign-baseline
-    source: entra-signin
-    path: lab/datasets/synthetic/benign-baseline/identity-impossible-travel.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 0bd81606b7209bc4b1dab9ac26057e59a1cb1ac9b0ee2f5ad3ae76655d285daf
-  - id: synthetic-identity-anomalous-token-mail-benign-baseline
-    source: entra-signin+m365-audit
-    path: lab/datasets/synthetic/benign-baseline/identity-anomalous-token-mail.json
-    synthetic: true
-    license: synthetic
-    provenance: Generated for this repository. No real users, tenants, or IPs.
-    sha256: 1a345e8e0fd799491cc61c83802c19e0098ce16acaecd86fea921982228c3406
+- id: synthetic-entra-signin-reference
+  source: entra-signin
+  path: lab/datasets/synthetic/entra-signin/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: c1f5e5a8b0f94df0d67884225e9e4c27fe963399c7f4a5d9440df3296fbf1aa5
+- id: synthetic-entra-audit-reference
+  source: entra-audit
+  path: lab/datasets/synthetic/entra-audit/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 7e2824799723a16396f442447eef8b66c18d588de33a8bc38f14d0d82dffa727
+- id: synthetic-sysmon-reference
+  source: sysmon
+  path: lab/datasets/synthetic/sysmon/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts or users.
+  sha256: aa1da4571b0c806e9adbadaffa5872deed7abe1d8202b00ad320ee7c22ac9e3d
+- id: synthetic-windows-security-reference
+  source: windows-security
+  path: lab/datasets/synthetic/windows-security/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts or users.
+  sha256: 51a4963cb0454b88d13f1cdbf6ce43d54281cac176800f1244c02d1e5d12af1c
+- id: synthetic-aws-cloudtrail-reference
+  source: aws-cloudtrail
+  path: lab/datasets/synthetic/aws-cloudtrail/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real accounts, principals, or keys.
+  sha256: 38769e3db372b05bcc962cb08df34fbe38ad1fc25afe5f8cc1c26f35d04ca8e0
+- id: synthetic-m365-audit-reference
+  source: m365-audit
+  path: lab/datasets/synthetic/m365-audit/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 5d15638c85680267efa4c7a5813b99c1029c009aa21a836983312358d2589d1f
+- id: synthetic-exchange-message-trace-reference
+  source: exchange-message-trace
+  path: lab/datasets/synthetic/exchange-message-trace/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: b95d41c6c38b7ef5b20cef15886bc1ecc282ecba2cd6f28a629b880ca4afa59e
+- id: synthetic-github-audit-reference
+  source: github-audit
+  path: lab/datasets/synthetic/github-audit/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real organizations, users, or IPs.
+  sha256: f3a896e8b3cbef02d3dc5857d8106dd6e8174c21563992d39642d925e432b073
+- id: synthetic-zeek-reference
+  source: zeek
+  path: lab/datasets/synthetic/zeek/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts, addresses, or traffic.
+  sha256: a2f7b007660928471b950f1de29c1f140d167a28229ea5f422ebaba1734e974b
+- id: synthetic-suricata-reference
+  source: suricata
+  path: lab/datasets/synthetic/suricata/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts, addresses, or traffic.
+  sha256: e9ba1c2562c058cc6c7f61bdcc84dd1b9e19db08fca64e07aa05e6a681c49d2e
+- id: synthetic-endpoint-benign-baseline
+  source: sysmon
+  path: lab/datasets/synthetic/benign-baseline/endpoint.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts or users.
+  sha256: 2eec6f0f3bf08df00a2b05596f1af86eac584c31d38cfc4c234b3379e8915c87
+- id: synthetic-windows-security-benign-baseline
+  source: windows-security
+  path: lab/datasets/synthetic/benign-baseline/windows-security.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts or users.
+  sha256: 4bc7b6af5275cae92964a3da83975e394f7b6fdea8071af59efa8ab25aeca51f
+- id: synthetic-identity-signin-benign-baseline
+  source: entra-signin
+  path: lab/datasets/synthetic/benign-baseline/identity-signin.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 943ca7d72b86723c859ef7de5fa48bfcc8d6814b13c27c723684616b13e1793d
+- id: synthetic-identity-audit-benign-baseline
+  source: entra-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-audit.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 698132ea1ff4e8253bab641223fb1f86089d409382720bbe6fb59a0eb66ccf16
+- id: synthetic-cloudtrail-benign-baseline
+  source: aws-cloudtrail
+  path: lab/datasets/synthetic/benign-baseline/cloudtrail.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real accounts, principals, or keys.
+  sha256: 9460e1443eea48595adfcb3037e61f418c9df1653e64a25dafb1e2c3b1f587f4
+- id: synthetic-identity-correlation-benign-baseline
+  source: entra-signin+entra-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-correlation.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 880218632d275fe2ae4c3695fec2a0bc74834872cb5da9c9640b2944894e5061
+- id: synthetic-m365-audit-benign-baseline
+  source: m365-audit
+  path: lab/datasets/synthetic/benign-baseline/m365-audit.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: c025a06707466a2d8b452c6096c0275c62d219cd549635d0154734ee722ca74c
+- id: synthetic-github-audit-benign-baseline
+  source: github-audit
+  path: lab/datasets/synthetic/benign-baseline/github-audit.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real organizations, users, or IPs.
+  sha256: 95f5178c6fc93fe1a92f8b484d72c0f22ec87cf57c69fe1ac136491aa6047558
+- id: synthetic-zeek-dns-benign-baseline
+  source: zeek
+  path: lab/datasets/synthetic/benign-baseline/zeek-dns.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts, addresses, or traffic.
+  sha256: 8da6a381c0995d8450f09e765ea627df1a27a039d3221fb70cf13a1c2693ef9b
+- id: synthetic-suricata-alerts-benign-baseline
+  source: suricata
+  path: lab/datasets/synthetic/benign-baseline/suricata-alerts.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real hosts, addresses, or traffic.
+  sha256: ec8780d5c569adaf9f1b588c2011b0f0c0a84c2a181b52d10707a94df47bf40c
+- id: synthetic-kubernetes-audit-reference
+  source: kubernetes-audit
+  path: lab/datasets/synthetic/kubernetes-audit/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real clusters, users, or workloads.
+  sha256: fea15d3fe29c60445424d7e6ce77d017262d1180134048e89938910906a6efb0
+- id: synthetic-falco-reference
+  source: falco
+  path: lab/datasets/synthetic/falco/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real clusters, users, or workloads.
+  sha256: b41acab816c5e5a826de2028b80e8ad8194dfad0af8bacff7ae268dc4c8827f3
+- id: synthetic-kubernetes-audit-benign-baseline
+  source: kubernetes-audit
+  path: lab/datasets/synthetic/benign-baseline/kubernetes-audit.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real clusters, users, or workloads.
+  sha256: e4634a5dde6dc60f94298bf9a3e856232df2e17b771d13e744b0d6860ce72e3f
+- id: synthetic-falco-benign-baseline
+  source: falco
+  path: lab/datasets/synthetic/benign-baseline/falco.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real clusters, users, or workloads.
+  sha256: 6bfad318aa2c3a21a943905493f06a760cb184be73e2f9eb3f16f2842ab301f5
+- id: synthetic-identity-saas-correlation-benign-baseline
+  source: entra-signin+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-saas-correlation.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 8d4ad2b1ec1b08883a2302068c34e8bdb52dbc3a12fdd9ca8e50fedb70c26d64
+- id: synthetic-m365-forwarding-benign-baseline
+  source: m365-audit
+  path: lab/datasets/synthetic/benign-baseline/m365-forwarding.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: afb513cafd751275910e1d600cb66d482c83c29d8f35b7bff0a0ea399b101071
+- id: synthetic-identity-saas-delegation-benign-baseline
+  source: entra-signin+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-saas-delegation.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 047e844722a3ad04575bb889846d95372270642502a182e97c48c9ab4ceaef06
+- id: synthetic-identity-saas-mail-access-benign-baseline
+  source: entra-signin+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-saas-mail-access.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 63d994a9ab06c7c82bf6abbea99021cad7d8dfe710933dc246786c50509a191a
+- id: synthetic-identity-saas-forwarding-chain-benign-baseline
+  source: entra-signin+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-saas-forwarding-chain.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 97d7c329f3f02b989e5200026601abac48963b6f523b0e0623d85fbc224c5003
+- id: synthetic-forwarding-delivery-benign-baseline
+  source: m365-audit+exchange-message-trace
+  path: lab/datasets/synthetic/benign-baseline/forwarding-delivery.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 1231ef776820031917d25d604023f4174a4dddc9720cae92c27b08ab3547e2d7
+- id: synthetic-m365-dlp-reference
+  source: m365-dlp
+  path: lab/datasets/synthetic/m365-dlp/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or messages.
+  sha256: 4c092b0547953a368ab06958fc8718b828b55f9a1db6ceb5caccec3bb8e60133
+- id: synthetic-external-delivery-dlp-benign-baseline
+  source: exchange-message-trace+m365-dlp
+  path: lab/datasets/synthetic/benign-baseline/external-delivery-dlp.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or messages.
+  sha256: 6bbea43964bbfeb7dd72fb91f549c1d31eae0f1c8dc552a9fa6ef8848638012a
+- id: synthetic-servicenow-approval-reference
+  source: servicenow-approval
+  path: lab/datasets/synthetic/servicenow-approval/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or requests.
+  sha256: 7e1e4949aa2dd654fc665aced186561aac46c848389e82c9538488f4e703eb2f
+- id: synthetic-denied-exception-delivery-benign-baseline
+  source: servicenow-approval+exchange-message-trace+m365-dlp
+  path: lab/datasets/synthetic/benign-baseline/denied-exception-delivery.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or messages.
+  sha256: 4f9e268e0ca16d4af826bbdeda832ddc90fc1daf009cbcdb50b539e6246acca1
+- id: synthetic-identity-oauth-consent-benign-baseline
+  source: entra-signin+entra-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-oauth-consent.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 540e76a683efa2765ab463c656df4684505e7424f512cfe1c1303e03064ab20b
+- id: synthetic-identity-oauth-admin-consent-benign-baseline
+  source: entra-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-oauth-admin-consent.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: c5a0df404adf57c4d068c938f6dde46ad84dadb70410260dfd77826d53d3ec6a
+- id: synthetic-identity-oauth-app-mail-access-benign-baseline
+  source: entra-audit+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-oauth-app-mail-access.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: a2afdf37ffb677940afc01b2a6bb5a7bf514da3d4aa757d38a0f05d0d2b0029b
+- id: synthetic-identity-oauth-app-file-access-benign-baseline
+  source: entra-audit+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-oauth-app-file-access.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 99fceeba7a7848161dc24f0bad5e7c2b8223c6b1e5b712a4ffde4bc39eb26e67
+- id: synthetic-identity-oauth-app-teams-activity-benign-baseline
+  source: entra-audit+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-oauth-app-teams-activity.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 8d017fe0751bfc116a7f2f7a36c3f9f5e848cb1d4160498cf71c553c40037db6
+- id: synthetic-identity-unused-oauth-grant-benign-baseline
+  source: entra-audit+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-unused-oauth-grant.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: c420bf5e9635d3de24b81588bd395e52bc5cd564e8759047d8f8c89ca2af6d85
+- id: synthetic-identity-session-replay-benign-baseline
+  source: entra-signin
+  path: lab/datasets/synthetic/benign-baseline/identity-session-replay.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: fe6ad7e6b21fd9d1bbca375ad8a82fb982dc0823f72843614682f558af5ea0d7
+- id: synthetic-identity-impossible-travel-benign-baseline
+  source: entra-signin
+  path: lab/datasets/synthetic/benign-baseline/identity-impossible-travel.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 0bd81606b7209bc4b1dab9ac26057e59a1cb1ac9b0ee2f5ad3ae76655d285daf
+- id: synthetic-identity-anomalous-token-mail-benign-baseline
+  source: entra-signin+m365-audit
+  path: lab/datasets/synthetic/benign-baseline/identity-anomalous-token-mail.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, or IPs.
+  sha256: 1a345e8e0fd799491cc61c83802c19e0098ce16acaecd86fea921982228c3406
+- id: synthetic-okta-system-log-reference
+  source: okta-system-log
+  path: lab/datasets/synthetic/okta-system-log/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: 840b75775f62a13993cd96bf29b3341c83e60a2c886700960894ba217475d80c
+- id: synthetic-azure-activity-reference
+  source: azure-activity
+  path: lab/datasets/synthetic/azure-activity/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: a213711e687d6fffae352ed6dd0920b3f5b523ac9404471fe3596d157a37833f
+- id: synthetic-gcp-audit-reference
+  source: gcp-audit
+  path: lab/datasets/synthetic/gcp-audit/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: 2f28f2e309d37b763987f32e0db01d21e862d46758b9618b6658e9b09447a6cc
+- id: synthetic-aws-guardduty-reference
+  source: aws-guardduty
+  path: lab/datasets/synthetic/aws-guardduty/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: e3a9191f14c4e2f513c8c6a1765a634870015e4fbcc5e7dea8b97e22ef4113b7
+- id: synthetic-macos-endpoint-reference
+  source: macos-endpoint
+  path: lab/datasets/synthetic/macos-endpoint/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: fc7462b68803c6b020efa3fd356594bfd209b21e28a3bb46be2e5ab81a0751c5
+- id: synthetic-ai-agent-runtime-reference
+  source: ai-agent-runtime
+  path: lab/datasets/synthetic/ai-agent-runtime/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: d068a83485485a489af573059bbe966572e9059a922fa094e1f62cd902d809eb
+- id: synthetic-holdout-det-idn-001
+  source: multi
+  path: lab/datasets/synthetic/holdout/DET-IDN-001.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository from altered synthetic fixtures. No real
+    data.
+  sha256: d9a7272edaba79e06b54d46059988e23aae05bd26258adc054defc8d808115f6
+- id: synthetic-holdout-det-idn-004
+  source: multi
+  path: lab/datasets/synthetic/holdout/DET-IDN-004.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository from altered synthetic fixtures. No real
+    data.
+  sha256: bac06a951f246c9f625b3f4532cb15f0e07b06a048a7c179b4698ed8db6101e9
+- id: synthetic-holdout-det-end-005
+  source: multi
+  path: lab/datasets/synthetic/holdout/DET-END-005.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository from altered synthetic fixtures. No real
+    data.
+  sha256: 9c0012648f0515267c0eef01963a85f1c6dd9b5f57ab8e1859249ff16878ed19
+- id: synthetic-holdout-det-end-006
+  source: multi
+  path: lab/datasets/synthetic/holdout/DET-END-006.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository from altered synthetic fixtures. No real
+    data.
+  sha256: ad9688cc1d6f8e0641a9a715cc4bcbf730703033cd72ef4b33715696943e6bf0
+- id: synthetic-holdout-det-agt-001
+  source: multi
+  path: lab/datasets/synthetic/holdout/DET-AGT-001.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository from altered synthetic fixtures. No real
+    data.
+  sha256: 49ed89a652f826fe1207195408ff869b6e8ccc90beaa824e754ba6a68802a61f
+- id: synthetic-holdout-det-agt-006
+  source: multi
+  path: lab/datasets/synthetic/holdout/DET-AGT-006.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository from altered synthetic fixtures. No real
+    data.
+  sha256: badddb47d9f7b81b81fea4921002c9ab7cdd77f2d96ddbaa56206cb6fc077529

@@ -1,0 +1,22 @@
+id: HUNT-001
+title: MFA Fatigue and Push Bombing
+status: complete
+owner: identity-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: Repeated denied MFA pushes followed by a successful sign-in can indicate push bombing.
+data_sources:
+- okta-system-log
+outcome: converted
+findings:
+- Synthetic Okta events show denied pushes followed by a successful sign-in in the same minute.
+- The pattern was converted into a correlation detection with a ten-minute window.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'
+converted_detection: DET-IDN-013

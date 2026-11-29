@@ -1,0 +1,47 @@
+id: DET-END-005
+title: macOS Unsigned Execution From User-Writable Path
+version: 1.0.0
+status: production
+domain: endpoint
+severity: high
+hypothesis: An unsigned process running from a user-writable cache or download path can indicate infostealer
+  or loader execution.
+description: Detects a macOS process execution from a user-writable path with no code-signing identity.
+owner: macos-platform
+backup_owner: endpoint-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1105
+- T1204.002
+tags:
+- endpoint
+- macos
+- execution
+- infostealer
+telemetry:
+- source: macos-endpoint
+  event_class: process_exec
+  required_fields:
+  - event_id
+  - timestamp
+  - host
+  - event_type
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A developer tool built locally and run from a cache directory.
+- An approved unsigned internal utility with a documented exception.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+quality:
+  prevalence_assumption: 0.001
+  holdout_size: 15
+  mutation_cases: 8
+  drift_status: clean

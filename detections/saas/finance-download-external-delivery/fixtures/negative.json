@@ -1,0 +1,110 @@
+[
+  {
+    "event": {
+      "CreationTime": "2026-12-01T10:00:00Z",
+      "Id": "m365-4952770079",
+      "Operation": "FileDownloaded",
+      "UserId": "analyst@example.test",
+      "Workload": "SharePoint",
+      "RecordType": 6,
+      "ResultStatus": "Success",
+      "ObjectId": "https://lab.sharepoint.example/sites/lab/report.xlsx",
+      "SensitivityLabel": "Public",
+      "FileCount": 80,
+      "Parameters": []
+    },
+    "source": "m365-audit",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "MessageTraceId": "trace-2975393512",
+      "MessageId": "msg-n1",
+      "SenderAddress": "analyst@example.test",
+      "RecipientAddress": "partner@external.example",
+      "Date": "2026-12-01T10:10:00Z",
+      "Event": "Deliver",
+      "Status": "Delivered",
+      "RelatedRecipientAddress": null,
+      "TenantId": "tenant-1",
+      "Directionality": "Outbound",
+      "ClientIP": "203.0.113.10"
+    },
+    "source": "exchange-message-trace",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "CreationTime": "2026-12-01T10:00:00Z",
+      "Id": "m365-4952770079",
+      "Operation": "FileDownloaded",
+      "UserId": "analyst@example.test",
+      "Workload": "SharePoint",
+      "RecordType": 6,
+      "ResultStatus": "Success",
+      "ObjectId": "https://lab.sharepoint.example/sites/lab/report.xlsx",
+      "SensitivityLabel": "Highly Confidential",
+      "FileCount": 80,
+      "Parameters": []
+    },
+    "source": "m365-audit",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "MessageTraceId": "trace-3070119782",
+      "MessageId": "msg-n2",
+      "SenderAddress": "other@example.test",
+      "RecipientAddress": "partner@external.example",
+      "Date": "2026-12-01T10:10:00Z",
+      "Event": "Deliver",
+      "Status": "Delivered",
+      "RelatedRecipientAddress": null,
+      "TenantId": "tenant-1",
+      "Directionality": "Outbound",
+      "ClientIP": "203.0.113.10"
+    },
+    "source": "exchange-message-trace",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "CreationTime": "2026-12-01T10:00:00Z",
+      "Id": "m365-4952770079",
+      "Operation": "FileDownloaded",
+      "UserId": "analyst@example.test",
+      "Workload": "SharePoint",
+      "RecordType": 6,
+      "ResultStatus": "Success",
+      "ObjectId": "https://lab.sharepoint.example/sites/lab/report.xlsx",
+      "SensitivityLabel": "Highly Confidential",
+      "FileCount": 80,
+      "Parameters": []
+    },
+    "source": "m365-audit",
+    "synthetic": true,
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "MessageTraceId": "trace-7206889841",
+      "MessageId": "msg-n3",
+      "SenderAddress": "analyst@example.test",
+      "RecipientAddress": "internal@example.test",
+      "Date": "2026-12-01T10:10:00Z",
+      "Event": "Deliver",
+      "Status": "Delivered",
+      "RelatedRecipientAddress": null,
+      "TenantId": "tenant-1",
+      "Directionality": "Outbound",
+      "ClientIP": "203.0.113.10"
+    },
+    "source": "exchange-message-trace",
+    "synthetic": true,
+    "scenario": "neg-3"
+  }
+]

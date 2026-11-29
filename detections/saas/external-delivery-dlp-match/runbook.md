@@ -1,4 +1,4 @@
-# Runbook — External Delivery Confirmed by DLP Alert
+# Runbook, External Delivery Confirmed by DLP Alert
 
 ## Alert meaning
 
@@ -55,4 +55,4 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 
 - Exchange Online message trace detail records
 - Microsoft Purview data loss prevention alerts
-- MITRE ATT&CK T1048.003 — Exfiltration Over Unencrypted Non-C2 Protocol
+- MITRE ATT&CK T1048.003, Exfiltration Over Unencrypted Non-C2 Protocol

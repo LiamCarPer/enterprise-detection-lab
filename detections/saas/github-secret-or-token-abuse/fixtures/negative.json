@@ -1,0 +1,92 @@
+[
+  {
+    "event": {
+      "id": 9213989440,
+      "action": "git.push",
+      "actor": "dev0@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T11:00:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "id": 4504521362,
+      "action": "git.push",
+      "actor": "dev1@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T11:01:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "id": 325385597,
+      "action": "git.push",
+      "actor": "dev2@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T11:02:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "id": 8752551528,
+      "action": "git.push",
+      "actor": "dev3@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T11:03:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "neg-4"
+  },
+  {
+    "event": {
+      "id": 3007231729,
+      "action": "git.push",
+      "actor": "dev4@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T11:04:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "neg-5"
+  }
+]
