@@ -1,0 +1,22 @@
+title: Lambda Function External Execution Role
+id: 00000000-0000-4000-8000-000000000114
+status: test
+description: Detects Lambda function creation or configuration changes that use an execution role from another AWS account. Role-account comparison is performed by the normalizer; the native query uses the derived field.
+author: detection-engineering
+date: 2026/11/29
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: lambda.amazonaws.com
+    eventName:
+      - CreateFunction
+      - UpdateFunctionConfiguration
+  condition: selection
+falsepositives:
+  - Approved multi-account deployment platforms
+  - Documented vendor integrations
+level: high
+tags:
+  - attack.t1098

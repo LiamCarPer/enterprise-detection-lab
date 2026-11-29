@@ -866,6 +866,43 @@ def _cloudtrail_trust(raw: Mapping[str, Any]) -> dict[str, Any]:
     return result
 
 
+def _cloudtrail_lambda(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Derive Lambda function attributes from a CloudTrail request body."""
+    if raw.get("eventName") not in {
+        "CreateFunction",
+        "UpdateFunctionCode",
+        "UpdateFunctionConfiguration",
+    }:
+        return {}
+    parameters = raw.get("requestParameters")
+    if not isinstance(parameters, Mapping):
+        return {}
+
+    code = parameters.get("code")
+    if not isinstance(code, Mapping):
+        code = parameters
+    result = _compact(
+        {
+            "function_name": parameters.get("functionName"),
+            "function_runtime": parameters.get("runtime"),
+            "function_role_arn": parameters.get("role"),
+            "function_code_s3_bucket": code.get("s3Bucket"),
+            "function_code_s3_key": code.get("s3Key"),
+            "function_code_image_uri": code.get("imageUri"),
+        }
+    )
+    role = parameters.get("role")
+    if isinstance(role, str) and role:
+        account = _aws_account_from_principal(role)
+        if account is not None:
+            recipient = raw.get("recipientAccountId")
+            result["function_role_account"] = account
+            result["function_role_external"] = (
+                not isinstance(recipient, str) or account != recipient
+            )
+    return result
+
+
 def normalize_aws_cloudtrail(raw: Mapping[str, Any]) -> dict[str, Any]:
     """Map AWS CloudTrail fields to the canonical cloud shape."""
     identity = raw.get("userIdentity")
@@ -891,6 +928,7 @@ def normalize_aws_cloudtrail(raw: Mapping[str, Any]) -> dict[str, Any]:
         "user_agent": _meaningful(raw.get("userAgent")),
     }
     document.update(_cloudtrail_trust(raw))
+    document.update(_cloudtrail_lambda(raw))
     return _compact(document)
 
 

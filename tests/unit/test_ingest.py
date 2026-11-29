@@ -1418,6 +1418,73 @@ def test_normalize_aws_cloudtrail_marks_malformed_trust_policy() -> None:
     assert "trust_external" not in document
 
 
+def test_normalize_aws_cloudtrail_maps_lambda_external_role() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "CreateFunction",
+            "requestParameters": {
+                "functionName": "lab-function",
+                "runtime": "python3.12",
+                "role": "arn:aws:iam::444455556666:role/lambda-role",
+                "code": {"s3Bucket": "lab-code", "s3Key": "function.zip"},
+            },
+        }
+    )
+    assert document["function_name"] == "lab-function"
+    assert document["function_runtime"] == "python3.12"
+    assert document["function_role_arn"] == "arn:aws:iam::444455556666:role/lambda-role"
+    assert document["function_role_account"] == "444455556666"
+    assert document["function_role_external"] is True
+    assert document["function_code_s3_bucket"] == "lab-code"
+    assert document["function_code_s3_key"] == "function.zip"
+
+
+def test_normalize_aws_cloudtrail_maps_lambda_same_account_update() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "UpdateFunctionConfiguration",
+            "requestParameters": {
+                "functionName": "lab-function",
+                "runtime": "nodejs20.x",
+                "role": "arn:aws:iam::123456789012:role/lambda-role",
+                "s3Bucket": "lab-code",
+            },
+        }
+    )
+    assert document["function_role_account"] == "123456789012"
+    assert document["function_role_external"] is False
+    assert document["function_code_s3_bucket"] == "lab-code"
+
+
+def test_normalize_aws_cloudtrail_handles_lambda_edge_cases() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "UpdateFunctionCode",
+            "requestParameters": "not-a-mapping",
+        }
+    )
+    assert "function_name" not in document
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "CreateFunction",
+            "requestParameters": {
+                "functionName": "lab-function",
+                "role": "not-an-account",
+                "code": {"imageUri": "public.ecr.aws/lambda/python:3.12"},
+            },
+        }
+    )
+    assert document["function_role_arn"] == "not-an-account"
+    assert "function_role_account" not in document
+    assert "function_role_external" not in document
+    assert document["function_code_image_uri"] == "public.ecr.aws/lambda/python:3.12"
+
+
 def test_normalize_event_cloudtrail_uses_declared_key_and_event_class() -> None:
     event = normalize_event(
         _cloud_source(),

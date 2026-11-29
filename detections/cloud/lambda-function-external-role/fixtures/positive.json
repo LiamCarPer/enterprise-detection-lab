@@ -1,0 +1,149 @@
+[
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:00:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "external-role-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::444455556666:role/lambda-exec",
+        "code": {
+          "s3Bucket": "lab-code",
+          "s3Key": "function.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007101",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "External execution role"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:05:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "image-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::555566667777:role/lambda-exec",
+        "code": {
+          "imageUri": "public.ecr.aws/lambda/python:3.12"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007102",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "External execution role with image code"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:10:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionConfiguration",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "existing-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::444455556666:role/lambda-exec"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007103",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Execution role changed to external account"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:15:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "external-role-function-two",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::444455556666:role/other-exec"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007104",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "External execution role"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:20:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionConfiguration",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "node-function",
+        "runtime": "nodejs20.x",
+        "role": "arn:aws:iam::555566667777:role/node-exec"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007105",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "External execution role on update"
+  }
+]

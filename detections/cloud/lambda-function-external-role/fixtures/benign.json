@@ -1,0 +1,154 @@
+[
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:00:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-app",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "s3Bucket": "lab-code",
+          "s3Key": "app.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007301",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Normal function deployment"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:05:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionConfiguration",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-app",
+        "runtime": "nodejs20.x",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007302",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Normal configuration update"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:10:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-batch",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/batch-exec",
+        "code": {
+          "s3Bucket": "lab-code",
+          "s3Key": "batch.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007303",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Normal batch deployment"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:15:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-app",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "s3Bucket": "lab-code",
+          "s3Key": "app-v2.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007304",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Normal code update"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:20:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "GetFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-app",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007305",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Read-only function lookup"
+  }
+]

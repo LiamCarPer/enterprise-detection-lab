@@ -1,0 +1,150 @@
+[
+  {
+    "event": {
+      "eventTime": "2026-11-29T10:00:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "s3Bucket": "lab-code",
+          "s3Key": "function.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007201",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Same-account execution role"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T10:05:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "denied-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::444455556666:role/lambda-exec"
+      },
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "errorMessage": "Not authorized",
+      "eventID": "00000000-0000-4000-8000-000000007202",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Failed function creation"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T10:10:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "s3Bucket": "lab-code",
+          "s3Key": "function.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007203",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Code update does not change the role"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T10:15:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionConfiguration",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007204",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Same-account execution role"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T10:20:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "AddPermission",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.30",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "internal-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::444455556666:role/lambda-exec"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000007205",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Unrelated Lambda permission change"
+  }
+]
