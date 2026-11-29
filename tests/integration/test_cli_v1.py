@@ -161,6 +161,12 @@ def test_cost_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_release_cli(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("edl.cli.write_manifest", lambda *a, **k: Path("manifest.json"))
+    monkeypatch.setattr("edl.cli.deploy_release", lambda *a, **k: {"status": "simulated"})
+    monkeypatch.setattr(
+        "edl.cli.rollback_release", lambda *a, **k: {"status": "simulated_rolled_back"}
+    )
+    monkeypatch.setattr("edl.cli.write_changelog", lambda *a, **k: Path("CHANGELOG.md"))
     assert runner.invoke(app, ["release", "build"]).exit_code == 0
     assert runner.invoke(app, ["release", "verify"]).exit_code == 0
     assert runner.invoke(app, ["release", "deploy"]).exit_code == 0
