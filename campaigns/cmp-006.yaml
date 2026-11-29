@@ -28,7 +28,7 @@ steps:
   description: Host escape
   expected_detections: []
   evidence:
-  - INV-012:gap
+  - INV-012:e4
   gap_reason: No tested detection covers this step in the current corpus; tracked in the gap backlog.
 - id: S05
   technique: T1098.001
@@ -36,4 +36,4 @@ steps:
   expected_detections:
   - DET-CLD-001
   evidence:
-  - INV-012:e5
+  - INV-012:e4

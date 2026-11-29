@@ -28,5 +28,5 @@ steps:
   description: Data encrypted for impact
   expected_detections: []
   evidence:
-  - INV-002:gap
+  - INV-002:e3
   gap_reason: No tested detection covers this step in the current corpus; tracked in the gap backlog.
