@@ -7,6 +7,8 @@ severity: high
 hypothesis: Encoded PowerShell launched by a non-PowerShell parent can indicate script-based execution, phishing, or defense evasion.
 description: Detects PowerShell or pwsh execution with an encoded command where the parent process is not another PowerShell host.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 attack:

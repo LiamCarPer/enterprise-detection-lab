@@ -23,6 +23,12 @@ INVESTIGATIONS = (
     config.ROOT / "investigations" / "08-impossible-travel",
     config.ROOT / "investigations" / "09-anomalous-token-mail",
     config.ROOT / "investigations" / "10-sensitive-oauth-file-access",
+    config.ROOT / "investigations" / "11-network-tunneling-external-infrastructure",
+    config.ROOT / "investigations" / "12-kubernetes-privileged-pod-host-escape",
+    config.ROOT / "investigations" / "13-cicd-supply-chain-cloud-compromise",
+    config.ROOT / "investigations" / "14-ai-agent-mcp-data-exfiltration",
+    config.ROOT / "investigations" / "15-macos-infostealer-saas-cloud",
+    config.ROOT / "investigations" / "16-finance-insider-dlp-exfiltration",
 )
 EXPECTED_DETECTIONS = {
     "INV-001": {
@@ -71,6 +77,26 @@ EXPECTED_DETECTIONS = {
     "INV-010": {
         "DET-IDN-010",
     },
+    "INV-011": {"DET-NET-001", "DET-NET-002"},
+    "INV-012": {"DET-K8S-001", "DET-K8S-002", "DET-K8S-003"},
+    "INV-013": {"DET-SAA-002", "DET-SAA-010", "DET-SAA-011", "DET-CLD-001"},
+    "INV-014": {
+        "DET-AGT-001",
+        "DET-AGT-002",
+        "DET-AGT-003",
+        "DET-AGT-004",
+        "DET-AGT-005",
+        "DET-AGT-006",
+    },
+    "INV-015": {
+        "DET-END-005",
+        "DET-END-006",
+        "DET-END-007",
+        "DET-END-008",
+        "DET-IDN-006",
+        "DET-CLD-001",
+    },
+    "INV-016": {"DET-SAA-001", "DET-SAA-007", "DET-SAA-008", "DET-SAA-009", "DET-SAA-012"},
 }
 
 

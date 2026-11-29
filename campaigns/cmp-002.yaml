@@ -1,0 +1,32 @@
+id: CMP-002
+name: Endpoint to cloud credential access
+description: Suspicious endpoint execution leads to cloud credential creation and logging changes.
+steps:
+- id: S01
+  technique: T1059.001
+  description: Encoded PowerShell from a non-PowerShell parent
+  expected_detections:
+  - DET-END-001
+  evidence:
+  - INV-002:e1
+- id: S02
+  technique: T1204.002
+  description: Office application spawns a scripting host
+  expected_detections:
+  - DET-END-002
+  evidence:
+  - INV-002:e2
+- id: S03
+  technique: T1098.001
+  description: IAM access key created
+  expected_detections:
+  - DET-CLD-001
+  evidence:
+  - INV-002:e3
+- id: S04
+  technique: T1562.008
+  description: CloudTrail logging stopped
+  expected_detections:
+  - DET-CLD-002
+  evidence:
+  - INV-002:e4

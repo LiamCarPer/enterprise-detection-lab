@@ -1,0 +1,18 @@
+{
+  "event_id": "mac-0001",
+  "timestamp": "2026-11-30T13:00:00Z",
+  "host": "MAC-01",
+  "user": "analyst",
+  "event_type": "process_exec",
+  "process": {
+    "name": "Updater",
+    "path": "/Users/analyst/Library/Caches/Updater",
+    "command_line": "/Users/analyst/Library/Caches/Updater --run",
+    "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+    "code_signed": false,
+    "team_id": null
+  },
+  "session": {
+    "browser": "Safari"
+  }
+}

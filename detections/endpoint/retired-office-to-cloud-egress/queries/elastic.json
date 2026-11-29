@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(ParentImage:(*\\\\WINWORD.EXE OR *\\\\EXCEL.EXE OR *\\\\OUTLOOK.EXE OR *\\\\POWERPNT.EXE OR *\\\\MSACCESS.EXE OR *\\\\ONENOTE.EXE OR *\\\\VISIO.EXE)) AND (Image:(*\\\\powershell.exe OR *\\\\pwsh.exe OR *\\\\cmd.exe OR *\\\\wscript.exe OR *\\\\cscript.exe OR *\\\\mshta.exe))"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "status:success AND riskEventTypes:anomalousToken AND tokenProtectionStatus:notProtected"
+    }
+  }
+}

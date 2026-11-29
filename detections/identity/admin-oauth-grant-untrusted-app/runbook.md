@@ -1,4 +1,4 @@
-# Runbook — Admin or Tenant OAuth Grant to Untrusted Application
+# Runbook, Admin or Tenant OAuth Grant to Untrusted Application
 
 ## Alert meaning
 
@@ -56,5 +56,5 @@ This is an event-level detection. It does not correlate the grant with a risky a
 
 - Microsoft Entra ID audit logs
 - Microsoft Entra application consent and permission grants
-- MITRE ATT&CK T1528 — Steal Application Access Token
-- MITRE ATT&CK T1098 — Account Manipulation
+- MITRE ATT&CK T1528, Steal Application Access Token
+- MITRE ATT&CK T1098, Account Manipulation

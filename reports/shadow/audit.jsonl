@@ -1,0 +1,12 @@
+{"at": "2026-11-29T11:04:42.375096Z", "detection_id": "DET-IDN-001", "event": "shadow.run", "passed": true}
+{"at": "2026-11-29T11:04:42.376774Z", "detection_id": "DET-IDN-001", "event": "shadow.promote", "from": "tested", "to": "production"}
+{"at": "2026-11-29T11:04:49.773062Z", "detection_id": "DET-IDN-004", "event": "shadow.run", "passed": true}
+{"at": "2026-11-29T11:04:49.773889Z", "detection_id": "DET-IDN-004", "event": "shadow.promote", "from": "tested", "to": "production"}
+{"at": "2026-11-29T11:04:56.704137Z", "detection_id": "DET-END-005", "event": "shadow.run", "passed": true}
+{"at": "2026-11-29T11:04:56.704948Z", "detection_id": "DET-END-005", "event": "shadow.promote", "from": "tested", "to": "production"}
+{"at": "2026-11-29T11:05:03.984421Z", "detection_id": "DET-END-006", "event": "shadow.run", "passed": true}
+{"at": "2026-11-29T11:05:03.985464Z", "detection_id": "DET-END-006", "event": "shadow.promote", "from": "tested", "to": "production"}
+{"at": "2026-11-29T11:05:09.354542Z", "detection_id": "DET-AGT-001", "event": "shadow.run", "passed": true}
+{"at": "2026-11-29T11:05:09.355224Z", "detection_id": "DET-AGT-001", "event": "shadow.promote", "from": "tested", "to": "production"}
+{"at": "2026-11-29T11:05:14.612926Z", "detection_id": "DET-AGT-006", "event": "shadow.run", "passed": true}
+{"at": "2026-11-29T11:05:14.613543Z", "detection_id": "DET-AGT-006", "event": "shadow.promote", "from": "tested", "to": "production"}

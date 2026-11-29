@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "eventSource:iam.amazonaws.com AND (eventName:(AttachUserPolicy OR AttachRolePolicy OR AttachGroupPolicy OR PutUserPolicy OR PutRolePolicy OR PutGroupPolicy))"
+    }
+  }
+}

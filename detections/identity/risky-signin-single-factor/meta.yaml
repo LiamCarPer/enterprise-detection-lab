@@ -1,12 +1,14 @@
 id: DET-IDN-001
 title: Successful Risky Sign-In With Single-Factor Authentication
 version: 1.0.0
-status: tested
+status: production
 domain: identity
 severity: high
 hypothesis: A successful interactive sign-in with elevated risk and single-factor authentication can indicate credential compromise or a conditional-access gap.
 description: Detects a successful Entra ID sign-in where risk is medium or high, the session used single-factor authentication, and the sign-in was interactive.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 attack:
@@ -41,3 +43,8 @@ false_positives:
 runbook: runbook.md
 metrics: metrics.json
 notes: notes.md
+quality:
+  prevalence_assumption: 0.001
+  holdout_size: 15
+  mutation_cases: 8
+  drift_status: clean

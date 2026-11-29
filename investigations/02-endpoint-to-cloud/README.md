@@ -1,4 +1,4 @@
-# INV-002 — Endpoint Execution to Cloud Persistence
+# INV-002, Endpoint Execution to Cloud Persistence
 
 ## Scenario
 
@@ -29,9 +29,9 @@ The observed events are synthetic lab records. The endpoint-to-cloud link is an 
 
 ## Detections linked
 
-- `DET-END-001` — encoded PowerShell from a non-PowerShell parent
-- `DET-CLD-001` — IAM access key created
-- `DET-CLD-002` — CloudTrail logging stopped
+- `DET-END-001`, encoded PowerShell from a non-PowerShell parent
+- `DET-CLD-001`, IAM access key created
+- `DET-CLD-002`, CloudTrail logging stopped
 
 ## Query
 

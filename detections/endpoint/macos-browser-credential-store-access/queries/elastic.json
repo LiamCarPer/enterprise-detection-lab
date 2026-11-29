@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "FilePath:(*\\/Login\\ Data* OR *\\/Cookies*)"
+    }
+  }
+}

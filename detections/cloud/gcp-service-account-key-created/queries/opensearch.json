@@ -1,0 +1,28 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "source": "gcp-audit"
+          }
+        },
+        {
+          "term": {
+            "event_class": "admin_activity"
+          }
+        },
+        {
+          "term": {
+            "action": "google.iam.admin.v1.CreateServiceAccountKey"
+          }
+        },
+        {
+          "term": {
+            "result": "success"
+          }
+        }
+      ]
+    }
+  }
+}

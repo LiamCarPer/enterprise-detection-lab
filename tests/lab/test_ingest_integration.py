@@ -46,8 +46,12 @@ def test_identity_ingest_is_idempotent_and_queryable() -> None:
             ingest_time=datetime(2026, 11, 22, 12, 0, tzinfo=UTC),
             index_prefix=TEST_PREFIX,
         )
-        assert [result.source for result in first] == ["entra-signin", "entra-audit"]
-        expected = {"entra-signin": 7, "entra-audit": 6}
+        assert [result.source for result in first] == [
+            "entra-signin",
+            "entra-audit",
+            "okta-system-log",
+        ]
+        expected = {"entra-signin": 7, "entra-audit": 6, "okta-system-log": 5}
         assert {result.source: result.read for result in first} == expected
         assert {result.source: result.unique for result in first} == expected
         assert {result.source: result.written for result in first} == expected
@@ -151,11 +155,17 @@ def test_endpoint_ingest_is_idempotent_and_queryable() -> None:
             ingest_time=datetime(2026, 11, 22, 12, 0, tzinfo=UTC),
             index_prefix=TEST_PREFIX,
         )
-        assert [result.source for result in first] == ["sysmon", "windows-security"]
-        assert all(result.read == 2 for result in first)
-        assert all(result.unique == 2 for result in first)
-        assert all(result.written == 2 for result in first)
-        assert all(result.counts == {result.indices[0]: 2} for result in first)
+        assert [result.source for result in first] == [
+            "sysmon",
+            "windows-security",
+            "macos-endpoint",
+        ]
+        assert [result.read for result in first] == [2, 2, 5]
+        assert [result.unique for result in first] == [2, 2, 5]
+        assert [result.written for result in first] == [2, 2, 5]
+        assert [result.counts for result in first] == [
+            {result.indices[0]: 2} for result in first[:2]
+        ] + [{first[2].indices[0]: 5}]
 
         sysmon_hits = _search("sysmon")
         assert len(sysmon_hits) == 2
@@ -186,7 +196,9 @@ def test_endpoint_ingest_is_idempotent_and_queryable() -> None:
             ingest_time=datetime(2026, 11, 23, 12, 0, tzinfo=UTC),
             index_prefix=TEST_PREFIX,
         )
-        assert all(result.counts == {result.indices[0]: 2} for result in second)
+        assert [result.counts for result in second] == [
+            {result.indices[0]: 2} for result in second[:2]
+        ] + [{second[2].indices[0]: 5}]
         assert sorted(str(hit["_id"]) for hit in _search("sysmon")) == sysmon_ids
         assert sorted(str(hit["_id"]) for hit in _search("windows-security")) == security_ids
     finally:
@@ -203,11 +215,15 @@ def test_cloud_ingest_is_idempotent_and_queryable() -> None:
             ingest_time=datetime(2026, 11, 22, 12, 0, tzinfo=UTC),
             index_prefix=TEST_PREFIX,
         )
-        assert [result.source for result in first] == ["aws-cloudtrail"]
-        assert first[0].read == 3
-        assert first[0].unique == 3
-        assert first[0].written == 3
-        assert first[0].counts == {first[0].indices[0]: 3}
+        assert [result.source for result in first] == [
+            "aws-cloudtrail",
+            "azure-activity",
+            "gcp-audit",
+            "aws-guardduty",
+        ]
+        assert [result.read for result in first] == [3, 5, 5, 5]
+        assert [result.unique for result in first] == [3, 5, 5, 5]
+        assert [result.written for result in first] == [3, 5, 5, 5]
 
         hits = _search("aws-cloudtrail")
         assert len(hits) == 3
@@ -243,7 +259,9 @@ def test_cloud_ingest_is_idempotent_and_queryable() -> None:
             ingest_time=datetime(2026, 11, 23, 12, 0, tzinfo=UTC),
             index_prefix=TEST_PREFIX,
         )
-        assert second[0].counts == {second[0].indices[0]: 3}
+        assert [result.counts for result in second] == [
+            {result.indices[0]: 3} for result in second[:1]
+        ] + [{result.indices[0]: 5} for result in second[1:]]
         assert sorted(str(hit["_id"]) for hit in _search("aws-cloudtrail")) == cloud_ids
     finally:
         client.delete_matching(f"{TEST_PREFIX}-*")

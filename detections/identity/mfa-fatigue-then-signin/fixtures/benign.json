@@ -1,0 +1,182 @@
+[
+  {
+    "event": {
+      "uuid": "okta-b1a",
+      "published": "2026-12-01T10:00:00Z",
+      "eventType": "user.mfa.okta_verify.verify_push",
+      "displayMessage": "user.mfa.okta_verify.verify_push",
+      "severity": "INFO",
+      "actor": {
+        "id": "00u1",
+        "type": "User",
+        "alternateId": "d@example.test",
+        "displayName": "User"
+      },
+      "client": {
+        "ipAddress": "203.0.113.10",
+        "userAgent": {
+          "rawUserAgent": "Mozilla/5.0",
+          "os": "Mac OS X",
+          "browser": "CHROME"
+        }
+      },
+      "device": {
+        "id": "guo1",
+        "name": "MAC-01",
+        "os_platform": "OSX",
+        "managed": true
+      },
+      "outcome": {
+        "result": "SUCCESS",
+        "reason": null
+      },
+      "authenticationContext": {
+        "authenticationStep": 0,
+        "credentialType": "PASSWORD"
+      },
+      "debugContext": {
+        "debugData": {
+          "sessionId": "session-1"
+        }
+      }
+    },
+    "source": "okta-system-log",
+    "synthetic": true,
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "uuid": "okta-b1b",
+      "published": "2026-12-01T10:01:00Z",
+      "eventType": "user.session.start",
+      "displayMessage": "user.session.start",
+      "severity": "INFO",
+      "actor": {
+        "id": "00u1",
+        "type": "User",
+        "alternateId": "d@example.test",
+        "displayName": "User"
+      },
+      "client": {
+        "ipAddress": "203.0.113.10",
+        "userAgent": {
+          "rawUserAgent": "Mozilla/5.0",
+          "os": "Mac OS X",
+          "browser": "CHROME"
+        }
+      },
+      "device": {
+        "id": "guo1",
+        "name": "MAC-01",
+        "os_platform": "OSX",
+        "managed": true
+      },
+      "outcome": {
+        "result": "SUCCESS",
+        "reason": null
+      },
+      "authenticationContext": {
+        "authenticationStep": 0,
+        "credentialType": "PASSWORD"
+      },
+      "debugContext": {
+        "debugData": {
+          "sessionId": "session-1"
+        }
+      }
+    },
+    "source": "okta-system-log",
+    "synthetic": true,
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "uuid": "okta-b2b",
+      "published": "2026-12-01T10:00:00Z",
+      "eventType": "user.session.start",
+      "displayMessage": "user.session.start",
+      "severity": "INFO",
+      "actor": {
+        "id": "00u1",
+        "type": "User",
+        "alternateId": "e@example.test",
+        "displayName": "User"
+      },
+      "client": {
+        "ipAddress": "203.0.113.10",
+        "userAgent": {
+          "rawUserAgent": "Mozilla/5.0",
+          "os": "Mac OS X",
+          "browser": "CHROME"
+        }
+      },
+      "device": {
+        "id": "guo1",
+        "name": "MAC-01",
+        "os_platform": "OSX",
+        "managed": true
+      },
+      "outcome": {
+        "result": "SUCCESS",
+        "reason": null
+      },
+      "authenticationContext": {
+        "authenticationStep": 0,
+        "credentialType": "PASSWORD"
+      },
+      "debugContext": {
+        "debugData": {
+          "sessionId": "session-1"
+        }
+      }
+    },
+    "source": "okta-system-log",
+    "synthetic": true,
+    "scenario": "ben-2"
+  },
+  {
+    "event": {
+      "uuid": "okta-b3",
+      "published": "2026-12-01T10:00:00Z",
+      "eventType": "user.mfa.okta_verify.verify_push",
+      "displayMessage": "user.mfa.okta_verify.verify_push",
+      "severity": "INFO",
+      "actor": {
+        "id": "00u1",
+        "type": "User",
+        "alternateId": "f@example.test",
+        "displayName": "User"
+      },
+      "client": {
+        "ipAddress": "203.0.113.10",
+        "userAgent": {
+          "rawUserAgent": "Mozilla/5.0",
+          "os": "Mac OS X",
+          "browser": "CHROME"
+        }
+      },
+      "device": {
+        "id": "guo1",
+        "name": "MAC-01",
+        "os_platform": "OSX",
+        "managed": true
+      },
+      "outcome": {
+        "result": "SUCCESS",
+        "reason": null
+      },
+      "authenticationContext": {
+        "authenticationStep": 0,
+        "credentialType": "PASSWORD"
+      },
+      "debugContext": {
+        "debugData": {
+          "sessionId": "session-1"
+        }
+      }
+    },
+    "source": "okta-system-log",
+    "synthetic": true,
+    "scenario": "ben-3"
+  }
+]

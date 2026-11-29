@@ -1,0 +1,56 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "session"
+                }
+              },
+              {
+                "term": {
+                  "agent_approved": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "mcp_registration"
+                }
+              },
+              {
+                "term": {
+                  "mcp_trusted": false
+                }
+              },
+              {
+                "term": {
+                  "mcp_new": true
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

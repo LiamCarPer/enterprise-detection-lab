@@ -7,6 +7,8 @@ severity: high
 hypothesis: A session established by an interactive MFA sign-in that is later used non-interactively from a different IP can indicate token or session replay.
 description: Correlates a successful interactive MFA sign-in with a later non-interactive high-risk sign-in that shares the session ID and uses a different source IP within 60 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-26"
 attack:

@@ -7,6 +7,8 @@ severity: high
 hypothesis: An admin or tenant-wide OAuth grant to an application outside the approved inventory, with an unverified publisher, untrusted redirect URI, or untrusted publisher reputation, can establish durable tenant-wide access.
 description: Detects a successful admin or tenant consent, or a tenant-wide permission grant, where the target application is not in the approved inventory and has an unverified publisher, an untrusted redirect URI, or an untrusted publisher reputation.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-27"
 attack:

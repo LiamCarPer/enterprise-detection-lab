@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "eventSource:cloudtrail.amazonaws.com AND eventName:StopLogging AND errorCode:\"\""
+    }
+  }
+}

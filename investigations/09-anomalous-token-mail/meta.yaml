@@ -2,6 +2,7 @@ id: INV-009
 title: Anomalous Token Sign-In to Mail Collection
 version: 1.0.0
 status: tested
+category: supporting
 domains:
   - identity
   - saas
@@ -10,6 +11,8 @@ hypothesis: A stolen or replayed token may have been used to collect email.
 detections:
   - DET-IDN-008
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-27"
 updated: "2026-11-27"
 evidence:

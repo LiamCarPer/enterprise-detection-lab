@@ -1,0 +1,1 @@
+search operationName IN ("Consent to application", "Add OAuth2PermissionGrant", "Add delegated permission grant") result="success"

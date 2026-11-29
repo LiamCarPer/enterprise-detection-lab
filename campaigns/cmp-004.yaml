@@ -1,0 +1,41 @@
+id: CMP-004
+name: OAuth to file and Teams data access
+description: User consent to a sensitive application followed by file, Teams, and mail access.
+steps:
+- id: S01
+  technique: T1528
+  description: User consent with offline access
+  expected_detections:
+  - DET-IDN-004
+  evidence:
+  - INV-005:e1
+- id: S02
+  technique: T1528
+  description: Sensitive OAuth grant
+  expected_detections:
+  - DET-IDN-009
+  - DET-IDN-010
+  - DET-IDN-011
+  evidence:
+  - INV-005:e2
+- id: S03
+  technique: T1213.002
+  description: Application file access
+  expected_detections:
+  - DET-IDN-010
+  evidence:
+  - INV-010:e3
+- id: S04
+  technique: T1213
+  description: Application Teams activity
+  expected_detections:
+  - DET-IDN-011
+  evidence:
+  - INV-010:e4
+- id: S05
+  technique: T1528
+  description: Unused sensitive grant review
+  expected_detections:
+  - DET-IDN-012
+  evidence:
+  - INV-005:e5

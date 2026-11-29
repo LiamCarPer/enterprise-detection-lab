@@ -1,0 +1,43 @@
+version: 1
+agents:
+  - id: agent-code-1
+    name: code-assistant
+    owner: ai-platform
+    approved: true
+    environments:
+      - development
+    allowed_tools:
+      - repo.read
+      - repo.write
+    allowed_data_sources:
+      - repo://lab/enterprise-detection-lab
+    allowed_destinations:
+      - internal
+    scopes:
+      - repo.read
+      - repo.write
+  - id: agent-ops-1
+    name: ops-assistant
+    owner: cloud-platform
+    approved: true
+    environments:
+      - production
+    allowed_tools:
+      - metrics.read
+      - logs.read
+    allowed_data_sources:
+      - s3://lab-telemetry
+    allowed_destinations:
+      - internal
+    scopes:
+      - telemetry.read
+  - id: agent-untrusted-1
+    name: community-helper
+    owner: unassigned
+    approved: false
+    environments:
+      - development
+    allowed_tools: []
+    allowed_data_sources: []
+    allowed_destinations: []
+    scopes: []

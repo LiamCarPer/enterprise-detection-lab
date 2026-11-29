@@ -1,0 +1,7 @@
+Events
+| where doc["source"] == "macos-endpoint"
+| where doc["event_class"] == "process_exec"
+| where doc["process"]["code_signed"] == false
+| where doc["process"]["path"] startswith "/Users/" and doc["process"]["path"] contains "/Library/Caches/"
+| project case_id
+| order by case_id asc

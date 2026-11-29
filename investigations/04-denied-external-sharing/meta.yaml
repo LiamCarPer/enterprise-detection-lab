@@ -2,6 +2,7 @@ id: INV-004
 title: Denied Data-Sharing Exception to External Delivery
 version: 1.0.0
 status: tested
+category: supporting
 domains:
   - saas
 scenario: A user requests approval to send a customer dataset to an external partner, is denied by the data owner, then delivers the same dataset to that partner and triggers a high-severity DLP alert on the delivered message and content scope.
@@ -10,6 +11,8 @@ detections:
   - DET-SAA-008
   - DET-SAA-009
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-26"
 evidence:

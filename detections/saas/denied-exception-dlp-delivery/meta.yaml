@@ -7,6 +7,8 @@ severity: critical
 hypothesis: An explicit denial or revocation of an external-sharing exception followed by delivery to the same recipient and a DLP match indicates that the data-handling decision was bypassed.
 description: Correlates a denied or revoked ServiceNow approval, a successful external Exchange Online delivery to the same mailbox and recipient, and an active high-severity Purview DLP alert for the same message and content scope within 24 hours. Two active, unexpired approvals by distinct primary-authority approvers for the same approval group, mailbox, recipient, and content scope suppress the sequence for up to seven days, including a renewal recorded under a new request number.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-26"
 attack:

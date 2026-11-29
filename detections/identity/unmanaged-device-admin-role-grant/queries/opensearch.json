@@ -1,0 +1,61 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "okta-system-log"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "sign_in"
+                }
+              },
+              {
+                "term": {
+                  "result": "success"
+                }
+              },
+              {
+                "term": {
+                  "device.managed": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "okta-system-log"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "admin"
+                }
+              },
+              {
+                "term": {
+                  "result": "success"
+                }
+              },
+              {
+                "term": {
+                  "action": "user.account.privilege.grant"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

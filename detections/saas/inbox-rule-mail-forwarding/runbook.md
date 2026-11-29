@@ -1,4 +1,4 @@
-# Runbook — External Inbox Rule Mail Forwarding
+# Runbook, External Inbox Rule Mail Forwarding
 
 ## Alert meaning
 
@@ -58,4 +58,4 @@ Record the business justification, mailbox owner confirmation, recipient ownersh
 ## References
 
 - Microsoft Purview audit log: New-InboxRule, Set-InboxRule
-- MITRE ATT&CK T1114.003 — Email Collection: Email Forwarding Rule
+- MITRE ATT&CK T1114.003, Email Collection: Email Forwarding Rule

@@ -1,11 +1,13 @@
 id: DET-END-000
-title: Reference Detection — Whoami Execution
+title: Reference Detection, Whoami Execution
 version: 1.0.0
 status: draft
 domain: endpoint
 severity: low
 hypothesis: Whoami execution can indicate host discovery or administrative activity.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 attack:
   - T1033
 telemetry:

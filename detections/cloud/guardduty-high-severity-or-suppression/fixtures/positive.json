@@ -1,0 +1,140 @@
+[
+  {
+    "event": {
+      "id": "gd-p0",
+      "createdAt": "2026-12-01T10:00:00Z",
+      "updatedAt": "2026-12-01T10:00:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 8.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "id": "gd-p1",
+      "createdAt": "2026-12-01T10:01:00Z",
+      "updatedAt": "2026-12-01T10:01:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 8.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "id": "gd-p2",
+      "createdAt": "2026-12-01T10:02:00Z",
+      "updatedAt": "2026-12-01T10:02:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 8.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "id": "gd-p3",
+      "createdAt": "2026-12-01T10:03:00Z",
+      "updatedAt": "2026-12-01T10:03:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 8.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "pos-4"
+  },
+  {
+    "event": {
+      "id": "gd-p4",
+      "createdAt": "2026-12-01T10:05:00Z",
+      "updatedAt": "2026-12-01T10:05:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 8.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      },
+      "eventType": "detector_change",
+      "suppressed": true,
+      "suppression_rule": "synthetic-maintenance"
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "pos-5"
+  }
+]

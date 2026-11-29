@@ -1,0 +1,21 @@
+title: High-Sensitivity File Download Followed by External Delivery
+logsource:
+  product: m365
+  service: audit
+detection:
+  selection:
+    Operation: FileDownloaded
+  condition: selection
+level: critical
+tags:
+- attack.t1567.002
+- attack.t1048.003
+id: 00000000-0000-4000-8000-000000000018
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Correlates a Microsoft 365 download of a highly confidential file with a successful external
+  Exchange Online delivery by the same user within one hour.
+falsepositives:
+- A user sends a highly confidential report to an approved external auditor.
+- A documented data-sharing workflow with an external partner.

@@ -8,12 +8,13 @@ The model is intentionally narrow: it covers the enterprise IT telemetry in this
 
 ### In scope
 
-- Enterprise identity telemetry from Entra ID.
-- Endpoint process, authentication, and account telemetry from Sysmon and Windows Security.
-- Cloud control-plane telemetry from AWS CloudTrail.
+- Enterprise identity telemetry from Entra ID and Okta System Log.
+- Endpoint process, authentication, and account telemetry from Sysmon, Windows Security, and macOS EndpointSecurity-style events.
+- Cloud control-plane telemetry from AWS CloudTrail, Azure Activity, GCP Audit Logs, and AWS GuardDuty.
 - SaaS telemetry from Microsoft 365 audit, Exchange Online message trace, Purview DLP, ServiceNow approvals, and GitHub audit.
 - Network telemetry from Zeek and Suricata.
 - Kubernetes audit and Falco runtime telemetry.
+- AI agent runtime telemetry modeled on OpenTelemetry GenAI and OCSF AI activity.
 - Attack paths that combine these sources into a documented sequence.
 
 ### Out of scope
@@ -23,7 +24,8 @@ The model is intentionally narrow: it covers the enterprise IT telemetry in this
 - Human-resources context, insider intent, and disciplinary process.
 - Full malware analysis, reverse engineering, and packet forensics.
 - Claims of complete ATT&CK coverage. The matrix records what the current artifacts test, not every variant of a technique.
-- Non-OpenSearch detection backends. KQL and SPL translation are planned work, not current evidence.
+- Full behavioral equivalence across every backend and every detection. The executable backend slice is representative and documented.
+- Model-level prompt or completion inspection. The AI agent flagship observes runtime behavior only.
 
 ## Method and status vocabulary
 
@@ -52,13 +54,14 @@ Coverage is path-specific. A `Covered` technique is covered for the chain descri
 
 | Asset | Why it matters | Primary telemetry |
 |---|---|---|
-| Enterprise identities | Access to mail, cloud, SaaS, and administrative functions | `entra-signin`, `entra-audit` |
-| Endpoints | Execution, credential access, and lateral movement | `sysmon`, `windows-security` |
-| Cloud control plane | Persistence, credential creation, and logging control | `aws-cloudtrail` |
+| Enterprise identities | Access to mail, cloud, SaaS, and administrative functions | `entra-signin`, `entra-audit`, `okta-system-log` |
+| Endpoints | Execution, credential access, and lateral movement | `sysmon`, `windows-security`, `macos-endpoint` |
+| Cloud control plane | Persistence, credential creation, logging control, and threat detection | `aws-cloudtrail`, `azure-activity`, `gcp-audit`, `aws-guardduty` |
 | SaaS mail and collaboration | Mail collection, forwarding, data sharing, and external delivery | `m365-audit`, `exchange-message-trace`, `m365-dlp`, `servicenow-approval` |
 | Source control and CI | Organization ownership, repository access, and pipeline abuse | `github-audit` |
 | Network | Command and control, tunneling, and transport evidence | `zeek`, `suricata` |
 | Kubernetes workloads | Container execution, privilege, and host escape | `kubernetes-audit`, `falco` |
+| AI agents and MCP tools | Non-human identity, tool use, data access, and external transfer | `ai-agent-runtime`, `config/agents.yaml` |
 
 The source contracts, event classes, and known gaps are listed in [`docs/telemetry-matrix.md`](telemetry-matrix.md) and [`telemetry/sources/`](../telemetry/sources/).
 
@@ -74,7 +77,9 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | Identity → SaaS | Mailbox access, delegation, forwarding, and data sharing | Entra, Microsoft 365 audit, Exchange message trace | Covered for the mailbox takeover path |
 | SaaS → external recipient | Mail delivery and data loss | Exchange message trace, Purview DLP, ServiceNow approvals | Covered for the modeled email path |
 | Kubernetes control plane → workload | Pod creation, privilege, and runtime execution | Kubernetes audit, Falco | Partial |
-| Repository → CI/cloud | Organization ownership, tokens, and pipeline changes | GitHub audit, CloudTrail | Partial |
+| Repository → CI/cloud | Organization ownership, tokens, workflow changes, and cloud persistence | GitHub audit, CloudTrail | Covered for the modeled owner, workflow, secret, and key path |
+| Managed Mac → identity and cloud | Browser session material, SaaS sign-in, and cloud credentials | macOS endpoint, Okta, CloudTrail | Covered for the modeled infostealer path |
+| Agent → tool and data | Content trust, tool trust, secret access, and data transfer | AI agent runtime, M365 audit | Covered for the modeled tool-abuse path |
 
 ## Adversary profiles
 
@@ -86,7 +91,9 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | Data-handling insider or careless user | Authorized mailbox and external recipient | Send data outside an approved boundary | External delivery, DLP policy match, approval bypass | Covered for the modeled email and DLP path |
 | Cloud control-plane attacker | Cloud credentials or role assumption | Persistence, credential creation, and logging evasion | Access-key creation, role trust, Lambda external roles, broad policy attachments, account creation, logging tamper | Covered for selected paths; code provenance and resource abuse are gaps |
 | Container and Kubernetes attacker | Pod execution or compromised workload | Privilege escalation and host access | Privileged pod, container shell, RBAC escalation, host escape | Partial |
-| CI/CD and supply-chain attacker | Repository or organization access | Organization takeover, secret access, pipeline abuse | Account manipulation, token theft, secret exposure | Partial; only organization owner addition is covered |
+| CI/CD and supply-chain attacker | Repository or organization access | Organization takeover, secret access, pipeline abuse | Account manipulation, token theft, secret exposure | Covered for owner addition, workflow tampering, secret exposure, and cloud key creation |
+| macOS infostealer operator | Phishing, ClickFix-style execution, or malicious download | Browser credential and session theft, persistence, cloud access | Execution, credential access, persistence, TCC abuse, session replay | Covered for the modeled endpoint to SaaS and cloud path |
+| AI agent or MCP abuser | Untrusted content, malicious tool, or over-broad agent identity | Sensitive tool use, secret access, data exfiltration | Prompt injection effects observed through tools, identity, secrets, and data | Covered for observable behavior; model-level injection remains a gap |
 
 ## Attack paths and current coverage
 
@@ -115,6 +122,12 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | LSASS credential access | Process opens LSASS with memory-read access | T1003.001 | `DET-END-003` | None | Covered for the modeled path |
 | Service installation from user-writable or UNC path | Service install → binary in Temp, Public, AppData, or a UNC share | T1543.003, T1021.002 | `DET-END-004` | None | Covered for the modeled path |
 | Cluster-admin RBAC binding | RoleBinding or ClusterRoleBinding → cluster-admin ClusterRole | T1098 | `DET-K8S-003` | None | Covered for the modeled path |
+| macOS infostealer to SaaS and cloud | Unsigned execution → browser credential access → launch agent → TCC → SaaS session → cloud key | T1105, T1555.003, T1543.001, T1548, T1550.001, T1098.001 | `DET-END-005`, `DET-END-006`, `DET-END-007`, `DET-END-008`, `DET-IDN-006`, `DET-CLD-001` | [`INV-015`](../investigations/15-macos-infostealer-saas-cloud/) | Covered for the modeled path |
+| AI agent and MCP tool abuse | Untrusted content → untrusted tool → secret access → external high-sensitivity transfer | T1566, T1059, T1552.001, T1195, T1098.003, T1048 | `DET-AGT-001`, `DET-AGT-002`, `DET-AGT-003`, `DET-AGT-004`, `DET-AGT-005`, `DET-AGT-006` | [`INV-014`](../investigations/14-ai-agent-mcp-data-exfiltration/) | Covered for the modeled observable path |
+| CI/CD supply chain to cloud | Organization owner → workflow tampering → secret exposure → cloud key | T1098, T1195.002, T1552.001, T1098.001 | `DET-SAA-002`, `DET-SAA-010`, `DET-SAA-011`, `DET-CLD-001` | [`INV-013`](../investigations/13-cicd-supply-chain-cloud-compromise/) | Covered for the modeled path |
+| Insider data exfiltration | High-sensitivity download → external delivery → DLP → approval bypass | T1567.002, T1048.003 | `DET-SAA-012`, `DET-SAA-007`, `DET-SAA-008`, `DET-SAA-009` | [`INV-016`](../investigations/16-finance-insider-dlp-exfiltration/) | Covered for the modeled email path |
+| Network tunneling and malware investigation | Long TXT DNS query and high-severity alert → external infrastructure | T1071.004, T1071 | `DET-NET-001`, `DET-NET-002` | [`INV-011`](../investigations/11-network-tunneling-external-infrastructure/) | Partial; no packet evidence |
+| Kubernetes privileged pod to host escape | Privileged pod → shell → RBAC escalation → host escape | T1610, T1059, T1098, T1611 | `DET-K8S-001`, `DET-K8S-002`, `DET-K8S-003` | [`INV-012`](../investigations/12-kubernetes-privileged-pod-host-escape/) | Partial; host escape is a documented gap |
 | Cloud resource persistence | Other function or resource persistence | T1098 | None | None | Gap |
 
 `DET-END-000` is a draft reference package and is not counted as coverage.
@@ -212,6 +225,9 @@ The matrix records the technique mappings used by tested detections, plus the ga
 - DLP alerts include the message identifier and content scope used by the correlation.
 - ServiceNow approvals include approval group, authority, expiry, and quorum-relevant fields.
 - Kubernetes audit and Falco events describe the same workload and time window.
+- macOS code signing and TCC fields reflect the sensor and OS release in use.
+- AI agent tool and MCP trust fields come from platform inventory, not model output.
+- Agent data sensitivity labels come from the data platform, not from prompt text.
 
 ### Detection assumptions
 

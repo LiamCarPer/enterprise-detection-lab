@@ -1,0 +1,21 @@
+id: HUNT-004
+title: DNS Tunneling Negative Result
+status: complete
+owner: detection-engineering
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: Long TXT DNS queries in the benign corpus indicate tunneling.
+data_sources:
+- zeek
+outcome: negative
+findings:
+- The benign DNS corpus contains no long TXT queries and the detection does not fire.
+- The negative result is retained to document baseline behavior.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'

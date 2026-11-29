@@ -17,8 +17,8 @@ TEXT_SUFFIXES = {".json", ".md", ".py", ".yaml", ".yml"}
 
 TEMPLATE_DETECTION = config.ROOT / "detections" / "endpoint" / "_template"
 TEMPLATE_INVESTIGATION = config.ROOT / "investigations" / "_template"
-REFERENCE_DETECTION_TITLE = "Reference Detection — Whoami Execution"
-REFERENCE_INVESTIGATION_TITLE = "Reference Investigation — Synthetic Identity to Cloud"
+REFERENCE_DETECTION_TITLE = "Reference Detection, Whoami Execution"
+REFERENCE_INVESTIGATION_TITLE = "Reference Investigation, Synthetic Identity to Cloud"
 
 
 def _validate_slug(slug: str) -> None:

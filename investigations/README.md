@@ -15,7 +15,8 @@ investigations/<nn-slug>/
 ├── evidence/
 ├── response.md
 ├── lessons.md
-└── executive-summary.md
+├── executive-summary.md
+└── meta.yaml v2 fields for hypotheses, gaps, verification, and changes
 ```
 
 The working reference artifact is `investigations/_template`. Use `edl new investigation` to copy it.

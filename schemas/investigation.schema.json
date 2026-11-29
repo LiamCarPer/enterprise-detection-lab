@@ -35,7 +35,14 @@
     },
     "status": {
       "type": "string",
-      "enum": ["draft", "tested", "published", "retired"]
+      "enum": [
+        "draft",
+        "tested",
+        "shadow",
+        "published",
+        "deprecated",
+        "retired"
+      ]
     },
     "domains": {
       "type": "array",
@@ -43,7 +50,15 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "enum": ["identity", "endpoint", "cloud", "saas", "network", "kubernetes", "agent"]
+        "enum": [
+          "identity",
+          "endpoint",
+          "cloud",
+          "saas",
+          "network",
+          "kubernetes",
+          "agent"
+        ]
       }
     },
     "scenario": {
@@ -85,7 +100,13 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "type", "source", "path", "provenance"],
+        "required": [
+          "id",
+          "type",
+          "source",
+          "path",
+          "provenance"
+        ],
         "properties": {
           "id": {
             "type": "string",
@@ -93,7 +114,16 @@
           },
           "type": {
             "type": "string",
-            "enum": ["event", "log", "query_result", "packet", "identity", "cloud", "screenshot", "note"]
+            "enum": [
+              "event",
+              "log",
+              "query_result",
+              "packet",
+              "identity",
+              "cloud",
+              "screenshot",
+              "note"
+            ]
           },
           "source": {
             "type": "string",
@@ -123,7 +153,11 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["timestamp", "event", "source"],
+        "required": [
+          "timestamp",
+          "event",
+          "source"
+        ],
         "properties": {
           "timestamp": {
             "type": "string",
@@ -167,6 +201,102 @@
     },
     "notes": {
       "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "flagship",
+        "supporting"
+      ]
+    },
+    "campaigns": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CMP-[0-9]{3}$"
+      }
+    },
+    "hunts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^HUNT-[0-9]{3}$"
+      }
+    },
+    "hypotheses_tested": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesis",
+          "result"
+        ],
+        "properties": {
+          "hypothesis": {
+            "type": "string",
+            "minLength": 10
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "rejected",
+              "inconclusive"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "hypotheses_rejected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "detection_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "telemetry_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "response_verification": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "post_incident_changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "backup_owner": {
+      "type": "string",
+      "minLength": 2
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
     }
   }
 }

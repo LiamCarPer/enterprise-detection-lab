@@ -1,0 +1,32 @@
+id: CMP-009
+name: Ransomware precursor
+description: Credential access, service installation, and lateral movement before encryption.
+steps:
+- id: S01
+  technique: T1003.001
+  description: LSASS process access with memory-read rights
+  expected_detections:
+  - DET-END-003
+  evidence:
+  - INV-002:e1
+- id: S02
+  technique: T1543.003
+  description: Service installed from a user-writable path
+  expected_detections:
+  - DET-END-004
+  evidence:
+  - INV-002:e2
+- id: S03
+  technique: T1021.002
+  description: Remote service installation
+  expected_detections:
+  - DET-END-004
+  evidence:
+  - INV-002:e3
+- id: S04
+  technique: T1486
+  description: Data encrypted for impact
+  expected_detections: []
+  evidence:
+  - INV-002:gap
+  gap_reason: No tested detection covers this step in the current corpus; tracked in the gap backlog.

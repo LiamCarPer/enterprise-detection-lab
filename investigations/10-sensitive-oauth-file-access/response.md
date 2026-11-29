@@ -1,4 +1,4 @@
-# Response — INV-010
+# Response, INV-010
 
 1. Revoke the user's consent and refresh tokens.
 2. Disable or remove the application service principal after preserving evidence.

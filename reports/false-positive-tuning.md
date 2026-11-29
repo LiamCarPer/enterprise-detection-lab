@@ -6,8 +6,8 @@
 
 | Version | Baseline events | Matches | False-positive rate | Positive fixtures |
 |---|---:|---:|---:|---:|
-| 1.0.0 — initial | 20 | 8 | 0.40 | 5 / 5 |
-| 1.1.0 — tuned | 20 | 0 | 0.00 | 5 / 5 |
+| 1.0.0, initial | 20 | 8 | 0.40 | 5 / 5 |
+| 1.1.0, tuned | 20 | 0 | 0.00 | 5 / 5 |
 
 ## Baseline
 

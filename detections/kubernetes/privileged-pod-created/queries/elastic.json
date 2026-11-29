@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "verb:create AND objectRef.resource:pods AND responseStatus.code:>=200 AND responseStatus.code:<400 AND requestObject.spec.containers.securityContext.privileged:true"
+    }
+  }
+}

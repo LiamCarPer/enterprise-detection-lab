@@ -1,0 +1,46 @@
+id: CMP-003
+name: SaaS mailbox takeover
+description: Risky sign-in, delegation, mail access, forwarding, external delivery, and DLP confirmation.
+steps:
+- id: S01
+  technique: T1078
+  description: Risky sign-in
+  expected_detections:
+  - DET-IDN-001
+  evidence:
+  - INV-003:e1
+- id: S02
+  technique: T1098.002
+  description: Mailbox delegation
+  expected_detections:
+  - DET-SAA-004
+  evidence:
+  - INV-003:e2
+- id: S03
+  technique: T1114.002
+  description: Mail access
+  expected_detections:
+  - DET-SAA-005
+  evidence:
+  - INV-003:e3
+- id: S04
+  technique: T1114.003
+  description: Inbox forwarding rule
+  expected_detections:
+  - DET-SAA-001
+  evidence:
+  - INV-003:e4
+- id: S05
+  technique: T1048.003
+  description: External delivery
+  expected_detections:
+  - DET-SAA-007
+  evidence:
+  - INV-003:e5
+- id: S06
+  technique: T1048.003
+  description: DLP-confirmed delivery
+  expected_detections:
+  - DET-SAA-008
+  evidence:
+  - INV-003:e6

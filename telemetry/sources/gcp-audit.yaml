@@ -1,0 +1,43 @@
+id: gcp-audit
+name: Google Cloud Audit Logs
+provider: Google Cloud
+product: Cloud Audit Logs
+event_classes:
+- admin_activity
+- data_access
+- system_event
+- other
+schema_version: '1.0'
+status: ingested
+owner: detection-engineering
+event_time_field: timestamp
+ingest_time_field: ingest_time
+timezone: UTC
+ordering: unordered
+dedup_key:
+- insertId
+required_fields:
+- insertId
+- timestamp
+- protoPayload
+sensitive_fields:
+- protoPayload.authenticationInfo
+- protoPayload.requestMetadata
+expected_volume: Tenant or fleet dependent; the lab sample is intentionally small.
+expected_latency: Seconds to minutes depending on the provider export pipeline.
+retention: Provider dependent; the lab retains normalized events until reset.
+cost: Provider dependent; the lab uses synthetic events only.
+late_arrival: Expected; use event time and synthetic ingest time.
+duplicates: Possible; deduplicate with the declared key.
+known_gaps:
+- Synthetic samples only; no GCP project is connected.
+- Data Access logs require explicit enablement and add cost.
+- IAM policy and service account key detail varies by API and export shape.
+sample_data:
+  path: lab/datasets/synthetic/gcp-audit/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: 2f28f2e309d37b763987f32e0db01d21e862d46758b9618b6658e9b09447a6cc
+notes: Cloud source contract for GCP Cloud Audit Logs.

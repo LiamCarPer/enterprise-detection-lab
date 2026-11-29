@@ -1,0 +1,21 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "source": "github-audit"
+          }
+        },
+        {
+          "terms": {
+            "action": [
+              "secret_scanning_alert.create",
+              "personal_access_token.create"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

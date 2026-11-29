@@ -1,0 +1,28 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "source": "azure-activity"
+          }
+        },
+        {
+          "term": {
+            "event_class": "role_assignment"
+          }
+        },
+        {
+          "term": {
+            "result": "success"
+          }
+        },
+        {
+          "term": {
+            "pim_eligible": false
+          }
+        }
+      ]
+    }
+  }
+}

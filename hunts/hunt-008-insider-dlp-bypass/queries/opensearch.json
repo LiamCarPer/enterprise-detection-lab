@@ -1,0 +1,18 @@
+{
+  "size": 25,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "terms": {
+            "source": [
+              "servicenow-approval",
+              "exchange-message-trace",
+              "m365-dlp"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

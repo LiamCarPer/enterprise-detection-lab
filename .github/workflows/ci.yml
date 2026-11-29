@@ -85,6 +85,7 @@ jobs:
           make ingest-saas
           make ingest-network
           make ingest-kubernetes
+          make ingest-agent
 
       - name: Run OpenSearch-backed tests
         run: make test-opensearch

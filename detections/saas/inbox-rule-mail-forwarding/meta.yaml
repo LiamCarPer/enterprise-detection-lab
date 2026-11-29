@@ -7,6 +7,8 @@ severity: high
 hypothesis: An inbox rule that forwards or redirects mail can give an attacker durable access to email without signing in to the mailbox.
 description: Detects a successful Microsoft 365 inbox rule creation or update that forwards mail to a domain outside the configured accepted domains.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

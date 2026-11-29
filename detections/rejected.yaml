@@ -1,0 +1,17 @@
+version: 1
+rejected:
+  - id: REJ-001
+    title: Browser extension install from any new publisher
+    reason: The signal was too broad and depended on store popularity rather than observable enterprise policy. It produced more benign hits than actionable alerts in the synthetic baseline.
+    evidence: lab/datasets/synthetic/benign-baseline/identity-signin.json
+    decision: rejected
+  - id: REJ-002
+    title: Prompt text classification for injection
+    reason: The lab does not collect prompt or completion text, and a text classifier would claim a capability the telemetry cannot support. The flagship uses observable tool, identity, and data events instead.
+    evidence: telemetry/sources/ai-agent-runtime.yaml
+    decision: rejected
+  - id: REJ-003
+    title: Ransomware encryption by file extension alone
+    reason: File-extension heuristics have no reliable benign baseline in the current endpoint corpus and would overstate impact coverage. The campaign records the step as a documented gap.
+    evidence: campaigns/cmp-009.yaml
+    decision: deferred

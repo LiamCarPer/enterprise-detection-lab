@@ -1,0 +1,42 @@
+id: DET-SAA-011
+title: GitHub Secret Scanning Alert or Personal Token Creation
+version: 1.0.0
+status: tested
+domain: saas
+severity: high
+hypothesis: A secret scanning alert or a new personal access token can indicate credential exposure or
+  persistence in source control.
+description: Detects GitHub secret scanning alert creation and personal access token creation events.
+owner: cicd-platform
+backup_owner: cloud-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1552.001
+- T1098
+tags:
+- saas
+- github
+- secrets
+- persistence
+telemetry:
+- source: github-audit
+  event_class: audit_log
+  required_fields:
+  - created_at
+  - id
+  - action
+  - actor
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A developer creates a scoped personal access token for an approved integration.
+- A secret scanning alert for a test fixture in a private repository.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

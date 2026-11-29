@@ -1,4 +1,4 @@
-# Runbook — Shell Spawned in Container
+# Runbook, Shell Spawned in Container
 
 ## Alert meaning
 
@@ -57,5 +57,5 @@ Record the business justification, initiating identity, commands run, data acces
 ## References
 
 - Falco default rules: Terminal shell in container
-- MITRE ATT&CK T1059 — Command and Scripting Interpreter
-- MITRE ATT&CK T1609 — Container Administration Command
+- MITRE ATT&CK T1059, Command and Scripting Interpreter
+- MITRE ATT&CK T1609, Container Administration Command

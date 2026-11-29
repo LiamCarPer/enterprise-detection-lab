@@ -7,6 +7,8 @@ severity: critical
 hypothesis: Creating or updating a RoleBinding or ClusterRoleBinding to the cluster-admin ClusterRole can grant full cluster control and persistence.
 description: Detects a successful Kubernetes create, update, or patch of a RoleBinding or ClusterRoleBinding whose roleRef is the cluster-admin ClusterRole.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-29"
 updated: "2026-11-29"
 attack:

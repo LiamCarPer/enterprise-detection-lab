@@ -1,0 +1,38 @@
+{
+  "auditID": "00000000-0000-4000-8000-000000010102",
+  "requestReceivedTimestamp": "2026-11-25T14:05:00Z",
+  "stage": "ResponseComplete",
+  "verb": "create",
+  "user": {
+    "username": "system:serviceaccount:lab:deployer",
+    "groups": [
+      "system:serviceaccounts"
+    ]
+  },
+  "objectRef": {
+    "resource": "pods",
+    "namespace": "lab",
+    "name": "debug-pod",
+    "apiVersion": "v1"
+  },
+  "responseStatus": {
+    "code": 201
+  },
+  "sourceIPs": [
+    "10.0.0.7"
+  ],
+  "requestObject": {
+    "kind": "Pod",
+    "spec": {
+      "containers": [
+        {
+          "name": "debug",
+          "image": "busybox:1.37",
+          "securityContext": {
+            "privileged": true
+          }
+        }
+      ]
+    }
+  }
+}

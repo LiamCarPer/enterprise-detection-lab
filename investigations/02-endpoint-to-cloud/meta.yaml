@@ -2,6 +2,7 @@ id: INV-002
 title: Endpoint Execution to Cloud Persistence
 version: 1.0.0
 status: tested
+category: supporting
 domains:
   - endpoint
   - cloud
@@ -12,6 +13,8 @@ detections:
   - DET-CLD-001
   - DET-CLD-002
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 evidence:

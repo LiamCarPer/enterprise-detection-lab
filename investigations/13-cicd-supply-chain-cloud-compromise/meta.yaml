@@ -1,0 +1,109 @@
+id: INV-013
+title: CI/CD Supply Chain to Cloud Credential Access
+version: 1.0.0
+status: tested
+category: supporting
+domains:
+- saas
+- cloud
+scenario: A GitHub organization owner change, workflow tampering, and an IAM access key creation describe
+  a synthetic supply-chain path.
+hypothesis: A source control or CI/CD compromise can be used to reach cloud credentials and establish
+  persistence.
+detections:
+- DET-SAA-002
+- DET-SAA-010
+- DET-SAA-011
+- DET-CLD-001
+owner: detection-engineering
+backup_owner: detection-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+evidence:
+- id: e1
+  type: event
+  source: github-audit
+  path: evidence/e1.json
+  provenance: Synthetic event from lab/datasets/synthetic/github-audit/reference.json
+  description: Organization owner change.
+  sha256: 5588b4be37281d6862cc1ee9279cdbf5b59edfc342288f8176a039f3dba86d86
+- id: e2
+  type: event
+  source: github-audit
+  path: evidence/e2.json
+  provenance: Synthetic event from lab/datasets/synthetic/github-audit/reference.json
+  description: Workflow update event.
+  sha256: 6c90b22f3840084e1d7468954887509119f348eda9b31670d8e8b47e0d381f49
+- id: e3
+  type: event
+  source: aws-cloudtrail
+  path: evidence/e3.json
+  provenance: Synthetic event from lab/datasets/synthetic/aws-cloudtrail/reference.json
+  description: IAM access key creation.
+  sha256: 6259086fdf538a631a280a6abc9de5750537a35adbc2531bc71a2af5239f1666
+- id: e4
+  type: event
+  source: aws-cloudtrail
+  path: evidence/e4.json
+  provenance: Synthetic event from lab/datasets/synthetic/aws-cloudtrail/reference.json
+  description: Related CloudTrail event.
+  sha256: 42338fd2558d81fbeeafe32e65615be92503a42e7b8fe693bb9f8b7b1a8e6837
+timeline:
+- timestamp: '2026-11-25T12:00:00Z'
+  event: Organization owner added
+  source: github-audit
+  evidence_id: e1
+- timestamp: '2026-11-25T12:05:00Z'
+  event: Workflow file updated
+  source: github-audit
+  evidence_id: e2
+- timestamp: '2026-11-25T12:10:00Z'
+  event: Secret scanning alert created
+  source: github-audit
+  evidence_id: e3
+- timestamp: '2026-11-25T12:20:00Z'
+  event: IAM access key created
+  source: aws-cloudtrail
+  evidence_id: e4
+lessons:
+- Source control and cloud evidence are linked by timing and actor, not a single session identifier.
+- The lab does not execute a workflow.
+- Owner and workflow changes need branch protection and review evidence.
+response:
+- Remove the unauthorized organization owner.
+- Revert the workflow change and rotate exposed secrets.
+- Deactivate the IAM access key and review its use.
+- Require signed commits and protected workflow files.
+executive_summary: A GitHub organization owner change, workflow tampering, and an IAM access key creation
+  describe a synthetic supply-chain path. The evidence is synthetic and the actor attribution remains
+  an inference.
+hypotheses_tested:
+- hypothesis: A source control or CI/CD compromise can be used to reach cloud credentials and establish
+    persistence.
+  result: accepted
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+hypotheses_rejected:
+- A benign administrative workflow explains every event without a shared identity, session, or timing
+  link.
+detection_gaps:
+- No CI runner logs.
+- No artifact or container image provenance.
+- No cloud role assumption chain.
+telemetry_gaps:
+- No GitHub Actions job logs.
+- No OIDC token exchange telemetry.
+response_verification:
+- Confirm the affected session or credential is revoked.
+- Confirm the persistence or role change is removed.
+- Confirm the external destination is blocked.
+post_incident_changes:
+- Add a detection or baseline for the confirmed gap.
+- Update the runbook with the observed evidence.
+campaigns:
+- CMP-007
+notes: Synthetic investigation built from the local lab datasets. No production or customer data.

@@ -1,0 +1,47 @@
+id: okta-system-log
+name: Okta System Log
+provider: Okta
+product: Workforce Identity
+event_classes:
+- sign_in
+- mfa
+- token
+- admin
+- other
+schema_version: '1.0'
+status: ingested
+owner: detection-engineering
+event_time_field: published
+ingest_time_field: ingest_time
+timezone: UTC
+ordering: unordered
+dedup_key:
+- uuid
+required_fields:
+- uuid
+- published
+- eventType
+- actor
+- outcome
+sensitive_fields:
+- actor
+- client.ipAddress
+- target
+expected_volume: Tenant or fleet dependent; the lab sample is intentionally small.
+expected_latency: Seconds to minutes depending on the provider export pipeline.
+retention: Provider dependent; the lab retains normalized events until reset.
+cost: Provider dependent; the lab uses synthetic events only.
+late_arrival: Expected; use event time and synthetic ingest time.
+duplicates: Possible; deduplicate with the declared key.
+known_gaps:
+- Synthetic samples only; no Okta tenant is connected.
+- Device posture and fast-pass fields vary by Okta edition.
+- MFA challenge identifiers are not stable across every policy flow.
+sample_data:
+  path: lab/datasets/synthetic/okta-system-log/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: 840b75775f62a13993cd96bf29b3341c83e60a2c886700960894ba217475d80c
+notes: Identity source contract for Okta System Log events.

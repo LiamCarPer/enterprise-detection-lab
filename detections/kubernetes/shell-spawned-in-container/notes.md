@@ -1,4 +1,4 @@
-# Detection Notes — DET-K8S-002
+# Detection Notes, DET-K8S-002
 
 ## Hypothesis
 

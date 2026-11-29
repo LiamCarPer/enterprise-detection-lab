@@ -1,4 +1,4 @@
-# Executive Summary — INV-008
+# Executive Summary, INV-008
 
 A synthetic identity chain shows an interactive MFA sign-in from the United States followed by a non-interactive high-risk sign-in from the Netherlands 15 minutes later. The country change is observed; token theft and downstream access remain inferred.
 

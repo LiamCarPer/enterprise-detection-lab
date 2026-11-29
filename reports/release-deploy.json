@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-29T12:10:24.802297Z",
+  "commit": "701aba6e6562a2899aace04a30892fc1ddca8661",
+  "dry_run": false,
+  "status": "simulated",
+  "steps": [
+    {
+      "status": "simulated_applied",
+      "step": "verify the manifest and artifact hashes"
+    },
+    {
+      "status": "simulated_applied",
+      "step": "apply OpenSearch templates and index policies"
+    },
+    {
+      "status": "simulated_applied",
+      "step": "publish detection packages and backend queries"
+    },
+    {
+      "status": "simulated_applied",
+      "step": "enable replay-shadow evaluation"
+    },
+    {
+      "status": "simulated_applied",
+      "step": "promote approved detections"
+    }
+  ],
+  "version": "1.0.0"
+}

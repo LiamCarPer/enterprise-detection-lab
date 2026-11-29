@@ -1,0 +1,127 @@
+[
+  {
+    "event": {
+      "event_id": "mac-tn0",
+      "timestamp": "2026-12-01T11:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "tcc_modify",
+      "process": {
+        "name": "Updater",
+        "path": "/Applications/MDM.app/Contents/MacOS/MDM",
+        "command_line": "/Applications/MDM.app/Contents/MacOS/MDM --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      },
+      "tcc": {
+        "service": "kTCCServiceSystemPolicyAllFiles",
+        "client": "/Applications/MDM.app/Contents/MacOS/MDM",
+        "auth_value": 2
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-tn1",
+      "timestamp": "2026-12-01T11:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "tcc_modify",
+      "process": {
+        "name": "Updater",
+        "path": "/Applications/MDM.app/Contents/MacOS/MDM",
+        "command_line": "/Applications/MDM.app/Contents/MacOS/MDM --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      },
+      "tcc": {
+        "service": "kTCCServiceSystemPolicyAllFiles",
+        "client": "/Applications/MDM.app/Contents/MacOS/MDM",
+        "auth_value": 2
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-tn2",
+      "timestamp": "2026-12-01T11:02:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "tcc_modify",
+      "process": {
+        "name": "Updater",
+        "path": "/Applications/MDM.app/Contents/MacOS/MDM",
+        "command_line": "/Applications/MDM.app/Contents/MacOS/MDM --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      },
+      "tcc": {
+        "service": "kTCCServiceSystemPolicyAllFiles",
+        "client": "/Applications/MDM.app/Contents/MacOS/MDM",
+        "auth_value": 2
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "event_id": "mac-tn3",
+      "timestamp": "2026-12-01T11:10:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "tcc_modify",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater0",
+        "command_line": "/Users/analyst/Library/Caches/Updater0 --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "tcc": {
+        "service": "kTCCServiceMicrophone",
+        "client": "/Users/analyst/Library/Caches/Updater0",
+        "auth_value": 2
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "neg-4"
+  },
+  {
+    "event": {
+      "event_id": "mac-tn4",
+      "timestamp": "2026-12-01T11:11:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "tcc_modify",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater1",
+        "command_line": "/Users/analyst/Library/Caches/Updater1 --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "tcc": {
+        "service": "kTCCServiceMicrophone",
+        "client": "/Users/analyst/Library/Caches/Updater1",
+        "auth_value": 2
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "neg-5"
+  }
+]

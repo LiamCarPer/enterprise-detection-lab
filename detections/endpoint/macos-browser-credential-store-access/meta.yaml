@@ -1,0 +1,74 @@
+id: DET-END-006
+title: macOS Browser Credential Store Access by Unsigned Process
+version: 1.0.0
+status: production
+domain: endpoint
+severity: critical
+hypothesis: An unsigned process reading browser login data after execution from a user-writable path can
+  indicate infostealer collection.
+description: Correlates unsigned execution from a user-writable path with access to a browser credential
+  store on the same host within five minutes.
+owner: macos-platform
+backup_owner: endpoint-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1555.003
+- T1539
+tags:
+- endpoint
+- macos
+- credential-access
+- correlation
+telemetry:
+- source: macos-endpoint
+  event_class: process_exec
+  required_fields:
+  - event_id
+  - timestamp
+  - host
+  - event_type
+- source: macos-endpoint
+  event_class: file_access
+  required_fields:
+  - event_id
+  - timestamp
+  - host
+  - event_type
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 6
+  benign: 4
+false_positives:
+- A browser backup or migration tool that reads a profile with user consent.
+- An endpoint backup agent with Full Disk Access.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 300
+  group_by:
+  - host
+  - user
+  steps:
+  - source: macos-endpoint
+    event_class: process_exec
+    filters:
+      all:
+        process.code_signed: false
+  - source: macos-endpoint
+    event_class: file_access
+    filters:
+      all:
+        file.sensitive: true
+    match_fields:
+    - host
+    - user
+quality:
+  prevalence_assumption: 0.001
+  holdout_size: 16
+  mutation_cases: 8
+  drift_status: clean

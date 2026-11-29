@@ -1,4 +1,4 @@
-# Runbook — Privileged Pod Created
+# Runbook, Privileged Pod Created
 
 ## Alert meaning
 
@@ -56,5 +56,5 @@ Record the business justification, approver, image provenance, pod activity, nod
 ## References
 
 - Kubernetes Pod security context
-- MITRE ATT&CK T1610 — Deploy Container
-- MITRE ATT&CK T1611 — Escape to Host
+- MITRE ATT&CK T1610, Deploy Container
+- MITRE ATT&CK T1611, Escape to Host

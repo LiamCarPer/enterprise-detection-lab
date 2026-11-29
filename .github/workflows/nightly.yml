@@ -1,0 +1,60 @@
+name: Nightly full lab matrix
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full-lab:
+    name: Full lab, backends, replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Start the local lab
+        run: |
+          cp .env.example .env
+          make lab-up
+          make lab-bootstrap
+
+      - name: Ingest every domain
+        run: |
+          make ingest-identity
+          make ingest-endpoint
+          make ingest-cloud
+          make ingest-saas
+          make ingest-network
+          make ingest-kubernetes
+          make ingest-agent
+
+      - name: Run the full lab suite
+        run: make test-lab
+
+      - name: Run multi-backend conformance
+        run: make backend-check
+
+      - name: Run replay backtest
+        run: make backtest-report
+
+      - name: Stop the lab
+        if: always()
+        run: make lab-down

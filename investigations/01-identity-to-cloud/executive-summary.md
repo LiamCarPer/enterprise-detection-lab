@@ -1,4 +1,4 @@
-# Executive Summary — INV-001
+# Executive Summary, INV-001
 
 A synthetic identity chain began with a medium-risk single-factor sign-in. Within 35 minutes, a new service principal was created, an owner was added, an IAM access key was created, and CloudTrail logging was stopped.
 

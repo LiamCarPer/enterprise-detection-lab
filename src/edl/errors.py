@@ -21,3 +21,7 @@ class IngestError(EDLError):
 
 class DetectionError(EDLError):
     """Raised when a detection cannot be loaded, executed, or measured."""
+
+
+class AutomationError(EDLError):
+    """Raised when an approval-gated playbook cannot run safely."""

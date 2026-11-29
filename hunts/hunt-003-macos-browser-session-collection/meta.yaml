@@ -1,0 +1,22 @@
+id: HUNT-003
+title: macOS Browser Session Collection
+status: complete
+owner: macos-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: Unsigned macOS processes can read browser session stores and then use the stolen session against
+  SaaS.
+data_sources:
+- macos-endpoint
+outcome: telemetry-gap
+findings:
+- The endpoint sample shows file access, but the lab has no browser token or live fleet telemetry.
+- A telemetry gap is documented for browser session material and EndpointSecurity coverage.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'

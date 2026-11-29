@@ -1,0 +1,67 @@
+id: DET-AGT-003
+title: Agent Secret Access Outside Allowlist
+version: 1.0.0
+status: tested
+domain: agent
+severity: critical
+hypothesis: An agent reading a secret outside its approved allowlist can indicate credential theft or
+  over-broad tool permissions.
+description: Correlates an agent session with a secret access event where the secret is not allowlisted
+  for that agent.
+owner: ai-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1552.001
+tags:
+- agent
+- ai
+- credential-access
+telemetry:
+- source: ai-agent-runtime
+  event_class: session
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+- source: ai-agent-runtime
+  event_class: secret_access
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 5
+  benign: 4
+false_positives:
+- An approved agent with a documented secret exception during an incident.
+- A platform migration that temporarily broadens a secret allowlist.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 600
+  group_by:
+  - session_id
+  steps:
+  - source: ai-agent-runtime
+    event_class: session
+    filters:
+      all:
+        agent_approved: true
+  - source: ai-agent-runtime
+    event_class: secret_access
+    filters:
+      all:
+        secret_allowlisted: false
+    match_fields:
+    - session_id

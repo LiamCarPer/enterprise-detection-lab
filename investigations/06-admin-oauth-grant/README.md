@@ -1,4 +1,4 @@
-# INV-006 — Admin Consent and Tenant-Wide OAuth Grant
+# INV-006, Admin Consent and Tenant-Wide OAuth Grant
 
 ## Scenario
 
@@ -29,7 +29,7 @@ The observed events are synthetic lab records. The consent and grant records con
 
 ## Detections linked
 
-- `DET-IDN-005` — admin or tenant OAuth grant to an untrusted application
+- `DET-IDN-005`, admin or tenant OAuth grant to an untrusted application
 
 ## Query
 

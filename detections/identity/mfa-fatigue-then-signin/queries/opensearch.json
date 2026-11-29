@@ -1,0 +1,72 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "okta-system-log"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "mfa"
+                }
+              },
+              {
+                "term": {
+                  "result": "failure"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "okta-system-log"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "mfa"
+                }
+              },
+              {
+                "term": {
+                  "result": "failure"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "okta-system-log"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "sign_in"
+                }
+              },
+              {
+                "term": {
+                  "result": "success"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

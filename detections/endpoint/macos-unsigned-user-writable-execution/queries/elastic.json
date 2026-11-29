@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "Image:\\/Users\\/* AND Image:*\\/Library\\/Caches\\/*"
+    }
+  }
+}

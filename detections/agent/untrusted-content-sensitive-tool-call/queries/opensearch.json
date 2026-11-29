@@ -1,0 +1,51 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "content_ingest"
+                }
+              },
+              {
+                "term": {
+                  "content_trusted": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "tool_invocation"
+                }
+              },
+              {
+                "term": {
+                  "tool_trusted": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

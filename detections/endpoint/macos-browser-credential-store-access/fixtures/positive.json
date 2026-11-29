@@ -1,0 +1,137 @@
+[
+  {
+    "event": {
+      "event_id": "mac-q1a",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-q1b",
+      "timestamp": "2026-12-01T10:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "file_open",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "file": {
+        "path": "/Users/analyst/Library/Application Support/Google/Chrome/Default/Login Data",
+        "operation": "open",
+        "sensitive": true
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-q2a",
+      "timestamp": "2026-12-01T11:00:00Z",
+      "host": "MAC-02",
+      "user": "finance",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/finance/Library/Caches/Stealer",
+        "command_line": "/Users/finance/Library/Caches/Stealer --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-q2b",
+      "timestamp": "2026-12-01T11:01:00Z",
+      "host": "MAC-02",
+      "user": "finance",
+      "event_type": "file_open",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "file": {
+        "path": "/Users/finance/Library/Application Support/Firefox/Profiles/default/logins.json",
+        "operation": "open",
+        "sensitive": true
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-q3a",
+      "timestamp": "2026-12-01T12:00:00Z",
+      "host": "MAC-03",
+      "user": "ops",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/ops/Library/Caches/tool",
+        "command_line": "/Users/ops/Library/Caches/tool --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "mac-q3b",
+      "timestamp": "2026-12-01T12:04:00Z",
+      "host": "MAC-03",
+      "user": "ops",
+      "event_type": "file_open",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "file": {
+        "path": "/Users/ops/Library/Application Support/Google/Chrome/Default/Cookies",
+        "operation": "open",
+        "sensitive": true
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "pos-3"
+  }
+]

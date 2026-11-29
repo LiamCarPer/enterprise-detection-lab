@@ -17,8 +17,12 @@ from .artifacts import (
     expected_domain_from_id,
     relative_path,
 )
+from .automation import load_playbooks
+from .campaigns import load_campaigns, validate_campaigns
 from .cloud import load_cloud_config
 from .errors import ValidationError
+from .hunts import load_hunts, validate_hunts
+from .lifecycle import INVESTIGATION_STATES, owner_ids, validate_lifecycle
 from .loader import load_json, load_mapping
 from .models import ArtifactResult, Issue, Severity, ValidationReport
 from .telemetry import (
@@ -134,6 +138,9 @@ def _validate_detection(
         return None
 
     _schema_validate(meta, "detection.schema.json", result)
+    if (root / "config" / "owners.yaml").exists():
+        for error in validate_lifecycle(meta, owner_ids()):
+            _issue(result, "lifecycle", error)
 
     detection_id = str(meta.get("id", ""))
     expected_domain = expected_domain_from_id(detection_id)
@@ -225,6 +232,20 @@ def _validate_detection(
                         "metrics.id",
                         f"metrics.json detection_id {metric_id!r} does not match {detection_id!r}",
                     )
+                if meta.get("status") == "production":
+                    for key in (
+                        "prevalence_assumption",
+                        "confidence_intervals",
+                        "holdout_size",
+                        "mutation_cases",
+                        "drift_status",
+                    ):
+                        if key not in metrics_data:
+                            _issue(
+                                result,
+                                "metrics.quality",
+                                f"production metrics require {key}",
+                            )
 
     runbook = meta.get("runbook")
     if isinstance(runbook, str):
@@ -270,12 +291,16 @@ def _validate_investigation(
     ref: ArtifactRef,
     result: ArtifactResult,
     detection_ids: set[str],
+    root: Path,
 ) -> dict[str, Any] | None:
     meta = _load_meta(ref, result)
     if meta is None:
         return None
 
     _schema_validate(meta, "investigation.schema.json", result)
+    if (root / "config" / "owners.yaml").exists():
+        for error in validate_lifecycle(meta, owner_ids(), states=INVESTIGATION_STATES):
+            _issue(result, "lifecycle", error)
 
     for relative in (
         "README.md",
@@ -430,7 +455,6 @@ def _validate_exceptions(
                         report,
                         "exception.expired",
                         f"Exception {exception_id} expired on {expires}",
-                        severity="warning",
                     )
             except ValueError:
                 pass
@@ -470,6 +494,74 @@ def _validate_cloud_config(root: Path, report: ValidationReport) -> ArtifactResu
         _issue(result, "cloud.load", str(exc))
         result.status = "invalid"
     return result
+
+
+def _validate_rejected(root: Path, report: ValidationReport) -> None:
+    path = root / "detections" / "rejected.yaml"
+    if not path.exists():
+        return
+    try:
+        data = load_mapping(path)
+    except ValidationError as exc:
+        _global_issue(report, "rejected.load", str(exc))
+        return
+    schema_path = config.SCHEMAS_DIR / "rejected.schema.json"
+    schema = load_json(schema_path)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = sorted(
+        validator.iter_errors(data), key=lambda error: tuple(str(part) for part in error.path)
+    )
+    for error in errors:
+        _global_issue(report, "rejected.schema", error.message)
+    if isinstance(data.get("rejected"), list) and len(data["rejected"]) < 3:
+        _global_issue(
+            report, "rejected.count", "at least three rejected or deferred ideas are required"
+        )
+
+
+def _validate_campaign_artifacts(
+    root: Path,
+    report: ValidationReport,
+    detection_ids: set[str],
+    investigation_ids: set[str],
+) -> None:
+    try:
+        campaigns = load_campaigns(root)
+        for error in validate_campaigns(campaigns, detection_ids, investigation_ids):
+            _global_issue(report, "campaign", error)
+    except ValidationError as exc:
+        _global_issue(report, "campaign.load", str(exc))
+
+
+def _validate_hunt_artifacts(
+    root: Path,
+    report: ValidationReport,
+    detection_ids: set[str],
+) -> None:
+    try:
+        hunts = load_hunts(root)
+        for error in validate_hunts(hunts, detection_ids):
+            _global_issue(report, "hunt", error)
+    except ValidationError as exc:
+        _global_issue(report, "hunt.load", str(exc))
+
+
+def _validate_playbook_artifacts(root: Path, report: ValidationReport) -> None:
+    if not (root / "playbooks").exists():
+        return
+    try:
+        playbooks = load_playbooks(root)
+        if len(playbooks) < 3:
+            _global_issue(
+                report, "playbook.count", "at least three response playbooks are required"
+            )
+        seen: set[str] = set()
+        for playbook in playbooks:
+            if playbook.id in seen:
+                _global_issue(report, "playbook.duplicate", f"duplicate playbook id: {playbook.id}")
+            seen.add(playbook.id)
+    except ValidationError as exc:
+        _global_issue(report, "playbook.load", str(exc))
 
 
 def validate_repository(
@@ -524,7 +616,7 @@ def validate_repository(
             path=relative_path(ref.path, root),
             status="unknown",
         )
-        _validate_investigation(ref, result, detection_ids)
+        _validate_investigation(ref, result, detection_ids, root)
         investigation_results.append(result)
 
     source_results: list[ArtifactResult] = []
@@ -555,6 +647,11 @@ def validate_repository(
         source_results.append(result)
 
     _validate_exceptions(root, detection_ids, report)
+    investigation_ids = {result.artifact_id for result in investigation_results}
+    _validate_rejected(root, report)
+    _validate_campaign_artifacts(root, report, detection_ids, investigation_ids)
+    _validate_hunt_artifacts(root, report, detection_ids)
+    _validate_playbook_artifacts(root, report)
     tenant_result = _validate_tenant_config(root, report)
     cloud_result = _validate_cloud_config(root, report)
 

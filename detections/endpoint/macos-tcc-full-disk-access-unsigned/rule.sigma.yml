@@ -1,0 +1,20 @@
+title: macOS Full Disk Access Granted to Unsigned Process
+logsource:
+  product: macos
+  category: process_creation
+detection:
+  selection:
+    TCCService: kTCCServiceSystemPolicyAllFiles
+  condition: selection
+level: high
+tags:
+- attack.t1548
+- attack.t1119
+id: 00000000-0000-4000-8000-000000000009
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Detects a TCC modification that grants Full Disk Access to an unsigned client process.
+falsepositives:
+- A developer tool granted Full Disk Access during local testing.
+- An approved unsigned internal utility with a documented exception.

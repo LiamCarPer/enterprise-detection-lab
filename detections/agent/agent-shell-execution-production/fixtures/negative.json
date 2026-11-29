@@ -1,0 +1,176 @@
+[
+  {
+    "event": {
+      "event_id": "ai-bn1a",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "event_type": "agent_session_start",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n1",
+        "host": "dev-mac-01",
+        "environment": "development"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-bn1b",
+      "timestamp": "2026-12-01T10:01:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n1",
+        "host": "dev-mac-01",
+        "environment": "development"
+      },
+      "action": "shell_exec",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": false,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-bn2a",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "event_type": "agent_session_start",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n2",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-bn2b",
+      "timestamp": "2026-12-01T10:01:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n3",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "shell_exec",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": false,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-bn3a",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "event_type": "agent_session_start",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n4",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "neg-3"
+  }
+]

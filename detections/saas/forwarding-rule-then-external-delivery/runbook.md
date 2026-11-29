@@ -1,4 +1,4 @@
-# Runbook — Forwarding Rule Followed by External Delivery
+# Runbook, Forwarding Rule Followed by External Delivery
 
 ## Alert meaning
 
@@ -55,4 +55,4 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 
 - Microsoft 365 unified audit log: New-InboxRule, Set-InboxRule, UpdateInboxRules
 - Exchange Online message trace detail records
-- MITRE ATT&CK T1114.003 — Email Collection: Email Forwarding Rule
+- MITRE ATT&CK T1114.003, Email Collection: Email Forwarding Rule

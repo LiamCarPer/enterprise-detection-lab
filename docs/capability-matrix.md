@@ -1,6 +1,8 @@
 # Capability Matrix
 
-This matrix tracks the engineering capabilities implemented in the lab and the artifacts that provide evidence for each one. A capability is **Complete** only when the artifact exists, is tested, and can be inspected.
+This matrix tracks the engineering capabilities implemented in the repository and the
+artifacts that provide evidence for each one. A capability is **Complete** only when the
+artifact exists, is tested, and can be inspected.
 
 ## Status meanings
 
@@ -13,63 +15,38 @@ This matrix tracks the engineering capabilities implemented in the lab and the a
 
 ## Matrix
 
-| Capability | What good evidence looks like | Artifacts | Status |
+| Capability | Evidence | Artifacts | Status |
 |---|---|---|---|
 | **Telemetry contracts** | Source fields, event time, ingest time, deduplication, required fields, latency, retention, cost, and known gaps | `telemetry/sources/`, `docs/telemetry-matrix.md` | Complete |
-| **Identity telemetry** | Normalized Entra sign-in and audit events, UTC enforcement, deterministic IDs, idempotent replay | `src/edl/ingest.py`, `lab/datasets/synthetic/entra-*`, `docs/ingestion.md` | Complete |
-| **Endpoint telemetry** | Normalized Sysmon and Windows Security events, per-event classification, declared dedup keys | `src/edl/ingest.py`, `lab/datasets/synthetic/sysmon`, `lab/datasets/synthetic/windows-security` | Complete |
-| **Cloud telemetry** | AWS CloudTrail normalization, identity and request context, replay verification | `telemetry/sources/aws-cloudtrail.yaml`, `src/edl/ingest.py` | Complete |
-| **SaaS telemetry** | Microsoft 365, GitHub, and Exchange Online message trace normalization, actor, resource, and transport context, replay verification | `telemetry/sources/m365-audit.yaml`, `telemetry/sources/github-audit.yaml`, `telemetry/sources/exchange-message-trace.yaml`, `src/edl/ingest.py` | Complete |
-| **Network telemetry** | Zeek and Suricata normalization, DNS, HTTP, TLS, alert, and flow context, replay verification | `telemetry/sources/zeek.yaml`, `telemetry/sources/suricata.yaml`, `src/edl/ingest.py` | Complete |
-| **Kubernetes telemetry** | Kubernetes audit and Falco normalization, identity, workload, and runtime context, replay verification | `telemetry/sources/kubernetes-audit.yaml`, `telemetry/sources/falco.yaml`, `src/edl/ingest.py` | Complete |
-| **Detection engineering** | Versioned packages with hypothesis, telemetry contract, Sigma rule, native query, fixtures, runbook, and metrics | `detections/`, `schemas/detection.schema.json` | In progress |
-| **Detection validation** | Positive, negative, and benign fixtures; schema checks; backend query checks; regression tests | `src/edl/validation.py`, `detections/*/tests/`, `tests/` | In progress |
-| **Investigation** | Timeline, queries, evidence, response, lessons, and an executive summary for a complete attack chain | `investigations/`, `schemas/investigation.schema.json` | Complete |
-| **Detection quality** | Precision, recall, false-positive rate, latency, sample size, method, and limitations | `schemas/metrics.schema.json`, `detections/*/metrics.json`, `reports/` | In progress |
-| **Threat modeling** | Asset and trust-boundary model, adversary profiles, attack paths, ATT&CK coverage, and prioritized gaps | `docs/threat-model.md`, `detections/*/meta.yaml`, `investigations/` | Complete |
-| **Automation** | Enrichment, triage, evidence capture, and approval-gated containment proposals | `automation/` | Planned |
-| **Software engineering** | Typed Python, focused modules, schema validation, unit and integration tests, deterministic outputs, coverage gate | `src/edl/`, `tests/`, `Makefile`, `pyproject.toml` | Complete |
-| **Documentation** | Architecture, contracts, operating instructions, limitations, and generated matrices | `README.md`, `docs/`, `lab/README.md` | Complete |
-| **Kubernetes** | Audit and runtime detection coverage | `detections/kubernetes/`, `telemetry/sources/kubernetes-audit.yaml`, `telemetry/sources/falco.yaml` | Complete |
-
-## Current evidence
-
-| Artifact | Status | Evidence |
-|---|---|---|
-| `README.md` | Complete | Project overview, architecture, quick start, scope, and limitations |
-| `docs/artifact-model.md` | Complete | Detection and investigation package contracts |
-| `docs/threat-model.md` | Complete | Scope, trust boundaries, adversary profiles, attack paths, ATT&CK coverage, gaps, and maintenance |
-| `compose.yaml` + `lab/` | Complete | Local OpenSearch, Dashboards, Kusto, and DuckDB stack with pinned images and bootstrap |
-| `src/edl/` | Complete | Validation, reporting, ingestion, scaffolding, and lab lifecycle |
-| `telemetry/sources/` + `docs/telemetry-matrix.md` | Complete | 14 contracts (14 ingested) with generated matrix and freshness check |
-| `src/edl/ingest.py` + `docs/ingestion.md` | Complete | Identity, endpoint, cloud, SaaS, network, and Kubernetes normalization, classification, deduplication, and idempotent bulk ingest |
-| `detections/endpoint/_template` + `investigations/_template` | Complete | Working reference packages and `edl new` scaffolding |
-| `detections/identity`, `detections/endpoint`, `detections/cloud`, `detections/saas`, `detections/network`, `detections/kubernetes` | Tested | Thirty-seven core detections, including sixteen sequence correlations, with runbooks and committed metrics |
-| `investigations/` | Tested | Ten investigation packages with evidence hashes, timelines, queries, response, lessons, and linked detection checks |
-| `src/edl/detection.py` + `docs/detection-testing.md` | Complete | Fixture normalization, temporary-index replay, pass/fail scoring, and metrics generation |
-| `tests/` + `Makefile` | Complete | Unit, integration, and lab tests; 90% statement-coverage gate |
-| `.github/workflows/ci.yml` | Complete | Quality job plus OpenSearch-backed ingestion, detection, and investigation tests |
-| `reports/detection-metrics.md` | Complete | Aggregated fixture metrics for thirty-seven detections with explicit limitations |
-| `lab/datasets/synthetic/benign-baseline/` + `reports/` | Complete | Twenty-nine benign corpora, including SaaS, network, Kubernetes, and sixteen scenario baselines, plus endpoint and SaaS tuning results |
-| `detections/exceptions.yaml` + `docs/exception-policy.md` | Complete | Reviewed exceptions with owner, scope, expiry, change ticket, and compensating controls |
-| `config/tenant.yaml` + `schemas/tenant.schema.json` | Complete | Versioned accepted mail domains, approved-application inventory with redirect allowlists, and publisher reputation with schema validation during ingestion and repository checks |
-| `config/cloud.yaml` + `schemas/cloud.schema.json` | Complete | Approved Lambda code buckets and image registries with schema validation during ingestion and repository checks |
-| `docs/capability-matrix.md` + `docs/requirements-traceability.md` | Complete | Capability and engineering-requirement traceability |
-
-## Next evidence
-
-The next work is breadth and depth:
-
-- Detection depth across the ingested sources.
-- Additional detections, tuning studies, and automation.
-- Broader benign coverage and baseline expansion.
+| **Identity telemetry** | Entra and Okta normalization, UTC enforcement, deterministic IDs, idempotent replay | `src/edl/ingest.py`, `lab/datasets/synthetic/entra-*`, `lab/datasets/synthetic/okta-system-log` | Complete |
+| **Endpoint telemetry** | Sysmon, Windows Security, and macOS EndpointSecurity-style normalization and per-event classification | `src/edl/ingest.py`, `lab/datasets/synthetic/sysmon`, `lab/datasets/synthetic/windows-security`, `lab/datasets/synthetic/macos-endpoint` | Complete |
+| **Cloud telemetry** | CloudTrail, Azure Activity, GCP Audit, and GuardDuty normalization and replay | `telemetry/sources/aws-cloudtrail.yaml`, `azure-activity.yaml`, `gcp-audit.yaml`, `aws-guardduty.yaml` | Complete |
+| **SaaS telemetry** | Microsoft 365, GitHub, Exchange message trace, Purview DLP, and ServiceNow normalization | `src/edl/ingest.py`, `telemetry/sources/` | Complete |
+| **Network telemetry** | Zeek and Suricata normalization and replay | `telemetry/sources/zeek.yaml`, `suricata.yaml` | Complete |
+| **Kubernetes telemetry** | Kubernetes audit and Falco normalization and replay | `telemetry/sources/kubernetes-audit.yaml`, `falco.yaml` | Complete |
+| **AI agent telemetry** | Agent sessions, tool invocations, content trust, secret access, identity change, and data transfer | `telemetry/sources/ai-agent-runtime.yaml`, `config/agents.yaml` | Complete |
+| **Detection engineering** | 55 tested packages plus 1 retired package, each with metadata, Sigma, native query, fixtures, tests, runbook, metrics, and notes | `detections/`, `schemas/detection.schema.json` | Complete |
+| **Detection validation** | Positive, negative, benign, holdout, mutation, backend, and replay checks | `src/edl/validation.py`, `src/edl/detection.py`, `src/edl/mutations.py`, `tests/` | Complete |
+| **Investigation** | 16 evidence-backed packages, including 3 flagships, with timelines, queries, evidence hashes, response, and lessons | `investigations/`, `schemas/investigation.schema.json` | Complete |
+| **Quality and measurement** | Metrics v2 with prevalence, Wilson intervals, holdout, mutation, 30-day replay, backtest, shadow, drift, scorecards, and debt | `schemas/metrics.schema.json`, `src/edl/quality.py`, `src/edl/replay.py`, `reports/` | Complete |
+| **Adversary emulation** | 10 campaigns, strict and lenient coverage, evidence chains, and a three-state ATT&CK Navigator layer | `campaigns/`, `src/edl/campaigns.py`, `reports/campaign-coverage.md` | Complete |
+| **Threat hunting** | 8 hunts with 4 conversions, 2 telemetry gaps, 1 negative, and 1 inconclusive result | `hunts/`, `src/edl/hunts.py`, `reports/hunt-results.md` | Complete |
+| **Multi-backend** | OpenSearch, DuckDB, and Kusto execution plus SPL and Elastic translation | `src/edl/backends.py`, `src/edl/translations.py`, `reports/backend-conformance.md` | Complete |
+| **Lifecycle and ownership** | Draft, tested, shadow, production, deprecated, retired; owners, backups, review dates, promotion, rollback, and retirement | `src/edl/lifecycle.py`, `src/edl/shadow.py`, `config/owners.yaml`, `reports/lifecycle.md` | Complete |
+| **Response automation** | 3 approval-gated, simulated playbooks with audit, idempotency, verification, and rollback | `playbooks/`, `src/edl/automation.py` | Complete |
+| **Release engineering** | Manifest, verification, simulated deploy, rollback, changelog, and cost model | `release/manifest.json`, `src/edl/release.py`, `src/edl/cost.py` | Complete |
+| **Threat modeling** | Assets, trust boundaries, adversary profiles, attack paths, ATT&CK mapping, and gaps for identity, cloud, Kubernetes, CI/CD, macOS, and AI agents | `docs/threat-model.md` | Complete |
+| **Software engineering** | Typed Python, schema validation, unit and integration tests, deterministic outputs, and a coverage floor | `src/edl/`, `tests/`, `Makefile`, `pyproject.toml` | Complete |
+| **Documentation** | Reviewer guide, evidence index, ADRs, non-goals, lifecycles, quality, backends, flagships, and generated reports | `README.md`, `docs/`, `reports/` | Complete |
 
 ## Evidence standards
 
 - Every **Complete** artifact exists and can be inspected.
-- Detections include tests, replay, benign baselines, and metrics before being marked production.
+- Detections include fixtures, holdout, mutation, replay, and quality evidence before
+  promotion.
 - Investigations distinguish observed evidence from inference.
-- Metrics include sample size, method, and limitations.
+- Metrics include sample size, method, confidence interval, prevalence assumption, and
+  limitations.
 - Design documents record alternatives, non-goals, and trade-offs.
 
 The matrix is updated as work lands. **Planned** means planned, not implemented.

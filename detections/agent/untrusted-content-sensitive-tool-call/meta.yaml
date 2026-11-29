@@ -1,0 +1,74 @@
+id: DET-AGT-001
+title: Untrusted Content Followed by Sensitive Tool Call
+version: 1.0.0
+status: production
+domain: agent
+severity: high
+hypothesis: Untrusted content consumed by an agent followed by a sensitive tool call can indicate indirect
+  prompt injection or tool abuse.
+description: Correlates an untrusted content ingestion event with a subsequent untrusted or sensitive
+  tool invocation in the same agent session within ten minutes.
+owner: ai-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1566
+- T1059
+tags:
+- agent
+- ai
+- mcp
+- correlation
+telemetry:
+- source: ai-agent-runtime
+  event_class: content_ingest
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+- source: ai-agent-runtime
+  event_class: tool_invocation
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 5
+  benign: 4
+false_positives:
+- An approved agent reading untrusted public documentation before a trusted tool call.
+- A developer-driven session with an intentionally broad tool allowlist.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 600
+  group_by:
+  - session_id
+  steps:
+  - source: ai-agent-runtime
+    event_class: content_ingest
+    filters:
+      all:
+        content_trusted: false
+  - source: ai-agent-runtime
+    event_class: tool_invocation
+    filters:
+      all:
+        tool_trusted: false
+    match_fields:
+    - session_id
+quality:
+  prevalence_assumption: 0.001
+  holdout_size: 15
+  mutation_cases: 8
+  drift_status: clean

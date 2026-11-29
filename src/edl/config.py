@@ -15,6 +15,8 @@ KUSTO_URL = os.getenv("EDL_KUSTO_URL", "http://127.0.0.1:18080").rstrip("/")
 KUSTO_DB = os.getenv("EDL_KUSTO_DB", "NetDefaultDB")
 TENANT_CONFIG = ROOT / "config" / "tenant.yaml"
 CLOUD_CONFIG = ROOT / "config" / "cloud.yaml"
+OWNERS_CONFIG = ROOT / "config" / "owners.yaml"
+AGENTS_CONFIG = ROOT / "config" / "agents.yaml"
 
 _index_prefix = os.getenv("EDL_EVENTS_INDEX_PREFIX", "edl-events").strip("-")
 EVENTS_INDEX_PREFIX = _index_prefix or "edl-events"

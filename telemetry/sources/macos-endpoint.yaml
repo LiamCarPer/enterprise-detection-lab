@@ -1,0 +1,50 @@
+id: macos-endpoint
+name: macOS Endpoint Telemetry
+provider: Apple
+product: EndpointSecurity-style sensor
+event_classes:
+- process_exec
+- file_access
+- persistence
+- tcc
+- gatekeeper
+- other
+schema_version: '1.0'
+status: ingested
+owner: detection-engineering
+event_time_field: timestamp
+ingest_time_field: ingest_time
+timezone: UTC
+ordering: unordered
+dedup_key:
+- event_id
+- host
+required_fields:
+- event_id
+- timestamp
+- host
+- event_type
+sensitive_fields:
+- user
+- process.command_line
+- file.path
+expected_volume: Tenant or fleet dependent; the lab sample is intentionally small.
+expected_latency: Seconds to minutes depending on the provider export pipeline.
+retention: Provider dependent; the lab retains normalized events until reset.
+cost: Provider dependent; the lab uses synthetic events only.
+late_arrival: Expected; use event time and synthetic ingest time.
+duplicates: Possible; deduplicate with the declared key.
+known_gaps:
+- Synthetic EndpointSecurity-style events only; no live macOS fleet is connected.
+- Apple privacy controls and Full Disk Access determine which file events are visible.
+- Code signing, notarization, and Gatekeeper detail vary by macOS release.
+- Browser session material is represented by path and process metadata, never by credential
+  content.
+sample_data:
+  path: lab/datasets/synthetic/macos-endpoint/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: fc7462b68803c6b020efa3fd356594bfd209b21e28a3bb46be2e5ab81a0751c5
+notes: Endpoint source contract for macOS EndpointSecurity-style telemetry.

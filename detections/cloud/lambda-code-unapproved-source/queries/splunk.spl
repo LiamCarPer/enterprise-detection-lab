@@ -1,0 +1,1 @@
+search eventSource="lambda.amazonaws.com" eventName IN ("CreateFunction", "UpdateFunctionCode")

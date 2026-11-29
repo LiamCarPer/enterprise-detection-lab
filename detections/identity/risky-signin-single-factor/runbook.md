@@ -1,4 +1,4 @@
-# Runbook — Successful Risky Sign-In With Single-Factor Authentication
+# Runbook, Successful Risky Sign-In With Single-Factor Authentication
 
 ## Alert meaning
 
@@ -54,4 +54,4 @@ Document the sign-in outcome, the risk detections reviewed, the related identity
 
 - Microsoft Entra ID sign-in logs
 - Microsoft Entra ID Protection risk detections
-- MITRE ATT&CK T1078 — Valid Accounts
+- MITRE ATT&CK T1078, Valid Accounts

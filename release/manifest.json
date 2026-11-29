@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "c18831e06f7cdaa9fda5b1195ccf3e59f445bf5e298d3b114f0b3634c86cd333"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "sha256": "3bf60f24e99b19abb2a4bf1055669ef9272a09789f6bb39c3a3589759921a66c"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "04bc8b140ef993886acb55ec7aa310cf7051dda62ec952adead8b20311671f4a"
+    },
+    {
+      "path": "docs/reviewer-guide.md",
+      "sha256": "f5199c283c413ca5326fe43a398f050fa50f0072eb85b60cfb1f4f08d310679e"
+    },
+    {
+      "path": "docs/evidence-index.md",
+      "sha256": "2b453d8cdd2744e685328bd9f7ee770a43a925bd2a94b7646ee2fbfaa6540599"
+    },
+    {
+      "path": "docs/threat-model.md",
+      "sha256": "580ce40a629a0f7c8aa53c3ee9655caf0f2a71ae787e95380edd97483f4bb7d2"
+    },
+    {
+      "path": "reports/detection-metrics.md",
+      "sha256": "2197bf8d73951b645395c6674d4ee82a59598dcd355d2dcb08ce399280215ef8"
+    },
+    {
+      "path": "reports/campaign-coverage.md",
+      "sha256": "1418d41813362f98a52599f82ebf9a1a05d32f56a94149524ae2e8a44c7ef5a3"
+    },
+    {
+      "path": "reports/backend-conformance.md",
+      "sha256": "3a3630f72c0eed0c577cb457f8dddd6372a79d79bd95cc3dff9e68dbe834cd27"
+    },
+    {
+      "path": "reports/backtest.md",
+      "sha256": "1021b29e530a4e2e6f7ea8acf4eb6d3941a1783ca8a17101a2fbea68c42f6c3c"
+    },
+    {
+      "path": "reports/cost-model.md",
+      "sha256": "95973c2b73eea3f394d1d8b77bbb720c5969ef2d7cc9fe949946b34749acd71e"
+    },
+    {
+      "path": "reports/drift-results.md",
+      "sha256": "558a49f3d58d2812b07c638db47c3d0f376c9e26a0d8d7fe6ea802748624b3b2"
+    },
+    {
+      "path": "reports/hunt-results.md",
+      "sha256": "cbd4d4ad6c9c82862df60a46de1d32768faa489e4e90533bee82551d2e83a64c"
+    },
+    {
+      "path": "docs/telemetry-matrix.md",
+      "sha256": "b1671c8f5e0f055ffff6b64327164cd402d947c778fc6e1e8034bd10d9e36af2"
+    }
+  ],
+  "campaigns": 10,
+  "commit": "701aba6e6562a2899aace04a30892fc1ddca8661",
+  "deploy": [
+    "verify the manifest and artifact hashes",
+    "apply OpenSearch templates and index policies",
+    "publish detection packages and backend queries",
+    "enable replay-shadow evaluation",
+    "promote approved detections"
+  ],
+  "detections": 55,
+  "gates": [
+    "make check",
+    "make test-opensearch",
+    "make test-lab",
+    "100 percent statement coverage",
+    "edl validate --strict",
+    "telemetry matrix freshness",
+    "metrics report freshness",
+    "campaign and hunt cross-reference checks",
+    "translation validation",
+    "lifecycle metadata validation",
+    "expired exception check",
+    "documentation link and style check",
+    "no secrets or production data"
+  ],
+  "hunts": 8,
+  "investigations": 16,
+  "playbooks": 3,
+  "rollback": [
+    "disable the current release manifest",
+    "restore the previous detection package set",
+    "restore the previous index templates",
+    "verify replay and alerting health"
+  ],
+  "sources": 20,
+  "version": "1.0.0"
+}

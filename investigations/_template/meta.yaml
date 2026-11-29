@@ -1,5 +1,5 @@
 id: INV-000
-title: Reference Investigation — Synthetic Identity to Cloud
+title: Reference Investigation, Synthetic Identity to Cloud
 version: 1.0.0
 status: draft
 domains:
@@ -10,6 +10,8 @@ hypothesis: A consent grant can precede cloud role assumption and data access.
 detections:
   - DET-END-000
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 evidence:
   - id: e1
     type: event

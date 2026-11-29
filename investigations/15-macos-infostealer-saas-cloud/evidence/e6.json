@@ -1,0 +1,43 @@
+{
+  "uuid": "okta-00000000-0000-4000-8000-000000000001",
+  "published": "2026-11-30T09:00:00.000Z",
+  "eventType": "user.session.start",
+  "displayMessage": "User login to Okta",
+  "severity": "INFO",
+  "actor": {
+    "id": "00u1",
+    "type": "User",
+    "alternateId": "analyst@example.test",
+    "displayName": "Analyst"
+  },
+  "client": {
+    "ipAddress": "203.0.113.10",
+    "userAgent": {
+      "rawUserAgent": "Mozilla/5.0",
+      "os": "Mac OS X",
+      "browser": "CHROME"
+    },
+    "geographicalContext": {
+      "country": "United States"
+    }
+  },
+  "device": {
+    "id": "guo1",
+    "name": "MAC-01",
+    "os_platform": "OSX",
+    "managed": true
+  },
+  "outcome": {
+    "result": "SUCCESS",
+    "reason": null
+  },
+  "authenticationContext": {
+    "authenticationStep": 0,
+    "credentialType": "PASSWORD"
+  },
+  "debugContext": {
+    "debugData": {
+      "sessionId": "102o1"
+    }
+  }
+}

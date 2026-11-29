@@ -7,6 +7,8 @@ severity: high
 hypothesis: A risky sign-in followed by a self-granted mailbox permission and then mailbox access indicates account takeover and email collection.
 description: Correlates an elevated-risk single-factor sign-in, a self-delegation permission grant, and a successful mailbox access by the same user within 60 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

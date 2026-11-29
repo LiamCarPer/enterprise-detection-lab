@@ -7,6 +7,8 @@ severity: critical
 hypothesis: A process opening LSASS with memory-read access can indicate credential dumping or credential theft.
 description: Detects Sysmon process-access events against lsass.exe with the PROCESS_VM_READ access bit set.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-29"
 updated: "2026-11-29"
 attack:

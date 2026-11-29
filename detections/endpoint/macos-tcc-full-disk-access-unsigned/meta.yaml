@@ -1,0 +1,42 @@
+id: DET-END-008
+title: macOS Full Disk Access Granted to Unsigned Process
+version: 1.0.0
+status: tested
+domain: endpoint
+severity: high
+hypothesis: Granting Full Disk Access to an unsigned process can enable broad credential and user-data
+  collection.
+description: Detects a TCC modification that grants Full Disk Access to an unsigned client process.
+owner: macos-platform
+backup_owner: endpoint-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1548
+- T1119
+tags:
+- endpoint
+- macos
+- tcc
+- privacy
+telemetry:
+- source: macos-endpoint
+  event_class: tcc
+  required_fields:
+  - event_id
+  - timestamp
+  - host
+  - event_type
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A developer tool granted Full Disk Access during local testing.
+- An approved unsigned internal utility with a documented exception.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

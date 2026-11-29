@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(operationName:(\"Consent to application\" OR \"Add OAuth2PermissionGrant\" OR \"Add delegated permission grant\")) AND result:success"
+    }
+  }
+}

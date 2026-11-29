@@ -7,6 +7,8 @@ severity: high
 hypothesis: A risky single-factor sign-in followed by a service principal ownership change within 30 minutes can indicate account compromise and application persistence.
 description: Correlates an elevated-risk single-factor sign-in with a successful service principal owner addition for the same user within 30 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 attack:

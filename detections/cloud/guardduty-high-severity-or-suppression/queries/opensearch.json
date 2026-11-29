@@ -1,0 +1,43 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "aws-guardduty"
+                }
+              },
+              {
+                "range": {
+                  "severity_score": {
+                    "gte": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "aws-guardduty"
+                }
+              },
+              {
+                "term": {
+                  "detector_suppressed": true
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

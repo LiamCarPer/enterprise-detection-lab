@@ -1,0 +1,8 @@
+{
+  "detail": "fixtures=True; holdout FN=0 FP=0; mutations=8/8",
+  "detection_id": "DET-IDN-004",
+  "detection_passed": true,
+  "holdout_passed": true,
+  "mutations_passed": true,
+  "passed": true
+}

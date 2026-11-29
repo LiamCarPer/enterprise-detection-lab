@@ -1,0 +1,23 @@
+id: HUNT-007
+title: Kubernetes Host Escape
+status: complete
+owner: detection-engineering
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: A privileged pod that spawns a shell can reach the host filesystem.
+data_sources:
+- kubernetes-audit
+- falco
+outcome: telemetry-gap
+findings:
+- Audit and Falco events show privilege and shell activity, but the lab has no host kernel or filesystem
+  telemetry.
+- The missing host telemetry is tracked as a gap.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'

@@ -1,4 +1,4 @@
-# Executive Summary — INV-007
+# Executive Summary, INV-007
 
 A synthetic identity chain shows an interactive MFA sign-in followed by a non-interactive high-risk sign-in that reuses the session ID from a different source IP. The session reuse is observed; token theft and downstream access remain inferred.
 

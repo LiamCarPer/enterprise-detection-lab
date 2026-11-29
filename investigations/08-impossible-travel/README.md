@@ -1,4 +1,4 @@
-# INV-008 — Interactive Sign-In Followed by Risky Sign-In From a New Country
+# INV-008, Interactive Sign-In Followed by Risky Sign-In From a New Country
 
 ## Scenario
 
@@ -28,8 +28,8 @@ The observed events are synthetic lab records. The country change is direct evid
 
 ## Detections linked
 
-- `DET-IDN-001` — successful risky sign-in with single-factor authentication
-- `DET-IDN-007` — interactive sign-in followed by risky sign-in from a new country
+- `DET-IDN-001`, successful risky sign-in with single-factor authentication
+- `DET-IDN-007`, interactive sign-in followed by risky sign-in from a new country
 
 ## Query
 

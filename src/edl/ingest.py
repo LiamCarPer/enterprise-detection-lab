@@ -23,9 +23,14 @@ from .utils import read_json, sha256_file
 Normalizer = Callable[[Mapping[str, Any]], dict[str, Any]]
 Classifier = Callable[[Mapping[str, Any]], str]
 
-IDENTITY_SOURCES: tuple[str, ...] = ("entra-signin", "entra-audit")
-ENDPOINT_SOURCES: tuple[str, ...] = ("sysmon", "windows-security")
-CLOUD_SOURCES: tuple[str, ...] = ("aws-cloudtrail",)
+IDENTITY_SOURCES: tuple[str, ...] = ("entra-signin", "entra-audit", "okta-system-log")
+ENDPOINT_SOURCES: tuple[str, ...] = ("sysmon", "windows-security", "macos-endpoint")
+CLOUD_SOURCES: tuple[str, ...] = (
+    "aws-cloudtrail",
+    "azure-activity",
+    "gcp-audit",
+    "aws-guardduty",
+)
 SAAS_SOURCES: tuple[str, ...] = (
     "m365-audit",
     "github-audit",
@@ -35,6 +40,7 @@ SAAS_SOURCES: tuple[str, ...] = (
 )
 NETWORK_SOURCES: tuple[str, ...] = ("zeek", "suricata")
 KUBERNETES_SOURCES: tuple[str, ...] = ("kubernetes-audit", "falco")
+AGENT_SOURCES: tuple[str, ...] = ("ai-agent-runtime",)
 DOMAIN_SOURCES: dict[str, tuple[str, ...]] = {
     "identity": IDENTITY_SOURCES,
     "endpoint": ENDPOINT_SOURCES,
@@ -42,6 +48,7 @@ DOMAIN_SOURCES: dict[str, tuple[str, ...]] = {
     "saas": SAAS_SOURCES,
     "network": NETWORK_SOURCES,
     "kubernetes": KUBERNETES_SOURCES,
+    "agent": AGENT_SOURCES,
 }
 
 
@@ -198,6 +205,10 @@ def _lookup(data: Mapping[str, Any], dotted: str) -> Any:
 
 def _present(value: Any) -> bool:
     return value is not None and value != "" and value != [] and value != {}
+
+
+def _as_mapping(value: Any) -> Mapping[str, Any]:
+    return value if isinstance(value, Mapping) else {}
 
 
 def _compact(values: Mapping[str, Any]) -> dict[str, Any]:
@@ -1174,6 +1185,30 @@ def normalize_aws_cloudtrail(raw: Mapping[str, Any]) -> dict[str, Any]:
     return _compact(document)
 
 
+def _int_value(value: Any) -> int | None:
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        try:
+            return int(value)
+        except ValueError:
+            return None
+    return None
+
+
+def _sensitivity_label(value: Any) -> str | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    normalized = value.strip().lower()
+    if "highly confidential" in normalized or "secret" in normalized:
+        return "high"
+    if "confidential" in normalized or "internal" in normalized:
+        return "medium"
+    if "public" in normalized or "general" in normalized:
+        return "low"
+    return normalized
+
+
 def normalize_m365_audit(raw: Mapping[str, Any]) -> dict[str, Any]:
     """Map Microsoft 365 unified audit fields to the canonical SaaS shape."""
     parameters = _m365_parameters(raw)
@@ -1242,6 +1277,9 @@ def normalize_m365_audit(raw: Mapping[str, Any]) -> dict[str, Any]:
         "delegate": delegate,
         "self_delegation": self_delegation,
         "access_rights": _access_rights(parameters.get("AccessRights")),
+        "sender": user,
+        "data_sensitivity": _sensitivity_label(raw.get("SensitivityLabel")),
+        "file_count": _int_value(raw.get("FileCount")),
     }
     return _compact(document)
 
@@ -1681,6 +1719,412 @@ def normalize_falco(raw: Mapping[str, Any]) -> dict[str, Any]:
     return _compact(document)
 
 
+def _json_object(value: Any) -> Mapping[str, Any] | None:
+    if isinstance(value, Mapping):
+        return value
+    if isinstance(value, str) and value:
+        try:
+            parsed = json.loads(unquote(value))
+        except (TypeError, ValueError):
+            return None
+        return parsed if isinstance(parsed, Mapping) else None
+    return None
+
+
+def classify_okta_system_log(raw: Mapping[str, Any]) -> str:
+    """Map an Okta System Log event type to the declared event class."""
+    event_type = str(raw.get("eventType", "")).lower()
+    if event_type.startswith(("user.session", "user.authentication")):
+        return "sign_in"
+    if event_type.startswith("user.mfa"):
+        return "mfa"
+    if "api_token" in event_type or event_type.startswith(("system.api_token", "user.api_token")):
+        return "token"
+    if event_type.startswith(("user.account", "group.", "application.", "policy.")):
+        return "admin"
+    return "other"
+
+
+def normalize_okta_system_log(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Map an Okta System Log event to the canonical identity shape."""
+    actor = raw.get("actor")
+    client = raw.get("client")
+    device = raw.get("device")
+    outcome = raw.get("outcome")
+    targets = raw.get("target")
+    target = targets[0] if isinstance(targets, list) and targets else None
+    auth_context = raw.get("authenticationContext")
+    debug = raw.get("debugContext")
+    debug_data = debug.get("debugData") if isinstance(debug, Mapping) else None
+
+    user = actor.get("alternateId") if isinstance(actor, Mapping) else None
+    src_ip = client.get("ipAddress") if isinstance(client, Mapping) else None
+    user_agent = client.get("userAgent") if isinstance(client, Mapping) else None
+    device_os = None
+    device_browser = None
+    device_id = None
+    device_managed = None
+    if isinstance(device, Mapping):
+        device_os = device.get("os_platform")
+        device_id = device.get("id")
+        device_managed = device.get("managed")
+    if isinstance(user_agent, Mapping):
+        device_os = device_os or user_agent.get("os")
+        device_browser = user_agent.get("browser")
+
+    result = outcome.get("result") if isinstance(outcome, Mapping) else None
+    target_user = target.get("alternateId") if isinstance(target, Mapping) else None
+    target_type = target.get("type") if isinstance(target, Mapping) else None
+    credential_type = (
+        auth_context.get("credentialType") if isinstance(auth_context, Mapping) else None
+    )
+    session_id = debug_data.get("sessionId") if isinstance(debug_data, Mapping) else None
+
+    document: dict[str, Any] = {
+        "event_id": raw.get("uuid"),
+        "user": user,
+        "src_ip": src_ip,
+        "action": raw.get("eventType"),
+        "result": str(result).lower() if result is not None else None,
+        "severity": str(raw.get("severity")).lower() if raw.get("severity") else None,
+        "display_message": raw.get("displayMessage"),
+        "target_user": target_user,
+        "target_type": target_type,
+        "credential_type": credential_type,
+        "session_id": session_id,
+        "device": _compact(
+            {
+                "os": device_os,
+                "browser": device_browser,
+                "id": device_id,
+                "managed": device_managed,
+            }
+        ),
+    }
+    return _compact(document)
+
+
+def classify_azure_activity(raw: Mapping[str, Any]) -> str:
+    """Map an Azure Activity operation to the declared event class."""
+    operation = str(raw.get("operationName", "")).lower()
+    category = str(raw.get("category", "")).lower()
+    if "roleassignments" in operation or "pim" in operation:
+        return "role_assignment"
+    if "diagnosticsettings" in operation:
+        return "diagnostic_setting"
+    if category == "administrative":
+        return "administrative"
+    if category == "policy":
+        return "policy"
+    if category == "security":
+        return "security"
+    return "other"
+
+
+def normalize_azure_activity(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Map an Azure Activity log record to the canonical cloud shape."""
+    properties = _as_mapping(raw.get("properties"))
+    request_body = _json_object(properties.get("requestbody") or properties.get("requestBody"))
+    properties_map = request_body.get("properties") if request_body else None
+    role_definition = None
+    scope = None
+    principal = None
+    assignment_type = None
+    if isinstance(properties_map, Mapping):
+        role_definition = properties_map.get("roleDefinitionId")
+        scope = properties_map.get("scope")
+        principal = properties_map.get("principalId")
+        assignment_type = properties_map.get("roleAssignmentType") or properties_map.get(
+            "assignmentType"
+        )
+    if assignment_type is None and isinstance(request_body, Mapping):
+        assignment_type = request_body.get("roleAssignmentType")
+    normalized_assignment = str(assignment_type).lower() if assignment_type is not None else None
+    result = raw.get("resultType")
+    resource_id = raw.get("resourceId")
+    project = raw.get("subscriptionId")
+    document: dict[str, Any] = {
+        "event_id": raw.get("id"),
+        "user": raw.get("caller"),
+        "src_ip": raw.get("callerIpAddress"),
+        "action": raw.get("operationName"),
+        "result": str(result).lower() if result is not None else None,
+        "service": "azure-activity",
+        "category": raw.get("category"),
+        "resource_id": resource_id,
+        "tenant_id": raw.get("tenantId"),
+        "subscription_id": project,
+        "resource_name": (
+            str(resource_id).rsplit("/", 1)[-1] if isinstance(resource_id, str) else None
+        ),
+        "status_code": properties.get("statusCode") if isinstance(properties, Mapping) else None,
+        "role_definition_id": role_definition,
+        "role_assignment_scope": scope,
+        "role_assignment_principal": principal,
+        "role_assignment_type": normalized_assignment,
+        "pim_eligible": normalized_assignment == "eligible",
+        "user_agent": properties.get("userAgent") if isinstance(properties, Mapping) else None,
+    }
+    return _compact(document)
+
+
+def classify_gcp_audit(raw: Mapping[str, Any]) -> str:
+    """Map a GCP audit log record to the declared event class."""
+    log_name = str(raw.get("logName", "")).lower()
+    payload = raw.get("protoPayload")
+    method = str(payload.get("methodName", "")).lower() if isinstance(payload, Mapping) else ""
+    if "data_access" in log_name:
+        return "data_access"
+    if "system_event" in log_name:
+        return "system_event"
+    if any(token in method for token in ("create", "delete", "update", "setiampolicy")):
+        return "admin_activity"
+    return "other"
+
+
+def normalize_gcp_audit(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Map a GCP Cloud Audit Log record to the canonical cloud shape."""
+    payload = _as_mapping(raw.get("protoPayload"))
+    auth = _as_mapping(payload.get("authenticationInfo"))
+    metadata = _as_mapping(payload.get("requestMetadata"))
+    status = _as_mapping(payload.get("status"))
+    authorization = payload.get("authorizationInfo")
+    permission = None
+    if isinstance(authorization, list) and authorization:
+        first = authorization[0]
+        if isinstance(first, Mapping):
+            permission = first.get("permission")
+    method = payload.get("methodName")
+    resource = payload.get("resourceName")
+    service = payload.get("serviceName")
+    code = status.get("code")
+    result = "success" if code in (None, 0) else "failure"
+    request = _as_mapping(payload.get("request"))
+    service_account = request.get("name") if isinstance(request, Mapping) else None
+    if service_account is None and isinstance(resource, str) and "serviceAccounts/" in resource:
+        service_account = resource.rsplit("/", 1)[-1]
+    document: dict[str, Any] = {
+        "event_id": raw.get("insertId"),
+        "user": auth.get("principalEmail"),
+        "src_ip": metadata.get("callerIp"),
+        "user_agent": metadata.get("callerSuppliedUserAgent"),
+        "action": method,
+        "result": result,
+        "status_code": code,
+        "service": service,
+        "resource_name": resource,
+        "project": (
+            payload.get("resourceName", "").split("/")[1]
+            if isinstance(payload.get("resourceName"), str)
+            and payload.get("resourceName", "").startswith("projects/")
+            else None
+        ),
+        "permission": permission,
+        "service_account": service_account,
+        "severity": str(raw.get("severity")).lower() if raw.get("severity") else None,
+        "log_name": raw.get("logName"),
+    }
+    return _compact(document)
+
+
+def classify_aws_guardduty(raw: Mapping[str, Any]) -> str:
+    """Map a GuardDuty record to the declared event class."""
+    if raw.get("eventType") == "detector_change":
+        return "detector_change"
+    return "finding"
+
+
+def normalize_aws_guardduty(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Map an AWS GuardDuty finding or detector change to the canonical cloud shape."""
+    resource = _as_mapping(raw.get("resource"))
+    service = _as_mapping(raw.get("service"))
+    action = _as_mapping(service.get("action"))
+    api_action = _as_mapping(action.get("awsApiCallAction"))
+    remote = _as_mapping(api_action.get("remoteIpDetails"))
+    access_key = _as_mapping(resource.get("accessKeyDetails"))
+    severity = raw.get("severity")
+    severity_value = float(severity) if isinstance(severity, (int, float)) else None
+    if severity_value is None:
+        severity_label = None
+    elif severity_value >= 9:
+        severity_label = "critical"
+    elif severity_value >= 7:
+        severity_label = "high"
+    elif severity_value >= 4:
+        severity_label = "medium"
+    else:
+        severity_label = "low"
+    event_type = str(raw.get("eventType", "finding"))
+    document: dict[str, Any] = {
+        "event_id": raw.get("id"),
+        "user": access_key.get("userName") or raw.get("user"),
+        "src_ip": remote.get("ipAddressV4") or raw.get("src_ip"),
+        "action": event_type if event_type == "detector_change" else raw.get("type"),
+        "result": "observed",
+        "service": "guardduty",
+        "account": raw.get("accountId"),
+        "region": raw.get("region"),
+        "severity_score": severity_value,
+        "severity_label": severity_label,
+        "finding_type": raw.get("type"),
+        "title": raw.get("title"),
+        "description": raw.get("description"),
+        "resource_type": resource.get("resourceType"),
+        "detector_id": service.get("detectorId") or raw.get("detectorId"),
+        "finding_archived": service.get("archived"),
+        "finding_count": service.get("count"),
+        "detector_suppressed": raw.get("suppressed"),
+        "suppression_rule": raw.get("suppression_rule"),
+        "finding_created_at": raw.get("createdAt"),
+        "finding_updated_at": raw.get("updatedAt"),
+        "user_agent": raw.get("user_agent"),
+    }
+    return _compact(document)
+
+
+MACOS_EVENT_CLASSES: dict[str, str] = {
+    "process_exec": "process_exec",
+    "file_open": "file_access",
+    "launchd_load": "persistence",
+    "tcc_modify": "tcc",
+    "gatekeeper_event": "gatekeeper",
+}
+
+
+def classify_macos_endpoint(raw: Mapping[str, Any]) -> str:
+    """Map a macOS endpoint event to the declared event class."""
+    return MACOS_EVENT_CLASSES.get(str(raw.get("event_type", "")), "other")
+
+
+def normalize_macos_endpoint(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Map macOS EndpointSecurity-style telemetry to the canonical endpoint shape."""
+    process_raw = _as_mapping(raw.get("process"))
+    file_raw = _as_mapping(raw.get("file"))
+    launchd_raw = _as_mapping(raw.get("launchd"))
+    tcc_raw = _as_mapping(raw.get("tcc"))
+    gatekeeper_raw = _as_mapping(raw.get("gatekeeper"))
+    session_raw = _as_mapping(raw.get("session"))
+    document: dict[str, Any] = {
+        "event_id": raw.get("event_id"),
+        "host": raw.get("host"),
+        "user": raw.get("user"),
+        "action": raw.get("event_type"),
+        "result": raw.get("result"),
+        "browser": session_raw.get("browser"),
+        "process": _compact(
+            {
+                "name": process_raw.get("name"),
+                "path": process_raw.get("path"),
+                "command_line": process_raw.get("command_line"),
+                "parent_path": process_raw.get("parent_path"),
+                "parent_name": _basename(process_raw.get("parent_path")),
+                "code_signed": process_raw.get("code_signed"),
+                "team_id": process_raw.get("team_id"),
+            }
+        ),
+        "file": _compact(
+            {
+                "path": file_raw.get("path"),
+                "operation": file_raw.get("operation"),
+                "sensitive": file_raw.get("sensitive"),
+            }
+        ),
+        "launchd": _compact(
+            {
+                "label": launchd_raw.get("label"),
+                "path": launchd_raw.get("path"),
+                "program": launchd_raw.get("program"),
+            }
+        ),
+        "tcc": _compact(
+            {
+                "service": tcc_raw.get("service"),
+                "client": tcc_raw.get("client"),
+                "auth_value": tcc_raw.get("auth_value"),
+            }
+        ),
+        "gatekeeper": _compact(
+            {
+                "assessment": gatekeeper_raw.get("assessment"),
+                "reason": gatekeeper_raw.get("reason"),
+            }
+        ),
+    }
+    return _compact(document)
+
+
+AI_EVENT_CLASSES: dict[str, str] = {
+    "agent_session_start": "session",
+    "tool_invocation": "tool_invocation",
+    "content_ingest": "content_ingest",
+    "secret_access": "secret_access",
+    "identity_change": "identity_change",
+    "data_transfer": "data_transfer",
+    "mcp_registration": "mcp_registration",
+}
+
+
+def classify_ai_agent_runtime(raw: Mapping[str, Any]) -> str:
+    """Map an AI agent runtime event to the declared event class."""
+    return AI_EVENT_CLASSES.get(str(raw.get("event_type", "")), "other")
+
+
+def normalize_ai_agent_runtime(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Map AI agent runtime telemetry to the canonical agent shape."""
+    agent = _as_mapping(raw.get("agent"))
+    identity = _as_mapping(raw.get("identity"))
+    session = _as_mapping(raw.get("session"))
+    tool = _as_mapping(raw.get("tool"))
+    content = _as_mapping(raw.get("content"))
+    data = _as_mapping(raw.get("data"))
+    destination = _as_mapping(raw.get("destination"))
+    secret = _as_mapping(raw.get("secret"))
+    mcp = _as_mapping(raw.get("mcp"))
+    document: dict[str, Any] = {
+        "event_id": raw.get("event_id"),
+        "user": identity.get("principal") or agent.get("id"),
+        "src_ip": raw.get("src_ip"),
+        "action": raw.get("action") or raw.get("event_type"),
+        "result": raw.get("result"),
+        "service": "ai-agent-runtime",
+        "agent_id": agent.get("id"),
+        "agent_name": agent.get("name"),
+        "agent_owner": agent.get("owner"),
+        "agent_version": agent.get("version"),
+        "agent_approved": agent.get("approved"),
+        "agent_identity": identity.get("principal"),
+        "agent_identity_type": identity.get("type"),
+        "agent_roles": identity.get("roles"),
+        "privilege_change": identity.get("privilege_change"),
+        "session_id": session.get("id"),
+        "host": session.get("host"),
+        "environment": session.get("environment"),
+        "tool_name": tool.get("name"),
+        "tool_source": tool.get("source"),
+        "tool_trusted": tool.get("trusted"),
+        "tool_schema_hash": tool.get("schema_hash"),
+        "tool_description_changed": tool.get("description_changed"),
+        "content_source": content.get("source"),
+        "content_trusted": content.get("trusted"),
+        "content_classification": content.get("classification"),
+        "data_source": data.get("source"),
+        "data_sensitivity": data.get("sensitivity"),
+        "data_record_count": data.get("record_count"),
+        "data_bytes": data.get("bytes"),
+        "destination": destination.get("domain"),
+        "destination_type": destination.get("type"),
+        "destination_external": destination.get("external"),
+        "secret_name": secret.get("name"),
+        "secret_allowlisted": secret.get("allowlisted"),
+        "mcp_server": mcp.get("server"),
+        "mcp_trusted": mcp.get("trusted"),
+        "mcp_new": mcp.get("new"),
+        "command": raw.get("command"),
+        "bytes_out": raw.get("bytes_out"),
+    }
+    return _compact(document)
+
+
 NORMALIZERS.update(
     {
         "sysmon": normalize_sysmon,
@@ -1695,6 +2139,12 @@ NORMALIZERS.update(
         "suricata": normalize_suricata,
         "kubernetes-audit": normalize_kubernetes_audit,
         "falco": normalize_falco,
+        "okta-system-log": normalize_okta_system_log,
+        "azure-activity": normalize_azure_activity,
+        "gcp-audit": normalize_gcp_audit,
+        "aws-guardduty": normalize_aws_guardduty,
+        "macos-endpoint": normalize_macos_endpoint,
+        "ai-agent-runtime": normalize_ai_agent_runtime,
     }
 )
 
@@ -1706,6 +2156,12 @@ CLASSIFIERS: dict[str, Classifier] = {
     "exchange-message-trace": classify_exchange_message_trace,
     "zeek": classify_zeek,
     "suricata": classify_suricata,
+    "okta-system-log": classify_okta_system_log,
+    "azure-activity": classify_azure_activity,
+    "gcp-audit": classify_gcp_audit,
+    "aws-guardduty": classify_aws_guardduty,
+    "macos-endpoint": classify_macos_endpoint,
+    "ai-agent-runtime": classify_ai_agent_runtime,
 }
 
 
@@ -2178,6 +2634,14 @@ def load_kubernetes_sources(
     return load_domain_sources("kubernetes", root, requested)
 
 
+def load_agent_sources(
+    root: Path = config.ROOT,
+    requested: Sequence[str] = (),
+) -> list[TelemetrySource]:
+    """Load and validate the selected AI agent source contracts."""
+    return load_domain_sources("agent", root, requested)
+
+
 def ingest_domain(
     domain: str,
     root: Path = config.ROOT,
@@ -2353,6 +2817,31 @@ def ingest_kubernetes(
     """Ingest all selected Kubernetes sources into OpenSearch."""
     return ingest_domain(
         "kubernetes",
+        root,
+        sources=sources,
+        client=client,
+        ingest_time=ingest_time,
+        index_prefix=index_prefix,
+        refresh=refresh,
+        batch_size=batch_size,
+        dry_run=dry_run,
+    )
+
+
+def ingest_agent(
+    root: Path = config.ROOT,
+    *,
+    sources: Sequence[str] = (),
+    client: OpenSearchClient | None = None,
+    ingest_time: datetime | None = None,
+    index_prefix: str = config.EVENTS_INDEX_PREFIX,
+    refresh: bool = True,
+    batch_size: int = 500,
+    dry_run: bool = False,
+) -> list[IngestResult]:
+    """Ingest all selected AI agent sources into OpenSearch."""
+    return ingest_domain(
+        "agent",
         root,
         sources=sources,
         client=client,

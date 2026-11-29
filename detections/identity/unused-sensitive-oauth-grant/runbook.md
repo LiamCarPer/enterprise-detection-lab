@@ -1,4 +1,4 @@
-# Runbook — Unused Sensitive OAuth Grant
+# Runbook, Unused Sensitive OAuth Grant
 
 ## Alert meaning
 
@@ -54,4 +54,4 @@ This is a retrospective review detection. It reports absence of observed activit
 - Microsoft Entra ID audit logs
 - Microsoft 365 unified audit log
 - Microsoft Entra application consent and permission grants
-- MITRE ATT&CK T1528 — Steal Application Access Token
+- MITRE ATT&CK T1528, Steal Application Access Token

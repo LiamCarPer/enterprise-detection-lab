@@ -1,4 +1,4 @@
-# INV-003 — SaaS Mailbox Takeover to External Forwarding
+# INV-003, SaaS Mailbox Takeover to External Forwarding
 
 ## Scenario
 
@@ -36,12 +36,12 @@ The observed events are synthetic lab records. The mailbox chain is linked by th
 
 ## Detections linked
 
-- `DET-SAA-001` — external inbox rule mail forwarding
-- `DET-SAA-003` — risky sign-in followed by mail forwarding rule
-- `DET-SAA-005` — risky sign-in, self-delegation, and mail access
-- `DET-SAA-006` — risky sign-in, self-delegation, mail access, and external forwarding
-- `DET-SAA-007` — forwarding rule followed by external delivery
-- `DET-SAA-008` — external delivery confirmed by DLP alert
+- `DET-SAA-001`, external inbox rule mail forwarding
+- `DET-SAA-003`, risky sign-in followed by mail forwarding rule
+- `DET-SAA-005`, risky sign-in, self-delegation, and mail access
+- `DET-SAA-006`, risky sign-in, self-delegation, mail access, and external forwarding
+- `DET-SAA-007`, forwarding rule followed by external delivery
+- `DET-SAA-008`, external delivery confirmed by DLP alert
 
 ## Query
 

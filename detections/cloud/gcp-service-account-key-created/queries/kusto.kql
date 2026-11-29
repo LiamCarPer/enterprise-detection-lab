@@ -1,0 +1,7 @@
+Events
+| where doc["source"] == "gcp-audit"
+| where doc["event_class"] == "admin_activity"
+| where doc["action"] == "google.iam.admin.v1.CreateServiceAccountKey"
+| where doc["result"] == "success"
+| project case_id
+| order by case_id asc

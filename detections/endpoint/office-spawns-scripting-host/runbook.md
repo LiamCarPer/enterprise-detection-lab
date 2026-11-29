@@ -1,4 +1,4 @@
-# Runbook — Office Application Spawns Scripting Host
+# Runbook, Office Application Spawns Scripting Host
 
 ## Alert meaning
 
@@ -53,7 +53,7 @@ Record the document source and hash, parent and child command lines, user confir
 
 ## References
 
-- Microsoft Sysmon Event ID 1 — Process creation
-- MITRE ATT&CK T1566.001 — Spearphishing Attachment
-- MITRE ATT&CK T1204.002 — Malicious File
-- MITRE ATT&CK T1059.001 — PowerShell
+- Microsoft Sysmon Event ID 1, Process creation
+- MITRE ATT&CK T1566.001, Spearphishing Attachment
+- MITRE ATT&CK T1204.002, Malicious File
+- MITRE ATT&CK T1059.001, PowerShell

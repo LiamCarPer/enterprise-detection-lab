@@ -1,4 +1,4 @@
-# Runbook — S3 Bucket Public Access Enabled
+# Runbook, S3 Bucket Public Access Enabled
 
 ## Alert meaning
 
@@ -58,4 +58,4 @@ Record the bucket, data classification, previous and current access state, appro
 
 - AWS CloudTrail S3 bucket ACL, bucket policy, and public-access-block operations
 - AWS S3 Block Public Access
-- MITRE ATT&CK T1530 — Data from Cloud Storage
+- MITRE ATT&CK T1530, Data from Cloud Storage

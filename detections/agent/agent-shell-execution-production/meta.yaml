@@ -1,0 +1,69 @@
+id: DET-AGT-002
+title: Agent Shell Execution on Production Host
+version: 1.0.0
+status: tested
+domain: agent
+severity: critical
+hypothesis: An agent invoking a shell on a production host can indicate tool misuse, prompt injection,
+  or unsafe autonomous execution.
+description: Correlates an agent session on a production host with a shell execution tool invocation in
+  the same session.
+owner: ai-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1059
+tags:
+- agent
+- ai
+- execution
+- production
+telemetry:
+- source: ai-agent-runtime
+  event_class: session
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+- source: ai-agent-runtime
+  event_class: tool_invocation
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 5
+  benign: 4
+false_positives:
+- An approved production operations agent with a documented shell tool allowlist.
+- A break-glass diagnostic session approved through the change process.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 600
+  group_by:
+  - session_id
+  steps:
+  - source: ai-agent-runtime
+    event_class: session
+    filters:
+      all:
+        environment: production
+  - source: ai-agent-runtime
+    event_class: tool_invocation
+    filters:
+      all:
+        action: shell_exec
+        result: success
+    match_fields:
+    - session_id

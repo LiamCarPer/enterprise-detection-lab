@@ -1,0 +1,47 @@
+id: CMP-005
+name: macOS to SaaS session theft to cloud
+description: Unsigned macOS execution, browser credential access, persistence, SaaS session use, and cloud
+  key creation.
+steps:
+- id: S01
+  technique: T1105
+  description: Unsigned execution from a user cache
+  expected_detections:
+  - DET-END-005
+  evidence:
+  - INV-015:e1
+- id: S02
+  technique: T1555.003
+  description: Browser credential store access
+  expected_detections:
+  - DET-END-006
+  evidence:
+  - INV-015:e2
+- id: S03
+  technique: T1543.001
+  description: Launch agent persistence
+  expected_detections:
+  - DET-END-007
+  evidence:
+  - INV-015:e3
+- id: S04
+  technique: T1548
+  description: Full Disk Access granted to an unsigned process
+  expected_detections:
+  - DET-END-008
+  evidence:
+  - INV-015:e4
+- id: S05
+  technique: T1550.001
+  description: SaaS session reused from a new IP
+  expected_detections:
+  - DET-IDN-006
+  evidence:
+  - INV-015:e6
+- id: S06
+  technique: T1098.001
+  description: Cloud access key created
+  expected_detections:
+  - DET-CLD-001
+  evidence:
+  - INV-015:e7

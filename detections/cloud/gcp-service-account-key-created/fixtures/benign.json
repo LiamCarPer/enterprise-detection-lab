@@ -1,0 +1,182 @@
+[
+  {
+    "event": {
+      "insertId": "gcp-b0",
+      "timestamp": "2026-12-01T12:00:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "run.googleapis.com",
+        "methodName": "google.cloud.run.v1.Services.ReplaceService",
+        "resourceName": "projects/lab/locations/europe-west1/services/lab-api",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/locations/europe-west1/services/lab-api"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "benign-1"
+  },
+  {
+    "event": {
+      "insertId": "gcp-b1",
+      "timestamp": "2026-12-01T12:01:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "run.googleapis.com",
+        "methodName": "google.cloud.run.v1.Services.ReplaceService",
+        "resourceName": "projects/lab/locations/europe-west1/services/lab-api",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/locations/europe-west1/services/lab-api"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "benign-2"
+  },
+  {
+    "event": {
+      "insertId": "gcp-b2",
+      "timestamp": "2026-12-01T12:02:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "run.googleapis.com",
+        "methodName": "google.cloud.run.v1.Services.ReplaceService",
+        "resourceName": "projects/lab/locations/europe-west1/services/lab-api",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/locations/europe-west1/services/lab-api"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "benign-3"
+  },
+  {
+    "event": {
+      "insertId": "gcp-b3",
+      "timestamp": "2026-12-01T12:03:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "run.googleapis.com",
+        "methodName": "google.cloud.run.v1.Services.ReplaceService",
+        "resourceName": "projects/lab/locations/europe-west1/services/lab-api",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/locations/europe-west1/services/lab-api"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "benign-4"
+  },
+  {
+    "event": {
+      "insertId": "gcp-b4",
+      "timestamp": "2026-12-01T12:04:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "run.googleapis.com",
+        "methodName": "google.cloud.run.v1.Services.ReplaceService",
+        "resourceName": "projects/lab/locations/europe-west1/services/lab-api",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/locations/europe-west1/services/lab-api"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "benign-5"
+  }
+]

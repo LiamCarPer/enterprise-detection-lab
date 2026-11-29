@@ -7,6 +7,8 @@ severity: high
 hypothesis: A high-severity data-loss-prevention alert on the same message as an external delivery confirms that a sensitive-content policy matched a message that left the tenant.
 description: Correlates a successful external Exchange Online message-trace delivery with an active high-severity Microsoft Purview DLP alert for the same message within 30 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

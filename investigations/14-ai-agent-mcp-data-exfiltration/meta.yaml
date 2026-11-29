@@ -1,0 +1,124 @@
+id: INV-014
+title: AI Agent and MCP Tool Abuse to Cloud Data Access
+version: 1.0.0
+status: published
+category: flagship
+domains:
+- agent
+- cloud
+- saas
+scenario: An approved coding agent consumes untrusted content, invokes an untrusted shell tool, reads
+  a secret outside its allowlist, and transfers sensitive data to an external destination.
+hypothesis: Observable agent tool, identity, secret, and data-transfer events can reveal indirect prompt
+  injection or MCP tool abuse without inspecting prompt text.
+detections:
+- DET-AGT-001
+- DET-AGT-002
+- DET-AGT-003
+- DET-AGT-004
+- DET-AGT-005
+- DET-AGT-006
+owner: detection-engineering
+backup_owner: detection-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+evidence:
+- id: e1
+  type: event
+  source: ai-agent-runtime
+  path: evidence/e1.json
+  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  description: Agent session start.
+  sha256: 99c7c85cc265456eb94fe89b1b3e7616e18bfe4835ed81fec75d6ff94db1a47c
+- id: e2
+  type: event
+  source: ai-agent-runtime
+  path: evidence/e2.json
+  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  description: Untrusted content ingestion.
+  sha256: 59f293dc2651a3b5656f7cee6d7bb3c9fd8117246906f175d50d8ea1daf4d3e6
+- id: e3
+  type: event
+  source: ai-agent-runtime
+  path: evidence/e3.json
+  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  description: Untrusted shell tool invocation.
+  sha256: 1eeb7af53a6232e1ae0809a6ff5b1ea20b79e20b7d86fbeb0fbf5bd123852f4f
+- id: e4
+  type: event
+  source: ai-agent-runtime
+  path: evidence/e4.json
+  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  description: Secret access outside the allowlist.
+  sha256: b95d70e7d0701eae71911d2cbf7db30b241bc2c8577eec9237d57a53ff337f70
+- id: e5
+  type: event
+  source: ai-agent-runtime
+  path: evidence/e5.json
+  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  description: External transfer of high-sensitivity data.
+  sha256: c81f75711d3bb54615ba3b33537e7462828ba4cbf048abca8d147e1246527931
+timeline:
+- timestamp: '2026-11-30T14:00:00Z'
+  event: Agent session starts on a production host
+  source: ai-agent-runtime
+  evidence_id: e1
+- timestamp: '2026-11-30T14:01:00Z'
+  event: Agent ingests untrusted web content
+  source: ai-agent-runtime
+  evidence_id: e2
+- timestamp: '2026-11-30T14:02:00Z'
+  event: Agent invokes an untrusted shell tool
+  source: ai-agent-runtime
+  evidence_id: e3
+- timestamp: '2026-11-30T14:03:00Z'
+  event: Agent reads a non-allowlisted secret
+  source: ai-agent-runtime
+  evidence_id: e4
+- timestamp: '2026-11-30T14:04:00Z'
+  event: Agent transfers sensitive data externally
+  source: ai-agent-runtime
+  evidence_id: e5
+lessons:
+- Behavioral telemetry reveals tool and data access without collecting prompt text.
+- A single agent session can cross identity, secret, and data boundaries.
+- Agent inventory and tool trust must be maintained outside the model.
+response:
+- Suspend the agent identity and revoke its active sessions.
+- Remove the untrusted MCP server and shell tool.
+- Rotate the accessed secret and review cloud role use.
+- Block the external destination and preserve the agent trace.
+executive_summary: An approved coding agent consumes untrusted content, invokes an untrusted shell tool,
+  reads a secret outside its allowlist, and transfers sensitive data to an external destination. The evidence
+  is synthetic and the actor attribution remains an inference.
+hypotheses_tested:
+- hypothesis: Observable agent tool, identity, secret, and data-transfer events can reveal indirect prompt
+    injection or MCP tool abuse without inspecting prompt text.
+  result: accepted
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+hypotheses_rejected:
+- A benign administrative workflow explains every event without a shared identity, session, or timing
+  link.
+detection_gaps:
+- No model-level prompt or completion inspection.
+- No runtime attestation of the agent binary.
+- Tool schema hashes are modeled, not verified against a registry.
+telemetry_gaps:
+- No model provider request logs.
+- No egress proxy attribution for the agent process.
+response_verification:
+- Confirm the affected session or credential is revoked.
+- Confirm the persistence or role change is removed.
+- Confirm the external destination is blocked.
+post_incident_changes:
+- Add a detection or baseline for the confirmed gap.
+- Update the runbook with the observed evidence.
+campaigns:
+- CMP-008
+notes: Synthetic investigation built from the local lab datasets. No production or customer data.

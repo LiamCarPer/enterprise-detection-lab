@@ -13,6 +13,35 @@
     "Curated synthetic scenarios; sample size 8.",
     "Correlation metrics are scenario-level; each fixture scenario is one evaluation case.",
     "Window and grouping are evaluated by the runner; production scheduling is out of scope.",
-    "Sigma rule is not executed; the native OpenSearch query is the tested path."
-  ]
+    "Sigma rule is not executed; the native OpenSearch query is the tested path.",
+    "Prevalence and cost are assumptions for planning, not measured production values."
+  ],
+  "prevalence_assumption": 0.001,
+  "holdout_size": 0,
+  "mutation_cases": 8,
+  "alerts_per_10k_events": 10.0,
+  "estimated_alerts_per_day": 1000.0,
+  "cost_per_alert_usd": 0.02,
+  "drift_status": "clean",
+  "lifecycle_state": "tested",
+  "confidence_intervals": {
+    "precision": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.675584,
+      "upper": 1.0
+    },
+    "recall": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.675584,
+      "upper": 1.0
+    },
+    "false_positive_rate": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.0,
+      "upper": 0.324416
+    }
+  }
 }

@@ -7,6 +7,8 @@ severity: medium
 hypothesis: An interactive shell inside a running container can indicate hands-on intrusion, post-exploitation, or unauthorized troubleshooting.
 description: Detects a Falco terminal-shell runtime alert in a container.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:
