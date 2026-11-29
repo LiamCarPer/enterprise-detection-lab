@@ -413,3 +413,23 @@ def test_cli_playbook_bad_token(monkeypatch: pytest.MonkeyPatch, tmp_path: Path)
         ).exit_code
         == 2
     )
+
+
+def test_cli_more_errors(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from edl.drift import DriftResult
+
+    monkeypatch.setattr(
+        "edl.cli.rollback_playbook", lambda run_id: (_ for _ in ()).throw(ValidationError("bad"))
+    )
+    assert runner.invoke(app, ["playbook", "rollback", "--run-id", "x"]).exit_code == 2
+    output = tmp_path / "drift.md"
+    monkeypatch.setattr(
+        "edl.cli.evaluate_drift", lambda root: [DriftResult("schema", "sysmon", False, "bad", ())]
+    )
+    assert runner.invoke(app, ["drift", "run", "--output", str(output)]).exit_code == 0
+    assert runner.invoke(app, ["drift", "run", "--output", str(output), "--check"]).exit_code == 1
+    assert (
+        runner.invoke(app, ["status", "report", "--output", str(tmp_path / "status.md")]).exit_code
+        == 0
+    )
+    assert runner.invoke(app, ["docs", "check"]).exit_code == 0
