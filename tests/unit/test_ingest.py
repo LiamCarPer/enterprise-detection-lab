@@ -1438,6 +1438,8 @@ def test_normalize_aws_cloudtrail_maps_lambda_external_role() -> None:
     assert document["function_role_external"] is True
     assert document["function_code_s3_bucket"] == "lab-code"
     assert document["function_code_s3_key"] == "function.zip"
+    assert document["function_code_source"] == "s3"
+    assert document["function_code_approved"] is True
 
 
 def test_normalize_aws_cloudtrail_maps_lambda_same_account_update() -> None:
@@ -1483,6 +1485,8 @@ def test_normalize_aws_cloudtrail_handles_lambda_edge_cases() -> None:
     assert "function_role_account" not in document
     assert "function_role_external" not in document
     assert document["function_code_image_uri"] == "public.ecr.aws/lambda/python:3.12"
+    assert document["function_code_source"] == "image"
+    assert document["function_code_approved"] is False
 
 
 def test_normalize_aws_cloudtrail_marks_admin_policy_attachment() -> None:

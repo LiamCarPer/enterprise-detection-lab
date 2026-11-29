@@ -510,6 +510,7 @@ def test_run_detections_includes_templates_when_requested() -> None:
         "DET-CLD-004",
         "DET-CLD-005",
         "DET-CLD-006",
+        "DET-CLD-007",
         "DET-SAA-001",
         "DET-SAA-002",
         "DET-NET-001",

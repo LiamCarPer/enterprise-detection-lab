@@ -17,6 +17,7 @@ from .artifacts import (
     expected_domain_from_id,
     relative_path,
 )
+from .cloud import load_cloud_config
 from .errors import ValidationError
 from .loader import load_json, load_mapping
 from .models import ArtifactResult, Issue, Severity, ValidationReport
@@ -453,6 +454,24 @@ def _validate_tenant_config(root: Path, report: ValidationReport) -> ArtifactRes
     return result
 
 
+def _validate_cloud_config(root: Path, report: ValidationReport) -> ArtifactResult | None:
+    path = root / "config" / "cloud.yaml"
+    if not path.exists():
+        return None
+    result = ArtifactResult(
+        artifact_type="cloud-config",
+        artifact_id="cloud",
+        path=relative_path(path, root),
+        status="valid",
+    )
+    try:
+        load_cloud_config(path)
+    except ValidationError as exc:
+        _issue(result, "cloud.load", str(exc))
+        result.status = "invalid"
+    return result
+
+
 def validate_repository(
     root: Path = config.ROOT,
     include_path: Path | None = None,
@@ -537,10 +556,13 @@ def validate_repository(
 
     _validate_exceptions(root, detection_ids, report)
     tenant_result = _validate_tenant_config(root, report)
+    cloud_result = _validate_cloud_config(root, report)
 
     report.artifacts = detection_results + investigation_results + source_results
     if tenant_result is not None:
         report.artifacts.append(tenant_result)
+    if cloud_result is not None:
+        report.artifacts.append(cloud_result)
     _mark_duplicates(report.artifacts, report)
     report.recompute_summary()
 

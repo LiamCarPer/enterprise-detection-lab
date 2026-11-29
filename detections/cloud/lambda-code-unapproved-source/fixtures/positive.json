@@ -1,0 +1,160 @@
+[
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:00:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.33",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "untrusted-bucket-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "s3Bucket": "untrusted-code",
+          "s3Key": "function.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000010101",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "S3 code from unapproved bucket"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:05:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.33",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "public-image-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "imageUri": "public.ecr.aws/lambda/python:3.12"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000010102",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Image from unapproved registry"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:10:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.33",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "external-code-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "s3Bucket": "external-code",
+          "s3Key": "function.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000010103",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Code update from unapproved bucket"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:15:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "CreateFunction",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.33",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "docker-image-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "imageUri": "docker.io/library/python:3.12"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000010104",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Image from unapproved registry"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:20:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.33",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/deployer"
+      },
+      "requestParameters": {
+        "functionName": "untrusted-bucket-function",
+        "runtime": "python3.12",
+        "role": "arn:aws:iam::123456789012:role/lambda-exec",
+        "code": {
+          "s3Bucket": "untrusted-code",
+          "s3Key": "function-v2.zip"
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000010105",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Code update from unapproved bucket"
+  }
+]

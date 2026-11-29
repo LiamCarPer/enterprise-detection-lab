@@ -15,6 +15,7 @@ Twenty-eight synthetic benign corpora are used to measure false-positive behavio
 | `DET-CLD-004` | `cloudtrail.json` | event | 20 | 0 | 0.00 |
 | `DET-CLD-005` | `cloudtrail.json` | event | 20 | 0 | 0.00 |
 | `DET-CLD-006` | `cloudtrail.json` | event | 20 | 0 | 0.00 |
+| `DET-CLD-007` | `cloudtrail.json` | event | 20 | 0 | 0.00 |
 | `DET-IDN-003` | `identity-correlation.json` | scenario | 6 | 0 | 0.00 |
 | `DET-IDN-004` | `identity-oauth-consent.json` | scenario | 7 | 0 | 0.00 |
 | `DET-IDN-005` | `identity-oauth-admin-consent.json` | event | 21 | 0 | 0.00 |
@@ -120,6 +121,10 @@ edl detection baseline \
 
 edl detection baseline \
   --id DET-CLD-006 \
+  --dataset lab/datasets/synthetic/benign-baseline/cloudtrail.json
+
+edl detection baseline \
+  --id DET-CLD-007 \
   --dataset lab/datasets/synthetic/benign-baseline/cloudtrail.json
 
 edl detection baseline \

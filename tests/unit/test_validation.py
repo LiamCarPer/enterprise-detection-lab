@@ -642,6 +642,37 @@ def test_invalid_tenant_config_fails(tmp_path: Path) -> None:
     assert any(issue.code == "tenant.load" for issue in report.errors)
 
 
+def test_valid_cloud_config_is_reported(tmp_path: Path) -> None:
+    _valid_repo(tmp_path)
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    (config_dir / "cloud.yaml").write_text(
+        "version: 1\napproved_lambda_code_buckets:\n  - lab-code\n"
+        "approved_lambda_image_registries: []\n",
+        encoding="utf-8",
+    )
+    report = validate_repository(tmp_path)
+    assert report.ok, [issue.message for issue in report.errors]
+    cloud = next(
+        artifact for artifact in report.artifacts if artifact.artifact_type == "cloud-config"
+    )
+    assert cloud.artifact_id == "cloud"
+    assert cloud.status == "valid"
+
+
+def test_invalid_cloud_config_fails(tmp_path: Path) -> None:
+    _valid_repo(tmp_path)
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    (config_dir / "cloud.yaml").write_text(
+        "version: 1\n",
+        encoding="utf-8",
+    )
+    report = validate_repository(tmp_path)
+    assert not report.ok
+    assert any(issue.code == "cloud.load" for issue in report.errors)
+
+
 def _with_correlation(detection: Path, block: str) -> None:
     meta = detection / "meta.yaml"
     meta.write_text(meta.read_text() + block, encoding="utf-8")

@@ -1,0 +1,5 @@
+version: 1
+approved_lambda_code_buckets:
+  - "lab-code"
+approved_lambda_image_registries:
+  - "123456789012.dkr.ecr.eu-west-1.amazonaws.com"

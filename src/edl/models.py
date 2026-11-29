@@ -13,6 +13,7 @@ ArtifactType = Literal[
     "telemetry-source",
     "exception-catalog",
     "tenant-config",
+    "cloud-config",
 ]
 IssueType = Literal[
     "detection",
@@ -20,6 +21,7 @@ IssueType = Literal[
     "telemetry-source",
     "exception-catalog",
     "tenant-config",
+    "cloud-config",
     "repository",
 ]
 

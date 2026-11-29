@@ -1,0 +1,23 @@
+title: Lambda Function Code From Unapproved Source
+id: 00000000-0000-4000-8000-000000000117
+status: test
+description: Detects Lambda function code deployment from an unapproved S3 bucket or image registry. Source approval is performed by the normalizer against config/cloud.yaml; the native query uses the derived field.
+author: detection-engineering
+date: 2026/11/29
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: lambda.amazonaws.com
+    eventName:
+      - CreateFunction
+      - UpdateFunctionCode
+  condition: selection
+falsepositives:
+  - Approved pipeline using an unlisted source
+  - Temporary break-glass deployment
+level: high
+tags:
+  - attack.t1098
+  - attack.t1525

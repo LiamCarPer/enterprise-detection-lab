@@ -14,6 +14,7 @@ from urllib.parse import unquote
 import httpx
 
 from . import config
+from .cloud import lambda_code_approved
 from .errors import IngestError
 from .telemetry import TelemetrySource, load_sources
 from .tenant import accepted_mail_domains, approved_application, publisher_reputation
@@ -891,6 +892,14 @@ def _cloudtrail_lambda(raw: Mapping[str, Any]) -> dict[str, Any]:
             "function_code_image_uri": code.get("imageUri"),
         }
     )
+    bucket = result.get("function_code_s3_bucket")
+    image_uri = result.get("function_code_image_uri")
+    if bucket or image_uri:
+        result["function_code_source"] = "s3" if bucket else "image"
+        result["function_code_approved"] = lambda_code_approved(
+            bucket if isinstance(bucket, str) else None,
+            image_uri if isinstance(image_uri, str) else None,
+        )
     role = parameters.get("role")
     if isinstance(role, str) and role:
         account = _aws_account_from_principal(role)

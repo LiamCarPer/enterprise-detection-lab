@@ -84,6 +84,8 @@
         "function_code_s3_bucket": { "type": "keyword" },
         "function_code_s3_key": { "type": "keyword" },
         "function_code_image_uri": { "type": "keyword" },
+        "function_code_source": { "type": "keyword" },
+        "function_code_approved": { "type": "boolean" },
         "policy_arn": { "type": "keyword" },
         "policy_attachment_target": { "type": "keyword" },
         "policy_document_parsed": { "type": "boolean" },

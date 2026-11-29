@@ -1,0 +1,44 @@
+id: DET-CLD-007
+title: Lambda Function Code From Unapproved Source
+version: 1.0.0
+status: tested
+domain: cloud
+severity: high
+hypothesis: Deploying Lambda code from an unapproved S3 bucket or container registry can introduce malicious code, persistence, or a supply-chain compromise.
+description: Detects a successful Lambda CreateFunction or UpdateFunctionCode operation whose code source is not in the approved cloud configuration.
+owner: detection-engineering
+created: "2026-11-29"
+updated: "2026-11-29"
+attack:
+  - T1098
+  - T1525
+tags:
+  - cloud
+  - aws
+  - lambda
+  - supply-chain
+  - code-provenance
+telemetry:
+  - source: aws-cloudtrail
+    event_class: management_event
+    required_fields:
+      - eventTime
+      - eventSource
+      - eventName
+      - userIdentity
+      - sourceIPAddress
+      - recipientAccountId
+      - eventID
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+  - An approved deployment pipeline that uses a new bucket or registry not yet added to the configuration.
+  - A migration or break-glass deployment from a temporary source.
+  - A vendor integration with a documented code source.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
