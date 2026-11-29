@@ -48,7 +48,7 @@ release-check:
 
 status-check:
 	PYTHONPATH= uv run edl status report
-	PYTHONPATH= uv run edl release build
+	PYTHONPATH= uv run edl release verify
 
 backend-check:
 	uv run edl backend conformance
