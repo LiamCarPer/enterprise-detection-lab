@@ -31,11 +31,11 @@ steps:
   expected_detections:
   - DET-IDN-011
   evidence:
-  - INV-010:e4
+  - INV-010:e3
 - id: S05
   technique: T1528
   description: Unused sensitive grant review
   expected_detections:
   - DET-IDN-012
   evidence:
-  - INV-005:e5
+  - INV-005:e3

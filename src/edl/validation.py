@@ -524,10 +524,11 @@ def _validate_campaign_artifacts(
     report: ValidationReport,
     detection_ids: set[str],
     investigation_ids: set[str],
+    evidence_ids: dict[str, set[str]] | None = None,
 ) -> None:
     try:
         campaigns = load_campaigns(root)
-        for error in validate_campaigns(campaigns, detection_ids, investigation_ids):
+        for error in validate_campaigns(campaigns, detection_ids, investigation_ids, evidence_ids):
             _global_issue(report, "campaign", error)
     except ValidationError as exc:
         _global_issue(report, "campaign.load", str(exc))
@@ -648,8 +649,20 @@ def validate_repository(
 
     _validate_exceptions(root, detection_ids, report)
     investigation_ids = {result.artifact_id for result in investigation_results}
+    evidence_ids: dict[str, set[str]] = {}
+    for ref in investigation_refs:
+        try:
+            meta = load_mapping(ref.meta_path)
+        except ValidationError:
+            continue
+        investigation_id = str(meta.get("id", ""))
+        evidence = meta.get("evidence")
+        if investigation_id and isinstance(evidence, list):
+            evidence_ids[investigation_id] = {
+                str(item["id"]) for item in evidence if isinstance(item, dict) and "id" in item
+            }
     _validate_rejected(root, report)
-    _validate_campaign_artifacts(root, report, detection_ids, investigation_ids)
+    _validate_campaign_artifacts(root, report, detection_ids, investigation_ids, evidence_ids)
     _validate_hunt_artifacts(root, report, detection_ids)
     _validate_playbook_artifacts(root, report)
     tenant_result = _validate_tenant_config(root, report)

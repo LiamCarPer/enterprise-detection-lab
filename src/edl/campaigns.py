@@ -120,6 +120,7 @@ def validate_campaigns(
     campaigns: list[Campaign],
     detection_ids: set[str],
     investigation_ids: set[str],
+    evidence_ids: dict[str, set[str]] | None = None,
 ) -> list[str]:
     """Return cross-reference errors for campaigns."""
     errors: list[str] = []
