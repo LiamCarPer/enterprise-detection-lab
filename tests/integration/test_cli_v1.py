@@ -304,3 +304,112 @@ def test_ingest_agent_cli() -> None:
     assert payload[0]["source"] == "ai-agent-runtime"
     assert payload[0]["mode"] == "dry-run"
     assert runner.invoke(app, ["ingest", "agent", "--dry-run"]).exit_code == 0
+
+
+def test_cli_error_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from edl.drift import DriftResult
+    from edl.shadow import ShadowResult
+
+    monkeypatch.setattr("edl.cli.validate_campaigns", lambda *a, **k: ["bad"])
+    assert runner.invoke(app, ["campaign", "validate"]).exit_code == 1
+    monkeypatch.setattr(
+        "edl.cli.load_campaigns", lambda root: (_ for _ in ()).throw(ValidationError("bad"))
+    )
+    assert runner.invoke(app, ["campaign", "report"]).exit_code == 2
+    monkeypatch.setattr("edl.cli.validate_hunts", lambda *a, **k: ["bad"])
+    assert runner.invoke(app, ["hunt", "validate"]).exit_code == 1
+    monkeypatch.setattr(
+        "edl.cli.load_hunts", lambda root: (_ for _ in ()).throw(ValidationError("bad"))
+    )
+    assert runner.invoke(app, ["hunt", "validate"]).exit_code == 2
+    assert runner.invoke(app, ["hunt", "report"]).exit_code == 2
+    monkeypatch.setattr(
+        "edl.cli.load_playbooks", lambda root: (_ for _ in ()).throw(ValidationError("bad"))
+    )
+    assert runner.invoke(app, ["playbook", "validate"]).exit_code == 2
+    monkeypatch.setattr("edl.cli.load_playbooks", lambda root: [])
+    assert runner.invoke(app, ["playbook", "validate"]).exit_code == 1
+    monkeypatch.setattr("edl.cli.load_playbooks", lambda root: [])
+    assert (
+        runner.invoke(
+            app, ["playbook", "issue", "--id", "PB-001", "--approver", "x", "--role", "y"]
+        ).exit_code
+        == 1
+    )
+    monkeypatch.setattr(
+        "edl.cli.upgrade_metrics", lambda root: (_ for _ in ()).throw(ValidationError("bad"))
+    )
+    assert runner.invoke(app, ["quality", "upgrade"]).exit_code == 2
+    monkeypatch.setattr(
+        "edl.cli.run_shadow",
+        lambda detection_id: ShadowResult(detection_id, False, True, True, True, "bad"),
+    )
+    assert runner.invoke(app, ["shadow", "run", "--id", "DET-END-001"]).exit_code == 1
+    monkeypatch.setattr(
+        "edl.cli.promote_detection",
+        lambda detection_id: (_ for _ in ()).throw(ValidationError("bad")),
+    )
+    assert runner.invoke(app, ["shadow", "promote", "--id", "DET-END-001", "--yes"]).exit_code == 2
+    monkeypatch.setattr(
+        "edl.cli.rollback_detection",
+        lambda detection_id: (_ for _ in ()).throw(ValidationError("bad")),
+    )
+    assert runner.invoke(app, ["shadow", "rollback", "--id", "DET-END-001"]).exit_code == 2
+    monkeypatch.setattr(
+        "edl.cli.evaluate_drift",
+        lambda root: [DriftResult("schema", "sysmon", False, "bad", ())],
+    )
+    assert runner.invoke(app, ["drift", "run", "--check"]).exit_code == 1
+    monkeypatch.setattr(
+        "edl.cli.build_translations", lambda root: (_ for _ in ()).throw(ValidationError("bad"))
+    )
+    assert runner.invoke(app, ["translation", "build"]).exit_code == 2
+    monkeypatch.setattr(
+        "edl.cli.rollback_release", lambda *a, **k: (_ for _ in ()).throw(ValidationError("bad"))
+    )
+    assert runner.invoke(app, ["release", "rollback"]).exit_code == 2
+    assert runner.invoke(app, ["status", "report", "--json"]).exit_code == 0
+    monkeypatch.setattr("edl.cli.check_all", lambda root: ["bad"])
+    assert runner.invoke(app, ["docs", "check"]).exit_code == 1
+
+
+def test_cli_stale_navigator(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    output = tmp_path / "campaigns.md"
+    navigator = tmp_path / "navigator.json"
+    assert (
+        runner.invoke(
+            app, ["campaign", "report", "--output", str(output), "--navigator", str(navigator)]
+        ).exit_code
+        == 0
+    )
+    navigator.write_text("stale", encoding="utf-8")
+    assert (
+        runner.invoke(
+            app,
+            [
+                "campaign",
+                "report",
+                "--output",
+                str(output),
+                "--navigator",
+                str(navigator),
+                "--check",
+            ],
+        ).exit_code
+        == 1
+    )
+
+
+def test_cli_playbook_bad_token(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    token_file = tmp_path / "token.json"
+    token_file.write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(
+        "edl.cli.load_playbooks",
+        lambda root: __import__("edl.automation", fromlist=["load_playbooks"]).load_playbooks(root),
+    )
+    assert (
+        runner.invoke(
+            app, ["playbook", "run", "--id", "PB-001", "--token-file", str(token_file)]
+        ).exit_code
+        == 2
+    )

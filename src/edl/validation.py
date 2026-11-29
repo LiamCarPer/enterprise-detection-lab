@@ -20,7 +20,7 @@ from .artifacts import (
 from .automation import load_playbooks
 from .campaigns import load_campaigns, validate_campaigns
 from .cloud import load_cloud_config
-from .errors import ValidationError
+from .errors import AutomationError, ValidationError
 from .hunts import load_hunts, validate_hunts
 from .lifecycle import INVESTIGATION_STATES, owner_ids, validate_lifecycle
 from .loader import load_json, load_mapping
@@ -561,7 +561,7 @@ def _validate_playbook_artifacts(root: Path, report: ValidationReport) -> None:
             if playbook.id in seen:
                 _global_issue(report, "playbook.duplicate", f"duplicate playbook id: {playbook.id}")
             seen.add(playbook.id)
-    except ValidationError as exc:
+    except (ValidationError, AutomationError) as exc:
         _global_issue(report, "playbook.load", str(exc))
 
 
