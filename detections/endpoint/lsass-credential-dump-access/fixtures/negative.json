@@ -1,0 +1,92 @@
+[
+  {
+    "event": {
+      "UtcTime": "2026-11-29T10:00:00Z",
+      "EventID": 10,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 3101,
+      "ProcessGuid": "{00000000-0000-4000-8000-000000000301}",
+      "SourceImage": "C:\\Tools\\tool.exe",
+      "TargetImage": "C:\\Windows\\System32\\notepad.exe",
+      "GrantedAccess": "0x1010",
+      "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c",
+      "User": "LAB\\analyst",
+      "Channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "source": "sysmon",
+    "synthetic": true,
+    "note": "Memory-read access to a non-LSASS process"
+  },
+  {
+    "event": {
+      "UtcTime": "2026-11-29T10:05:00Z",
+      "EventID": 10,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 3102,
+      "ProcessGuid": "{00000000-0000-4000-8000-000000000301}",
+      "SourceImage": "C:\\Program Files\\EDR\\agent.exe",
+      "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+      "GrantedAccess": "0x1000",
+      "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c",
+      "User": "LAB\\analyst",
+      "Channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "source": "sysmon",
+    "synthetic": true,
+    "note": "LSASS query-limited access only"
+  },
+  {
+    "event": {
+      "UtcTime": "2026-11-29T10:10:00Z",
+      "EventID": 10,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 3103,
+      "ProcessGuid": "{00000000-0000-4000-8000-000000000301}",
+      "SourceImage": "C:\\Tools\\tool.exe",
+      "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+      "GrantedAccess": "not-a-mask",
+      "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c",
+      "User": "LAB\\analyst",
+      "Channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "source": "sysmon",
+    "synthetic": true,
+    "note": "Invalid access mask"
+  },
+  {
+    "event": {
+      "UtcTime": "2026-11-29T10:15:00Z",
+      "EventID": 1,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 3104,
+      "ProcessGuid": "{00000000-0000-4000-8000-000000000301}",
+      "SourceImage": "C:\\Windows\\System32\\cmd.exe",
+      "TargetImage": "C:\\Windows\\System32\\cmd.exe",
+      "GrantedAccess": "",
+      "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c",
+      "User": "LAB\\analyst",
+      "Channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "source": "sysmon",
+    "synthetic": true,
+    "note": "Process creation event"
+  },
+  {
+    "event": {
+      "UtcTime": "2026-11-29T10:20:00Z",
+      "EventID": 10,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 3105,
+      "ProcessGuid": "{00000000-0000-4000-8000-000000000301}",
+      "SourceImage": "C:\\Tools\\tool.exe",
+      "TargetImage": "C:\\Windows\\System32\\services.exe",
+      "GrantedAccess": "0x1010",
+      "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c",
+      "User": "LAB\\analyst",
+      "Channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "source": "sysmon",
+    "synthetic": true,
+    "note": "Memory-read access to services"
+  }
+]

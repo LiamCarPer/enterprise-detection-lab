@@ -5,6 +5,7 @@ product: Windows
 event_classes:
   - authentication
   - account_management
+  - service_install
   - other
 schema_version: "1.0"
 status: ingested
@@ -22,10 +23,6 @@ required_fields:
   - EventID
   - Computer
   - EventRecordID
-  - TargetUserName
-  - IpAddress
-  - LogonType
-  - Status
   - Channel
 sensitive_fields:
   - TargetUserName
@@ -41,6 +38,7 @@ known_gaps:
   - No live Windows VM yet; synthetic events only.
   - Advanced audit policy changes which events exist.
   - Domain-controller replication and log forwarding are not replicated.
+  - Field availability varies by EventID; authentication, account-management, and service-install events carry different fields.
 sample_data:
   path: lab/datasets/synthetic/windows-security/reference.json
   synthetic: true

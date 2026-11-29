@@ -1,0 +1,87 @@
+[
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:00:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4201,
+      "ServiceName": "ApprovedAgent",
+      "ImagePath": "C:\\Program Files\\Lab\\agent.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Approved Program Files service"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:05:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4202,
+      "ServiceName": "WindowsService",
+      "ImagePath": "C:\\Windows\\System32\\svchost.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Normal Windows service"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:10:00Z",
+      "EventID": 4624,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4203,
+      "ServiceName": "LogonEvent",
+      "ImagePath": "",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Normal authentication event"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:15:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4204,
+      "ServiceName": "DataAppService",
+      "ImagePath": "C:\\ProgramData\\Lab\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from ProgramData"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:20:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4205,
+      "ServiceName": "DriveAppService",
+      "ImagePath": "D:\\Apps\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from a non-system drive"
+  }
+]

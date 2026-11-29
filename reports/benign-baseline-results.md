@@ -2,13 +2,15 @@
 
 ## Scope
 
-Twenty-eight synthetic benign corpora are used to measure false-positive behavior across the detection set.
+Twenty-nine synthetic benign corpora are used to measure false-positive behavior across the detection set.
 
 | Detection | Dataset | Unit | Cases | Matches | FPR |
 |---|---|---|---:|---:|---:|
 | `DET-IDN-001` | `identity-signin.json` | event | 20 | 0 | 0.00 |
 | `DET-IDN-002` | `identity-audit.json` | event | 20 | 0 | 0.00 |
 | `DET-END-001` | `endpoint.json` | event | 20 | 0 | 0.00 |
+| `DET-END-003` | `endpoint.json` | event | 20 | 0 | 0.00 |
+| `DET-END-004` | `windows-security.json` | event | 20 | 0 | 0.00 |
 | `DET-CLD-001` | `cloudtrail.json` | event | 20 | 0 | 0.00 |
 | `DET-CLD-002` | `cloudtrail.json` | event | 20 | 0 | 0.00 |
 | `DET-CLD-003` | `cloudtrail.json` | event | 20 | 0 | 0.00 |

@@ -1,0 +1,20 @@
+title: Service Installed From User-Writable or UNC Path
+id: 00000000-0000-4000-8000-000000000119
+status: test
+description: Detects Windows service-install events. The normalizer marks service image paths under Temp, Users\Public, AppData, or UNC shares as suspicious; the native query uses that field.
+author: detection-engineering
+date: 2026/11/29
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+falsepositives:
+  - Approved non-standard software deployment
+  - Temporary administrative diagnostics
+level: high
+tags:
+  - attack.t1543.003
+  - attack.t1021.002

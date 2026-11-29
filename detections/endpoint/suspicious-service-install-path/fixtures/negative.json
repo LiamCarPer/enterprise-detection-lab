@@ -1,0 +1,87 @@
+[
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:00:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4101,
+      "ServiceName": "ProgramFilesService",
+      "ImagePath": "C:\\Program Files\\Lab\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from Program Files"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:05:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4102,
+      "ServiceName": "SystemService",
+      "ImagePath": "C:\\Windows\\System32\\svchost.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "System service"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:10:00Z",
+      "EventID": 4624,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4103,
+      "ServiceName": "LogonEvent",
+      "ImagePath": "",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Authentication event"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:15:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4104,
+      "ServiceName": "MissingPathService",
+      "ImagePath": "",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service event without an image path"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:20:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4105,
+      "ServiceName": "TempToolService",
+      "ImagePath": "C:\\Program Files\\TempTool\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Path contains temp only in a folder name"
+  }
+]

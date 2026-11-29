@@ -1,0 +1,87 @@
+[
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:00:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4001,
+      "ServiceName": "TempService",
+      "ImagePath": "C:\\Windows\\Temp\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from Windows Temp"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:05:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4002,
+      "ServiceName": "PublicService",
+      "ImagePath": "C:\\Users\\Public\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from Users Public"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:10:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4003,
+      "ServiceName": "AppDataService",
+      "ImagePath": "C:\\Users\\analyst\\AppData\\Local\\Temp\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from AppData"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:15:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4004,
+      "ServiceName": "UncService",
+      "ImagePath": "\\\\10.0.0.5\\share\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from UNC share"
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:20:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 4005,
+      "ServiceName": "ProgramDataTempService",
+      "ImagePath": "C:\\ProgramData\\Temp\\svc.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true,
+    "note": "Service from ProgramData Temp"
+  }
+]

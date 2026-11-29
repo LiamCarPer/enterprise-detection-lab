@@ -1,0 +1,342 @@
+[
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:00:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5001,
+      "ServiceName": "ApprovedService0",
+      "ImagePath": "C:\\Program Files\\Lab\\service0.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:01:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5002,
+      "ServiceName": "ApprovedService1",
+      "ImagePath": "C:\\Program Files\\Lab\\service1.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:02:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5003,
+      "ServiceName": "ApprovedService2",
+      "ImagePath": "C:\\Program Files\\Lab\\service2.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:03:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5004,
+      "ServiceName": "ApprovedService3",
+      "ImagePath": "C:\\Program Files\\Lab\\service3.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T09:04:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5005,
+      "ServiceName": "ApprovedService4",
+      "ImagePath": "C:\\Program Files\\Lab\\service4.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:00:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5006,
+      "ServiceName": "SystemService0",
+      "ImagePath": "C:\\Windows\\System32\\svchost.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:01:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5007,
+      "ServiceName": "SystemService1",
+      "ImagePath": "C:\\Windows\\System32\\svchost.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:02:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5008,
+      "ServiceName": "SystemService2",
+      "ImagePath": "C:\\Windows\\System32\\svchost.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:03:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5009,
+      "ServiceName": "SystemService3",
+      "ImagePath": "C:\\Windows\\System32\\svchost.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T10:04:00Z",
+      "EventID": 7045,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5010,
+      "ServiceName": "SystemService4",
+      "ImagePath": "C:\\Windows\\System32\\svchost.exe",
+      "ServiceType": "user mode service",
+      "StartType": "auto start",
+      "AccountName": "LocalSystem",
+      "Channel": "System"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:00:00Z",
+      "EventID": 4624,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5011,
+      "TargetUserName": "analyst",
+      "IpAddress": "203.0.113.10",
+      "LogonType": 3,
+      "Status": "0x0",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:01:00Z",
+      "EventID": 4624,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5012,
+      "TargetUserName": "analyst",
+      "IpAddress": "203.0.113.10",
+      "LogonType": 3,
+      "Status": "0x0",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:02:00Z",
+      "EventID": 4624,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5013,
+      "TargetUserName": "analyst",
+      "IpAddress": "203.0.113.10",
+      "LogonType": 3,
+      "Status": "0x0",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:03:00Z",
+      "EventID": 4624,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5014,
+      "TargetUserName": "analyst",
+      "IpAddress": "203.0.113.10",
+      "LogonType": 3,
+      "Status": "0x0",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T11:04:00Z",
+      "EventID": 4624,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5015,
+      "TargetUserName": "analyst",
+      "IpAddress": "203.0.113.10",
+      "LogonType": 3,
+      "Status": "0x0",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T12:00:00Z",
+      "EventID": 4625,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5016,
+      "TargetUserName": "analyst",
+      "IpAddress": "198.51.100.23",
+      "LogonType": 3,
+      "Status": "0xC000006D",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T12:01:00Z",
+      "EventID": 4625,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5017,
+      "TargetUserName": "analyst",
+      "IpAddress": "198.51.100.23",
+      "LogonType": 3,
+      "Status": "0xC000006D",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T12:02:00Z",
+      "EventID": 4625,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5018,
+      "TargetUserName": "analyst",
+      "IpAddress": "198.51.100.23",
+      "LogonType": 3,
+      "Status": "0xC000006D",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T12:03:00Z",
+      "EventID": 4625,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5019,
+      "TargetUserName": "analyst",
+      "IpAddress": "198.51.100.23",
+      "LogonType": 3,
+      "Status": "0xC000006D",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  },
+  {
+    "event": {
+      "TimeCreated": "2026-11-29T12:04:00Z",
+      "EventID": 4625,
+      "Computer": "LAB-EP-01",
+      "EventRecordID": 5020,
+      "TargetUserName": "analyst",
+      "IpAddress": "198.51.100.23",
+      "LogonType": 3,
+      "Status": "0xC000006D",
+      "SubjectUserName": "-",
+      "ServiceName": "-",
+      "TaskName": "-",
+      "Channel": "Security"
+    },
+    "source": "windows-security",
+    "synthetic": true
+  }
+]

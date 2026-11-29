@@ -112,6 +112,8 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | Broad IAM policy attached | Administrator or wildcard policy → user, role, or group | T1098.003 | `DET-CLD-005` | None | Covered for the modeled path |
 | Public S3 bucket exposure | Public ACL, public bucket policy, or disabled public-access block → data exposure | T1530 | `DET-CLD-006` | None | Covered for the modeled path |
 | Lambda code from unapproved source | Function creation or code update → unapproved S3 bucket or container registry | T1098, T1525 | `DET-CLD-007` | None | Covered for the modeled path |
+| LSASS credential access | Process opens LSASS with memory-read access | T1003.001 | `DET-END-003` | None | Covered for the modeled path |
+| Service installation from user-writable or UNC path | Service install → binary in Temp, Public, AppData, or a UNC share | T1543.003, T1021.002 | `DET-END-004` | None | Covered for the modeled path |
 | Cloud resource persistence | Other function or resource persistence | T1098 | None | None | Gap |
 
 `DET-END-000` is a draft reference package and is not counted as coverage.
@@ -141,7 +143,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 | Privilege Escalation | T1611 Escape to Host | Kubernetes audit, Falco | `DET-K8S-001` | Partial | No host-escape confirmation |
 | Defense Evasion | T1562.008 Disable Cloud Logs | CloudTrail | `DET-CLD-002` | Covered | Trail and logging changes only |
 | Defense Evasion | T1027 Obfuscated Files or Information | Sysmon | `DET-END-001` | Partial | Encoded command evidence, not full obfuscation analysis |
-| Credential Access | T1003 OS Credential Dumping | Sysmon, Windows Security | None | Gap | No tested credential-access detection |
+| Credential Access | T1003 OS Credential Dumping | Sysmon, Windows Security | `DET-END-003` | Partial | LSASS memory-read access covered; other dump paths remain |
 | Credential Access | T1528 Steal Application Access Token | Entra sign-in/audit, CloudTrail, SaaS audit | `DET-IDN-004`, `DET-IDN-005`, `DET-IDN-008`, `DET-IDN-009`, `DET-IDN-010`, `DET-IDN-011`, `DET-IDN-012` | Partial | Consent, scope, approved-application, publisher-reputation, anomalous-token, binding, age, mail-access, file-access, Teams-activity, and unused-grant paths covered; full token-issuance context remains a gap |
 | Collection | T1114.002 Remote Email Collection | Microsoft 365 audit | `DET-SAA-004`, `DET-SAA-005`, `DET-SAA-006`, `DET-IDN-008`, `DET-IDN-009` | Covered for modeled paths | Mail access must follow a modeled delegation, token-risk, or sensitive OAuth grant path |
 | Collection | T1213 Data from Information Repositories | Entra audit, Microsoft 365 audit | `DET-IDN-011` | Partial | Teams activity must follow a sensitive OAuth grant by the same application |
@@ -150,7 +152,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 | Command and Control | T1071.004 DNS | Zeek | `DET-NET-001` | Partial | Long TXT queries only |
 | Exfiltration | T1048.003 Exfiltration Over Unencrypted Non-C2 Protocol | Exchange message trace, Purview DLP, ServiceNow approvals | `DET-SAA-007`, `DET-SAA-008`, `DET-SAA-009` | Covered for external email | Other exfiltration channels remain gaps |
 | Exfiltration | T1530 Data from Cloud Storage | CloudTrail | `DET-CLD-006` | Partial | Public access configuration only; object access and data volume are not correlated |
-| Lateral Movement | T1021 Remote Services | Sysmon, Windows Security | None | Gap | No tested lateral-movement detection |
+| Lateral Movement | T1021 Remote Services | Sysmon, Windows Security | `DET-END-004` | Partial | Suspicious service installation path covered; other remote-service variants remain |
 | Lateral Movement | T1550.001 Application Access Token | Entra sign-in/audit, CloudTrail | `DET-IDN-006`, `DET-IDN-007` | Partial | Session reuse and country change covered; token theft and other replay variants remain |
 | Impact | T1486 Data Encrypted for Impact | Endpoint telemetry | None | Gap | Ransomware behavior is not modeled |
 
@@ -164,6 +166,8 @@ The matrix records the technique mappings used by tested detections, plus the ga
 - **Broad IAM policy attachment.** The modeled path connects an administrator or wildcard policy attachment to a user, role, or group.
 - **Public S3 bucket exposure.** The modeled path connects public ACLs, public bucket policies, or a disabled public-access block to data exposure.
 - **Lambda code provenance.** The modeled path connects function creation or code updates to approved S3 buckets and container registries.
+- **LSASS credential access.** The modeled path connects process access to LSASS with memory-read rights.
+- **Suspicious service installation.** The modeled path connects service installation to user-writable or UNC binary paths.
 - **Endpoint execution to cloud.** The modeled chain connects suspicious process execution to cloud credential and logging changes.
 - **Data-handling exception bypass.** The repository distinguishes an approved transfer from a denied or revoked request that was bypassed, including a DLP match.
 - **OAuth consent to application access.** The modeled chain connects a risky sign-in, a sensitive consent with offline access, an approved-application and publisher-reputation check, and application mail access.
@@ -180,7 +184,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 - **Network.** Two detections cover DNS tunneling and high-severity alerts, but there is no investigation and no packet-level evidence.
 - **Kubernetes.** Two detections cover privileged pods and container shells, but there is no investigation, RBAC coverage, or host-escape confirmation.
 - **GitHub.** One detection covers organization owner addition. Repository secrets, token abuse, and pipeline changes are not covered.
-- **Windows Security.** The source is ingested, but there is no tested detection dedicated to Windows authentication or account-management events.
+- **Windows Security.** Service-install detection is covered, but authentication and account-management events still lack dedicated tested detections.
 
 ### Prioritized gaps
 
@@ -189,11 +193,11 @@ The matrix records the technique mappings used by tested detections, plus the ga
 | Token and session theft | Bypasses password and MFA controls and enables replay | Entra sign-in/audit, CloudTrail, SaaS audit | Full token-issuance context and cross-service token correlation | High |
 | OAuth access-review operations | Unused-grant discovery is covered, but owner context, business justification, review workflow, and stale-inventory refresh remain operational gaps | Entra audit, Microsoft 365 audit, tenant configuration | Review workflow and owner context | Medium |
 | Cloud resource persistence breadth | Persistence beyond roles, access keys, logging changes, external Lambda roles, broad policy attachments, public buckets, and code provenance | CloudTrail | Other resource-change detections | High |
-| Endpoint credential access and lateral movement | Common path to ransomware and domain compromise | Sysmon, Windows Security | Credential-dumping and remote-service detections | High |
+| Endpoint credential access and lateral movement | Common path to ransomware and domain compromise | Sysmon, Windows Security | LSASS memory-read and suspicious-service detection covered; other dump and remote-service variants remain | High |
 | Kubernetes RBAC and host escape | Cluster compromise and container escape | Kubernetes audit, Falco | RBAC-abuse detection and host-escape investigation | High |
 | CI/CD and GitHub secret exposure | Supply-chain access and organization takeover | GitHub audit | Secret, token, and pipeline-change detections | Medium |
 | Non-mail exfiltration | Data can leave through Teams, SharePoint, personal cloud, DNS, or HTTP | Microsoft 365 audit, Zeek, Suricata | Cross-channel exfiltration correlation | Medium |
-| Windows Security depth | Authentication and account changes are under-covered | Windows Security | Tested detections and an investigation | Medium |
+| Windows Security depth | Authentication and account changes are under-covered | Windows Security | Broader authentication, account-management, and service-install coverage | Medium |
 
 ## Assumptions, evasion, and failure modes
 
@@ -239,9 +243,9 @@ The matrix records the technique mappings used by tested detections, plus the ga
 ### Next detection candidates
 
 1. Full token issuance context and token-protection policy coverage across Entra sign-in and cloud/SaaS activity.
-2. Endpoint credential access and remote-service detection.
-3. Kubernetes RBAC escalation detection.
-4. GitHub secret and token abuse detection.
+2. Kubernetes RBAC escalation detection.
+3. GitHub secret and token abuse detection.
+4. Windows authentication and account-management depth.
 5. Cloud resource-change breadth beyond Lambda and S3.
 6. Cross-channel external sharing detection for Teams and SharePoint.
 

@@ -77,6 +77,13 @@ datasets:
     license: synthetic
     provenance: Generated for this repository. No real hosts or users.
     sha256: 2eec6f0f3bf08df00a2b05596f1af86eac584c31d38cfc4c234b3379e8915c87
+  - id: synthetic-windows-security-benign-baseline
+    source: windows-security
+    path: lab/datasets/synthetic/benign-baseline/windows-security.json
+    synthetic: true
+    license: synthetic
+    provenance: Generated for this repository. No real hosts or users.
+    sha256: 4bc7b6af5275cae92964a3da83975e394f7b6fdea8071af59efa8ab25aeca51f
   - id: synthetic-identity-signin-benign-baseline
     source: entra-signin
     path: lab/datasets/synthetic/benign-baseline/identity-signin.json

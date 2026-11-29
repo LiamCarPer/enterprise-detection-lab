@@ -315,6 +315,18 @@ def _basename(value: Any) -> str | None:
     return value.replace("\\", "/").rsplit("/", 1)[-1].lower()
 
 
+def _parse_access_mask(value: Any) -> int | None:
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        text = value.strip().lower()
+        try:
+            return int(text, 16) if text.startswith("0x") else int(text)
+        except ValueError:
+            return None
+    return None
+
+
 def _event_id(raw: Mapping[str, Any]) -> int | None:
     value = raw.get("EventID")
     if value is None or isinstance(value, bool):
@@ -343,6 +355,7 @@ SYSMON_EVENT_CLASSES: dict[int, str] = {
 WINDOWS_AUTHENTICATION_EVENT_IDS: frozenset[int] = frozenset(
     {4624, 4625, 4634, 4647, 4648, 4672, 4768, 4769, 4776}
 )
+WINDOWS_SERVICE_EVENT_IDS: frozenset[int] = frozenset({7045})
 WINDOWS_ACCOUNT_MANAGEMENT_EVENT_IDS: frozenset[int] = frozenset(
     {
         4720,
@@ -382,6 +395,7 @@ WINDOWS_ACTIONS: dict[int, str] = {
     4768: "kerberos_tgt_requested",
     4769: "kerberos_service_ticket_requested",
     4776: "ntlm_authentication",
+    7045: "service_installed",
 }
 
 
@@ -400,6 +414,8 @@ def classify_windows_security(raw: Mapping[str, Any]) -> str:
         return "authentication"
     if event_id in WINDOWS_ACCOUNT_MANAGEMENT_EVENT_IDS:
         return "account_management"
+    if event_id in WINDOWS_SERVICE_EVENT_IDS:
+        return "service_install"
     return "other"
 
 
@@ -709,6 +725,28 @@ def normalize_sysmon(raw: Mapping[str, Any]) -> dict[str, Any]:
     if process:
         document["process"] = process
 
+    target_image = raw.get("TargetImage")
+    target_process = _basename(target_image)
+    granted_access = _meaningful(raw.get("GrantedAccess"))
+    process_access = _compact(
+        {
+            "source_image": raw.get("SourceImage"),
+            "source_process": _basename(raw.get("SourceImage")),
+            "target_image": target_image,
+            "target_process": target_process,
+            "granted_access": granted_access,
+            "call_trace": raw.get("CallTrace"),
+        }
+    )
+    if process_access:
+        document["process_access"] = process_access
+    mask = _parse_access_mask(granted_access)
+    if mask is not None:
+        document["granted_access_mask"] = mask
+    if target_process == "lsass.exe":
+        document["lsass_access"] = True
+        document["credential_dump_access"] = mask is not None and bool(mask & 0x0010)
+
     network = _compact(
         {
             "source_ip": raw.get("SourceIp"),
@@ -756,6 +794,15 @@ def normalize_windows_security(raw: Mapping[str, Any]) -> dict[str, Any]:
     else:
         result = None
 
+    service_image_path = _meaningful(raw.get("ImagePath"))
+    service_path_suspicious: bool | None = None
+    if isinstance(service_image_path, str):
+        normalized_path = service_image_path.lower()
+        service_path_suspicious = normalized_path.startswith("\\\\") or any(
+            marker in normalized_path
+            for marker in ("\\windows\\temp\\", "\\users\\public\\", "\\appdata\\", "\\temp\\")
+        )
+
     document: dict[str, Any] = {
         "host": raw.get("Computer"),
         "user": _meaningful(raw.get("TargetUserName")),
@@ -767,6 +814,11 @@ def normalize_windows_security(raw: Mapping[str, Any]) -> dict[str, Any]:
         "status": _meaningful(raw.get("Status")),
         "subject_user": _meaningful(raw.get("SubjectUserName")),
         "service_name": _meaningful(raw.get("ServiceName")),
+        "service_image_path": service_image_path,
+        "service_type": _meaningful(raw.get("ServiceType")),
+        "start_type": _meaningful(raw.get("StartType")),
+        "service_account": _meaningful(raw.get("AccountName")),
+        "service_path_suspicious": service_path_suspicious,
         "task_name": _meaningful(raw.get("TaskName")),
     }
     return _compact(document)

@@ -26,9 +26,6 @@ required_fields:
   - EventID
   - Computer
   - EventRecordID
-  - ProcessGuid
-  - Image
-  - CommandLine
   - Channel
 sensitive_fields:
   - CommandLine
@@ -44,6 +41,7 @@ known_gaps:
   - No live Windows VM yet; synthetic events only.
   - Sysmon configuration determines field coverage.
   - Image-load and process-access events are high volume and not fully sampled.
+  - Field availability varies by EventID; process creation, process access, and network events carry different process fields.
 sample_data:
   path: lab/datasets/synthetic/sysmon/reference.json
   synthetic: true

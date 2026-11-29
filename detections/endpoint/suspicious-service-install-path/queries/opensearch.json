@@ -1,0 +1,11 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "source": "windows-security" } },
+        { "term": { "event_code": 7045 } },
+        { "term": { "service_path_suspicious": true } }
+      ]
+    }
+  }
+}

@@ -12,6 +12,8 @@ pytestmark = pytest.mark.lab
 
 BASELINE_DIR = config.ROOT / "lab" / "datasets" / "synthetic" / "benign-baseline"
 CASES = (
+    ("DET-END-003", BASELINE_DIR / "endpoint.json"),
+    ("DET-END-004", BASELINE_DIR / "windows-security.json"),
     ("DET-IDN-001", BASELINE_DIR / "identity-signin.json"),
     ("DET-IDN-002", BASELINE_DIR / "identity-audit.json"),
     ("DET-CLD-001", BASELINE_DIR / "cloudtrail.json"),

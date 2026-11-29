@@ -203,6 +203,25 @@
             }
           }
         },
+        "process_access": {
+          "type": "object",
+          "properties": {
+            "source_image": { "type": "keyword" },
+            "source_process": { "type": "keyword" },
+            "target_image": { "type": "keyword" },
+            "target_process": { "type": "keyword" },
+            "granted_access": { "type": "keyword" },
+            "call_trace": { "type": "text" }
+          }
+        },
+        "granted_access_mask": { "type": "long" },
+        "lsass_access": { "type": "boolean" },
+        "credential_dump_access": { "type": "boolean" },
+        "service_image_path": { "type": "keyword" },
+        "service_type": { "type": "keyword" },
+        "start_type": { "type": "keyword" },
+        "service_account": { "type": "keyword" },
+        "service_path_suspicious": { "type": "boolean" },
         "network": {
           "type": "object",
           "properties": {

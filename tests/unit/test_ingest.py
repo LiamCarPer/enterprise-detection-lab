@@ -970,6 +970,7 @@ def test_classify_sysmon_handles_invalid_event_id() -> None:
         (4625, "authentication"),
         (4720, "account_management"),
         (4740, "account_management"),
+        (7045, "service_install"),
         (999, "other"),
     ],
 )
@@ -997,6 +998,83 @@ def test_normalize_sysmon_process_event() -> None:
         "parent_image": "C:\\Windows\\System32\\cmd.exe",
         "parent_command_line": "cmd.exe /c whoami /all",
     }
+
+
+def test_normalize_sysmon_maps_lsass_process_access() -> None:
+    document = normalize_sysmon(
+        {
+            "EventID": 10,
+            "Computer": "LAB-EP-01",
+            "SourceImage": "C:\\Tools\\procdump.exe",
+            "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+            "GrantedAccess": "0x1010",
+            "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c",
+        }
+    )
+    assert document["event_code"] == 10
+    assert document["process_access"] == {
+        "source_image": "C:\\Tools\\procdump.exe",
+        "source_process": "procdump.exe",
+        "target_image": "C:\\Windows\\System32\\lsass.exe",
+        "target_process": "lsass.exe",
+        "granted_access": "0x1010",
+        "call_trace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c",
+    }
+    assert document["granted_access_mask"] == 0x1010
+    assert document["lsass_access"] is True
+    assert document["credential_dump_access"] is True
+
+
+def test_normalize_sysmon_accepts_integer_access_mask() -> None:
+    document = normalize_sysmon(
+        {
+            "EventID": 10,
+            "Computer": "LAB-EP-01",
+            "SourceImage": "C:\\Tools\\tool.exe",
+            "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+            "GrantedAccess": 0x1010,
+        }
+    )
+    assert document["granted_access_mask"] == 0x1010
+    assert document["credential_dump_access"] is True
+
+
+def test_normalize_sysmon_does_not_flag_lsass_query_only_access() -> None:
+    document = normalize_sysmon(
+        {
+            "EventID": 10,
+            "Computer": "LAB-EP-01",
+            "SourceImage": "C:\\Program Files\\EDR\\agent.exe",
+            "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+            "GrantedAccess": "0x1000",
+        }
+    )
+    assert document["lsass_access"] is True
+    assert document["credential_dump_access"] is False
+
+    document = normalize_sysmon(
+        {
+            "EventID": 10,
+            "Computer": "LAB-EP-01",
+            "SourceImage": "C:\\Tools\\tool.exe",
+            "TargetImage": "C:\\Windows\\System32\\notepad.exe",
+            "GrantedAccess": "0x1010",
+        }
+    )
+    assert "lsass_access" not in document
+    assert "credential_dump_access" not in document
+
+    document = normalize_sysmon(
+        {
+            "EventID": 10,
+            "Computer": "LAB-EP-01",
+            "SourceImage": "C:\\Tools\\tool.exe",
+            "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+            "GrantedAccess": "not-a-mask",
+        }
+    )
+    assert "granted_access_mask" not in document
+    assert document["credential_dump_access"] is False
 
 
 def test_normalize_sysmon_maps_network_file_registry_and_dns() -> None:
@@ -1065,6 +1143,46 @@ def test_normalize_windows_security_failure_and_account_management() -> None:
     assert created["action"] == "user_created"
     assert "result" not in created
     assert created["subject_user"] == "admin"
+
+
+def test_normalize_windows_security_marks_suspicious_service_paths() -> None:
+    document = normalize_windows_security(
+        {
+            **SECURITY_RAW,
+            "EventID": 7045,
+            "ServiceName": "LabService",
+            "ImagePath": "C:\\Windows\\Temp\\svc.exe",
+            "ServiceType": "user mode service",
+            "StartType": "auto start",
+            "AccountName": "LocalSystem",
+        }
+    )
+    assert document["action"] == "service_installed"
+    assert document["service_image_path"] == "C:\\Windows\\Temp\\svc.exe"
+    assert document["service_type"] == "user mode service"
+    assert document["start_type"] == "auto start"
+    assert document["service_account"] == "LocalSystem"
+    assert document["service_path_suspicious"] is True
+
+    document = normalize_windows_security(
+        {
+            **SECURITY_RAW,
+            "EventID": 7045,
+            "ServiceName": "ApprovedService",
+            "ImagePath": "C:\\Program Files\\Lab\\service.exe",
+        }
+    )
+    assert document["service_path_suspicious"] is False
+
+    document = normalize_windows_security(
+        {
+            **SECURITY_RAW,
+            "EventID": 7045,
+            "ServiceName": "UncService",
+            "ImagePath": "\\\\10.0.0.5\\share\\svc.exe",
+        }
+    )
+    assert document["service_path_suspicious"] is True
 
 
 def test_normalize_event_endpoint_uses_classifier_and_declared_key() -> None:

@@ -1,0 +1,44 @@
+id: DET-END-004
+title: Service Installed From User-Writable or UNC Path
+version: 1.0.0
+status: tested
+domain: endpoint
+severity: high
+hypothesis: A newly installed service whose binary resides in a user-writable or remote UNC path can indicate service persistence or remote service creation.
+description: Detects Windows Security service-install events whose image path is under Temp, Users\Public, AppData, or a UNC share.
+owner: detection-engineering
+created: "2026-11-29"
+updated: "2026-11-29"
+attack:
+  - T1543.003
+  - T1021.002
+tags:
+  - endpoint
+  - windows
+  - service
+  - persistence
+  - lateral-movement
+telemetry:
+  - source: windows-security
+    event_class: service_install
+    required_fields:
+      - TimeCreated
+      - EventID
+      - Computer
+      - EventRecordID
+      - ServiceName
+      - ImagePath
+      - Channel
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+  - Approved software deployment to a non-standard path.
+  - A temporary diagnostic service installed by an administrator.
+  - A vendor agent installed from a network share during onboarding.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

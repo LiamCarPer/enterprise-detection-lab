@@ -105,13 +105,14 @@ Sysmon additions:
 - `file.target_filename`
 - `registry.target_object`, `registry.details`
 - `dns.query_name`, `dns.query_results`
+- `process_access.source_image`, `process_access.source_process`, `process_access.target_image`, `process_access.target_process`, `process_access.granted_access`, `process_access.call_trace`, `granted_access_mask`, `lsass_access`, and `credential_dump_access`
 
 Windows Security additions:
 
 - `host`, `user`, `event_code`, `action`, `result`, `src_ip`
-- `logon_type`, `status`, `subject_user`, `service_name`, `task_name`
+- `logon_type`, `status`, `subject_user`, `service_name`, `service_image_path`, `service_type`, `start_type`, `service_account`, `service_path_suspicious`, and `task_name`
 
-Sysmon `EventID` maps to `process_creation` (1), `network_connection` (3), `process_access` (10), `file_create` (11), `registry_set` (12–14), `dns_query` (22), or `other`. Windows Security maps authentication and account-management event IDs, with `other` for unsampled events. The classification is part of the canonical event and is filterable in OpenSearch.
+Sysmon `EventID` maps to `process_creation` (1), `network_connection` (3), `process_access` (10), `file_create` (11), `registry_set` (12–14), `dns_query` (22), or `other`. Windows Security maps authentication, account-management, and service-install event IDs, with `other` for unsampled events. `credential_dump_access` is true for LSASS process access with the `PROCESS_VM_READ` bit (`0x0010`) in the granted access mask. `service_path_suspicious` is true for service image paths under Temp, Users\Public, AppData, or a UNC path. The classification is part of the canonical event and is filterable in OpenSearch.
 
 AWS CloudTrail additions:
 

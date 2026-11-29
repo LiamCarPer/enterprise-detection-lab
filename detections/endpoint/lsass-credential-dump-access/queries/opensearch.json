@@ -1,0 +1,12 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "source": "sysmon" } },
+        { "term": { "event_code": 10 } },
+        { "term": { "process_access.target_process": "lsass.exe" } },
+        { "term": { "credential_dump_access": true } }
+      ]
+    }
+  }
+}

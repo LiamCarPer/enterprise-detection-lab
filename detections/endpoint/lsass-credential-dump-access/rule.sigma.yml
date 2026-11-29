@@ -1,0 +1,20 @@
+title: LSASS Process Access With Credential-Dumping Rights
+id: 00000000-0000-4000-8000-000000000118
+status: test
+description: Detects Sysmon process-access events against lsass.exe with PROCESS_VM_READ. The normalizer computes credential_dump_access; the native query uses the derived field.
+author: detection-engineering
+date: 2026/11/29
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\\lsass.exe'
+  condition: selection
+falsepositives:
+  - Endpoint protection or EDR components
+  - Approved forensics and diagnostics
+level: critical
+tags:
+  - attack.t1003.001
