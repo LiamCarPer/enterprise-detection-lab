@@ -10,7 +10,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "04bc8b140ef993886acb55ec7aa310cf7051dda62ec952adead8b20311671f4a"
+      "sha256": "1110e70e44be252156adc6553e484d36c3f543bf4cf989551227e8aed0f3a474"
     },
     {
       "path": "docs/reviewer-guide.md",
@@ -58,7 +58,7 @@
     }
   ],
   "campaigns": 10,
-  "commit": "701aba6e6562a2899aace04a30892fc1ddca8661",
+  "commit": "acb188cae45bc57f3a00546c94223d75432aeef0",
   "deploy": [
     "verify the manifest and artifact hashes",
     "apply OpenSearch templates and index policies",
