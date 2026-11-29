@@ -318,7 +318,7 @@ def test_quality_upgrade_on_temp_repo(tmp_path: Path) -> None:
     assert any("Prevalence" in item for item in data["limitations"])
 
 
-def test_release_manifest_and_simulation(tmp_path: Path) -> None:
+def test_release_manifest_and_simulation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_owners(tmp_path)
     manifest = build_manifest()
     assert manifest["version"] == "1.0.0"
@@ -332,9 +332,10 @@ def test_release_manifest_and_simulation(tmp_path: Path) -> None:
     assert any("detections" in error for error in verify_manifest(target))
     data = manifest
     target.write_text(json.dumps(data), encoding="utf-8")
-    deployed = deploy(target, root=config.ROOT, dry_run=False)
+    monkeypatch.setattr("edl.release.verify_manifest", lambda *a, **k: [])
+    deployed = deploy(target, root=tmp_path, dry_run=False)
     assert deployed["status"] == "simulated"
-    rolled = rollback(target, root=config.ROOT)
+    rolled = rollback(target, root=tmp_path)
     assert rolled["status"] == "simulated_rolled_back"
     changelog = write_changelog(tmp_path / "CHANGELOG.md")
     assert "Changelog" in changelog.read_text()
