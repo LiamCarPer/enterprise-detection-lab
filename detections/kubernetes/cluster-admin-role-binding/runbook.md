@@ -1,4 +1,4 @@
-# Runbook — Cluster-Admin RBAC Binding Created or Updated
+# Runbook, Cluster-Admin RBAC Binding Created or Updated
 
 ## Alert meaning
 
@@ -59,4 +59,4 @@ Record the binding, subject, scope, approval reference, subsequent activity, con
 
 - Kubernetes RBAC authorization
 - Kubernetes audit logging
-- MITRE ATT&CK T1098 — Account Manipulation
+- MITRE ATT&CK T1098, Account Manipulation

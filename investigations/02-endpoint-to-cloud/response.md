@@ -1,4 +1,4 @@
-# Response — INV-002
+# Response, INV-002
 
 ## Containment
 

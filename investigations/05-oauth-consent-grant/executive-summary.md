@@ -1,4 +1,4 @@
-# Executive Summary — INV-005
+# Executive Summary, INV-005
 
 A synthetic identity chain began with a medium-risk single-factor sign-in. Minutes later, the user consented to the `Contoso Analytics` application with `Mail.Read` and `offline_access` scopes. The application then accessed an executive mailbox.
 

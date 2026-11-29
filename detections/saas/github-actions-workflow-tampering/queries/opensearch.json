@@ -1,0 +1,22 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "source": "github-audit"
+          }
+        },
+        {
+          "terms": {
+            "action": [
+              "workflows.update",
+              "workflows.delete",
+              "workflows.disable"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

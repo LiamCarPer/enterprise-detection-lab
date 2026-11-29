@@ -1,0 +1,70 @@
+id: DET-AGT-004
+title: New MCP Server From Untrusted Source
+version: 1.0.0
+status: tested
+domain: agent
+severity: high
+hypothesis: A new MCP server or tool from an untrusted source can introduce tool poisoning or unauthorized
+  capabilities into an agent session.
+description: Correlates an approved agent session with a new MCP server registration from an untrusted
+  source.
+owner: ai-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1195
+- T1554
+tags:
+- agent
+- ai
+- mcp
+- supply-chain
+telemetry:
+- source: ai-agent-runtime
+  event_class: session
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+- source: ai-agent-runtime
+  event_class: mcp_registration
+  required_fields:
+  - event_id
+  - timestamp
+  - event_type
+  - agent
+  - session
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 5
+  benign: 4
+false_positives:
+- An approved MCP server registered during a documented integration.
+- A new community tool reviewed and approved before the session.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 600
+  group_by:
+  - session_id
+  steps:
+  - source: ai-agent-runtime
+    event_class: session
+    filters:
+      all:
+        agent_approved: true
+  - source: ai-agent-runtime
+    event_class: mcp_registration
+    filters:
+      all:
+        mcp_trusted: false
+        mcp_new: true
+    match_fields:
+    - session_id

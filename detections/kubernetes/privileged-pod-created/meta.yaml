@@ -7,6 +7,8 @@ severity: high
 hypothesis: A privileged pod runs with elevated kernel capabilities and can escape container isolation, access host devices, or persist on a node.
 description: Detects a successful Kubernetes pod creation with a privileged container.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

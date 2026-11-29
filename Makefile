@@ -1,4 +1,4 @@
-.PHONY: install lint validate telemetry-check metrics-report metrics-check test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes lab-reset lab-logs
+.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
 
 install:
 	uv sync --all-extras
@@ -20,6 +20,42 @@ metrics-report:
 metrics-check:
 	PYTHONPATH= uv run edl detection report --check
 
+docs-check:
+	PYTHONPATH= uv run edl docs check
+
+campaign-check:
+	PYTHONPATH= uv run edl campaign validate
+	PYTHONPATH= uv run edl campaign report --check
+
+hunt-check:
+	PYTHONPATH= uv run edl hunt validate
+	PYTHONPATH= uv run edl hunt report --check
+
+translation-check:
+	PYTHONPATH= uv run edl translation check
+	PYTHONPATH= uv run edl translation report
+
+drift-check:
+	PYTHONPATH= uv run edl drift run --check
+	PYTHONPATH= uv run edl drift health --check
+
+quality-check:
+	PYTHONPATH= uv run edl quality scorecards --check
+	PYTHONPATH= uv run edl quality debt --check
+
+release-check:
+	PYTHONPATH= uv run edl release verify
+
+status-check:
+	PYTHONPATH= uv run edl status report
+	PYTHONPATH= uv run edl release build
+
+backend-check:
+	uv run edl backend conformance
+
+backtest-report:
+	uv run edl backtest run
+
 test:
 	PYTHONPATH= uv run pytest -m "not lab" --cov=edl --cov-report=term-missing --cov-fail-under=90
 
@@ -29,17 +65,22 @@ test-lab:
 test-detections:
 	PYTHONPATH= uv run edl detection test --include-templates
 
+test-backends:
+	PYTHONPATH= uv run pytest -m lab tests/lab/test_backends.py
+
 test-opensearch:
 	PYTHONPATH= uv run pytest -m lab \
 		tests/lab/test_ingest_integration.py \
 		tests/lab/test_detection_runner.py \
 		tests/lab/test_investigations.py \
 		tests/lab/test_benign_baseline.py \
-		tests/lab/test_benign_baselines.py
+		tests/lab/test_benign_baselines.py \
+		tests/lab/test_campaigns.py \
+		tests/lab/test_quality_v1.py
 
 coverage: test
 
-check: lint validate telemetry-check metrics-check test
+check: lint validate telemetry-check metrics-check docs-check campaign-check hunt-check translation-check drift-check quality-check status-check release-check test
 
 lab-up:
 	uv run edl lab up
@@ -73,6 +114,9 @@ ingest-network:
 
 ingest-kubernetes:
 	PYTHONPATH= uv run edl ingest kubernetes
+
+ingest-agent:
+	PYTHONPATH= uv run edl ingest agent
 
 lab-reset:
 	uv run edl lab reset --yes

@@ -1,0 +1,1 @@
+search verb="create" objectRef.resource="pods" responseStatus.code>=200 responseStatus.code<400 requestObject.spec.containers.securityContext.privileged=true

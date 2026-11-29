@@ -1,0 +1,39 @@
+id: CMP-001
+name: Identity to cloud persistence
+description: A risky identity event leads to service principal ownership and cloud credential persistence.
+steps:
+- id: S01
+  technique: T1078
+  description: Risky single-factor sign-in
+  expected_detections:
+  - DET-IDN-001
+  evidence:
+  - INV-001:e1
+- id: S02
+  technique: T1098.002
+  description: Service principal owner added
+  expected_detections:
+  - DET-IDN-002
+  evidence:
+  - INV-001:e3
+- id: S03
+  technique: T1098.001
+  description: IAM access key created
+  expected_detections:
+  - DET-CLD-001
+  evidence:
+  - INV-001:e4
+- id: S04
+  technique: T1562.008
+  description: CloudTrail logging stopped
+  expected_detections:
+  - DET-CLD-002
+  evidence:
+  - INV-001:e5
+- id: S05
+  technique: T1098.003
+  description: Role trust changed to an external account
+  expected_detections:
+  - DET-CLD-003
+  evidence:
+  - INV-001:e6

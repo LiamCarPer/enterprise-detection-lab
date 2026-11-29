@@ -1,0 +1,15 @@
+{
+  "_path": "dns",
+  "ts": 1795608060.0,
+  "uid": "C2b3c4d5e6f7a8",
+  "id.orig_h": "10.0.0.5",
+  "id.orig_p": 53000,
+  "id.resp_h": "203.0.113.53",
+  "id.resp_p": 53,
+  "proto": "udp",
+  "query": "example.test",
+  "qtype_name": "A",
+  "answers": [
+    "203.0.113.10"
+  ]
+}

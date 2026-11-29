@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "action:(secret_scanning_alert.create OR personal_access_token.create)"
+    }
+  }
+}

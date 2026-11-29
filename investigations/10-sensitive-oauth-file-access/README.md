@@ -1,4 +1,4 @@
-# INV-010 — Sensitive OAuth Grant to Application File Access
+# INV-010, Sensitive OAuth Grant to Application File Access
 
 ## Scenario
 
@@ -31,7 +31,7 @@ The observed events are synthetic lab records. The consent record confirms the a
 
 ## Detections linked
 
-- `DET-IDN-010` — sensitive OAuth grant followed by application file access
+- `DET-IDN-010`, sensitive OAuth grant followed by application file access
 
 ## Query
 

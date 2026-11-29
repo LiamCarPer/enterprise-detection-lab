@@ -1,4 +1,4 @@
-# Runbook — Denied Exception Followed by DLP-Confirmed External Delivery
+# Runbook, Denied Exception Followed by DLP-Confirmed External Delivery
 
 ## Alert meaning
 
@@ -56,4 +56,4 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 - ServiceNow approval records
 - Exchange Online message trace detail records
 - Microsoft Purview data loss prevention alerts
-- MITRE ATT&CK T1048.003 — Exfiltration Over Unencrypted Non-C2 Protocol
+- MITRE ATT&CK T1048.003, Exfiltration Over Unencrypted Non-C2 Protocol

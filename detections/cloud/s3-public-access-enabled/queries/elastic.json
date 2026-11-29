@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "eventSource:s3.amazonaws.com AND (eventName:(PutBucketAcl OR PutBucketPolicy OR DeletePublicAccessBlock OR PutPublicAccessBlock))"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+id: INV-012
+title: Kubernetes Privileged Pod to Host Escape
+version: 1.0.0
+status: tested
+category: supporting
+domains:
+- kubernetes
+scenario: A privileged pod, a shell inside a container, and a cluster-admin role binding describe a synthetic
+  Kubernetes privilege path.
+hypothesis: A privileged workload that spawns a shell and gains cluster-admin rights can lead to host
+  or cluster compromise.
+detections:
+- DET-K8S-001
+- DET-K8S-002
+- DET-K8S-003
+owner: detection-engineering
+backup_owner: detection-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+evidence:
+- id: e1
+  type: event
+  source: kubernetes-audit
+  path: evidence/e1.json
+  provenance: Synthetic event from lab/datasets/synthetic/kubernetes-audit/reference.json
+  description: Privileged pod creation request.
+  sha256: 5e743f1d0d9b5f61c5ce912d91d6295fe226f93e4cea59cfa8aaa102c9c376db
+- id: e2
+  type: event
+  source: kubernetes-audit
+  path: evidence/e2.json
+  provenance: Synthetic event from lab/datasets/synthetic/kubernetes-audit/reference.json
+  description: Cluster-admin role binding request.
+  sha256: fed034245627b55cebf181ea1f8b9d94e5a5cf9c5e55a452064ce2dbf66e0b8f
+- id: e3
+  type: event
+  source: kubernetes-audit
+  path: evidence/e3.json
+  provenance: Synthetic event from lab/datasets/synthetic/kubernetes-audit/reference.json
+  description: Related Kubernetes audit event.
+  sha256: 7dcf81ed285a23cef5f53c6776c2eaba1d6bd36c25410275de763d59a61f2318
+- id: e4
+  type: event
+  source: falco
+  path: evidence/e4.json
+  provenance: Synthetic event from lab/datasets/synthetic/falco/reference.json
+  description: Shell spawned in a container alert.
+  sha256: 373bfd139eeb9f98c0004d880286d723811425157b2b5c8d9f60a9c02007b9fb
+timeline:
+- timestamp: '2026-11-25T11:00:00Z'
+  event: Privileged pod created
+  source: kubernetes-audit
+  evidence_id: e1
+- timestamp: '2026-11-25T11:01:00Z'
+  event: Shell spawned in the container
+  source: falco
+  evidence_id: e2
+- timestamp: '2026-11-25T11:02:00Z'
+  event: Runtime process context
+  source: falco
+  evidence_id: e3
+- timestamp: '2026-11-25T11:03:00Z'
+  event: Cluster-admin role binding created
+  source: kubernetes-audit
+  evidence_id: e4
+lessons:
+- Privilege and runtime evidence are split across audit and Falco.
+- The lab does not confirm host escape.
+- RBAC changes need an owner and change-record check.
+response:
+- Delete the privileged workload and the cluster-admin binding.
+- Rotate service account tokens used by the pod.
+- Review node access and container runtime logs.
+- Require approval for privileged workload changes.
+executive_summary: A privileged pod, a shell inside a container, and a cluster-admin role binding describe
+  a synthetic Kubernetes privilege path. The evidence is synthetic and the actor attribution remains an
+  inference.
+hypotheses_tested:
+- hypothesis: A privileged workload that spawns a shell and gains cluster-admin rights can lead to host
+    or cluster compromise.
+  result: accepted
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+hypotheses_rejected:
+- A benign administrative workflow explains every event without a shared identity, session, or timing
+  link.
+detection_gaps:
+- No host filesystem or kernel telemetry.
+- No admission controller policy evidence.
+- No node-level EDR coverage.
+telemetry_gaps:
+- No container runtime socket audit.
+- No node OS telemetry.
+response_verification:
+- Confirm the affected session or credential is revoked.
+- Confirm the persistence or role change is removed.
+- Confirm the external destination is blocked.
+post_incident_changes:
+- Add a detection or baseline for the confirmed gap.
+- Update the runbook with the observed evidence.
+campaigns:
+- CMP-006
+notes: Synthetic investigation built from the local lab datasets. No production or customer data.

@@ -1,0 +1,194 @@
+[
+  {
+    "event": {
+      "event_id": "ai-ep1a",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "event_type": "agent_session_start",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s1",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-ep1b",
+      "timestamp": "2026-12-01T10:01:00Z",
+      "event_type": "identity_change",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": true
+      },
+      "session": {
+        "id": "s1",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-ep2a",
+      "timestamp": "2026-12-01T11:00:00Z",
+      "event_type": "agent_session_start",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s2",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-ep2b",
+      "timestamp": "2026-12-01T11:01:00Z",
+      "event_type": "identity_change",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": true
+      },
+      "session": {
+        "id": "s2",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-ep3a",
+      "timestamp": "2026-12-01T12:00:00Z",
+      "event_type": "agent_session_start",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s3",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "ai-ep3b",
+      "timestamp": "2026-12-01T12:01:00Z",
+      "event_type": "identity_change",
+      "agent": {
+        "id": "agent-code-1",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": true
+      },
+      "session": {
+        "id": "s3",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "scenario": "pos-3"
+  }
+]

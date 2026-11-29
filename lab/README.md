@@ -24,6 +24,7 @@ make ingest-cloud
 make ingest-saas
 make ingest-network
 make ingest-kubernetes
+make ingest-agent
 ```
 
 `make lab-up` starts:
@@ -55,7 +56,7 @@ API context. SaaS ingestion normalizes the Microsoft 365, GitHub audit, and
 Exchange Online message trace samples, including actor, workload, organization,
 repository, forwarding context, per-recipient transport actions, and detail-event
 delivery outcomes.
-Network ingestion normalizes Zeek and Suricata samples, including addresses,
+AI agent ingestion normalizes runtime sessions, tool calls, secret access, identity changes, and data transfers. Network ingestion normalizes Zeek and Suricata samples, including addresses,
 ports, protocol, DNS, HTTP, TLS, alerts, and flow metadata. Kubernetes ingestion
 normalizes audit and Falco samples, including request context, privileged pods,
 namespace, pod, container, and runtime process fields. Accepted mail domains

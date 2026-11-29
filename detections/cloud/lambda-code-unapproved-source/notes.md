@@ -1,4 +1,4 @@
-# Detection Notes — DET-CLD-007
+# Detection Notes, DET-CLD-007
 
 ## Hypothesis
 

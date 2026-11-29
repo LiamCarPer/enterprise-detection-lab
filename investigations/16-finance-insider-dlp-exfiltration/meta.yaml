@@ -1,0 +1,109 @@
+id: INV-016
+title: Finance Insider Download and DLP-Confirmed External Delivery
+version: 1.0.0
+status: tested
+category: supporting
+domains:
+- saas
+scenario: A high-sensitivity file download, an external delivery, a DLP alert, and a denied approval describe
+  a synthetic insider exfiltration path.
+hypothesis: A high-sensitivity download followed by external delivery and a DLP match can indicate an
+  insider bypass of the data-handling approval process.
+detections:
+- DET-SAA-001
+- DET-SAA-007
+- DET-SAA-008
+- DET-SAA-009
+- DET-SAA-012
+owner: detection-engineering
+backup_owner: detection-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+evidence:
+- id: e1
+  type: event
+  source: m365-audit
+  path: evidence/e1.json
+  provenance: Synthetic event from lab/datasets/synthetic/m365-audit/reference.json
+  description: High-sensitivity file download.
+  sha256: a45e682e7ac8584b6cc0f7fe86111803624cbd3d198b4796de58991b15ac9ee9
+- id: e2
+  type: event
+  source: exchange-message-trace
+  path: evidence/e2.json
+  provenance: Synthetic event from lab/datasets/synthetic/exchange-message-trace/reference.json
+  description: External delivery of the file.
+  sha256: 8b9146373e989ef4ffd050069767ee3469db98f2e6281f1a490ffc024a4f25c9
+- id: e3
+  type: event
+  source: m365-dlp
+  path: evidence/e3.json
+  provenance: Synthetic event from lab/datasets/synthetic/m365-dlp/reference.json
+  description: DLP alert for the message.
+  sha256: 36e72486614640b6586d5eeb965968a78b476218f67aaf57591b120029a5da0e
+- id: e4
+  type: event
+  source: servicenow-approval
+  path: evidence/e4.json
+  provenance: Synthetic event from lab/datasets/synthetic/servicenow-approval/reference.json
+  description: Denied approval for the same recipient.
+  sha256: c8b2548bc877b80f9475fd08d5ee43c9830c0410ebfbfa2f1c18a4b06efc5a51
+timeline:
+- timestamp: '2026-11-30T15:00:00Z'
+  event: Highly confidential file downloaded
+  source: m365-audit
+  evidence_id: e1
+- timestamp: '2026-11-30T15:10:00Z'
+  event: Message delivered to an external recipient
+  source: exchange-message-trace
+  evidence_id: e2
+- timestamp: '2026-11-30T15:11:00Z'
+  event: DLP alert matches the message
+  source: m365-dlp
+  evidence_id: e3
+- timestamp: '2026-11-30T15:20:00Z'
+  event: Approval request denied
+  source: servicenow-approval
+  evidence_id: e4
+lessons:
+- DLP and approval evidence must agree on message identity and content scope.
+- A denied approval does not stop delivery by itself.
+- Insider cases need HR and legal process outside the detection platform.
+response:
+- Preserve mail, DLP, and approval evidence.
+- Block the recipient and review the mailbox for other sends.
+- Escalate to the insider-risk process with approval records.
+- Review DLP policy coverage for the content scope.
+executive_summary: A high-sensitivity file download, an external delivery, a DLP alert, and a denied approval
+  describe a synthetic insider exfiltration path. The evidence is synthetic and the actor attribution
+  remains an inference.
+hypotheses_tested:
+- hypothesis: A high-sensitivity download followed by external delivery and a DLP match can indicate an
+    insider bypass of the data-handling approval process.
+  result: accepted
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+hypotheses_rejected:
+- A benign administrative workflow explains every event without a shared identity, session, or timing
+  link.
+detection_gaps:
+- No HR or legal case data in the lab.
+- No endpoint copy or USB evidence.
+- No recipient-side confirmation.
+telemetry_gaps:
+- No DLP incident workflow state.
+- No external recipient reputation feed.
+response_verification:
+- Confirm the affected session or credential is revoked.
+- Confirm the persistence or role change is removed.
+- Confirm the external destination is blocked.
+post_incident_changes:
+- Add a detection or baseline for the confirmed gap.
+- Update the runbook with the observed evidence.
+campaigns:
+- CMP-010
+notes: Synthetic investigation built from the local lab datasets. No production or customer data.

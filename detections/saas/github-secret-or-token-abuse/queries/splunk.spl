@@ -1,0 +1,1 @@
+search action IN ("secret_scanning_alert.create", "personal_access_token.create")

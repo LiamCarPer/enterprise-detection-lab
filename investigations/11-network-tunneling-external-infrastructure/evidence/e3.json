@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-25T12:00:00Z",
+  "flow_id": 900000000000001,
+  "event_type": "alert",
+  "src_ip": "10.0.0.5",
+  "src_port": 49152,
+  "dest_ip": "198.51.100.66",
+  "dest_port": 443,
+  "proto": "TCP",
+  "app_proto": "http",
+  "alert": {
+    "signature": "ET MALWARE Example C2 Checkin",
+    "category": "A Network Trojan was detected",
+    "severity": 1
+  },
+  "flow": {
+    "bytes_toserver": 620,
+    "bytes_toclient": 1840
+  }
+}

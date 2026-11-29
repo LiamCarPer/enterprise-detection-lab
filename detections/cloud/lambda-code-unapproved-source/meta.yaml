@@ -7,6 +7,8 @@ severity: high
 hypothesis: Deploying Lambda code from an unapproved S3 bucket or container registry can introduce malicious code, persistence, or a supply-chain compromise.
 description: Detects a successful Lambda CreateFunction or UpdateFunctionCode operation whose code source is not in the approved cloud configuration.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-29"
 updated: "2026-11-29"
 attack:

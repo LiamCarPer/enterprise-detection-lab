@@ -1,0 +1,54 @@
+id: ai-agent-runtime
+name: AI Agent Runtime Telemetry
+provider: OpenTelemetry GenAI / OCSF AI activity
+product: AI coding agent runtime
+event_classes:
+- session
+- tool_invocation
+- content_ingest
+- secret_access
+- identity_change
+- data_transfer
+- mcp_registration
+- other
+schema_version: '1.0'
+status: ingested
+owner: detection-engineering
+event_time_field: timestamp
+ingest_time_field: ingest_time
+timezone: UTC
+ordering: unordered
+dedup_key:
+- event_id
+required_fields:
+- event_id
+- timestamp
+- event_type
+- agent
+- session
+sensitive_fields:
+- agent.owner
+- data
+- secret.name
+expected_volume: Tenant or fleet dependent; the lab sample is intentionally small.
+expected_latency: Seconds to minutes depending on the provider export pipeline.
+retention: Provider dependent; the lab retains normalized events until reset.
+cost: Provider dependent; the lab uses synthetic events only.
+late_arrival: Expected; use event time and synthetic ingest time.
+duplicates: Possible; deduplicate with the declared key.
+known_gaps:
+- Synthetic agent runtime events only; no model provider or production agent is connected.
+- Prompt and completion text is intentionally not collected; detections use observable
+  tool, identity, and data events only.
+- Tool schema hashes and MCP server trust are modeled as platform metadata, not inferred
+  from model output.
+- Agent frameworks differ in event names and span attributes; the contract normalizes
+  a small common subset.
+sample_data:
+  path: lab/datasets/synthetic/ai-agent-runtime/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: d068a83485485a489af573059bbe966572e9059a922fa094e1f62cd902d809eb
+notes: Agent source contract modeled on OpenTelemetry GenAI and OCSF AI activity.

@@ -1,0 +1,92 @@
+[
+  {
+    "event": {
+      "event_id": "mac-s1a",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/System/Library/CoreServices/backupd",
+        "command_line": "/System/Library/CoreServices/backupd --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-s1b",
+      "timestamp": "2026-12-01T10:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "file_open",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "file": {
+        "path": "/Users/analyst/Library/Application Support/Google/Chrome/Default/Login Data",
+        "operation": "open",
+        "sensitive": true
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-s2a",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/usr/bin/osascript",
+        "command_line": "/usr/bin/osascript --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "ben-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-s3",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "file_open",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/Updater",
+        "command_line": "/Users/analyst/Library/Caches/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      },
+      "file": {
+        "path": "/Users/analyst/Library/Application Support/Google/Chrome/Default/Login Data",
+        "operation": "open",
+        "sensitive": true
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "scenario": "ben-3"
+  }
+]

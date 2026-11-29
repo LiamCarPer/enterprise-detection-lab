@@ -1,0 +1,149 @@
+id: INV-015
+title: macOS Infostealer to SaaS Session Theft and Cloud Access
+version: 1.0.0
+status: published
+category: flagship
+domains:
+- endpoint
+- identity
+- saas
+- cloud
+scenario: An unsigned process from a user cache reads browser credential stores, creates a launch agent,
+  and is followed by a SaaS sign-in from a new device and cloud key creation.
+hypothesis: Infostealer execution and browser credential access on macOS can lead to SaaS session replay
+  and cloud credential persistence.
+detections:
+- DET-END-005
+- DET-END-006
+- DET-END-007
+- DET-END-008
+- DET-IDN-006
+- DET-CLD-001
+owner: detection-engineering
+backup_owner: detection-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+evidence:
+- id: e1
+  type: event
+  source: macos-endpoint
+  path: evidence/e1.json
+  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  description: Unsigned execution from a user cache.
+  sha256: 12ff18f9e9b3a580d2e4e24378d13f8e942123bc7e564c880a07b1b5eae49d4d
+- id: e2
+  type: event
+  source: macos-endpoint
+  path: evidence/e2.json
+  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  description: Browser credential store access.
+  sha256: d2da7b382633f598628710f3a3a774093d10198bb654493b5f6106f2012daa39
+- id: e3
+  type: event
+  source: macos-endpoint
+  path: evidence/e3.json
+  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  description: Launch agent persistence.
+  sha256: 4512a6e811e9d3f319b617ba95076ea259918d4973965742f9d9f9351fa5fd54
+- id: e4
+  type: event
+  source: macos-endpoint
+  path: evidence/e4.json
+  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  description: Full Disk Access change.
+  sha256: a0f3e1a6ab1b63786c78b507c5a5d3da0df9b2d1f7b4f4381ab28f048599faf1
+- id: e5
+  type: event
+  source: macos-endpoint
+  path: evidence/e5.json
+  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  description: Gatekeeper assessment.
+  sha256: 068ac328d2b6c991cc2c438d466c52b32396953419e045fb66ed236c2ed56b57
+- id: e6
+  type: event
+  source: okta-system-log
+  path: evidence/e6.json
+  provenance: Synthetic event from lab/datasets/synthetic/okta-system-log/reference.json
+  description: New device sign-in to SaaS.
+  sha256: 06be5590c7d66028ba75183639d8841f7f6471b35a6ae7e7e923653bb729ec96
+- id: e7
+  type: event
+  source: aws-cloudtrail
+  path: evidence/e7.json
+  provenance: Synthetic event from lab/datasets/synthetic/aws-cloudtrail/reference.json
+  description: IAM access key creation.
+  sha256: 6259086fdf538a631a280a6abc9de5750537a35adbc2531bc71a2af5239f1666
+timeline:
+- timestamp: '2026-11-30T13:00:00Z'
+  event: Unsigned process executes from a user cache
+  source: macos-endpoint
+  evidence_id: e1
+- timestamp: '2026-11-30T13:01:00Z'
+  event: Process reads a browser credential store
+  source: macos-endpoint
+  evidence_id: e2
+- timestamp: '2026-11-30T13:02:00Z'
+  event: Launch agent persistence installed
+  source: macos-endpoint
+  evidence_id: e3
+- timestamp: '2026-11-30T13:03:00Z'
+  event: Full Disk Access granted to the process
+  source: macos-endpoint
+  evidence_id: e4
+- timestamp: '2026-11-30T13:04:00Z'
+  event: Gatekeeper assessment records a rejection
+  source: macos-endpoint
+  evidence_id: e5
+- timestamp: '2026-11-30T13:30:00Z'
+  event: New device signs in to SaaS
+  source: okta-system-log
+  evidence_id: e6
+- timestamp: '2026-11-30T13:45:00Z'
+  event: Cloud access key created
+  source: aws-cloudtrail
+  evidence_id: e7
+lessons:
+- Browser credential files are a high-value collection target on managed Macs.
+- Endpoint, identity, and cloud evidence are linked by timing and user, not a single trace identifier.
+- Full Disk Access and launch agent changes need fleet-level review.
+response:
+- Isolate the Mac and preserve the process and file evidence.
+- Revoke SaaS sessions and reset the user credentials.
+- Deactivate the cloud access key and review its use.
+- Remove the launch agent and review Full Disk Access grants.
+executive_summary: An unsigned process from a user cache reads browser credential stores, creates a launch
+  agent, and is followed by a SaaS sign-in from a new device and cloud key creation. The evidence is synthetic
+  and the actor attribution remains an inference.
+hypotheses_tested:
+- hypothesis: Infostealer execution and browser credential access on macOS can lead to SaaS session replay
+    and cloud credential persistence.
+  result: accepted
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  - e6
+  - e7
+hypotheses_rejected:
+- A benign administrative workflow explains every event without a shared identity, session, or timing
+  link.
+detection_gaps:
+- No memory capture or malware reverse engineering.
+- No browser token contents are collected.
+- No MDM compliance attestation in the lab.
+telemetry_gaps:
+- No EndpointSecurity event stream from a live fleet.
+- No browser process token telemetry.
+response_verification:
+- Confirm the affected session or credential is revoked.
+- Confirm the persistence or role change is removed.
+- Confirm the external destination is blocked.
+post_incident_changes:
+- Add a detection or baseline for the confirmed gap.
+- Update the runbook with the observed evidence.
+campaigns:
+- CMP-005
+notes: Synthetic investigation built from the local lab datasets. No production or customer data.

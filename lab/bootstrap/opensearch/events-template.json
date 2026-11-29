@@ -1,5 +1,7 @@
 {
-  "index_patterns": ["edl-events-*"],
+  "index_patterns": [
+    "edl-events-*"
+  ],
   "priority": 100,
   "template": {
     "settings": {
@@ -11,271 +13,707 @@
     "mappings": {
       "dynamic": true,
       "properties": {
-        "@timestamp": { "type": "date" },
-        "event_time": { "type": "date" },
-        "ingest_time": { "type": "date" },
-        "source": { "type": "keyword" },
-        "event_class": { "type": "keyword" },
-        "schema_version": { "type": "keyword" },
-        "host": { "type": "keyword" },
-        "user": { "type": "keyword" },
-        "src_ip": { "type": "keyword" },
-        "action": { "type": "keyword" },
-        "result": { "type": "keyword" },
-        "app": { "type": "keyword" },
-        "auth_requirement": { "type": "keyword" },
-        "is_interactive": { "type": "boolean" },
-        "conditional_access_status": { "type": "keyword" },
-        "risk_level": { "type": "keyword" },
-        "session_id": { "type": "keyword" },
-        "risk_event_types": { "type": "keyword" },
-        "token_protection_status": { "type": "keyword" },
-        "token_binding_status": { "type": "keyword" },
-        "token_issued_at": { "type": "keyword" },
-        "long_lived_token": { "type": "boolean" },
-        "token_issuer_type": { "type": "keyword" },
-        "authentication_protocol": { "type": "keyword" },
-        "original_transfer_method": { "type": "keyword" },
-        "country": { "type": "keyword" },
-        "city": { "type": "keyword" },
-        "latitude": { "type": "float" },
-        "longitude": { "type": "float" },
-        "consent_type": { "type": "keyword" },
-        "scope_categories": { "type": "keyword" },
-        "sensitive_scope": { "type": "boolean" },
-        "app_identity": { "type": "keyword" },
-        "app_access": { "type": "boolean" },
-        "app_id": { "type": "keyword" },
-        "approved_app": { "type": "boolean" },
-        "publisher_reputation": { "type": "keyword" },
-        "scopes": { "type": "keyword" },
-        "offline_access": { "type": "boolean" },
-        "app_owner_organization_id": { "type": "keyword" },
-        "publisher_verified": { "type": "boolean" },
-        "redirect_uri_trusted": { "type": "boolean" },
-        "redirect_uri": { "type": "keyword" },
-        "tenant_wide": { "type": "boolean" },
-        "event_id": { "type": "keyword" },
-        "event_code": { "type": "integer" },
-        "service": { "type": "keyword" },
-        "account": { "type": "keyword" },
-        "region": { "type": "keyword" },
-        "flow_id": { "type": "keyword" },
-        "network_log": { "type": "keyword" },
-        "bytes_sent": { "type": "long" },
-        "bytes_received": { "type": "long" },
-        "identity_type": { "type": "keyword" },
-        "identity_arn": { "type": "keyword" },
-        "error_code": { "type": "keyword" },
-        "user_agent": { "type": "keyword" },
-        "role_name": { "type": "keyword" },
-        "trust_policy_parsed": { "type": "boolean" },
-        "trust_principal_accounts": { "type": "keyword" },
-        "trust_external_accounts": { "type": "keyword" },
-        "trust_wildcard": { "type": "boolean" },
-        "trust_external": { "type": "boolean" },
-        "trust_service_principals": { "type": "keyword" },
-        "trust_federated_principals": { "type": "keyword" },
-        "function_name": { "type": "keyword" },
-        "function_runtime": { "type": "keyword" },
-        "function_role_arn": { "type": "keyword" },
-        "function_role_account": { "type": "keyword" },
-        "function_role_external": { "type": "boolean" },
-        "function_code_s3_bucket": { "type": "keyword" },
-        "function_code_s3_key": { "type": "keyword" },
-        "function_code_image_uri": { "type": "keyword" },
-        "function_code_source": { "type": "keyword" },
-        "function_code_approved": { "type": "boolean" },
-        "policy_arn": { "type": "keyword" },
-        "policy_attachment_target": { "type": "keyword" },
-        "policy_document_parsed": { "type": "boolean" },
-        "policy_wildcard_action": { "type": "boolean" },
-        "policy_wildcard_resource": { "type": "boolean" },
-        "policy_admin_arn": { "type": "boolean" },
-        "policy_broad_permissions": { "type": "boolean" },
-        "bucket_name": { "type": "keyword" },
-        "bucket_policy_parsed": { "type": "boolean" },
-        "bucket_public": { "type": "boolean" },
-        "public_access_block_disabled": { "type": "boolean" },
-        "s3_public_access": { "type": "boolean" },
-        "s3_public_access_reasons": { "type": "keyword" },
-        "workload": { "type": "keyword" },
-        "record_type": { "type": "keyword" },
-        "object_id": { "type": "keyword" },
-        "rule_name": { "type": "keyword" },
-        "forward_to": { "type": "keyword" },
-        "forward_domain": { "type": "keyword" },
-        "forward_domains": { "type": "keyword" },
-        "forward_external": { "type": "boolean" },
-        "mailbox": { "type": "keyword" },
-        "folder": { "type": "keyword" },
-        "group": { "type": "keyword" },
-        "group_member": { "type": "keyword" },
-        "delegate": { "type": "keyword" },
-        "access_rights": { "type": "keyword" },
-        "self_delegation": { "type": "boolean" },
-        "message_trace_id": { "type": "keyword" },
-        "message_id": { "type": "keyword" },
-        "sender": { "type": "keyword" },
-        "recipient": { "type": "keyword" },
-        "recipient_domain": { "type": "keyword" },
-        "recipient_domains": { "type": "keyword" },
-        "external_recipient": { "type": "boolean" },
-        "related_recipient": { "type": "keyword" },
-        "related_external": { "type": "boolean" },
-        "trace_event": { "type": "keyword" },
-        "trace_action": { "type": "keyword" },
+        "@timestamp": {
+          "type": "date"
+        },
+        "event_time": {
+          "type": "date"
+        },
+        "ingest_time": {
+          "type": "date"
+        },
+        "source": {
+          "type": "keyword"
+        },
+        "event_class": {
+          "type": "keyword"
+        },
+        "schema_version": {
+          "type": "keyword"
+        },
+        "host": {
+          "type": "keyword"
+        },
+        "user": {
+          "type": "keyword"
+        },
+        "src_ip": {
+          "type": "keyword"
+        },
+        "action": {
+          "type": "keyword"
+        },
+        "result": {
+          "type": "keyword"
+        },
+        "app": {
+          "type": "keyword"
+        },
+        "auth_requirement": {
+          "type": "keyword"
+        },
+        "is_interactive": {
+          "type": "boolean"
+        },
+        "conditional_access_status": {
+          "type": "keyword"
+        },
+        "risk_level": {
+          "type": "keyword"
+        },
+        "session_id": {
+          "type": "keyword"
+        },
+        "risk_event_types": {
+          "type": "keyword"
+        },
+        "token_protection_status": {
+          "type": "keyword"
+        },
+        "token_binding_status": {
+          "type": "keyword"
+        },
+        "token_issued_at": {
+          "type": "keyword"
+        },
+        "long_lived_token": {
+          "type": "boolean"
+        },
+        "token_issuer_type": {
+          "type": "keyword"
+        },
+        "authentication_protocol": {
+          "type": "keyword"
+        },
+        "original_transfer_method": {
+          "type": "keyword"
+        },
+        "country": {
+          "type": "keyword"
+        },
+        "city": {
+          "type": "keyword"
+        },
+        "latitude": {
+          "type": "float"
+        },
+        "longitude": {
+          "type": "float"
+        },
+        "consent_type": {
+          "type": "keyword"
+        },
+        "scope_categories": {
+          "type": "keyword"
+        },
+        "sensitive_scope": {
+          "type": "boolean"
+        },
+        "app_identity": {
+          "type": "keyword"
+        },
+        "app_access": {
+          "type": "boolean"
+        },
+        "app_id": {
+          "type": "keyword"
+        },
+        "approved_app": {
+          "type": "boolean"
+        },
+        "publisher_reputation": {
+          "type": "keyword"
+        },
+        "scopes": {
+          "type": "keyword"
+        },
+        "offline_access": {
+          "type": "boolean"
+        },
+        "app_owner_organization_id": {
+          "type": "keyword"
+        },
+        "publisher_verified": {
+          "type": "boolean"
+        },
+        "redirect_uri_trusted": {
+          "type": "boolean"
+        },
+        "redirect_uri": {
+          "type": "keyword"
+        },
+        "tenant_wide": {
+          "type": "boolean"
+        },
+        "event_id": {
+          "type": "keyword"
+        },
+        "event_code": {
+          "type": "integer"
+        },
+        "service": {
+          "type": "keyword"
+        },
+        "account": {
+          "type": "keyword"
+        },
+        "region": {
+          "type": "keyword"
+        },
+        "flow_id": {
+          "type": "keyword"
+        },
+        "network_log": {
+          "type": "keyword"
+        },
+        "bytes_sent": {
+          "type": "long"
+        },
+        "bytes_received": {
+          "type": "long"
+        },
+        "identity_type": {
+          "type": "keyword"
+        },
+        "identity_arn": {
+          "type": "keyword"
+        },
+        "error_code": {
+          "type": "keyword"
+        },
+        "user_agent": {
+          "type": "keyword"
+        },
+        "role_name": {
+          "type": "keyword"
+        },
+        "trust_policy_parsed": {
+          "type": "boolean"
+        },
+        "trust_principal_accounts": {
+          "type": "keyword"
+        },
+        "trust_external_accounts": {
+          "type": "keyword"
+        },
+        "trust_wildcard": {
+          "type": "boolean"
+        },
+        "trust_external": {
+          "type": "boolean"
+        },
+        "trust_service_principals": {
+          "type": "keyword"
+        },
+        "trust_federated_principals": {
+          "type": "keyword"
+        },
+        "function_name": {
+          "type": "keyword"
+        },
+        "function_runtime": {
+          "type": "keyword"
+        },
+        "function_role_arn": {
+          "type": "keyword"
+        },
+        "function_role_account": {
+          "type": "keyword"
+        },
+        "function_role_external": {
+          "type": "boolean"
+        },
+        "function_code_s3_bucket": {
+          "type": "keyword"
+        },
+        "function_code_s3_key": {
+          "type": "keyword"
+        },
+        "function_code_image_uri": {
+          "type": "keyword"
+        },
+        "function_code_source": {
+          "type": "keyword"
+        },
+        "function_code_approved": {
+          "type": "boolean"
+        },
+        "policy_arn": {
+          "type": "keyword"
+        },
+        "policy_attachment_target": {
+          "type": "keyword"
+        },
+        "policy_document_parsed": {
+          "type": "boolean"
+        },
+        "policy_wildcard_action": {
+          "type": "boolean"
+        },
+        "policy_wildcard_resource": {
+          "type": "boolean"
+        },
+        "policy_admin_arn": {
+          "type": "boolean"
+        },
+        "policy_broad_permissions": {
+          "type": "boolean"
+        },
+        "bucket_name": {
+          "type": "keyword"
+        },
+        "bucket_policy_parsed": {
+          "type": "boolean"
+        },
+        "bucket_public": {
+          "type": "boolean"
+        },
+        "public_access_block_disabled": {
+          "type": "boolean"
+        },
+        "s3_public_access": {
+          "type": "boolean"
+        },
+        "s3_public_access_reasons": {
+          "type": "keyword"
+        },
+        "workload": {
+          "type": "keyword"
+        },
+        "record_type": {
+          "type": "keyword"
+        },
+        "object_id": {
+          "type": "keyword"
+        },
+        "rule_name": {
+          "type": "keyword"
+        },
+        "forward_to": {
+          "type": "keyword"
+        },
+        "forward_domain": {
+          "type": "keyword"
+        },
+        "forward_domains": {
+          "type": "keyword"
+        },
+        "forward_external": {
+          "type": "boolean"
+        },
+        "mailbox": {
+          "type": "keyword"
+        },
+        "folder": {
+          "type": "keyword"
+        },
+        "group": {
+          "type": "keyword"
+        },
+        "group_member": {
+          "type": "keyword"
+        },
+        "delegate": {
+          "type": "keyword"
+        },
+        "access_rights": {
+          "type": "keyword"
+        },
+        "self_delegation": {
+          "type": "boolean"
+        },
+        "message_trace_id": {
+          "type": "keyword"
+        },
+        "message_id": {
+          "type": "keyword"
+        },
+        "sender": {
+          "type": "keyword"
+        },
+        "recipient": {
+          "type": "keyword"
+        },
+        "recipient_domain": {
+          "type": "keyword"
+        },
+        "recipient_domains": {
+          "type": "keyword"
+        },
+        "external_recipient": {
+          "type": "boolean"
+        },
+        "related_recipient": {
+          "type": "keyword"
+        },
+        "related_external": {
+          "type": "boolean"
+        },
+        "trace_event": {
+          "type": "keyword"
+        },
+        "trace_action": {
+          "type": "keyword"
+        },
         "trace_detail": {
           "type": "text",
           "fields": {
-            "keyword": { "type": "keyword", "ignore_above": 2048 }
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 2048
+            }
           }
         },
-        "delivery_status": { "type": "keyword" },
-        "delivery_recipient": { "type": "keyword" },
-        "delivery_recipients": { "type": "keyword" },
-        "policy_name": { "type": "keyword" },
-        "severity": { "type": "keyword" },
-        "detection_method": { "type": "keyword" },
-        "dlp_action": { "type": "keyword" },
-        "content_scope": { "type": "keyword" },
-        "expires_on": { "type": "keyword" },
-        "approver_role": { "type": "keyword" },
-        "renewal_of": { "type": "keyword" },
-        "authority": { "type": "keyword" },
-        "approval_group": { "type": "keyword" },
-        "request_number": { "type": "keyword" },
-        "decision": { "type": "keyword" },
-        "requested_by": { "type": "keyword" },
-        "approver": { "type": "keyword" },
-        "directionality": { "type": "keyword" },
-        "from_ip": { "type": "keyword" },
-        "to_ip": { "type": "keyword" },
-        "client_ip": { "type": "keyword" },
-        "tenant_id": { "type": "keyword" },
-        "source_component": { "type": "keyword" },
-        "trace_reference": { "type": "keyword" },
-        "trace_index": { "type": "long" },
-        "size_bytes": { "type": "long" },
+        "delivery_status": {
+          "type": "keyword"
+        },
+        "delivery_recipient": {
+          "type": "keyword"
+        },
+        "delivery_recipients": {
+          "type": "keyword"
+        },
+        "policy_name": {
+          "type": "keyword"
+        },
+        "severity": {
+          "type": "keyword"
+        },
+        "detection_method": {
+          "type": "keyword"
+        },
+        "dlp_action": {
+          "type": "keyword"
+        },
+        "content_scope": {
+          "type": "keyword"
+        },
+        "expires_on": {
+          "type": "keyword"
+        },
+        "approver_role": {
+          "type": "keyword"
+        },
+        "renewal_of": {
+          "type": "keyword"
+        },
+        "authority": {
+          "type": "keyword"
+        },
+        "approval_group": {
+          "type": "keyword"
+        },
+        "request_number": {
+          "type": "keyword"
+        },
+        "decision": {
+          "type": "keyword"
+        },
+        "requested_by": {
+          "type": "keyword"
+        },
+        "approver": {
+          "type": "keyword"
+        },
+        "directionality": {
+          "type": "keyword"
+        },
+        "from_ip": {
+          "type": "keyword"
+        },
+        "to_ip": {
+          "type": "keyword"
+        },
+        "client_ip": {
+          "type": "keyword"
+        },
+        "tenant_id": {
+          "type": "keyword"
+        },
+        "source_component": {
+          "type": "keyword"
+        },
+        "trace_reference": {
+          "type": "keyword"
+        },
+        "trace_index": {
+          "type": "long"
+        },
+        "size_bytes": {
+          "type": "long"
+        },
         "subject": {
           "type": "text",
           "fields": {
-            "keyword": { "type": "keyword", "ignore_above": 1024 }
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
           }
         },
-        "organization": { "type": "keyword" },
-        "repository": { "type": "keyword" },
-        "target_user": { "type": "keyword" },
-        "role": { "type": "keyword" },
-        "namespace": { "type": "keyword" },
-        "pod": { "type": "keyword" },
-        "container": { "type": "keyword" },
-        "resource_name": { "type": "keyword" },
-        "response_status": { "type": "integer" },
-        "audit_stage": { "type": "keyword" },
-        "privileged": { "type": "boolean" },
-        "rbac_binding": { "type": "boolean" },
-        "role_ref_kind": { "type": "keyword" },
-        "role_ref_name": { "type": "keyword" },
-        "binding_subjects": { "type": "keyword" },
-        "binding_cluster_admin": { "type": "boolean" },
-        "priority": { "type": "keyword" },
-        "logon_type": { "type": "integer" },
-        "status": { "type": "keyword" },
-        "subject_user": { "type": "keyword" },
-        "service_name": { "type": "keyword" },
-        "task_name": { "type": "keyword" },
+        "organization": {
+          "type": "keyword"
+        },
+        "repository": {
+          "type": "keyword"
+        },
+        "target_user": {
+          "type": "keyword"
+        },
+        "role": {
+          "type": "keyword"
+        },
+        "namespace": {
+          "type": "keyword"
+        },
+        "pod": {
+          "type": "keyword"
+        },
+        "container": {
+          "type": "keyword"
+        },
+        "resource_name": {
+          "type": "keyword"
+        },
+        "response_status": {
+          "type": "integer"
+        },
+        "audit_stage": {
+          "type": "keyword"
+        },
+        "privileged": {
+          "type": "boolean"
+        },
+        "rbac_binding": {
+          "type": "boolean"
+        },
+        "role_ref_kind": {
+          "type": "keyword"
+        },
+        "role_ref_name": {
+          "type": "keyword"
+        },
+        "binding_subjects": {
+          "type": "keyword"
+        },
+        "binding_cluster_admin": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "keyword"
+        },
+        "logon_type": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "keyword"
+        },
+        "subject_user": {
+          "type": "keyword"
+        },
+        "service_name": {
+          "type": "keyword"
+        },
+        "task_name": {
+          "type": "keyword"
+        },
         "process": {
           "type": "object",
           "properties": {
-            "name": { "type": "keyword" },
-            "image": { "type": "keyword" },
+            "name": {
+              "type": "keyword"
+            },
+            "image": {
+              "type": "keyword"
+            },
             "command_line": {
               "type": "text",
               "fields": {
-                "keyword": { "type": "keyword", "ignore_above": 4096 }
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 4096
+                }
               }
             },
-            "guid": { "type": "keyword" },
-            "id": { "type": "integer" },
-            "parent_name": { "type": "keyword" },
-            "parent_image": { "type": "keyword" },
+            "guid": {
+              "type": "keyword"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "parent_name": {
+              "type": "keyword"
+            },
+            "parent_image": {
+              "type": "keyword"
+            },
             "parent_command_line": {
               "type": "text",
               "fields": {
-                "keyword": { "type": "keyword", "ignore_above": 4096 }
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 4096
+                }
               }
+            },
+            "path": {
+              "type": "keyword"
+            },
+            "code_signed": {
+              "type": "boolean"
+            },
+            "team_id": {
+              "type": "keyword"
             }
           }
         },
         "process_access": {
           "type": "object",
           "properties": {
-            "source_image": { "type": "keyword" },
-            "source_process": { "type": "keyword" },
-            "target_image": { "type": "keyword" },
-            "target_process": { "type": "keyword" },
-            "granted_access": { "type": "keyword" },
-            "call_trace": { "type": "text" }
+            "source_image": {
+              "type": "keyword"
+            },
+            "source_process": {
+              "type": "keyword"
+            },
+            "target_image": {
+              "type": "keyword"
+            },
+            "target_process": {
+              "type": "keyword"
+            },
+            "granted_access": {
+              "type": "keyword"
+            },
+            "call_trace": {
+              "type": "text"
+            }
           }
         },
-        "granted_access_mask": { "type": "long" },
-        "lsass_access": { "type": "boolean" },
-        "credential_dump_access": { "type": "boolean" },
-        "service_image_path": { "type": "keyword" },
-        "service_type": { "type": "keyword" },
-        "start_type": { "type": "keyword" },
-        "service_account": { "type": "keyword" },
-        "service_path_suspicious": { "type": "boolean" },
+        "granted_access_mask": {
+          "type": "long"
+        },
+        "lsass_access": {
+          "type": "boolean"
+        },
+        "credential_dump_access": {
+          "type": "boolean"
+        },
+        "service_image_path": {
+          "type": "keyword"
+        },
+        "service_type": {
+          "type": "keyword"
+        },
+        "start_type": {
+          "type": "keyword"
+        },
+        "service_account": {
+          "type": "keyword"
+        },
+        "service_path_suspicious": {
+          "type": "boolean"
+        },
         "network": {
           "type": "object",
           "properties": {
-            "source_ip": { "type": "keyword" },
-            "source_port": { "type": "integer" },
-            "destination_ip": { "type": "keyword" },
-            "destination_port": { "type": "integer" },
-            "protocol": { "type": "keyword" },
-            "app_protocol": { "type": "keyword" }
+            "source_ip": {
+              "type": "keyword"
+            },
+            "source_port": {
+              "type": "integer"
+            },
+            "destination_ip": {
+              "type": "keyword"
+            },
+            "destination_port": {
+              "type": "integer"
+            },
+            "protocol": {
+              "type": "keyword"
+            },
+            "app_protocol": {
+              "type": "keyword"
+            }
           }
         },
         "file": {
           "type": "object",
           "properties": {
-            "target_filename": { "type": "keyword" }
+            "target_filename": {
+              "type": "keyword"
+            },
+            "path": {
+              "type": "keyword"
+            },
+            "operation": {
+              "type": "keyword"
+            },
+            "sensitive": {
+              "type": "boolean"
+            }
           }
         },
         "registry": {
           "type": "object",
           "properties": {
-            "target_object": { "type": "keyword" },
-            "details": { "type": "keyword" }
+            "target_object": {
+              "type": "keyword"
+            },
+            "details": {
+              "type": "keyword"
+            }
           }
         },
         "dns": {
           "type": "object",
           "properties": {
-            "query_name": { "type": "keyword" },
-            "query_results": { "type": "keyword" },
-            "query_type": { "type": "keyword" },
-            "query_length": { "type": "integer" }
+            "query_name": {
+              "type": "keyword"
+            },
+            "query_results": {
+              "type": "keyword"
+            },
+            "query_type": {
+              "type": "keyword"
+            },
+            "query_length": {
+              "type": "integer"
+            }
           }
         },
         "http": {
           "type": "object",
           "properties": {
-            "host": { "type": "keyword" },
-            "uri": { "type": "keyword" },
-            "method": { "type": "keyword" },
-            "status": { "type": "integer" },
-            "user_agent": { "type": "keyword" }
+            "host": {
+              "type": "keyword"
+            },
+            "uri": {
+              "type": "keyword"
+            },
+            "method": {
+              "type": "keyword"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "user_agent": {
+              "type": "keyword"
+            }
           }
         },
         "tls": {
           "type": "object",
           "properties": {
-            "sni": { "type": "keyword" },
-            "version": { "type": "keyword" },
-            "cipher": { "type": "keyword" }
+            "sni": {
+              "type": "keyword"
+            },
+            "version": {
+              "type": "keyword"
+            },
+            "cipher": {
+              "type": "keyword"
+            }
           }
         },
         "alert": {
@@ -284,34 +722,291 @@
             "signature": {
               "type": "text",
               "fields": {
-                "keyword": { "type": "keyword", "ignore_above": 1024 }
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
               }
             },
-            "category": { "type": "keyword" },
-            "severity": { "type": "integer" }
+            "category": {
+              "type": "keyword"
+            },
+            "severity": {
+              "type": "integer"
+            }
           }
         },
-        "dedup_origin": { "type": "keyword" },
-        "dedup_key": { "type": "object", "enabled": false },
+        "dedup_origin": {
+          "type": "keyword"
+        },
+        "dedup_key": {
+          "type": "object",
+          "enabled": false
+        },
         "device": {
           "type": "object",
           "properties": {
-            "os": { "type": "keyword" },
-            "browser": { "type": "keyword" },
-            "id": { "type": "keyword" }
+            "os": {
+              "type": "keyword"
+            },
+            "browser": {
+              "type": "keyword"
+            },
+            "id": {
+              "type": "keyword"
+            }
           }
         },
         "resource": {
           "type": "object",
           "properties": {
-            "name": { "type": "keyword" },
-            "type": { "type": "keyword" },
-            "count": { "type": "integer" }
+            "name": {
+              "type": "keyword"
+            },
+            "type": {
+              "type": "keyword"
+            },
+            "count": {
+              "type": "integer"
+            }
           }
         },
-        "detection_id": { "type": "keyword" },
-        "raw": { "type": "object", "enabled": false },
-        "unmapped": { "type": "object", "enabled": false }
+        "detection_id": {
+          "type": "keyword"
+        },
+        "raw": {
+          "type": "object",
+          "enabled": false
+        },
+        "unmapped": {
+          "type": "object",
+          "enabled": false
+        },
+        "severity_score": {
+          "type": "float"
+        },
+        "display_message": {
+          "type": "keyword"
+        },
+        "target_type": {
+          "type": "keyword"
+        },
+        "credential_type": {
+          "type": "keyword"
+        },
+        "category": {
+          "type": "keyword"
+        },
+        "resource_id": {
+          "type": "keyword"
+        },
+        "subscription_id": {
+          "type": "keyword"
+        },
+        "status_code": {
+          "type": "keyword"
+        },
+        "role_definition_id": {
+          "type": "keyword"
+        },
+        "role_assignment_scope": {
+          "type": "keyword"
+        },
+        "role_assignment_principal": {
+          "type": "keyword"
+        },
+        "role_assignment_type": {
+          "type": "keyword"
+        },
+        "pim_eligible": {
+          "type": "boolean"
+        },
+        "project": {
+          "type": "keyword"
+        },
+        "permission": {
+          "type": "keyword"
+        },
+        "log_name": {
+          "type": "keyword"
+        },
+        "severity_label": {
+          "type": "keyword"
+        },
+        "finding_type": {
+          "type": "keyword"
+        },
+        "title": {
+          "type": "keyword"
+        },
+        "description": {
+          "type": "text"
+        },
+        "resource_type": {
+          "type": "keyword"
+        },
+        "detector_id": {
+          "type": "keyword"
+        },
+        "finding_archived": {
+          "type": "boolean"
+        },
+        "finding_count": {
+          "type": "integer"
+        },
+        "detector_suppressed": {
+          "type": "boolean"
+        },
+        "suppression_rule": {
+          "type": "keyword"
+        },
+        "finding_created_at": {
+          "type": "keyword"
+        },
+        "finding_updated_at": {
+          "type": "keyword"
+        },
+        "browser": {
+          "type": "keyword"
+        },
+        "agent_id": {
+          "type": "keyword"
+        },
+        "agent_name": {
+          "type": "keyword"
+        },
+        "agent_owner": {
+          "type": "keyword"
+        },
+        "agent_version": {
+          "type": "keyword"
+        },
+        "agent_approved": {
+          "type": "boolean"
+        },
+        "agent_identity": {
+          "type": "keyword"
+        },
+        "agent_identity_type": {
+          "type": "keyword"
+        },
+        "agent_roles": {
+          "type": "keyword"
+        },
+        "privilege_change": {
+          "type": "boolean"
+        },
+        "environment": {
+          "type": "keyword"
+        },
+        "tool_name": {
+          "type": "keyword"
+        },
+        "tool_source": {
+          "type": "keyword"
+        },
+        "tool_trusted": {
+          "type": "boolean"
+        },
+        "tool_schema_hash": {
+          "type": "keyword"
+        },
+        "tool_description_changed": {
+          "type": "boolean"
+        },
+        "content_source": {
+          "type": "keyword"
+        },
+        "content_trusted": {
+          "type": "boolean"
+        },
+        "content_classification": {
+          "type": "keyword"
+        },
+        "data_source": {
+          "type": "keyword"
+        },
+        "data_sensitivity": {
+          "type": "keyword"
+        },
+        "data_record_count": {
+          "type": "long"
+        },
+        "data_bytes": {
+          "type": "long"
+        },
+        "destination": {
+          "type": "keyword"
+        },
+        "destination_type": {
+          "type": "keyword"
+        },
+        "destination_external": {
+          "type": "boolean"
+        },
+        "secret_name": {
+          "type": "keyword"
+        },
+        "secret_allowlisted": {
+          "type": "boolean"
+        },
+        "mcp_server": {
+          "type": "keyword"
+        },
+        "mcp_trusted": {
+          "type": "boolean"
+        },
+        "mcp_new": {
+          "type": "boolean"
+        },
+        "command": {
+          "type": "text"
+        },
+        "bytes_out": {
+          "type": "long"
+        },
+        "launchd": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "keyword"
+            },
+            "path": {
+              "type": "keyword"
+            },
+            "program": {
+              "type": "keyword"
+            }
+          }
+        },
+        "tcc": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "type": "keyword"
+            },
+            "client": {
+              "type": "keyword"
+            },
+            "auth_value": {
+              "type": "integer"
+            }
+          }
+        },
+        "gatekeeper": {
+          "type": "object",
+          "properties": {
+            "assessment": {
+              "type": "keyword"
+            },
+            "reason": {
+              "type": "text"
+            }
+          }
+        },
+        "file_count": {
+          "type": "long"
+        }
       }
     }
   }

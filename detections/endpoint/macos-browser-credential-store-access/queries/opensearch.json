@@ -1,0 +1,51 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "macos-endpoint"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "process_exec"
+                }
+              },
+              {
+                "term": {
+                  "process.code_signed": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "macos-endpoint"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "file_access"
+                }
+              },
+              {
+                "term": {
+                  "file.sensitive": true
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

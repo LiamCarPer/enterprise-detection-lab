@@ -2,6 +2,7 @@ id: INV-007
 title: Interactive Session Reused From a New IP
 version: 1.0.0
 status: tested
+category: supporting
 domains:
   - identity
 scenario: A successful interactive MFA sign-in is followed by a non-interactive high-risk sign-in that reuses the same session ID from a different source IP.
@@ -10,6 +11,8 @@ detections:
   - DET-IDN-001
   - DET-IDN-006
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-26"
 evidence:

@@ -7,6 +7,8 @@ severity: high
 hypothesis: Changing an IAM role trust policy to trust an external AWS account or a wildcard principal can establish cross-account access or persistence.
 description: Detects a successful IAM CreateRole or UpdateAssumeRolePolicy operation whose trust policy allows a wildcard principal or an AWS account other than the recipient account.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-28"
 updated: "2026-11-28"
 attack:

@@ -145,3 +145,51 @@ edl lab reset --yes
 ```
 
 `edl lab reset` deletes the named volumes and requires `--yes`.
+
+## Quality and replay
+
+```bash
+edl quality upgrade
+edl quality scorecards
+edl quality debt
+edl quality summary
+edl shadow run --id DET-END-001
+edl shadow promote --id DET-END-001 --yes
+edl shadow rollback --id DET-END-001
+edl shadow report
+edl backend conformance
+edl backtest run
+edl drift run
+edl drift health
+```
+
+## Campaigns, hunts, and playbooks
+
+```bash
+edl campaign validate
+edl campaign report
+edl hunt validate
+edl hunt report
+edl playbook validate
+edl playbook list
+edl playbook issue --id PB-001 --approver responder --role identity-incident-commander
+edl playbook run --id PB-001 --token-file token.json --dry-run
+edl playbook rollback --run-id PB-001-<nonce>
+```
+
+## Release and status
+
+```bash
+edl release build
+edl release verify
+edl release deploy
+edl release rollback
+edl release changelog
+edl cost report
+edl status report
+edl lifecycle report
+edl lifecycle owners
+edl translation build
+edl translation check
+edl translation report
+```

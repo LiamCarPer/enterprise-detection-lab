@@ -1,0 +1,7 @@
+Events
+| where doc["source"] == "azure-activity"
+| where doc["event_class"] == "role_assignment"
+| where doc["result"] == "success"
+| where doc["pim_eligible"] == false
+| project case_id
+| order by case_id asc

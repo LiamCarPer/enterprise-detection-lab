@@ -1,0 +1,17 @@
+{
+  "size": 25,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "terms": {
+            "source": [
+              "kubernetes-audit",
+              "falco"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Runbook — Reference Detection
+# Runbook, Reference Detection
 
 This is a reference artifact used by `edl new detection`. It is not a production detection.
 

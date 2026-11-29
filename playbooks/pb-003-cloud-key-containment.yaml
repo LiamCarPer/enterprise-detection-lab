@@ -1,0 +1,32 @@
+id: PB-003
+name: Cloud key containment
+description: Deactivate a compromised cloud access key, remove external trust, and verify cloud persistence is gone. All actions are simulated.
+approval:
+  required: true
+  role: cloud-incident-commander
+  token_ttl_seconds: 900
+actions:
+  - id: A01
+    type: deactivate_access_key
+    description: Deactivate the compromised cloud access key.
+    destructive: true
+    verification: Confirm the key is inactive and usage attempts fail.
+    rollback: Reactivate only after the key owner confirms it was not compromised.
+  - id: A02
+    type: remove_role_trust
+    description: Remove the external or wildcard principal from the role trust policy.
+    destructive: true
+    verification: Confirm the trust policy no longer allows the external principal.
+    rollback: Restore the prior policy only with a reviewed cross-account approval.
+  - id: A03
+    type: rotate_secret
+    description: Rotate secrets associated with the affected workload.
+    destructive: true
+    verification: Confirm old secrets fail and the workload uses the new secret.
+    rollback: Restore the previous secret only if rotation is proven incorrect.
+  - id: A04
+    type: block_destination
+    description: Block the confirmed exfiltration destination.
+    destructive: false
+    verification: Confirm the destination is blocked.
+    rollback: Remove the block after the investigation closes.

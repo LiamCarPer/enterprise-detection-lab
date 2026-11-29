@@ -1,0 +1,46 @@
+id: CMP-008
+name: AI agent or MCP to data exfiltration
+description: Untrusted content, untrusted tool, secret access, and external high-sensitivity transfer.
+steps:
+- id: S01
+  technique: T1566
+  description: Untrusted content ingested
+  expected_detections:
+  - DET-AGT-001
+  evidence:
+  - INV-014:e2
+- id: S02
+  technique: T1059
+  description: Agent shell execution on a production host
+  expected_detections:
+  - DET-AGT-002
+  evidence:
+  - INV-014:e3
+- id: S03
+  technique: T1552.001
+  description: Secret access outside allowlist
+  expected_detections:
+  - DET-AGT-003
+  evidence:
+  - INV-014:e4
+- id: S04
+  technique: T1195
+  description: New MCP server from an untrusted source
+  expected_detections:
+  - DET-AGT-004
+  evidence:
+  - INV-014:e2
+- id: S05
+  technique: T1098.003
+  description: Agent identity privilege change
+  expected_detections:
+  - DET-AGT-005
+  evidence:
+  - INV-014:e1
+- id: S06
+  technique: T1048
+  description: External high-sensitivity transfer
+  expected_detections:
+  - DET-AGT-006
+  evidence:
+  - INV-014:e5

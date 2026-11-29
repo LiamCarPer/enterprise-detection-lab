@@ -567,12 +567,12 @@ def test_exception_duplicate_id(tmp_path: Path) -> None:
     assert any(issue.code == "exception.duplicate" for issue in report.errors)
 
 
-def test_exception_expired_is_a_warning(tmp_path: Path) -> None:
+def test_exception_expired_is_an_error(tmp_path: Path) -> None:
     _write_detection(tmp_path)
     _write_exceptions(tmp_path, expires="2020-01-01")
     report = validate_repository(tmp_path)
-    assert report.ok
-    assert any(issue.code == "exception.expired" for issue in report.warnings)
+    assert not report.ok
+    assert any(issue.code == "exception.expired" for issue in report.errors)
 
 
 def test_exception_schema_error(tmp_path: Path) -> None:

@@ -1,4 +1,4 @@
-# Runbook — Long TXT DNS Query
+# Runbook, Long TXT DNS Query
 
 ## Alert meaning
 
@@ -54,5 +54,5 @@ Record the query pattern, decoded content, domain ownership, related connections
 
 ## References
 
-- MITRE ATT&CK T1071.004 — Application Layer Protocol: DNS
+- MITRE ATT&CK T1071.004, Application Layer Protocol: DNS
 - Zeek dns.log field reference

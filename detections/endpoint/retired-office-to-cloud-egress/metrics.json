@@ -1,0 +1,45 @@
+{
+  "detection_id": "DET-END-009",
+  "measured_at": "2026-11-23T05:53:24.523011Z",
+  "sample_size": 15,
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_positive_rate": 0.0,
+  "latency_ms_p50": 11.132,
+  "latency_ms_p95": 11.651,
+  "method": "Synthetic fixture replay against OpenSearch; native query only.",
+  "limitations": [
+    "Curated synthetic fixtures; sample size 15.",
+    "Local OpenSearch latency; not representative of production.",
+    "Sigma rule is not executed; the native OpenSearch query is the tested path.",
+    "Prevalence and cost are assumptions for planning, not measured production values."
+  ],
+  "prevalence_assumption": 0.001,
+  "holdout_size": 0,
+  "mutation_cases": 8,
+  "alerts_per_10k_events": 10.0,
+  "estimated_alerts_per_day": 500.0,
+  "cost_per_alert_usd": 0.02,
+  "drift_status": "clean",
+  "lifecycle_state": "retired",
+  "confidence_intervals": {
+    "precision": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.796111,
+      "upper": 1.0
+    },
+    "recall": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.796111,
+      "upper": 1.0
+    },
+    "false_positive_rate": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.0,
+      "upper": 0.203889
+    }
+  }
+}

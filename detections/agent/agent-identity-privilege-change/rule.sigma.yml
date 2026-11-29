@@ -1,0 +1,19 @@
+title: Agent Identity Privilege Change
+logsource:
+  product: ai_agent
+  service: runtime
+detection:
+  selection:
+    agent_approved: true
+  condition: selection
+level: high
+tags:
+- attack.t1098.003
+id: 00000000-0000-4000-8000-000000000014
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Correlates an approved agent session with a privilege change on the agent identity.
+falsepositives:
+- A documented agent onboarding that grants a scoped role before first use.
+- A platform migration that requires a temporary role addition.

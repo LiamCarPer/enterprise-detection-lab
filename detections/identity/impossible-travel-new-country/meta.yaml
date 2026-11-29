@@ -7,6 +7,8 @@ severity: high
 hypothesis: A successful interactive MFA sign-in from one country followed by a risky sign-in from a different country within 30 minutes can indicate impossible travel or token theft.
 description: Correlates a successful interactive MFA sign-in with a later medium/high-risk sign-in for the same user from a different country within 30 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-26"
 attack:

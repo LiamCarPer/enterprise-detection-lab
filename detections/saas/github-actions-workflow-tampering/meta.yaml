@@ -1,0 +1,43 @@
+id: DET-SAA-010
+title: GitHub Actions Workflow Tampering
+version: 1.0.0
+status: tested
+domain: saas
+severity: high
+hypothesis: An unexpected workflow file change can inject code into CI/CD and reach repository or cloud
+  credentials.
+description: Detects GitHub audit events that modify, delete, or disable an Actions workflow, excluding
+  the approved automation account.
+owner: cicd-platform
+backup_owner: cloud-platform
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1195.002
+- T1562.001
+tags:
+- saas
+- github
+- cicd
+- supply-chain
+telemetry:
+- source: github-audit
+  event_class: audit_log
+  required_fields:
+  - created_at
+  - id
+  - action
+  - actor
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A reviewed workflow update by the repository owner.
+- An approved automation account rotating a pinned action.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

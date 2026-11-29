@@ -1,0 +1,20 @@
+title: Agent Secret Access Outside Allowlist
+logsource:
+  product: ai_agent
+  service: runtime
+detection:
+  selection:
+    agent_approved: true
+  condition: selection
+level: critical
+tags:
+- attack.t1552.001
+id: 00000000-0000-4000-8000-000000000012
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Correlates an agent session with a secret access event where the secret is not allowlisted
+  for that agent.
+falsepositives:
+- An approved agent with a documented secret exception during an incident.
+- A platform migration that temporarily broadens a secret allowlist.

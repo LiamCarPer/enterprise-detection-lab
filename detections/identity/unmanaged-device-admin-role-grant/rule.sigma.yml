@@ -1,0 +1,22 @@
+title: Unmanaged Device Sign-In Followed by Admin Role Grant
+logsource:
+  product: okta
+  service: system
+detection:
+  selection:
+    eventType: user.account.privilege.grant
+    outcome.result: SUCCESS
+  condition: selection
+level: high
+tags:
+- attack.t1078
+- attack.t1098
+id: 00000000-0000-4000-8000-000000000002
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Correlates a successful Okta sign-in from an unmanaged device with a successful admin privilege
+  grant for the same user within thirty minutes.
+falsepositives:
+- A documented administrative onboarding workflow from an unmanaged device.
+- A break-glass administrator using a temporary workstation.

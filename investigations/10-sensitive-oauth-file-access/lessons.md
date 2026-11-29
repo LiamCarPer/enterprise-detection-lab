@@ -1,4 +1,4 @@
-# Lessons — INV-010
+# Lessons, INV-010
 
 - User consent with offline access can create durable application access to files without another password prompt.
 - The consent record identifies the application and scopes, but not the application publisher's intent.

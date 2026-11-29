@@ -406,7 +406,11 @@ def test_ingest_identity_json() -> None:
     result = runner.invoke(app, ["ingest", "identity", "--dry-run", "--json"])
     assert result.exit_code == 0
     payload = json.loads(result.stdout)
-    assert [item["source"] for item in payload] == ["entra-signin", "entra-audit"]
+    assert [item["source"] for item in payload] == [
+        "entra-signin",
+        "entra-audit",
+        "okta-system-log",
+    ]
     assert all(item["dry_run"] for item in payload)
     assert all(item["mode"] == "dry-run" for item in payload)
 
@@ -452,9 +456,10 @@ def test_ingest_endpoint_json() -> None:
     result = runner.invoke(app, ["ingest", "endpoint", "--dry-run", "--json"])
     assert result.exit_code == 0
     payload = json.loads(result.stdout)
-    assert [item["source"] for item in payload] == ["sysmon", "windows-security"]
+    assert [item["source"] for item in payload] == ["sysmon", "windows-security", "macos-endpoint"]
     assert payload[0]["indices"] == ["edl-events-sysmon-2026.11.01"]
     assert payload[1]["indices"] == ["edl-events-windows-security-2026.11.01"]
+    assert payload[2]["indices"] == ["edl-events-macos-endpoint-2026.11.30"]
 
 
 def test_ingest_endpoint_source_filter() -> None:
@@ -479,8 +484,16 @@ def test_ingest_cloud_json() -> None:
     result = runner.invoke(app, ["ingest", "cloud", "--dry-run", "--json"])
     assert result.exit_code == 0
     payload = json.loads(result.stdout)
-    assert [item["source"] for item in payload] == ["aws-cloudtrail"]
+    assert [item["source"] for item in payload] == [
+        "aws-cloudtrail",
+        "azure-activity",
+        "gcp-audit",
+        "aws-guardduty",
+    ]
     assert payload[0]["indices"] == ["edl-events-aws-cloudtrail-2026.11.01"]
+    assert payload[1]["indices"] == ["edl-events-azure-activity-2026.11.30"]
+    assert payload[2]["indices"] == ["edl-events-gcp-audit-2026.11.30"]
+    assert payload[3]["indices"] == ["edl-events-aws-guardduty-2026.11.30"]
 
 
 def _detection_result(passed: bool = True) -> DetectionResult:

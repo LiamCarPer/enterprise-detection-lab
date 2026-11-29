@@ -1,0 +1,7 @@
+Events
+| where doc["source"] == "entra-audit"
+| where doc["action"] == "Add owner to service principal"
+| where doc["result"] == "success"
+| where doc["resource"]["type"] == "ServicePrincipal"
+| project case_id
+| order by case_id asc

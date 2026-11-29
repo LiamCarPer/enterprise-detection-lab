@@ -1,4 +1,4 @@
-# Runbook — Lambda Function Configured With External Execution Role
+# Runbook, Lambda Function Configured With External Execution Role
 
 ## Alert meaning
 
@@ -57,4 +57,4 @@ Record the external account, role, function, code source, approval reference, in
 
 - AWS CloudTrail CreateFunction and UpdateFunctionConfiguration
 - AWS Lambda execution roles
-- MITRE ATT&CK T1098 — Account Manipulation
+- MITRE ATT&CK T1098, Account Manipulation

@@ -1,0 +1,38 @@
+{
+  "auditID": "00000000-0000-4000-8000-000000010101",
+  "requestReceivedTimestamp": "2026-11-25T14:00:00Z",
+  "stage": "ResponseComplete",
+  "verb": "create",
+  "user": {
+    "username": "analyst@example.test",
+    "groups": [
+      "system:authenticated"
+    ]
+  },
+  "objectRef": {
+    "resource": "pods",
+    "namespace": "lab",
+    "name": "web-0",
+    "apiVersion": "v1"
+  },
+  "responseStatus": {
+    "code": 201
+  },
+  "sourceIPs": [
+    "10.0.0.5"
+  ],
+  "requestObject": {
+    "kind": "Pod",
+    "spec": {
+      "containers": [
+        {
+          "name": "web",
+          "image": "nginx:1.29",
+          "securityContext": {
+            "privileged": false
+          }
+        }
+      ]
+    }
+  }
+}

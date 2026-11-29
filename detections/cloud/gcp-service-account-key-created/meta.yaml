@@ -1,0 +1,41 @@
+id: DET-CLD-009
+title: GCP Service Account Key Created
+version: 1.0.0
+status: tested
+domain: cloud
+severity: high
+hypothesis: Creating a long-lived GCP service account key can establish durable programmatic access outside
+  workload identity controls.
+description: Detects a successful GCP CreateServiceAccountKey operation and records the target service
+  account.
+owner: cloud-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1098.001
+tags:
+- cloud
+- gcp
+- iam
+- service-account
+telemetry:
+- source: gcp-audit
+  event_class: admin_activity
+  required_fields:
+  - insertId
+  - timestamp
+  - protoPayload
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A documented migration that requires a temporary service account key.
+- A break-glass automation account with an approved exception.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

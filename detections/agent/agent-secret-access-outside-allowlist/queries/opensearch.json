@@ -1,0 +1,51 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "session"
+                }
+              },
+              {
+                "term": {
+                  "agent_approved": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "secret_access"
+                }
+              },
+              {
+                "term": {
+                  "secret_allowlisted": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

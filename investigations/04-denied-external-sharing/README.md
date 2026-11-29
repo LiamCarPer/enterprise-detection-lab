@@ -1,4 +1,4 @@
-# INV-004 — Denied Data-Sharing Exception to External Delivery
+# INV-004, Denied Data-Sharing Exception to External Delivery
 
 ## Scenario
 
@@ -33,8 +33,8 @@ The observed events are synthetic lab records. The approval record shows a denia
 
 ## Detections linked
 
-- `DET-SAA-008` — external delivery confirmed by DLP alert
-- `DET-SAA-009` — denied exception followed by DLP-confirmed external delivery
+- `DET-SAA-008`, external delivery confirmed by DLP alert
+- `DET-SAA-009`, denied exception followed by DLP-confirmed external delivery
 
 ## Query
 

@@ -40,7 +40,9 @@
       "enum": [
         "draft",
         "tested",
+        "shadow",
         "production",
+        "deprecated",
         "retired"
       ]
     },
@@ -336,6 +338,109 @@
               }
             }
           }
+        }
+      }
+    },
+    "backup_owner": {
+      "type": "string",
+      "minLength": 2
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "deprecated_reason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "retired_reason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "replaced_by": {
+      "type": "string",
+      "pattern": "^DET-(IDN|END|CLD|SAA|NET|K8S|AGT)-[0-9]{3}$"
+    },
+    "campaigns": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CMP-[0-9]{3}$"
+      }
+    },
+    "hunts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^HUNT-[0-9]{3}$"
+      }
+    },
+    "holdout": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "tested",
+            "shadow",
+            "production",
+            "deprecated",
+            "retired"
+          ]
+        },
+        "since": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 2
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prevalence_assumption": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "holdout_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mutation_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "drift_status": {
+          "type": "string",
+          "enum": [
+            "clean",
+            "watch",
+            "drifted",
+            "unknown"
+          ]
         }
       }
     }

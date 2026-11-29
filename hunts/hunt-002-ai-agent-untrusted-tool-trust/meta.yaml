@@ -1,0 +1,23 @@
+id: HUNT-002
+title: AI Agent Untrusted Tool Trust
+status: complete
+owner: ai-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+hypothesis: An approved agent can register or invoke a tool from an untrusted MCP source during an approved
+  session.
+data_sources:
+- ai-agent-runtime
+outcome: converted
+findings:
+- Synthetic agent sessions show new untrusted MCP registrations after an approved session starts.
+- The behavior was converted into a session-scoped correlation detection.
+queries:
+- queries/opensearch.json
+limitations:
+- Synthetic data only.
+- Small sample size.
+- No live adversary activity.
+created: '2026-12-01'
+updated: '2026-12-01'
+converted_detection: DET-AGT-004

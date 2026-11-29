@@ -1,0 +1,32 @@
+id: PB-002
+name: OAuth application containment
+description: Remove an untrusted OAuth grant or service principal owner, revoke application sessions, and verify access is removed. All actions are simulated.
+approval:
+  required: true
+  role: identity-incident-commander
+  token_ttl_seconds: 900
+actions:
+  - id: A01
+    type: revoke_oauth_grant
+    description: Revoke the OAuth permission grant for the untrusted application.
+    destructive: true
+    verification: Confirm the grant no longer appears in the application consent inventory.
+    rollback: Re-grant the permission only after a reviewed application approval.
+  - id: A02
+    type: remove_service_principal_owner
+    description: Remove the unauthorized owner from the service principal.
+    destructive: true
+    verification: Confirm the owner list contains only reviewed owners.
+    rollback: Restore the owner only with a documented application onboarding record.
+  - id: A03
+    type: revoke_sessions
+    description: Revoke application and user sessions that used the grant.
+    destructive: false
+    verification: Confirm the affected sessions are no longer active.
+    rollback: Require reauthentication through the normal flow.
+  - id: A04
+    type: block_destination
+    description: Block the application redirect or data destination if it is external and unapproved.
+    destructive: false
+    verification: Confirm the destination is denied at the egress or identity control.
+    rollback: Remove the block after the application is reviewed and approved.

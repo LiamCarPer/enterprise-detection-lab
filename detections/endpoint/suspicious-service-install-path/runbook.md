@@ -1,4 +1,4 @@
-# Runbook — Service Installed From User-Writable or UNC Path
+# Runbook, Service Installed From User-Writable or UNC Path
 
 ## Alert meaning
 
@@ -60,5 +60,5 @@ Record the service, image path, signer, account, installer, approval reference, 
 ## References
 
 - Microsoft Windows Security Event ID 7045
-- MITRE ATT&CK T1543.003 — Create or Modify System Process: Windows Service
-- MITRE ATT&CK T1021.002 — Remote Services: SMB/Windows Admin Shares
+- MITRE ATT&CK T1543.003, Create or Modify System Process: Windows Service
+- MITRE ATT&CK T1021.002, Remote Services: SMB/Windows Admin Shares

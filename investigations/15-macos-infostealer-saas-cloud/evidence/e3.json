@@ -1,0 +1,17 @@
+{
+  "event_id": "mac-0003",
+  "timestamp": "2026-11-30T13:02:00Z",
+  "host": "MAC-01",
+  "user": "analyst",
+  "event_type": "launchd_load",
+  "process": {
+    "name": "launchd",
+    "path": "/sbin/launchd",
+    "code_signed": true
+  },
+  "launchd": {
+    "label": "com.example.updater",
+    "path": "/Users/analyst/Library/LaunchAgents/com.example.updater.plist",
+    "program": "/Users/analyst/Library/Caches/Updater"
+  }
+}

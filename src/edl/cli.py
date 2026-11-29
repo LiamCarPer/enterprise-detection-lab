@@ -11,20 +11,54 @@ from rich.table import Table
 
 from . import __version__, config
 from . import lab as lab_controller
+from .artifacts import discover_artifacts
+from .automation import execute_playbook, issue_approval, load_playbooks, rollback_playbook
+from .backends import run_conformance, write_conformance
+from .campaigns import (
+    attack_navigator_layer,
+    evaluate_campaigns,
+    load_campaigns,
+    render_campaign_report,
+    results_from_metrics,
+    validate_campaigns,
+    write_attack_navigator,
+    write_campaign_report,
+)
+from .cost import write_cost_model
 from .detection import BaselineResult, DetectionResult, run_baseline, run_detections
+from .docs_check import check_all
+from .drift import evaluate_drift, write_drift_report, write_telemetry_health
 from .errors import EDLError, ValidationError
+from .hunts import load_hunts, render_hunt_report, validate_hunts, write_hunt_report
 from .ingest import IngestResult
 from .ingest import ingest_domain as run_ingest_domain
 from .lab import ServiceStatus
+from .lifecycle import write_codeowners, write_lifecycle_report
+from .loader import load_mapping
 from .metrics import (
     load_detection_metrics,
     metrics_report_is_current,
     write_metrics_report,
 )
+from .quality import (
+    quality_summary,
+    upgrade_metrics,
+    write_debt_register,
+    write_scorecards,
+)
+from .release import deploy as deploy_release
+from .release import rollback as rollback_release
+from .release import verify_manifest, write_changelog, write_manifest
+from .replay import generate_replay, run_backtest, write_backtest, write_replay_manifest
 from .report import render_json, render_markdown, render_table
+from .shadow import promote as promote_detection
+from .shadow import rollback as rollback_detection
+from .shadow import run_shadow, write_shadow_report
+from .status import repository_status, write_status
 from .telemetry import load_sources, matrix_is_current, write_matrix
 from .template import new_detection as create_detection
 from .template import new_investigation as create_investigation
+from .translations import build_translations, validate_translations, write_translation_report
 from .validation import validate_repository
 
 console = Console()
@@ -34,11 +68,41 @@ telemetry_app = typer.Typer(no_args_is_help=True, help="Telemetry source contrac
 new_app = typer.Typer(no_args_is_help=True, help="Scaffold reference artifacts.")
 ingest_app = typer.Typer(no_args_is_help=True, help="Ingest telemetry into the local lab.")
 detection_app = typer.Typer(no_args_is_help=True, help="Execute detection packages.")
+campaign_app = typer.Typer(no_args_is_help=True, help="Validate and report adversary campaigns.")
+hunt_app = typer.Typer(no_args_is_help=True, help="Validate and report threat hunts.")
+playbook_app = typer.Typer(
+    no_args_is_help=True, help="Approval-gated simulated response playbooks."
+)
+quality_app = typer.Typer(no_args_is_help=True, help="Quality metrics, scorecards, and debt.")
+lifecycle_app = typer.Typer(no_args_is_help=True, help="Lifecycle inventory and ownership.")
+shadow_app = typer.Typer(no_args_is_help=True, help="Replay-shadow evidence and promotion.")
+drift_app = typer.Typer(no_args_is_help=True, help="Telemetry drift injection and health.")
+backtest_app = typer.Typer(no_args_is_help=True, help="Deterministic replay and backtest.")
+backend_app = typer.Typer(no_args_is_help=True, help="Multi-backend conformance.")
+translation_app = typer.Typer(no_args_is_help=True, help="Sigma translation validation.")
+release_app = typer.Typer(no_args_is_help=True, help="Release manifest, deploy, and rollback.")
+cost_app = typer.Typer(no_args_is_help=True, help="Scale and cost model.")
+status_app = typer.Typer(no_args_is_help=True, help="Generated repository status.")
+docs_app = typer.Typer(no_args_is_help=True, help="Documentation style and link checks.")
 app.add_typer(lab_app, name="lab")
 app.add_typer(telemetry_app, name="telemetry")
 app.add_typer(new_app, name="new")
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(detection_app, name="detection")
+app.add_typer(campaign_app, name="campaign")
+app.add_typer(hunt_app, name="hunt")
+app.add_typer(playbook_app, name="playbook")
+app.add_typer(quality_app, name="quality")
+app.add_typer(lifecycle_app, name="lifecycle")
+app.add_typer(shadow_app, name="shadow")
+app.add_typer(drift_app, name="drift")
+app.add_typer(backtest_app, name="backtest")
+app.add_typer(backend_app, name="backend")
+app.add_typer(translation_app, name="translation")
+app.add_typer(release_app, name="release")
+app.add_typer(cost_app, name="cost")
+app.add_typer(status_app, name="status")
+app.add_typer(docs_app, name="docs")
 
 
 @app.command()
@@ -214,6 +278,7 @@ def _run_ingest_command(
         "saas": "SaaS",
         "network": "Network",
         "kubernetes": "Kubernetes",
+        "agent": "AI Agent",
     }.get(domain, domain.title())
     try:
         results = run_ingest_domain(
@@ -412,6 +477,35 @@ def ingest_kubernetes(
 ) -> None:
     """Ingest Kubernetes audit and Falco telemetry into OpenSearch."""
     _run_ingest_command("kubernetes", source, dry_run, json_output, refresh, batch_size)
+
+
+@ingest_app.command("agent")
+def ingest_agent(
+    source: str | None = typer.Option(
+        None,
+        "--source",
+        help="Comma-separated AI agent source IDs; defaults to all.",
+    ),
+    dry_run: bool = typer.Option(
+        False,
+        "--dry-run",
+        help="Normalize and validate without writing to OpenSearch.",
+    ),
+    json_output: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
+    refresh: bool = typer.Option(
+        True,
+        "--refresh/--no-refresh",
+        help="Refresh indices before counting documents.",
+    ),
+    batch_size: int = typer.Option(
+        500,
+        "--batch-size",
+        min=1,
+        help="Documents per bulk request.",
+    ),
+) -> None:
+    """Ingest AI agent runtime telemetry into OpenSearch."""
+    _run_ingest_command("agent", source, dry_run, json_output, refresh, batch_size)
 
 
 def render_ingest_table(results: list[IngestResult], *, title: str) -> Table:
@@ -689,6 +783,610 @@ def lab_logs(
 ) -> None:
     """Stream compose logs."""
     lab_controller.logs(service=service, follow=follow)
+
+
+def _artifact_ids() -> tuple[set[str], set[str]]:
+    detection_ids: set[str] = set()
+    investigation_ids: set[str] = set()
+    for ref in discover_artifacts(config.ROOT):
+        try:
+            meta = load_mapping(ref.meta_path)
+        except Exception:  # pragma: no cover - validation reports the real error
+            continue
+        artifact_id = meta.get("id")
+        if not isinstance(artifact_id, str):
+            continue
+        if ref.kind == "detection":
+            detection_ids.add(artifact_id)
+        else:
+            investigation_ids.add(artifact_id)
+    return detection_ids, investigation_ids
+
+
+@campaign_app.command("validate")
+def campaign_validate() -> None:
+    """Validate campaign syntax and cross-references."""
+    try:
+        campaigns = load_campaigns(config.ROOT)
+        detection_ids, investigation_ids = _artifact_ids()
+        errors = validate_campaigns(campaigns, detection_ids, investigation_ids)
+    except EDLError as exc:
+        console.print(f"[red]Campaign validation failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    if errors:
+        for error in errors:
+            console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1)
+    console.print(f"[green]Campaigns valid:[/green] {len(campaigns)}")
+
+
+@campaign_app.command("report")
+def campaign_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "campaign-coverage.md",
+        "--output",
+        help="Campaign coverage report path.",
+    ),
+    navigator: Path = typer.Option(
+        config.ROOT / "reports" / "attack-navigator.json",
+        "--navigator",
+        help="ATT&CK Navigator layer path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed reports are stale."),
+) -> None:
+    """Generate or verify campaign coverage and the ATT&CK Navigator layer."""
+    try:
+        campaigns = load_campaigns(config.ROOT)
+        coverage = evaluate_campaigns(campaigns, results_from_metrics(config.ROOT))
+        target = output if output.is_absolute() else config.ROOT / output
+        navigator_target = navigator if navigator.is_absolute() else config.ROOT / navigator
+    except EDLError as exc:
+        console.print(f"[red]Campaign report failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+
+    if check:
+        expected = render_campaign_report(coverage)
+        expected_layer = json.dumps(attack_navigator_layer(campaigns, config.ROOT), indent=2) + "\n"
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Campaign report is stale:[/red] {target}")
+            raise typer.Exit(1)
+        if (
+            not navigator_target.exists()
+            or navigator_target.read_text(encoding="utf-8") != expected_layer
+        ):
+            console.print(f"[red]ATT&CK Navigator layer is stale:[/red] {navigator_target}")
+            raise typer.Exit(1)
+        console.print("[green]Campaign reports are current.[/green]")
+        return
+
+    write_campaign_report(target, coverage)
+    write_attack_navigator(navigator_target, campaigns, config.ROOT)
+    console.print(f"[green]Wrote campaign coverage:[/green] {target}")
+    console.print(f"[green]Wrote ATT&CK Navigator layer:[/green] {navigator_target}")
+
+
+@hunt_app.command("validate")
+def hunt_validate() -> None:
+    """Validate hunt syntax and conversion links."""
+    try:
+        hunts = load_hunts(config.ROOT)
+        detection_ids, _ = _artifact_ids()
+        errors = validate_hunts(hunts, detection_ids)
+    except EDLError as exc:
+        console.print(f"[red]Hunt validation failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    if errors:
+        for error in errors:
+            console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1)
+    console.print(f"[green]Hunts valid:[/green] {len(hunts)}")
+
+
+@hunt_app.command("report")
+def hunt_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "hunt-results.md",
+        "--output",
+        help="Hunt results report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Generate or verify the hunt results report."""
+    try:
+        hunts = load_hunts(config.ROOT)
+        target = output if output.is_absolute() else config.ROOT / output
+        expected = render_hunt_report(hunts)
+    except EDLError as exc:
+        console.print(f"[red]Hunt report failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Hunt report is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Hunt report is current.[/green]")
+        return
+    write_hunt_report(target, hunts)
+    console.print(f"[green]Wrote hunt report:[/green] {target}")
+
+
+@playbook_app.command("validate")
+def playbook_validate() -> None:
+    """Validate playbooks and safety metadata."""
+    try:
+        playbooks = load_playbooks(config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Playbook validation failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    if not playbooks:
+        console.print("[red]No playbooks found.[/red]")
+        raise typer.Exit(1)
+    console.print(f"[green]Playbooks valid:[/green] {len(playbooks)}")
+
+
+@playbook_app.command("list")
+def playbook_list() -> None:
+    """List available response playbooks."""
+    table = Table(title="Response Playbooks")
+    table.add_column("ID")
+    table.add_column("Name")
+    table.add_column("Approval role")
+    table.add_column("Actions", justify="right")
+    for playbook in load_playbooks(config.ROOT):
+        table.add_row(
+            playbook.id, playbook.name, playbook.approval_role, str(len(playbook.actions))
+        )
+    console.print(table)
+
+
+@playbook_app.command("issue")
+def playbook_issue(
+    playbook_id: str = typer.Option(..., "--id", help="Playbook ID."),
+    approved_by: str = typer.Option(..., "--approver", help="Approver identity."),
+    role: str = typer.Option(..., "--role", help="Approver role."),
+) -> None:
+    """Issue a scoped approval token. The token is a simulation control."""
+    playbooks = {playbook.id: playbook for playbook in load_playbooks(config.ROOT)}
+    if playbook_id not in playbooks:
+        console.print(f"[red]Unknown playbook:[/red] {playbook_id}")
+        raise typer.Exit(1)
+    try:
+        token = issue_approval(playbooks[playbook_id], approved_by=approved_by, role=role)
+    except EDLError as exc:
+        console.print(f"[red]Approval failed:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    typer.echo(json.dumps(token, indent=2, sort_keys=True))
+
+
+@playbook_app.command("run")
+def playbook_run(
+    playbook_id: str = typer.Option(..., "--id", help="Playbook ID."),
+    token_file: Path = typer.Option(..., "--token-file", help="Approval token JSON file."),
+    apply: bool = typer.Option(
+        False,
+        "--apply/--dry-run",
+        help="Simulate application. Real changes are never performed.",
+    ),
+) -> None:
+    """Run a playbook in simulation after token validation."""
+    playbooks = {playbook.id: playbook for playbook in load_playbooks(config.ROOT)}
+    if playbook_id not in playbooks:
+        console.print(f"[red]Unknown playbook:[/red] {playbook_id}")
+        raise typer.Exit(1)
+    try:
+        token = json.loads(token_file.read_text(encoding="utf-8"))
+        if not isinstance(token, dict):
+            raise ValueError("token must be a JSON object")
+        run = execute_playbook(playbooks[playbook_id], token, dry_run=not apply)
+    except (EDLError, OSError, ValueError) as exc:
+        console.print(f"[red]Playbook run failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    typer.echo(json.dumps(run, indent=2, sort_keys=True))
+
+
+@playbook_app.command("rollback")
+def playbook_rollback(
+    run_id: str = typer.Option(..., "--run-id", help="Playbook run ID."),
+) -> None:
+    """Simulate rollback of a playbook run."""
+    try:
+        run = rollback_playbook(run_id)
+    except EDLError as exc:
+        console.print(f"[red]Rollback failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    typer.echo(json.dumps(run, indent=2, sort_keys=True))
+
+
+@quality_app.command("upgrade")
+def quality_upgrade() -> None:
+    """Add prevalence, confidence intervals, and scorecard fields to metrics."""
+    try:
+        written = upgrade_metrics(config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Metric upgrade failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    console.print(f"[green]Upgraded metrics:[/green] {len(written)}")
+
+
+@quality_app.command("scorecards")
+def quality_scorecards(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "detection-scorecards.md",
+        "--output",
+        help="Scorecard report path.",
+    ),
+    check: bool = typer.Option(
+        False, "--check", help="Fail if the committed scorecards are stale."
+    ),
+) -> None:
+    """Generate or verify per-detection scorecards."""
+    from .quality import load_scorecards, render_scorecards
+
+    target = output if output.is_absolute() else config.ROOT / output
+    expected = render_scorecards(load_scorecards(config.ROOT))
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Scorecards are stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Scorecards are current.[/green]")
+        return
+    write_scorecards(target, config.ROOT)
+    console.print(f"[green]Wrote scorecards:[/green] {target}")
+
+
+@quality_app.command("debt")
+def quality_debt(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "detection-debt.md",
+        "--output",
+        help="Debt register path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed register is stale."),
+) -> None:
+    """Generate or verify the detection debt register."""
+    from .quality import render_debt_register
+
+    target = output if output.is_absolute() else config.ROOT / output
+    expected = render_debt_register(config.ROOT)
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Debt register is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Debt register is current.[/green]")
+        return
+    write_debt_register(target, config.ROOT)
+    console.print(f"[green]Wrote debt register:[/green] {target}")
+
+
+@quality_app.command("summary")
+def quality_report() -> None:
+    """Print a machine-readable quality summary."""
+    typer.echo(json.dumps(quality_summary(config.ROOT), indent=2, sort_keys=True))
+
+
+@shadow_app.command("run")
+def shadow_run(
+    detection_id: str = typer.Option(..., "--id", help="Detection ID."),
+    json_output: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
+) -> None:
+    """Run fixture, holdout, and mutation checks without promoting."""
+    try:
+        result = run_shadow(detection_id)
+    except EDLError as exc:
+        console.print(f"[red]Shadow run failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    if json_output:
+        typer.echo(json.dumps(result.__dict__, indent=2, sort_keys=True))
+    else:
+        console.print(
+            f"{detection_id}: {'passed' if result.passed else 'failed'} ({result.detail})"
+        )
+    if not result.passed:
+        raise typer.Exit(1)
+
+
+@shadow_app.command("promote")
+def shadow_promote(
+    detection_id: str = typer.Option(..., "--id", help="Detection ID."),
+    yes: bool = typer.Option(False, "--yes", help="Confirm promotion after shadow evidence."),
+) -> None:
+    """Promote a detection after passing shadow and quality gates."""
+    if not yes:
+        console.print("[red]Refusing to promote without --yes.[/red]")
+        raise typer.Exit(1)
+    try:
+        result = promote_detection(detection_id)
+    except EDLError as exc:
+        console.print(f"[red]Promotion failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    console.print(f"[green]Promoted:[/green] {detection_id} ({result.detail})")
+
+
+@shadow_app.command("rollback")
+def shadow_rollback(
+    detection_id: str = typer.Option(..., "--id", help="Detection ID."),
+) -> None:
+    """Return a promoted detection to tested state."""
+    try:
+        rollback_detection(detection_id)
+    except EDLError as exc:
+        console.print(f"[red]Rollback failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    console.print(f"[green]Rolled back:[/green] {detection_id}")
+
+
+@shadow_app.command("report")
+def shadow_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "shadow-evidence.md",
+        "--output",
+        help="Shadow evidence report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Generate or verify the shadow evidence report."""
+    from .shadow import render_shadow_report
+
+    target = output if output.is_absolute() else config.ROOT / output
+    expected = render_shadow_report(config.ROOT)
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Shadow evidence is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Shadow evidence is current.[/green]")
+        return
+    write_shadow_report(target, config.ROOT)
+    console.print(f"[green]Wrote shadow evidence:[/green] {target}")
+
+
+@drift_app.command("run")
+def drift_run(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "drift-results.md",
+        "--output",
+        help="Drift report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Inject the five drift classes and report whether each is observable."""
+    from .drift import render_drift_report
+
+    target = output if output.is_absolute() else config.ROOT / output
+    results = evaluate_drift(config.ROOT)
+    expected = render_drift_report(results)
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Drift report is stale:[/red] {target}")
+            raise typer.Exit(1)
+        if not all(result.detected for result in results):
+            console.print("[red]One or more drift classes were not detected.[/red]")
+            raise typer.Exit(1)
+        console.print("[green]Drift report is current.[/green]")
+        return
+    write_drift_report(target, results)
+    console.print(f"[green]Wrote drift report:[/green] {target}")
+
+
+@drift_app.command("health")
+def drift_health(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "telemetry-health.md",
+        "--output",
+        help="Telemetry health report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Generate or verify source health and dependent detections."""
+    from .drift import render_telemetry_health
+
+    target = output if output.is_absolute() else config.ROOT / output
+    from .drift import telemetry_health
+
+    expected = render_telemetry_health(telemetry_health(config.ROOT))
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Telemetry health report is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Telemetry health report is current.[/green]")
+        return
+    write_telemetry_health(target, config.ROOT)
+    console.print(f"[green]Wrote telemetry health:[/green] {target}")
+
+
+@backtest_app.command("run")
+def backtest_run(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "backtest.md",
+        "--output",
+        help="Backtest report path.",
+    ),
+    manifest: Path = typer.Option(
+        config.ROOT / "reports" / "replay-manifest.json",
+        "--manifest",
+        help="Replay manifest path.",
+    ),
+) -> None:
+    """Replay 30 days of synthetic telemetry and backtest every detection."""
+    try:
+        events = generate_replay(config.ROOT)
+        rows = run_backtest(config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Backtest failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    target = output if output.is_absolute() else config.ROOT / output
+    manifest_target = manifest if manifest.is_absolute() else config.ROOT / manifest
+    write_backtest(target, rows, len(events))
+    write_replay_manifest(manifest_target, events)
+    console.print(f"[green]Wrote backtest:[/green] {target}")
+    console.print(f"[green]Wrote replay manifest:[/green] {manifest_target}")
+
+
+@backend_app.command("conformance")
+def backend_conformance(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "backend-conformance.md",
+        "--output",
+        help="Conformance report path.",
+    ),
+) -> None:
+    """Execute supported detections on OpenSearch, DuckDB, and Kusto."""
+    try:
+        rows, matrix = run_conformance(config.ROOT)
+    except Exception as exc:  # noqa: BLE001 - backend errors are reported to the operator
+        console.print(f"[red]Conformance failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    target = output if output.is_absolute() else config.ROOT / output
+    write_conformance(target, rows, matrix)
+    failed = [row for row in rows if not (row.opensearch and row.duckdb and row.kusto)]
+    console.print(f"[green]Wrote conformance:[/green] {target}")
+    if failed:
+        console.print(f"[red]{len(failed)} detection(s) failed conformance.[/red]")
+        raise typer.Exit(1)
+
+
+@translation_app.command("build")
+def translation_build() -> None:
+    """Write SPL and Elasticsearch translations for every Sigma rule."""
+    try:
+        written = build_translations(config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Translation build failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    console.print(f"[green]Wrote translations:[/green] {len(written)}")
+
+
+@translation_app.command("check")
+def translation_check() -> None:
+    """Validate translation presence and parser shape."""
+    errors = validate_translations(config.ROOT)
+    if errors:
+        for error in errors:
+            console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1)
+    console.print("[green]Translations are valid.[/green]")
+
+
+@translation_app.command("report")
+def translation_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "translation-report.md",
+        "--output",
+        help="Translation report path.",
+    ),
+) -> None:
+    """Write the translation coverage report."""
+    target = output if output.is_absolute() else config.ROOT / output
+    write_translation_report(target, config.ROOT)
+    console.print(f"[green]Wrote translation report:[/green] {target}")
+
+
+@release_app.command("build")
+def release_build() -> None:
+    """Build the release manifest from current repository counts and hashes."""
+    target = config.ROOT / "release" / "manifest.json"
+    write_manifest(target, config.ROOT)
+    console.print(f"[green]Wrote release manifest:[/green] {target}")
+
+
+@release_app.command("verify")
+def release_verify() -> None:
+    """Verify manifest schema, counts, and artifact hashes."""
+    target = config.ROOT / "release" / "manifest.json"
+    errors = verify_manifest(target, config.ROOT)
+    if errors:
+        for error in errors:
+            console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1)
+    console.print("[green]Release manifest verified.[/green]")
+
+
+@release_app.command("deploy")
+def release_deploy(
+    apply: bool = typer.Option(False, "--apply/--dry-run", help="Simulate apply."),
+) -> None:
+    """Simulate a release deployment after verification."""
+    target = config.ROOT / "release" / "manifest.json"
+    try:
+        payload = deploy_release(target, config.ROOT, dry_run=not apply)
+    except EDLError as exc:
+        console.print(f"[red]Deploy failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+
+
+@release_app.command("rollback")
+def release_rollback() -> None:
+    """Simulate a release rollback."""
+    target = config.ROOT / "release" / "manifest.json"
+    try:
+        payload = rollback_release(target, config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Rollback failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+
+
+@release_app.command("changelog")
+def release_changelog() -> None:
+    """Regenerate CHANGELOG.md from repository history."""
+    target = write_changelog(config.ROOT / "CHANGELOG.md", config.ROOT)
+    console.print(f"[green]Wrote changelog:[/green] {target}")
+
+
+@cost_app.command("report")
+def cost_report() -> None:
+    """Generate the scale and cost model."""
+    target = write_cost_model(config.ROOT / "reports" / "cost-model.md")
+    console.print(f"[green]Wrote cost model:[/green] {target}")
+
+
+@lifecycle_app.command("report")
+def lifecycle_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "lifecycle.md",
+        "--output",
+        help="Lifecycle inventory path.",
+    ),
+) -> None:
+    """Write the lifecycle inventory."""
+    target = output if output.is_absolute() else config.ROOT / output
+    write_lifecycle_report(target, config.ROOT)
+    console.print(f"[green]Wrote lifecycle inventory:[/green] {target}")
+
+
+@lifecycle_app.command("owners")
+def lifecycle_owners() -> None:
+    """Regenerate .github/CODEOWNERS from detection metadata."""
+    target = write_codeowners(config.ROOT)
+    console.print(f"[green]Wrote CODEOWNERS:[/green] {target}")
+
+
+@status_app.command("report")
+def status_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "repository-status.md",
+        "--output",
+        help="Status report path.",
+    ),
+    json_output: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
+) -> None:
+    """Write the generated repository status and counts."""
+    if json_output:
+        typer.echo(json.dumps(repository_status(config.ROOT), indent=2, sort_keys=True))
+        return
+    target = output if output.is_absolute() else config.ROOT / output
+    write_status(target, config.ROOT)
+    console.print(f"[green]Wrote repository status:[/green] {target}")
+
+
+@docs_app.command("check")
+def docs_check() -> None:
+    """Check documentation style, links, and JSON duplicate keys."""
+    errors = check_all(config.ROOT)
+    if errors:
+        for error in errors:
+            console.print(f"[red]{error}[/red]")
+        raise typer.Exit(1)
+    console.print("[green]Documentation checks passed.[/green]")
 
 
 if __name__ == "__main__":  # pragma: no cover

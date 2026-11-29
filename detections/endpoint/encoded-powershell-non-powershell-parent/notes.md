@@ -1,4 +1,4 @@
-# Detection Notes — DET-END-001
+# Detection Notes, DET-END-001
 
 ## Hypothesis
 

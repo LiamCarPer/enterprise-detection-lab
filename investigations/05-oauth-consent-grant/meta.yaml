@@ -1,7 +1,8 @@
 id: INV-005
 title: OAuth Consent Grant to External Application
 version: 1.2.0
-status: tested
+status: published
+category: flagship
 domains:
   - identity
   - saas
@@ -12,6 +13,8 @@ detections:
   - DET-IDN-004
   - DET-IDN-009
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-28"
 evidence:

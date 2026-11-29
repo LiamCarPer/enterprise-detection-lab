@@ -1,0 +1,182 @@
+[
+  {
+    "event": {
+      "insertId": "gcp-n0",
+      "timestamp": "2026-12-01T11:00:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "iam.googleapis.com",
+        "methodName": "SetIamPolicy",
+        "resourceName": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "insertId": "gcp-n1",
+      "timestamp": "2026-12-01T11:01:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "iam.googleapis.com",
+        "methodName": "SetIamPolicy",
+        "resourceName": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "insertId": "gcp-n2",
+      "timestamp": "2026-12-01T11:02:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Factivity",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "iam.googleapis.com",
+        "methodName": "SetIamPolicy",
+        "resourceName": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "insertId": "gcp-n3",
+      "timestamp": "2026-12-01T11:10:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Fdata_access",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "iam.googleapis.com",
+        "methodName": "storage.objects.get",
+        "resourceName": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "neg-4"
+  },
+  {
+    "event": {
+      "insertId": "gcp-n4",
+      "timestamp": "2026-12-01T11:11:00Z",
+      "logName": "projects/lab/logs/cloudaudit.googleapis.com%2Fdata_access",
+      "severity": "NOTICE",
+      "protoPayload": {
+        "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+        "authenticationInfo": {
+          "principalEmail": "admin@example.test"
+        },
+        "requestMetadata": {
+          "callerIp": "203.0.113.10",
+          "callerSuppliedUserAgent": "google-cloud-sdk"
+        },
+        "serviceName": "iam.googleapis.com",
+        "methodName": "storage.objects.get",
+        "resourceName": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com",
+        "status": {
+          "code": 0
+        },
+        "request": {
+          "name": "projects/lab/serviceAccounts/lab-sa@lab.iam.gserviceaccount.com"
+        },
+        "authorizationInfo": [
+          {
+            "permission": "iam.serviceAccountKeys.create",
+            "granted": true
+          }
+        ]
+      }
+    },
+    "source": "gcp-audit",
+    "synthetic": true,
+    "scenario": "neg-5"
+  }
+]

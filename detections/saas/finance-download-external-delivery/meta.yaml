@@ -1,0 +1,75 @@
+id: DET-SAA-012
+title: High-Sensitivity File Download Followed by External Delivery
+version: 1.0.0
+status: tested
+domain: saas
+severity: critical
+hypothesis: A high-sensitivity file download followed by external mail delivery can indicate insider data
+  exfiltration.
+description: Correlates a Microsoft 365 download of a highly confidential file with a successful external
+  Exchange Online delivery by the same user within one hour.
+owner: insider-risk
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1567.002
+- T1048.003
+tags:
+- saas
+- insider
+- dlp
+- correlation
+telemetry:
+- source: m365-audit
+  event_class: sharepoint
+  required_fields:
+  - CreationTime
+  - Id
+  - Operation
+  - UserId
+  - Workload
+  - RecordType
+- source: exchange-message-trace
+  event_class: deliver
+  required_fields:
+  - MessageTraceId
+  - MessageId
+  - SenderAddress
+  - RecipientAddress
+  - Date
+  - Event
+  - Status
+  - TenantId
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 6
+  negative: 6
+  benign: 3
+false_positives:
+- A user sends a highly confidential report to an approved external auditor.
+- A documented data-sharing workflow with an external partner.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
+correlation:
+  window_seconds: 3600
+  group_by:
+  - sender
+  steps:
+  - source: m365-audit
+    event_class: sharepoint
+    filters:
+      all:
+        action: FileDownloaded
+        data_sensitivity: high
+  - source: exchange-message-trace
+    event_class: deliver
+    filters:
+      all:
+        result: success
+        external_recipient: true
+    match_fields:
+    - sender

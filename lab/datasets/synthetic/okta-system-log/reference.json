@@ -1,0 +1,160 @@
+[
+  {
+    "uuid": "okta-00000000-0000-4000-8000-000000000001",
+    "published": "2026-11-30T09:00:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u1",
+      "type": "User",
+      "alternateId": "analyst@example.test",
+      "displayName": "Analyst"
+    },
+    "client": {
+      "ipAddress": "203.0.113.10",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0",
+        "os": "Mac OS X",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "country": "United States"
+      }
+    },
+    "device": {
+      "id": "guo1",
+      "name": "MAC-01",
+      "os_platform": "OSX",
+      "managed": true
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "authenticationContext": {
+      "authenticationStep": 0,
+      "credentialType": "PASSWORD"
+    },
+    "debugContext": {
+      "debugData": {
+        "sessionId": "102o1"
+      }
+    }
+  },
+  {
+    "uuid": "okta-00000000-0000-4000-8000-000000000002",
+    "published": "2026-11-30T09:05:00.000Z",
+    "eventType": "user.mfa.okta_verify.deny_push",
+    "displayMessage": "User denied Okta Verify push",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u1",
+      "type": "User",
+      "alternateId": "analyst@example.test",
+      "displayName": "Analyst"
+    },
+    "client": {
+      "ipAddress": "203.0.113.11",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0",
+        "os": "Mac OS X",
+        "browser": "CHROME"
+      }
+    },
+    "device": {
+      "id": "guo1",
+      "name": "MAC-01",
+      "os_platform": "OSX",
+      "managed": true
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "User rejected"
+    }
+  },
+  {
+    "uuid": "okta-00000000-0000-4000-8000-000000000003",
+    "published": "2026-11-30T09:10:00.000Z",
+    "eventType": "system.api_token.create",
+    "displayMessage": "Create API token",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u2",
+      "type": "User",
+      "alternateId": "admin@example.test",
+      "displayName": "Admin"
+    },
+    "client": {
+      "ipAddress": "198.51.100.20"
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [
+      {
+        "id": "00t1",
+        "type": "Token",
+        "alternateId": "token-1",
+        "displayName": "Automation"
+      }
+    ]
+  },
+  {
+    "uuid": "okta-00000000-0000-4000-8000-000000000004",
+    "published": "2026-11-30T09:15:00.000Z",
+    "eventType": "user.account.privilege.grant",
+    "displayMessage": "Grant admin role",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u2",
+      "type": "User",
+      "alternateId": "admin@example.test",
+      "displayName": "Admin"
+    },
+    "client": {
+      "ipAddress": "198.51.100.20"
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [
+      {
+        "id": "00u1",
+        "type": "User",
+        "alternateId": "analyst@example.test",
+        "displayName": "Analyst"
+      }
+    ]
+  },
+  {
+    "uuid": "okta-00000000-0000-4000-8000-000000000005",
+    "published": "2026-11-30T09:20:00.000Z",
+    "eventType": "group.user_membership.add",
+    "displayMessage": "Add user to group",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u2",
+      "type": "User",
+      "alternateId": "admin@example.test",
+      "displayName": "Admin"
+    },
+    "client": {
+      "ipAddress": "198.51.100.20"
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [
+      {
+        "id": "00g1",
+        "type": "UserGroup",
+        "alternateId": "everyone",
+        "displayName": "Everyone"
+      }
+    ]
+  }
+]

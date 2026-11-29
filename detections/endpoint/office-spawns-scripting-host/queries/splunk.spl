@@ -1,0 +1,1 @@
+search ParentImage IN ("*\\WINWORD.EXE", "*\\EXCEL.EXE", "*\\OUTLOOK.EXE", "*\\POWERPNT.EXE", "*\\MSACCESS.EXE", "*\\ONENOTE.EXE", "*\\VISIO.EXE") Image IN ("*\\powershell.exe", "*\\pwsh.exe", "*\\cmd.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\mshta.exe")

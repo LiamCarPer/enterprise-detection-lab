@@ -1,0 +1,39 @@
+id: CMP-006
+name: Kubernetes to cloud credential access
+description: Privileged pod, container shell, RBAC escalation, and cloud credential use.
+steps:
+- id: S01
+  technique: T1610
+  description: Privileged pod created
+  expected_detections:
+  - DET-K8S-001
+  evidence:
+  - INV-012:e1
+- id: S02
+  technique: T1059
+  description: Shell spawned in a container
+  expected_detections:
+  - DET-K8S-002
+  evidence:
+  - INV-012:e2
+- id: S03
+  technique: T1098
+  description: Cluster-admin role binding created
+  expected_detections:
+  - DET-K8S-003
+  evidence:
+  - INV-012:e4
+- id: S04
+  technique: T1611
+  description: Host escape
+  expected_detections: []
+  evidence:
+  - INV-012:gap
+  gap_reason: No tested detection covers this step in the current corpus; tracked in the gap backlog.
+- id: S05
+  technique: T1098.001
+  description: Cloud access key created
+  expected_detections:
+  - DET-CLD-001
+  evidence:
+  - INV-012:e5

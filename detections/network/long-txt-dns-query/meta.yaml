@@ -7,6 +7,8 @@ severity: medium
 hypothesis: Long TXT queries can carry encoded data for DNS tunneling, command-and-control, or data exfiltration.
 description: Detects a DNS TXT query whose name is at least 40 characters.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

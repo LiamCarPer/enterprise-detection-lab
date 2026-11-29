@@ -7,6 +7,8 @@ severity: high
 hypothesis: A Lambda function configured with an execution role from another AWS account can provide cross-account execution, persistence, or a path into the role's account.
 description: Detects a successful Lambda CreateFunction or UpdateFunctionConfiguration operation whose execution role ARN belongs to an AWS account other than the recipient account.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-29"
 updated: "2026-11-29"
 attack:

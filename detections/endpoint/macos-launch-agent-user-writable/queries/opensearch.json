@@ -1,0 +1,32 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "source": "macos-endpoint"
+          }
+        },
+        {
+          "term": {
+            "event_class": "persistence"
+          }
+        },
+        {
+          "wildcard": {
+            "launchd.path": {
+              "value": "/Users/*/Library/LaunchAgents/*"
+            }
+          }
+        },
+        {
+          "wildcard": {
+            "launchd.program": {
+              "value": "/Users/*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

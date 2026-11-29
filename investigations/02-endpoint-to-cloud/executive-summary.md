@@ -1,4 +1,4 @@
-# Executive Summary — INV-002
+# Executive Summary, INV-002
 
 A synthetic endpoint chain began with encoded PowerShell on `LAB-EP-01`. Four minutes later, a failed network logon was recorded. Within 12 minutes, an IAM access key was created and CloudTrail logging was stopped.
 

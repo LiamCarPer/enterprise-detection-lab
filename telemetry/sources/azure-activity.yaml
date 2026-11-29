@@ -1,0 +1,48 @@
+id: azure-activity
+name: Azure Activity Log
+provider: Microsoft
+product: Azure Resource Manager
+event_classes:
+- role_assignment
+- diagnostic_setting
+- administrative
+- policy
+- security
+- other
+schema_version: '1.0'
+status: ingested
+owner: detection-engineering
+event_time_field: eventTimestamp
+ingest_time_field: ingest_time
+timezone: UTC
+ordering: unordered
+dedup_key:
+- id
+- eventTimestamp
+required_fields:
+- id
+- eventTimestamp
+- operationName
+- caller
+- resultType
+sensitive_fields:
+- caller
+- callerIpAddress
+expected_volume: Tenant or fleet dependent; the lab sample is intentionally small.
+expected_latency: Seconds to minutes depending on the provider export pipeline.
+retention: Provider dependent; the lab retains normalized events until reset.
+cost: Provider dependent; the lab uses synthetic events only.
+late_arrival: Expected; use event time and synthetic ingest time.
+duplicates: Possible; deduplicate with the declared key.
+known_gaps:
+- Synthetic samples only; no Azure subscription is connected.
+- Activity log retention and categories depend on the subscription and export settings.
+- PIM activation detail is summarized rather than modeled as a full approval workflow.
+sample_data:
+  path: lab/datasets/synthetic/azure-activity/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
+    or keys.
+  sha256: a213711e687d6fffae352ed6dd0920b3f5b523ac9404471fe3596d157a37833f
+notes: Cloud source contract for Azure Activity events.

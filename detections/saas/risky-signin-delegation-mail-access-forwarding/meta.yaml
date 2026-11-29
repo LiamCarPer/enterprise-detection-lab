@@ -7,6 +7,8 @@ severity: high
 hypothesis: A risky sign-in followed by self-delegation, mailbox access, and an external forwarding rule represents a high-fidelity business email compromise chain.
 description: Correlates an elevated-risk single-factor sign-in, a self-delegation permission grant, a mailbox access, and an external forwarding rule for the same user and mailbox within 60 minutes per step.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 attack:

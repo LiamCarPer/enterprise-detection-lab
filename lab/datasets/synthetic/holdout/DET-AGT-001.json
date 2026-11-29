@@ -1,0 +1,586 @@
+[
+  {
+    "event": {
+      "event_id": "ai-ap1a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-ap1b-holdout",
+      "timestamp": "2026-12-02T10:01:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": false,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-ap2a-holdout",
+      "timestamp": "2026-12-02T11:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-ap2b-holdout",
+      "timestamp": "2026-12-02T11:02:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": false,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-ap3a-holdout",
+      "timestamp": "2026-12-02T12:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "ai-ap3b-holdout",
+      "timestamp": "2026-12-02T12:05:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "s3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": false,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "ai-an1a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": true,
+        "classification": "trusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-an1b-holdout",
+      "timestamp": "2026-12-02T10:01:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": false,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-an2a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-an2b-holdout",
+      "timestamp": "2026-12-02T10:01:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": false,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-an3a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "n4-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": false,
+        "classification": "untrusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "event_id": "ai-ab1a-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": true,
+        "classification": "trusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-ab1b-holdout",
+      "timestamp": "2026-12-02T10:01:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b1-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": true,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-1"
+  },
+  {
+    "event": {
+      "event_id": "ai-ab2-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "tool_invocation",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b2-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "tool": {
+        "name": "shell.exec",
+        "source": "mcp://tools.example/shell",
+        "trusted": true,
+        "schema_hash": "sha256:demo"
+      },
+      "command": "echo test"
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-2"
+  },
+  {
+    "event": {
+      "event_id": "ai-ab3-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "event_type": "content_ingest",
+      "agent": {
+        "id": "agent-code-1-holdout",
+        "name": "code-assistant",
+        "owner": "ai-platform",
+        "version": "1.4.0",
+        "approved": true
+      },
+      "identity": {
+        "principal": "agent-code-1@example.test",
+        "type": "service_account",
+        "roles": [
+          "repo-reader"
+        ],
+        "privilege_change": false
+      },
+      "session": {
+        "id": "b3-holdout",
+        "host": "dev-mac-01",
+        "environment": "production"
+      },
+      "action": "tool_call",
+      "result": "success",
+      "content": {
+        "source": "web",
+        "trusted": true,
+        "classification": "trusted"
+      }
+    },
+    "source": "ai-agent-runtime",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "ben-3"
+  }
+]

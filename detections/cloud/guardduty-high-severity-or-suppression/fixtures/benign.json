@@ -1,0 +1,137 @@
+[
+  {
+    "event": {
+      "id": "gd-b0",
+      "createdAt": "2026-12-01T12:00:00Z",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 2.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "benign-1"
+  },
+  {
+    "event": {
+      "id": "gd-b1",
+      "createdAt": "2026-12-01T12:01:00Z",
+      "updatedAt": "2026-12-01T12:01:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 2.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "benign-2"
+  },
+  {
+    "event": {
+      "id": "gd-b2",
+      "createdAt": "2026-12-01T12:02:00Z",
+      "updatedAt": "2026-12-01T12:02:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 2.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "benign-3"
+  },
+  {
+    "event": {
+      "id": "gd-b3",
+      "createdAt": "2026-12-01T12:03:00Z",
+      "updatedAt": "2026-12-01T12:03:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 2.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "benign-4"
+  },
+  {
+    "event": {
+      "id": "gd-b4",
+      "createdAt": "2026-12-01T12:04:00Z",
+      "updatedAt": "2026-12-01T12:04:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 2.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "benign-5"
+  }
+]

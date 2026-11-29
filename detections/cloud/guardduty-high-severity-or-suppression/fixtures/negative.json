@@ -1,0 +1,143 @@
+[
+  {
+    "event": {
+      "id": "gd-n0",
+      "createdAt": "2026-12-01T11:00:00Z",
+      "updatedAt": "2026-12-01T11:00:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 4.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "id": "gd-n1",
+      "createdAt": "2026-12-01T11:01:00Z",
+      "updatedAt": "2026-12-01T11:01:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 4.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "id": "gd-n2",
+      "createdAt": "2026-12-01T11:02:00Z",
+      "updatedAt": "2026-12-01T11:02:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 4.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      }
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "id": "gd-n3",
+      "createdAt": "2026-12-01T11:10:00Z",
+      "updatedAt": "2026-12-01T11:10:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 0.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      },
+      "eventType": "detector_change",
+      "suppressed": false,
+      "suppression_rule": "synthetic-maintenance"
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "neg-4"
+  },
+  {
+    "event": {
+      "id": "gd-n4",
+      "createdAt": "2026-12-01T11:11:00Z",
+      "updatedAt": "2026-12-01T11:11:00Z",
+      "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "severity": 0.0,
+      "title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "description": "Synthetic GuardDuty event.",
+      "accountId": "123456789012",
+      "region": "eu-west-1",
+      "resource": {
+        "resourceType": "AccessKey",
+        "accessKeyDetails": {
+          "userName": "lab-automation"
+        }
+      },
+      "service": {
+        "detectorId": "det-1",
+        "count": 1,
+        "archived": false
+      },
+      "eventType": "detector_change",
+      "suppressed": false,
+      "suppression_rule": "synthetic-maintenance"
+    },
+    "source": "aws-guardduty",
+    "synthetic": true,
+    "scenario": "neg-5"
+  }
+]

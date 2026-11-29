@@ -1,0 +1,43 @@
+id: DET-CLD-008
+title: Azure Active Role Assignment Outside PIM
+version: 1.0.0
+status: tested
+domain: cloud
+severity: high
+hypothesis: An active Azure role assignment outside PIM can grant standing privilege that bypasses approval
+  and time-bound activation controls.
+description: Detects a successful Azure role assignment that is not marked eligible for PIM, including
+  owner and contributor role grants.
+owner: cloud-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1098
+tags:
+- cloud
+- azure
+- iam
+- pim
+telemetry:
+- source: azure-activity
+  event_class: role_assignment
+  required_fields:
+  - id
+  - eventTimestamp
+  - operationName
+  - caller
+  - resultType
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A documented emergency role assignment approved outside PIM.
+- A subscription owner assignment performed during tenant recovery.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

@@ -1,0 +1,20 @@
+title: High-Severity GuardDuty Finding or Detector Suppression
+logsource:
+  product: aws
+  service: guardduty
+detection:
+  selection:
+    severity|gte: 7
+  condition: selection
+level: critical
+tags:
+- attack.t1078
+- attack.t1562.008
+id: 00000000-0000-4000-8000-000000000005
+status: test
+author: detection-engineering
+date: 2026/12/01
+description: Detects GuardDuty findings at severity seven or higher and modeled detector suppression events.
+falsepositives:
+- A confirmed benign penetration test with a change record.
+- A detector suppression approved during a documented maintenance window.

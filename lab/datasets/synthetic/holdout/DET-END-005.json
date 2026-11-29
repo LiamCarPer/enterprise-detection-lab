@@ -1,0 +1,317 @@
+[
+  {
+    "event": {
+      "event_id": "mac-p0-holdout",
+      "timestamp": "2026-12-02T10:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool0/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool0/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-p1-holdout",
+      "timestamp": "2026-12-02T10:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool1/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool1/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-p2-holdout",
+      "timestamp": "2026-12-02T10:02:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool2/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool2/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-3"
+  },
+  {
+    "event": {
+      "event_id": "mac-p3-holdout",
+      "timestamp": "2026-12-02T10:03:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool3/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool3/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-4"
+  },
+  {
+    "event": {
+      "event_id": "mac-p4-holdout",
+      "timestamp": "2026-12-02T10:04:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool4/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool4/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": false,
+        "team_id": null
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "positive",
+    "scenario": "pos-5"
+  },
+  {
+    "event": {
+      "event_id": "mac-n0-holdout",
+      "timestamp": "2026-12-02T11:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Applications/Updater.app/Contents/MacOS/Updater",
+        "command_line": "/Applications/Updater.app/Contents/MacOS/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-n1-holdout",
+      "timestamp": "2026-12-02T11:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Applications/Updater.app/Contents/MacOS/Updater",
+        "command_line": "/Applications/Updater.app/Contents/MacOS/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-n2-holdout",
+      "timestamp": "2026-12-02T11:02:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Applications/Updater.app/Contents/MacOS/Updater",
+        "command_line": "/Applications/Updater.app/Contents/MacOS/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-3"
+  },
+  {
+    "event": {
+      "event_id": "mac-n3-holdout",
+      "timestamp": "2026-12-02T11:10:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool0/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool0/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-4"
+  },
+  {
+    "event": {
+      "event_id": "mac-n4-holdout",
+      "timestamp": "2026-12-02T11:11:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/Users/analyst/Library/Caches/tool1/Updater",
+        "command_line": "/Users/analyst/Library/Caches/tool1/Updater --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "negative",
+    "scenario": "neg-5"
+  },
+  {
+    "event": {
+      "event_id": "mac-b0-holdout",
+      "timestamp": "2026-12-02T12:00:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/usr/bin/osascript",
+        "command_line": "/usr/bin/osascript --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "benign-1"
+  },
+  {
+    "event": {
+      "event_id": "mac-b1-holdout",
+      "timestamp": "2026-12-02T12:01:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/usr/bin/osascript",
+        "command_line": "/usr/bin/osascript --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "benign-2"
+  },
+  {
+    "event": {
+      "event_id": "mac-b2-holdout",
+      "timestamp": "2026-12-02T12:02:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/usr/bin/osascript",
+        "command_line": "/usr/bin/osascript --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "benign-3"
+  },
+  {
+    "event": {
+      "event_id": "mac-b3-holdout",
+      "timestamp": "2026-12-02T12:03:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/usr/bin/osascript",
+        "command_line": "/usr/bin/osascript --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "benign-4"
+  },
+  {
+    "event": {
+      "event_id": "mac-b4-holdout",
+      "timestamp": "2026-12-02T12:04:00Z",
+      "host": "MAC-01",
+      "user": "analyst",
+      "event_type": "process_exec",
+      "process": {
+        "name": "Updater",
+        "path": "/usr/bin/osascript",
+        "command_line": "/usr/bin/osascript --run",
+        "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+        "code_signed": true,
+        "team_id": "TEAM"
+      }
+    },
+    "source": "macos-endpoint",
+    "synthetic": true,
+    "kind": "benign",
+    "scenario": "benign-5"
+  }
+]

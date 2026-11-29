@@ -1,0 +1,1 @@
+search status="success" authenticationRequirement="singleFactorAuthentication" isInteractive=true riskLevelDuringSignIn IN ("medium", "high")

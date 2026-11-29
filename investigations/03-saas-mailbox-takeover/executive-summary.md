@@ -1,4 +1,4 @@
-# Executive Summary — INV-003
+# Executive Summary, INV-003
 
 A synthetic SaaS chain began with a medium-risk single-factor sign-in. Within 45 minutes, the analyst granted themselves FullAccess to an executive mailbox, accessed the inbox, created an external forwarding rule, and updated that rule to a second external recipient. Message trace then observed a redirect from the executive mailbox and a delivery to an external recipient, and a high-severity DLP alert matched the delivered message.
 

@@ -2,6 +2,7 @@ id: INV-008
 title: Interactive Sign-In Followed by Risky Sign-In From a New Country
 version: 1.0.0
 status: tested
+category: supporting
 domains:
   - identity
 scenario: A successful interactive MFA sign-in from the United States is followed by a non-interactive high-risk sign-in from the Netherlands within 15 minutes.
@@ -10,6 +11,8 @@ detections:
   - DET-IDN-001
   - DET-IDN-007
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-26"
 evidence:

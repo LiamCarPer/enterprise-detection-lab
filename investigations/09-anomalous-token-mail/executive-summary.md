@@ -1,4 +1,4 @@
-# Executive Summary — INV-009
+# Executive Summary, INV-009
 
 A synthetic identity chain shows a non-interactive sign-in with an anomalous-token risk detection and missing token protection, followed by mailbox access for the same user. The token risk and mail access are observed; token theft and actor intent remain inferred.
 

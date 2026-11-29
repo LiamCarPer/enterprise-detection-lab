@@ -38,7 +38,7 @@ Broad wildcards, permanent exceptions, and exceptions that disable an entire det
 4. **Review:** revalidate before the expiry date.
 5. **Expire or renew:** remove the exception when the underlying workflow changes.
 
-Expired exceptions are reported as validation warnings. They do not silently disappear.
+Expired exceptions fail validation. They do not silently disappear.
 
 ## Current exceptions
 

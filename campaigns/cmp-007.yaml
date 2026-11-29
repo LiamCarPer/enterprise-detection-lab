@@ -1,0 +1,32 @@
+id: CMP-007
+name: CI/CD supply chain to cloud
+description: Organization ownership, workflow tampering, secret exposure, and cloud persistence.
+steps:
+- id: S01
+  technique: T1098
+  description: Organization owner added
+  expected_detections:
+  - DET-SAA-002
+  evidence:
+  - INV-013:e1
+- id: S02
+  technique: T1195.002
+  description: Workflow file tampered
+  expected_detections:
+  - DET-SAA-010
+  evidence:
+  - INV-013:e2
+- id: S03
+  technique: T1552.001
+  description: Secret exposure detected
+  expected_detections:
+  - DET-SAA-011
+  evidence:
+  - INV-013:e3
+- id: S04
+  technique: T1098.001
+  description: Cloud access key created
+  expected_detections:
+  - DET-CLD-001
+  evidence:
+  - INV-013:e4

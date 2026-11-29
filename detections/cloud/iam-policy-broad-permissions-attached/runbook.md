@@ -1,4 +1,4 @@
-# Runbook — IAM Policy With Administrator or Wildcard Permissions Attached
+# Runbook, IAM Policy With Administrator or Wildcard Permissions Attached
 
 ## Alert meaning
 
@@ -58,4 +58,4 @@ Record the target, policy, previous permissions, approval reference, subsequent 
 
 - AWS CloudTrail AttachRolePolicy, AttachUserPolicy, AttachGroupPolicy, PutRolePolicy, PutUserPolicy, and PutGroupPolicy
 - AWS IAM policies and permissions
-- MITRE ATT&CK T1098.003 — Additional Cloud Roles
+- MITRE ATT&CK T1098.003, Additional Cloud Roles

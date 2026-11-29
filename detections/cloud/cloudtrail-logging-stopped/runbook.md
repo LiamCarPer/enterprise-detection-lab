@@ -1,4 +1,4 @@
-# Runbook — CloudTrail Logging Stopped
+# Runbook, CloudTrail Logging Stopped
 
 ## Alert meaning
 
@@ -54,4 +54,4 @@ Record the change approval, trail status, overlap coverage, related API activity
 ## References
 
 - AWS CloudTrail StopLogging
-- MITRE ATT&CK T1562.008 — Disable or Modify Cloud Logs
+- MITRE ATT&CK T1562.008, Disable or Modify Cloud Logs

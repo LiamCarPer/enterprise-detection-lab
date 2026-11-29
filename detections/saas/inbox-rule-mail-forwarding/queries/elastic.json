@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(Workload:Exchange AND (Operation:(New\\-InboxRule OR Set\\-InboxRule OR UpdateInboxRules)) AND ResultStatus:Success) AND ((Parameters:(*ForwardTo* OR *RedirectTo* OR *ForwardAsAttachmentTo*)) OR (OperationProperties:(*ForwardToRecipientsAction* OR *RedirectToRecipientsAction* OR *ForwardAsAttachmentToRecipientsAction*)))"
+    }
+  }
+}

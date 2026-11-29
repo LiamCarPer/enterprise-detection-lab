@@ -2,6 +2,7 @@ id: INV-006
 title: Admin Consent and Tenant-Wide OAuth Grant
 version: 1.1.0
 status: tested
+category: supporting
 domains:
   - identity
   - saas
@@ -10,6 +11,8 @@ hypothesis: An admin or tenant-wide OAuth grant to an untrusted application may 
 detections:
   - DET-IDN-005
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-27"
 evidence:

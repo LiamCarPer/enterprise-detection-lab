@@ -1,4 +1,4 @@
-# Runbook — Sensitive OAuth Grant Followed by Application Teams Activity
+# Runbook, Sensitive OAuth Grant Followed by Application Teams Activity
 
 ## Alert meaning
 
@@ -59,5 +59,5 @@ The correlation groups by application display identity. It does not prove that t
 - Microsoft Entra ID audit logs
 - Microsoft 365 unified audit log
 - Microsoft Entra application consent and permission grants
-- MITRE ATT&CK T1528 — Steal Application Access Token
-- MITRE ATT&CK T1213 — Data from Information Repositories
+- MITRE ATT&CK T1528, Steal Application Access Token
+- MITRE ATT&CK T1213, Data from Information Repositories

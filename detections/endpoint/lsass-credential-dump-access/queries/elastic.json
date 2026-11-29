@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "EventID:10 AND TargetImage:*\\\\lsass.exe"
+    }
+  }
+}

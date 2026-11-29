@@ -1,0 +1,7 @@
+{
+  "query": {
+    "query_string": {
+      "query": "_path:dns AND qtype_name:TXT AND query:/^.{40,}$/"
+    }
+  }
+}

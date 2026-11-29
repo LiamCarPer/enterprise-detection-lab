@@ -7,6 +7,8 @@ severity: critical
 hypothesis: Stopping CloudTrail logging can blind monitoring and evidence collection before or during an intrusion.
 description: Detects a successful StopLogging operation against an AWS CloudTrail trail.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 attack:

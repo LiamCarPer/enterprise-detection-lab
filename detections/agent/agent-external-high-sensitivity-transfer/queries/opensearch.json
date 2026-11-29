@@ -1,0 +1,56 @@
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "content_ingest"
+                }
+              },
+              {
+                "term": {
+                  "content_trusted": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "source": "ai-agent-runtime"
+                }
+              },
+              {
+                "term": {
+                  "event_class": "data_transfer"
+                }
+              },
+              {
+                "term": {
+                  "data_sensitivity": "high"
+                }
+              },
+              {
+                "term": {
+                  "destination_external": true
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

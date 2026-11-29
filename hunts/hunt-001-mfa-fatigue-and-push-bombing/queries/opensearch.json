@@ -1,0 +1,16 @@
+{
+  "size": 25,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "terms": {
+            "source": [
+              "okta-system-log"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

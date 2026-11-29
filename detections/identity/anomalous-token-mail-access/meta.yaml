@@ -7,6 +7,8 @@ severity: high
 hypothesis: An anomalous-token risk detection on an unprotected session followed by mailbox access can indicate token theft and mail collection.
 description: Correlates a successful sign-in with an anomalous-token risk detection, missing token protection, and an unbound token with a successful Microsoft 365 mail-access event for the same user within 30 minutes.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-27"
 updated: "2026-11-27"
 attack:

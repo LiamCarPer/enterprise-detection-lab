@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gd-0001",
+    "createdAt": "2026-11-30T12:00:00Z",
+    "updatedAt": "2026-11-30T12:00:00Z",
+    "type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+    "severity": 8.0,
+    "title": "Credentials exfiltrated from an EC2 instance",
+    "description": "Synthetic high severity finding.",
+    "accountId": "123456789012",
+    "region": "eu-west-1",
+    "resource": {
+      "resourceType": "Instance",
+      "accessKeyDetails": {
+        "userName": "lab-automation"
+      }
+    },
+    "service": {
+      "detectorId": "det-1",
+      "action": {
+        "awsApiCallAction": {
+          "remoteIpDetails": {
+            "ipAddressV4": "203.0.113.50"
+          }
+        }
+      },
+      "count": 1,
+      "archived": false
+    }
+  },
+  {
+    "id": "gd-0002",
+    "createdAt": "2026-11-30T12:05:00Z",
+    "updatedAt": "2026-11-30T12:05:00Z",
+    "type": "Recon:IAMUser/MaliciousIPCaller",
+    "severity": 5.0,
+    "title": "Reconnaissance from a malicious IP",
+    "description": "Synthetic medium severity finding.",
+    "accountId": "123456789012",
+    "region": "eu-west-1",
+    "resource": {
+      "resourceType": "AccessKey",
+      "accessKeyDetails": {
+        "userName": "lab-automation"
+      }
+    },
+    "service": {
+      "detectorId": "det-1",
+      "count": 1,
+      "archived": false
+    }
+  },
+  {
+    "id": "gd-0003",
+    "createdAt": "2026-11-30T12:10:00Z",
+    "updatedAt": "2026-11-30T12:10:00Z",
+    "type": "Persistence:IAMUser/AnomalousBehavior",
+    "severity": 7.5,
+    "title": "Anomalous IAM behavior",
+    "description": "Synthetic high severity finding.",
+    "accountId": "123456789012",
+    "region": "eu-west-1",
+    "resource": {
+      "resourceType": "AccessKey",
+      "accessKeyDetails": {
+        "userName": "lab-automation"
+      }
+    },
+    "service": {
+      "detectorId": "det-1",
+      "count": 1,
+      "archived": false
+    }
+  },
+  {
+    "id": "gd-0004",
+    "createdAt": "2026-11-30T12:15:00Z",
+    "eventType": "detector_change",
+    "type": "detector_change",
+    "severity": 0,
+    "title": "GuardDuty detector suppression",
+    "description": "Synthetic detector suppression record.",
+    "accountId": "123456789012",
+    "region": "eu-west-1",
+    "detectorId": "det-1",
+    "suppressed": true,
+    "suppression_rule": "synthetic-maintenance",
+    "user": "cloud-admin@example.test"
+  },
+  {
+    "id": "gd-0005",
+    "createdAt": "2026-11-30T12:20:00Z",
+    "updatedAt": "2026-11-30T12:20:00Z",
+    "type": "Stealth:IAMUser/CloudTrailLoggingDisabled",
+    "severity": 6.0,
+    "title": "CloudTrail logging disabled",
+    "description": "Synthetic medium severity finding.",
+    "accountId": "123456789012",
+    "region": "eu-west-1",
+    "resource": {
+      "resourceType": "AccessKey",
+      "accessKeyDetails": {
+        "userName": "lab-automation"
+      }
+    },
+    "service": {
+      "detectorId": "det-1",
+      "count": 1,
+      "archived": true
+    }
+  }
+]

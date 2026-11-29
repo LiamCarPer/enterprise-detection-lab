@@ -1,4 +1,4 @@
-# Runbook — Interactive Session Reused From a New IP
+# Runbook, Interactive Session Reused From a New IP
 
 ## Alert meaning
 
@@ -54,5 +54,5 @@ The runner evaluates the sequence over the fixture corpus. Production scheduling
 ## References
 
 - Microsoft Entra ID sign-in logs and session identifiers
-- MITRE ATT&CK T1078 — Valid Accounts
-- MITRE ATT&CK T1550.001 — Use Alternate Authentication Material: Application Access Token
+- MITRE ATT&CK T1078, Valid Accounts
+- MITRE ATT&CK T1550.001, Use Alternate Authentication Material: Application Access Token

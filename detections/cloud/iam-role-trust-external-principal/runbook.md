@@ -1,4 +1,4 @@
-# Runbook — IAM Role Trust Policy Changed to External Principal
+# Runbook, IAM Role Trust Policy Changed to External Principal
 
 ## Alert meaning
 
@@ -57,4 +57,4 @@ Record the external account, business justification, approval reference, previou
 
 - AWS CloudTrail CreateRole and UpdateAssumeRolePolicy
 - AWS IAM role trust policies
-- MITRE ATT&CK T1098.003 — Additional Cloud Roles
+- MITRE ATT&CK T1098.003, Additional Cloud Roles

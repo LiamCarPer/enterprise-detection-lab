@@ -7,6 +7,8 @@ severity: high
 hypothesis: Creating an IAM access key can establish durable programmatic access for persistence or data access.
 description: Detects a successful IAM CreateAccessKey operation in AWS CloudTrail.
 owner: detection-engineering
+backup_owner: detection-platform
+review_date: "2027-05-31"
 created: "2026-11-23"
 updated: "2026-11-23"
 attack:

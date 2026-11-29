@@ -1,0 +1,53 @@
+id: DET-CLD-010
+title: High-Severity GuardDuty Finding or Detector Suppression
+version: 1.0.0
+status: tested
+domain: cloud
+severity: critical
+hypothesis: A high-severity GuardDuty finding or a detector suppression can indicate active cloud compromise
+  or an attempt to reduce visibility.
+description: Detects GuardDuty findings at severity seven or higher and modeled detector suppression events.
+owner: cloud-platform
+backup_owner: detection-engineering
+review_date: '2027-06-30'
+created: '2026-12-01'
+updated: '2026-12-01'
+attack:
+- T1078
+- T1562.008
+tags:
+- cloud
+- aws
+- guardduty
+- detection-control
+telemetry:
+- source: aws-guardduty
+  event_class: finding
+  required_fields:
+  - id
+  - createdAt
+  - type
+  - severity
+  - accountId
+  - region
+- source: aws-guardduty
+  event_class: detector_change
+  required_fields:
+  - id
+  - createdAt
+  - type
+  - severity
+  - accountId
+  - region
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+- A confirmed benign penetration test with a change record.
+- A detector suppression approved during a documented maintenance window.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

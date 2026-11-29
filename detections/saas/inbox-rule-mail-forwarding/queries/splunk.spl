@@ -1,0 +1,1 @@
+search Workload="Exchange" Operation IN ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules") ResultStatus="Success" Parameters IN ("*ForwardTo*", "*RedirectTo*", "*ForwardAsAttachmentTo*") OR OperationProperties IN ("*ForwardToRecipientsAction*", "*RedirectToRecipientsAction*", "*ForwardAsAttachmentToRecipientsAction*")

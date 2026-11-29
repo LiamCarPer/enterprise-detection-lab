@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LiamCarPer/enterprise-detection-lab/main/schemas/owners.schema.json",
+  "title": "Detection owners",
+  "description": "Schema for config/owners.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "owners"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "owners": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "contact", "backup", "review_cadence_days"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"},
+          "name": {"type": "string", "minLength": 2},
+          "contact": {"type": "string", "pattern": "^[^@]+@example\\.test$"},
+          "backup": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"},
+          "review_cadence_days": {"type": "integer", "minimum": 1, "maximum": 365}
+        }
+      }
+    }
+  }
+}

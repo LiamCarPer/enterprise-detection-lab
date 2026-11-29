@@ -1,4 +1,4 @@
-# Detection Notes — DET-IDN-012
+# Detection Notes, DET-IDN-012
 
 ## Hypothesis
 

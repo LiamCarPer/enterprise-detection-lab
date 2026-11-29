@@ -1,0 +1,92 @@
+[
+  {
+    "event": {
+      "id": 1284229300,
+      "action": "repo.access",
+      "actor": "dev0@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T12:00:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "benign-1"
+  },
+  {
+    "event": {
+      "id": 6655893731,
+      "action": "repo.access",
+      "actor": "dev1@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T12:01:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "benign-2"
+  },
+  {
+    "event": {
+      "id": 9370950778,
+      "action": "repo.access",
+      "actor": "dev2@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T12:02:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "benign-3"
+  },
+  {
+    "event": {
+      "id": 8245667084,
+      "action": "repo.access",
+      "actor": "dev3@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T12:03:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "benign-4"
+  },
+  {
+    "event": {
+      "id": 2956377942,
+      "action": "repo.access",
+      "actor": "dev4@example.test",
+      "actor_ip": "203.0.113.10",
+      "org": "lab-org",
+      "repo": "lab/repo",
+      "status": "success",
+      "created_at": "2026-12-01T12:04:00Z",
+      "user": null,
+      "permission": null,
+      "user_agent": "synthetic"
+    },
+    "source": "github-audit",
+    "synthetic": true,
+    "scenario": "benign-5"
+  }
+]

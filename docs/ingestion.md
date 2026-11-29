@@ -221,7 +221,7 @@ The `edl-events-*` index template applies one shard, zero replicas, UTC date fie
 
 ## Status
 
-All fourteen sampled sources move from `sampled` to `ingested` after a successful lab run. They move to `validated` only after detection replay and regression tests pass. The generated [telemetry matrix](telemetry-matrix.md) records the current status.
+All twenty sampled sources move from `sampled` to `ingested` after a successful lab run. They move to `validated` only after replay and regression tests pass. The generated [telemetry matrix](telemetry-matrix.md) records the current status.
 
 ## Known gaps
 
@@ -233,3 +233,19 @@ All fourteen sampled sources move from `sampled` to `ingested` after a successfu
 - There is no backpressure, retry queue, dead-letter store, or checkpointing.
 - The bulk client retries nothing; a failed command is safe to rerun because writes are idempotent.
 - `raw` is retained for triage. A production pipeline would apply redaction before storage.
+
+## Additional sources
+
+The v1.0 corpus adds six sources:
+
+- Okta System Log: sign-in, MFA, token, and administrative events.
+- Azure Activity: role assignment, PIM state, diagnostic settings, and administrative
+  operations.
+- GCP Audit Logs: IAM, service account key, logging sink, and data access events.
+- AWS GuardDuty: findings and modeled detector suppression events.
+- macOS endpoint: process execution, file access, launchd, TCC, and Gatekeeper events.
+- AI agent runtime: sessions, tool calls, content trust, secret access, identity changes,
+  and data transfers.
+
+Each source follows the same contract, sample hash, normalization, classification, and
+deduplication rules. AI agent telemetry does not collect prompt or completion text.
