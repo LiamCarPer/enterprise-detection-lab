@@ -85,7 +85,8 @@ def check_style(root: Path = config.ROOT) -> list[str]:
         for pattern in SECRET_PATTERNS:
             if pattern.search(text):
                 errors.append(f"{path}: contains a secret-like value")
-    if "```mermaid" not in (root / "README.md").read_text(encoding="utf-8"):
+    readme = root / "README.md"
+    if not readme.is_file() or "```mermaid" not in readme.read_text(encoding="utf-8"):
         errors.append("README.md: no Mermaid diagram")
     return errors
 
