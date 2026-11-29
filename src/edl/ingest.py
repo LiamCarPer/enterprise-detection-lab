@@ -1612,6 +1612,26 @@ def normalize_kubernetes_audit(raw: Mapping[str, Any]) -> dict[str, Any]:
     if isinstance(code, int) and not isinstance(code, bool):
         result = "success" if code < 400 else "failure"
 
+    request_object = raw.get("requestObject")
+    role_ref = request_object.get("roleRef") if isinstance(request_object, Mapping) else None
+    role_ref_kind: Any = None
+    role_ref_name: Any = None
+    subjects: list[str] = []
+    if isinstance(role_ref, Mapping):
+        role_ref_kind = role_ref.get("kind")
+        role_ref_name = role_ref.get("name")
+    if isinstance(request_object, Mapping):
+        raw_subjects = request_object.get("subjects")
+        if isinstance(raw_subjects, list):
+            for subject in raw_subjects:
+                if not isinstance(subject, Mapping):
+                    continue
+                kind = subject.get("kind")
+                subject_name = subject.get("name")
+                if isinstance(kind, str) and isinstance(subject_name, str):
+                    subjects.append(f"{kind}:{subject_name}")
+
+    rbac_binding = resource in {"rolebindings", "clusterrolebindings"}
     document: dict[str, Any] = {
         "event_id": raw.get("auditID"),
         "user": username,
@@ -1623,7 +1643,14 @@ def normalize_kubernetes_audit(raw: Mapping[str, Any]) -> dict[str, Any]:
         "pod": name if resource == "pods" else None,
         "audit_stage": raw.get("stage"),
         "response_status": code,
-        "privileged": _pod_is_privileged(raw.get("requestObject")),
+        "privileged": _pod_is_privileged(request_object),
+        "rbac_binding": rbac_binding,
+        "role_ref_kind": role_ref_kind,
+        "role_ref_name": role_ref_name,
+        "binding_subjects": sorted(subjects),
+        "binding_cluster_admin": (
+            rbac_binding and role_ref_kind == "ClusterRole" and role_ref_name == "cluster-admin"
+        ),
     }
     return _compact(document)
 

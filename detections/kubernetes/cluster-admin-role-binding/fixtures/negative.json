@@ -1,0 +1,209 @@
+[
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020201",
+      "requestReceivedTimestamp": "2026-11-29T10:00:00Z",
+      "stage": "ResponseComplete",
+      "verb": "create",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "clusterrolebindings",
+        "name": "viewer",
+        "apiVersion": "rbac.authorization.k8s.io/v1"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "ClusterRoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "view"
+        },
+        "subjects": [
+          {
+            "kind": "User",
+            "name": "analyst@example.test"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "ClusterRoleBinding to view"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020202",
+      "requestReceivedTimestamp": "2026-11-29T10:05:00Z",
+      "stage": "ResponseComplete",
+      "verb": "create",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "rolebindings",
+        "name": "editor",
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "namespace": "lab"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "RoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "edit"
+        },
+        "subjects": [
+          {
+            "kind": "User",
+            "name": "analyst@example.test"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "RoleBinding to edit"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020203",
+      "requestReceivedTimestamp": "2026-11-29T10:10:00Z",
+      "stage": "ResponseComplete",
+      "verb": "create",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "clusterrolebindings",
+        "name": "denied-admin",
+        "apiVersion": "rbac.authorization.k8s.io/v1"
+      },
+      "responseStatus": {
+        "code": 403
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "ClusterRoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": [
+          {
+            "kind": "User",
+            "name": "analyst@example.test"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "Failed cluster-admin binding"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020204",
+      "requestReceivedTimestamp": "2026-11-29T10:15:00Z",
+      "stage": "ResponseComplete",
+      "verb": "create",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "pods",
+        "name": "web",
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "namespace": "lab"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "ClusterRoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": []
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "Pod creation is not an RBAC binding"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020205",
+      "requestReceivedTimestamp": "2026-11-29T10:20:00Z",
+      "stage": "ResponseComplete",
+      "verb": "delete",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "clusterrolebindings",
+        "name": "old-admin",
+        "apiVersion": "rbac.authorization.k8s.io/v1"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "ClusterRoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": [
+          {
+            "kind": "User",
+            "name": "analyst@example.test"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "Delete is out of scope"
+  }
+]

@@ -34,6 +34,7 @@ Twenty-nine synthetic benign corpora are used to measure false-positive behavior
 | `DET-NET-001` | `zeek-dns.json` | event | 20 | 0 | 0.00 |
 | `DET-NET-002` | `suricata-alerts.json` | event | 20 | 0 | 0.00 |
 | `DET-K8S-001` | `kubernetes-audit.json` | event | 20 | 0 | 0.00 |
+| `DET-K8S-003` | `kubernetes-audit.json` | event | 20 | 0 | 0.00 |
 | `DET-K8S-002` | `falco.json` | event | 20 | 0 | 0.00 |
 | `DET-SAA-003` | `identity-saas-correlation.json` | scenario | 6 | 0 | 0.00 |
 | `DET-SAA-004` | `identity-saas-delegation.json` | scenario | 10 | 0 | 0.00 |

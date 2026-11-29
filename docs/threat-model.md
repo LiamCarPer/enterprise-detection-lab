@@ -85,7 +85,7 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | SaaS data thief | Compromised mailbox or delegated access | Mail collection and external exfiltration | Mailbox delegation, mail access, forwarding rules, external delivery | Covered for the modeled mailbox path |
 | Data-handling insider or careless user | Authorized mailbox and external recipient | Send data outside an approved boundary | External delivery, DLP policy match, approval bypass | Covered for the modeled email and DLP path |
 | Cloud control-plane attacker | Cloud credentials or role assumption | Persistence, credential creation, and logging evasion | Access-key creation, role trust, Lambda external roles, broad policy attachments, account creation, logging tamper | Covered for selected paths; code provenance and resource abuse are gaps |
-| Container and Kubernetes attacker | Pod execution or compromised workload | Privilege escalation and host access | Privileged pod, container shell, host escape | Partial |
+| Container and Kubernetes attacker | Pod execution or compromised workload | Privilege escalation and host access | Privileged pod, container shell, RBAC escalation, host escape | Partial |
 | CI/CD and supply-chain attacker | Repository or organization access | Organization takeover, secret access, pipeline abuse | Account manipulation, token theft, secret exposure | Partial; only organization owner addition is covered |
 
 ## Attack paths and current coverage
@@ -114,6 +114,7 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | Lambda code from unapproved source | Function creation or code update → unapproved S3 bucket or container registry | T1098, T1525 | `DET-CLD-007` | None | Covered for the modeled path |
 | LSASS credential access | Process opens LSASS with memory-read access | T1003.001 | `DET-END-003` | None | Covered for the modeled path |
 | Service installation from user-writable or UNC path | Service install → binary in Temp, Public, AppData, or a UNC share | T1543.003, T1021.002 | `DET-END-004` | None | Covered for the modeled path |
+| Cluster-admin RBAC binding | RoleBinding or ClusterRoleBinding → cluster-admin ClusterRole | T1098 | `DET-K8S-003` | None | Covered for the modeled path |
 | Cloud resource persistence | Other function or resource persistence | T1098 | None | None | Gap |
 
 `DET-END-000` is a draft reference package and is not counted as coverage.
@@ -130,7 +131,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 | Execution | T1204.002 Malicious File | Sysmon process chain | `DET-END-002` | Partial | No file reputation or attachment inspection |
 | Execution | T1059 Command and Scripting Interpreter | Kubernetes audit, Falco | `DET-K8S-002` | Partial | Container shell only |
 | Execution | T1609 Container Administration Command | Kubernetes audit, Falco | `DET-K8S-002` | Partial | No coverage of every administrative command |
-| Persistence | T1098 Account Manipulation | Entra audit, Microsoft 365 audit, GitHub audit, CloudTrail | `DET-IDN-002`, `DET-SAA-002`, `DET-SAA-004`, `DET-SAA-005`, `DET-SAA-006`, `DET-CLD-004`, `DET-CLD-007` | Covered for selected account changes | Role and permission variants remain |
+| Persistence | T1098 Account Manipulation | Entra audit, Microsoft 365 audit, GitHub audit, CloudTrail, Kubernetes audit | `DET-IDN-002`, `DET-SAA-002`, `DET-SAA-004`, `DET-SAA-005`, `DET-SAA-006`, `DET-CLD-004`, `DET-CLD-007`, `DET-K8S-003` | Covered for selected account changes | Role and permission variants remain |
 | Persistence | T1525 Implant Internal Image | CloudTrail | `DET-CLD-007` | Partial | Lambda code source only; image signatures and runtime behavior are not evaluated |
 | Persistence | T1098.001 Additional Cloud Credentials | CloudTrail | `DET-CLD-001` | Covered | Access-key creation only |
 | Persistence | T1098.002 Additional Email Delegate Permissions | Microsoft 365 audit | `DET-IDN-002`, `DET-SAA-004`, `DET-SAA-005`, `DET-SAA-006` | Covered for mailbox delegation | Service principal mapping follows repository metadata |
@@ -168,6 +169,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 - **Lambda code provenance.** The modeled path connects function creation or code updates to approved S3 buckets and container registries.
 - **LSASS credential access.** The modeled path connects process access to LSASS with memory-read rights.
 - **Suspicious service installation.** The modeled path connects service installation to user-writable or UNC binary paths.
+- **Cluster-admin RBAC binding.** The modeled path connects RoleBinding or ClusterRoleBinding changes to the cluster-admin ClusterRole.
 - **Endpoint execution to cloud.** The modeled chain connects suspicious process execution to cloud credential and logging changes.
 - **Data-handling exception bypass.** The repository distinguishes an approved transfer from a denied or revoked request that was bypassed, including a DLP match.
 - **OAuth consent to application access.** The modeled chain connects a risky sign-in, a sensitive consent with offline access, an approved-application and publisher-reputation check, and application mail access.
@@ -182,7 +184,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 ### Thin areas
 
 - **Network.** Two detections cover DNS tunneling and high-severity alerts, but there is no investigation and no packet-level evidence.
-- **Kubernetes.** Two detections cover privileged pods and container shells, but there is no investigation, RBAC coverage, or host-escape confirmation.
+- **Kubernetes.** Three detections cover privileged pods, container shells, and cluster-admin RBAC bindings, but there is no investigation or host-escape confirmation.
 - **GitHub.** One detection covers organization owner addition. Repository secrets, token abuse, and pipeline changes are not covered.
 - **Windows Security.** Service-install detection is covered, but authentication and account-management events still lack dedicated tested detections.
 
@@ -194,7 +196,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 | OAuth access-review operations | Unused-grant discovery is covered, but owner context, business justification, review workflow, and stale-inventory refresh remain operational gaps | Entra audit, Microsoft 365 audit, tenant configuration | Review workflow and owner context | Medium |
 | Cloud resource persistence breadth | Persistence beyond roles, access keys, logging changes, external Lambda roles, broad policy attachments, public buckets, and code provenance | CloudTrail | Other resource-change detections | High |
 | Endpoint credential access and lateral movement | Common path to ransomware and domain compromise | Sysmon, Windows Security | LSASS memory-read and suspicious-service detection covered; other dump and remote-service variants remain | High |
-| Kubernetes RBAC and host escape | Cluster compromise and container escape | Kubernetes audit, Falco | RBAC-abuse detection and host-escape investigation | High |
+| Kubernetes host escape and RBAC depth | Cluster compromise and container escape | Kubernetes audit, Falco | Host-escape investigation and broader RBAC-abuse coverage | High |
 | CI/CD and GitHub secret exposure | Supply-chain access and organization takeover | GitHub audit | Secret, token, and pipeline-change detections | Medium |
 | Non-mail exfiltration | Data can leave through Teams, SharePoint, personal cloud, DNS, or HTTP | Microsoft 365 audit, Zeek, Suricata | Cross-channel exfiltration correlation | Medium |
 | Windows Security depth | Authentication and account changes are under-covered | Windows Security | Broader authentication, account-management, and service-install coverage | Medium |
@@ -243,9 +245,9 @@ The matrix records the technique mappings used by tested detections, plus the ga
 ### Next detection candidates
 
 1. Full token issuance context and token-protection policy coverage across Entra sign-in and cloud/SaaS activity.
-2. Kubernetes RBAC escalation detection.
-3. GitHub secret and token abuse detection.
-4. Windows authentication and account-management depth.
+2. GitHub secret and token abuse detection.
+3. Windows authentication and account-management depth.
+4. Kubernetes host-escape investigation and broader RBAC abuse.
 5. Cloud resource-change breadth beyond Lambda and S3.
 6. Cross-channel external sharing detection for Teams and SharePoint.
 

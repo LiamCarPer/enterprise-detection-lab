@@ -1,0 +1,44 @@
+id: DET-K8S-003
+title: Cluster-Admin RBAC Binding Created or Updated
+version: 1.0.0
+status: tested
+domain: kubernetes
+severity: critical
+hypothesis: Creating or updating a RoleBinding or ClusterRoleBinding to the cluster-admin ClusterRole can grant full cluster control and persistence.
+description: Detects a successful Kubernetes create, update, or patch of a RoleBinding or ClusterRoleBinding whose roleRef is the cluster-admin ClusterRole.
+owner: detection-engineering
+created: "2026-11-29"
+updated: "2026-11-29"
+attack:
+  - T1098
+tags:
+  - kubernetes
+  - rbac
+  - privilege-escalation
+  - persistence
+telemetry:
+  - source: kubernetes-audit
+    event_class: audit
+    required_fields:
+      - auditID
+      - requestReceivedTimestamp
+      - stage
+      - verb
+      - user
+      - objectRef
+      - responseStatus
+      - sourceIPs
+      - requestObject
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+  - Approved cluster administration or break-glass binding creation.
+  - Platform automation that bootstraps cluster-admin access during installation.
+  - A documented migration or recovery task.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

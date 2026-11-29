@@ -1,0 +1,26 @@
+title: Cluster-Admin RBAC Binding Created or Updated
+id: 00000000-0000-4000-8000-000000000120
+status: test
+description: Detects RoleBinding or ClusterRoleBinding changes to cluster-admin. The normalizer derives binding_cluster_admin; the native query uses that field.
+author: detection-engineering
+date: 2026/11/29
+logsource:
+  product: kubernetes
+  service: audit
+detection:
+  selection:
+    verb:
+      - create
+      - patch
+      - update
+    objectRef.resource:
+      - rolebindings
+      - clusterrolebindings
+    requestObject.roleRef.name: cluster-admin
+  condition: selection
+falsepositives:
+  - Approved cluster administration
+  - Installation or recovery automation
+level: critical
+tags:
+  - attack.t1098

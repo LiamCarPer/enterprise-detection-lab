@@ -1,0 +1,14 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "source": "kubernetes-audit" } },
+        { "term": { "event_class": "audit" } },
+        { "terms": { "action": ["create", "patch", "update"] } },
+        { "terms": { "resource_name": ["rolebindings", "clusterrolebindings"] } },
+        { "term": { "result": "success" } },
+        { "term": { "binding_cluster_admin": true } }
+      ]
+    }
+  }
+}

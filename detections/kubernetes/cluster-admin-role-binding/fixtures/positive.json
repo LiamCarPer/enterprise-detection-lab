@@ -1,0 +1,215 @@
+[
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020101",
+      "requestReceivedTimestamp": "2026-11-29T09:00:00Z",
+      "stage": "ResponseComplete",
+      "verb": "create",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "clusterrolebindings",
+        "name": "analyst-admin",
+        "apiVersion": "rbac.authorization.k8s.io/v1"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "ClusterRoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": [
+          {
+            "kind": "User",
+            "name": "analyst@example.test"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "ClusterRoleBinding to cluster-admin"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020102",
+      "requestReceivedTimestamp": "2026-11-29T09:05:00Z",
+      "stage": "ResponseComplete",
+      "verb": "create",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "rolebindings",
+        "name": "lab-admin",
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "namespace": "lab"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "RoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": [
+          {
+            "kind": "Group",
+            "name": "lab-admins"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "RoleBinding to cluster-admin"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020103",
+      "requestReceivedTimestamp": "2026-11-29T09:10:00Z",
+      "stage": "ResponseComplete",
+      "verb": "update",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "clusterrolebindings",
+        "name": "ops-admin",
+        "apiVersion": "rbac.authorization.k8s.io/v1"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "ClusterRoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": [
+          {
+            "kind": "Group",
+            "name": "ops"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "ClusterRoleBinding updated to cluster-admin"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020104",
+      "requestReceivedTimestamp": "2026-11-29T09:15:00Z",
+      "stage": "ResponseComplete",
+      "verb": "patch",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "rolebindings",
+        "name": "deployer-admin",
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "namespace": "lab"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "RoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": [
+          {
+            "kind": "ServiceAccount",
+            "name": "deployer",
+            "namespace": "lab"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "RoleBinding patched to cluster-admin"
+  },
+  {
+    "event": {
+      "auditID": "00000000-0000-4000-8000-000000020105",
+      "requestReceivedTimestamp": "2026-11-29T09:20:00Z",
+      "stage": "ResponseComplete",
+      "verb": "create",
+      "user": {
+        "username": "admin@example.test",
+        "groups": [
+          "system:authenticated"
+        ]
+      },
+      "objectRef": {
+        "resource": "clusterrolebindings",
+        "name": "masters-admin",
+        "apiVersion": "rbac.authorization.k8s.io/v1"
+      },
+      "responseStatus": {
+        "code": 201
+      },
+      "sourceIPs": [
+        "203.0.113.40"
+      ],
+      "requestObject": {
+        "kind": "ClusterRoleBinding",
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "cluster-admin"
+        },
+        "subjects": [
+          {
+            "kind": "Group",
+            "name": "system:masters"
+          }
+        ]
+      }
+    },
+    "source": "kubernetes-audit",
+    "synthetic": true,
+    "note": "ClusterRoleBinding for privileged group"
+  }
+]

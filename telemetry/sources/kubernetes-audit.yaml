@@ -36,6 +36,7 @@ known_gaps:
   - The committed sample is synthetic and minimal.
   - Audit policy determines which stages and request bodies are present.
   - API server audit logging has a performance cost at high volume.
+  - RBAC normalization covers RoleBinding and ClusterRoleBinding role references; wildcard Roles and escalate, bind, or impersonate verbs are not classified.
 notes: Kubernetes source contract.
 sample_data:
   path: lab/datasets/synthetic/kubernetes-audit/reference.json

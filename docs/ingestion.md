@@ -149,10 +149,10 @@ Zeek uses `_path` for event classification, and Suricata uses `event_type`. Both
 
 Kubernetes additions:
 
-- Kubernetes audit: `user`, `action`, `result`, `resource_name`, `namespace`, `pod`, `response_status`, `audit_stage`, `privileged`, and `src_ip`
+- Kubernetes audit: `user`, `action`, `result`, `resource_name`, `namespace`, `pod`, `response_status`, `audit_stage`, `privileged`, `rbac_binding`, `role_ref_kind`, `role_ref_name`, `binding_subjects`, `binding_cluster_admin`, and `src_ip`
 - Falco: `rule_name`, `priority`, `host`, `user`, `namespace`, `pod`, `container`, `src_ip`, and `process`
 
-Kubernetes audit normalizes the API verb, object reference, response status, and privileged-container flag. Falco normalizes runtime alert fields and container context from `output_fields`.
+Kubernetes audit normalizes the API verb, object reference, response status, privileged-container flag, and RBAC binding context. `binding_cluster_admin` is true for a RoleBinding or ClusterRoleBinding whose `roleRef` is the `cluster-admin` ClusterRole. Falco normalizes runtime alert fields and container context from `output_fields`.
 
 Microsoft 365 forwarding recipients are read from both `Parameters` and `OperationProperties`, including `New-InboxRule`, `Set-InboxRule`, and `UpdateInboxRules`. Domains listed in [`config/tenant.yaml`](../config/tenant.yaml) are treated as internal; `forward_external` is true when any recipient domain is outside that list. The tenant configuration is schema-validated before ingestion and during `edl validate`.
 

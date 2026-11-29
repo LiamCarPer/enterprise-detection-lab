@@ -2876,6 +2876,61 @@ def test_normalize_kubernetes_marks_failures_and_non_pod_requests() -> None:
     assert unprivileged["privileged"] is False
 
 
+def test_normalize_kubernetes_cluster_admin_binding() -> None:
+    document = normalize_kubernetes_audit(
+        {
+            **KUBERNETES_RAW,
+            "verb": "create",
+            "objectRef": {
+                "resource": "clusterrolebindings",
+                "name": "lab-admin",
+                "apiVersion": "rbac.authorization.k8s.io/v1",
+            },
+            "requestObject": {
+                "kind": "ClusterRoleBinding",
+                "roleRef": {"kind": "ClusterRole", "name": "cluster-admin"},
+                "subjects": [
+                    {"kind": "User", "name": "analyst@example.test"},
+                    {"kind": "ServiceAccount", "name": "deployer", "namespace": "lab"},
+                    "not-a-mapping",
+                ],
+            },
+        }
+    )
+    assert document["rbac_binding"] is True
+    assert document["role_ref_kind"] == "ClusterRole"
+    assert document["role_ref_name"] == "cluster-admin"
+    assert document["binding_subjects"] == [
+        "ServiceAccount:deployer",
+        "User:analyst@example.test",
+    ]
+    assert document["binding_cluster_admin"] is True
+
+
+def test_normalize_kubernetes_ignores_non_binding_and_malformed_rbac() -> None:
+    document = normalize_kubernetes_audit(
+        {
+            **KUBERNETES_RAW,
+            "objectRef": {"resource": "pods", "namespace": "lab", "name": "web"},
+            "requestObject": {"kind": "Pod", "spec": {"containers": []}},
+        }
+    )
+    assert document["rbac_binding"] is False
+    assert document["binding_cluster_admin"] is False
+    assert "role_ref_name" not in document
+
+    document = normalize_kubernetes_audit(
+        {
+            **KUBERNETES_RAW,
+            "objectRef": {"resource": "rolebindings", "namespace": "lab", "name": "app"},
+            "requestObject": {"roleRef": "not-a-mapping", "subjects": "not-a-list"},
+        }
+    )
+    assert document["rbac_binding"] is True
+    assert document["binding_cluster_admin"] is False
+    assert "role_ref_name" not in document
+
+
 def test_normalize_falco_runtime_alert() -> None:
     document = normalize_falco(FALCO_RAW)
     assert document["event_id"] == FALCO_RAW["uuid"]
