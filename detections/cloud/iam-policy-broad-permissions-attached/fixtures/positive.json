@@ -1,0 +1,139 @@
+[
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:00:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.31",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
+        "roleName": "AdminRole"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000008101",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "AdministratorAccess attached to role"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:05:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.31",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
+        "userName": "analyst"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000008102",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "AdministratorAccess attached to user"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:10:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "PutRolePolicy",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.31",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "policyName": "InlineAdmin",
+        "roleName": "AdminRole",
+        "policyDocument": "%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Action%22%3A%20%22%2A%22%2C%20%22Resource%22%3A%20%22%2A%22%7D%5D%7D"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000008103",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Inline wildcard policy attached to role"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:15:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "PutUserPolicy",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.31",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "policyName": "InlinePower",
+        "userName": "analyst",
+        "policyDocument": "%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Action%22%3A%20%5B%22s3%3A%2A%22%2C%20%22%2A%22%5D%2C%20%22Resource%22%3A%20%22%2A%22%7D%5D%7D"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000008104",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Inline wildcard action list attached to user"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:20:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachGroupPolicy",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.31",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
+        "groupName": "Admins"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000008105",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "AdministratorAccess attached to group"
+  }
+]

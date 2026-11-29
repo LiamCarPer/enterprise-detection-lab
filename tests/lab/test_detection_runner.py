@@ -78,6 +78,7 @@ def test_all_detections_execute() -> None:
             "DET-CLD-002",
             "DET-CLD-003",
             "DET-CLD-004",
+            "DET-CLD-005",
             "DET-SAA-001",
             "DET-SAA-002",
             "DET-NET-001",

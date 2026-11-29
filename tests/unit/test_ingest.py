@@ -1485,6 +1485,135 @@ def test_normalize_aws_cloudtrail_handles_lambda_edge_cases() -> None:
     assert document["function_code_image_uri"] == "public.ecr.aws/lambda/python:3.12"
 
 
+def test_normalize_aws_cloudtrail_marks_admin_policy_attachment() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "AttachRolePolicy",
+            "requestParameters": {
+                "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
+                "roleName": "AdminRole",
+            },
+        }
+    )
+    assert document["policy_arn"] == "arn:aws:iam::aws:policy/AdministratorAccess"
+    assert document["policy_attachment_target"] == "AdminRole"
+    assert document["policy_admin_arn"] is True
+    assert document["policy_broad_permissions"] is True
+
+
+def test_normalize_aws_cloudtrail_marks_wildcard_inline_policy() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutRolePolicy",
+            "requestParameters": {
+                "policyName": "InlineAdmin",
+                "roleName": "AdminRole",
+                "policyDocument": _trust_policy_document(
+                    {"Effect": "Allow", "Action": "*", "Resource": "*"}
+                ),
+            },
+        }
+    )
+    assert document["policy_name"] == "InlineAdmin"
+    assert document["policy_attachment_target"] == "AdminRole"
+    assert document["policy_document_parsed"] is True
+    assert document["policy_wildcard_action"] is True
+    assert document["policy_wildcard_resource"] is True
+    assert document["policy_broad_permissions"] is True
+
+
+def test_normalize_aws_cloudtrail_marks_scoped_inline_policy() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutUserPolicy",
+            "requestParameters": {
+                "policyName": "ReadBucket",
+                "userName": "analyst",
+                "policyDocument": _trust_policy_document(
+                    {
+                        "Effect": "Allow",
+                        "Action": "s3:GetObject",
+                        "Resource": "arn:aws:s3:::lab/*",
+                    }
+                ),
+            },
+        }
+    )
+    assert document["policy_attachment_target"] == "analyst"
+    assert document["policy_wildcard_action"] is False
+    assert document["policy_wildcard_resource"] is False
+    assert document["policy_broad_permissions"] is False
+
+
+def test_normalize_aws_cloudtrail_handles_invalid_policy_attachments() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutGroupPolicy",
+            "requestParameters": {"policyDocument": 123},
+        }
+    )
+    assert document["policy_document_parsed"] is False
+    assert "policy_broad_permissions" not in document
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutGroupPolicy",
+            "requestParameters": {
+                "policyDocument": {
+                    "Statement": [
+                        "not-a-mapping",
+                        {"Effect": "Deny", "Action": "*", "Resource": "*"},
+                        {"Effect": "Allow", "Action": ["s3:GetObject"], "Resource": "*"},
+                    ]
+                }
+            },
+        }
+    )
+    assert document["policy_wildcard_action"] is False
+    assert document["policy_wildcard_resource"] is True
+    assert document["policy_broad_permissions"] is False
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "AttachUserPolicy",
+            "requestParameters": "not-a-mapping",
+        }
+    )
+    assert "policy_arn" not in document
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutRolePolicy",
+            "requestParameters": {
+                "policyDocument": "%7Bnot-json",
+            },
+        }
+    )
+    assert document["policy_document_parsed"] is False
+    assert "policy_broad_permissions" not in document
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutRolePolicy",
+            "requestParameters": {
+                "policyDocument": {"Statement": "not-a-list"},
+            },
+        }
+    )
+    assert document["policy_document_parsed"] is True
+    assert document["policy_wildcard_action"] is False
+    assert document["policy_wildcard_resource"] is False
+    assert document["policy_broad_permissions"] is False
+
+
 def test_normalize_event_cloudtrail_uses_declared_key_and_event_class() -> None:
     event = normalize_event(
         _cloud_source(),

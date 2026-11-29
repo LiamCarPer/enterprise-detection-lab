@@ -84,7 +84,7 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | Credential and session attacker | Valid password, phished session, or stolen token | Identity persistence and cloud/SaaS access | Valid accounts, token theft, MFA abuse, account manipulation | Partial; OAuth consent, approved-application checks, session replay, impossible travel, and anomalous-token mail access are covered; token theft before detection remains a gap |
 | SaaS data thief | Compromised mailbox or delegated access | Mail collection and external exfiltration | Mailbox delegation, mail access, forwarding rules, external delivery | Covered for the modeled mailbox path |
 | Data-handling insider or careless user | Authorized mailbox and external recipient | Send data outside an approved boundary | External delivery, DLP policy match, approval bypass | Covered for the modeled email and DLP path |
-| Cloud control-plane attacker | Cloud credentials or role assumption | Persistence, credential creation, and logging evasion | Access-key creation, role trust, Lambda external roles, account creation, logging tamper | Covered for selected paths; code provenance and resource abuse are gaps |
+| Cloud control-plane attacker | Cloud credentials or role assumption | Persistence, credential creation, and logging evasion | Access-key creation, role trust, Lambda external roles, broad policy attachments, account creation, logging tamper | Covered for selected paths; code provenance and resource abuse are gaps |
 | Container and Kubernetes attacker | Pod execution or compromised workload | Privilege escalation and host access | Privileged pod, container shell, host escape | Partial |
 | CI/CD and supply-chain attacker | Repository or organization access | Organization takeover, secret access, pipeline abuse | Account manipulation, token theft, secret exposure | Partial; only organization owner addition is covered |
 
@@ -109,6 +109,7 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | GitHub organization takeover | Organization owner added | T1098 | `DET-SAA-002` | None | Partial |
 | Cloud role trust to external principal | External or wildcard trust change → potential cross-account access | T1098.003 | `DET-CLD-003` | [`INV-001`](../investigations/01-identity-to-cloud/) | Covered for the modeled path |
 | Lambda function external execution role | Function creation or configuration change → cross-account execution role | T1098 | `DET-CLD-004` | None | Covered for the modeled path |
+| Broad IAM policy attached | Administrator or wildcard policy → user, role, or group | T1098.003 | `DET-CLD-005` | None | Covered for the modeled path |
 | Cloud resource persistence | Other function or resource persistence | T1098 | None | None | Gap |
 
 `DET-END-000` is a draft reference package and is not counted as coverage.
@@ -128,7 +129,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 | Persistence | T1098 Account Manipulation | Entra audit, Microsoft 365 audit, GitHub audit, CloudTrail | `DET-IDN-002`, `DET-SAA-002`, `DET-SAA-004`, `DET-SAA-005`, `DET-SAA-006`, `DET-CLD-004` | Covered for selected account changes | Role and permission variants remain |
 | Persistence | T1098.001 Additional Cloud Credentials | CloudTrail | `DET-CLD-001` | Covered | Access-key creation only |
 | Persistence | T1098.002 Additional Email Delegate Permissions | Microsoft 365 audit | `DET-IDN-002`, `DET-SAA-004`, `DET-SAA-005`, `DET-SAA-006` | Covered for mailbox delegation | Service principal mapping follows repository metadata |
-| Persistence | T1098.003 Additional Cloud Roles | CloudTrail | `DET-CLD-003` | Covered for role trust changes | Policy conditions, assumption activity, and other role changes remain |
+| Persistence | T1098.003 Additional Cloud Roles | CloudTrail | `DET-CLD-003`, `DET-CLD-005` | Covered for role trust and broad policy attachments | Policy conditions, assumption activity, and other role changes remain |
 | Persistence | T1136.003 Cloud Account | CloudTrail | `DET-CLD-001` | Covered for the modeled creation event | Other account-creation APIs remain |
 | Persistence | T1114.003 Email Forwarding Rule | Microsoft 365 audit, Exchange message trace | `DET-SAA-001`, `DET-SAA-003`, `DET-SAA-006`, `DET-SAA-007` | Covered | Rule variants and mailbox-level forwarding remain partial |
 | Privilege Escalation | T1078 Valid Accounts | Entra sign-in, SaaS audit | `DET-IDN-001`, `DET-IDN-003`, `DET-SAA-003`, `DET-SAA-004`, `DET-SAA-005`, `DET-SAA-006` | Covered for selected paths | Token and session abuse remain gaps |
@@ -156,6 +157,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 - **SaaS mail exfiltration.** The repository has a documented sequence from risky sign-in through delegation, mail access, forwarding, external delivery, and DLP confirmation. It also models approval denial, revocation, expiry, authority, renewal, and quorum.
 - **Identity persistence to cloud.** The modeled chain connects risky sign-in, service principal ownership, access-key creation, external role trust, and logging changes.
 - **Lambda external execution role.** The modeled path connects function creation or configuration changes to an execution role controlled by another AWS account.
+- **Broad IAM policy attachment.** The modeled path connects an administrator or wildcard policy attachment to a user, role, or group.
 - **Endpoint execution to cloud.** The modeled chain connects suspicious process execution to cloud credential and logging changes.
 - **Data-handling exception bypass.** The repository distinguishes an approved transfer from a denied or revoked request that was bypassed, including a DLP match.
 - **OAuth consent to application access.** The modeled chain connects a risky sign-in, a sensitive consent with offline access, an approved-application and publisher-reputation check, and application mail access.
@@ -180,7 +182,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 |---|---|---|---|---|
 | Token and session theft | Bypasses password and MFA controls and enables replay | Entra sign-in/audit, CloudTrail, SaaS audit | Full token-issuance context and cross-service token correlation | High |
 | OAuth access-review operations | Unused-grant discovery is covered, but owner context, business justification, review workflow, and stale-inventory refresh remain operational gaps | Entra audit, Microsoft 365 audit, tenant configuration | Review workflow and owner context | Medium |
-| Cloud resource persistence breadth | Persistence beyond roles, access keys, logging changes, and external Lambda roles | CloudTrail | IAM policy and other resource-change detections | High |
+| Cloud resource persistence breadth | Persistence beyond roles, access keys, logging changes, external Lambda roles, and broad policy attachments | CloudTrail | Code provenance, public resource exposure, and other resource-change detections | High |
 | Endpoint credential access and lateral movement | Common path to ransomware and domain compromise | Sysmon, Windows Security | Credential-dumping and remote-service detections | High |
 | Kubernetes RBAC and host escape | Cluster compromise and container escape | Kubernetes audit, Falco | RBAC-abuse detection and host-escape investigation | High |
 | CI/CD and GitHub secret exposure | Supply-chain access and organization takeover | GitHub audit | Secret, token, and pipeline-change detections | Medium |

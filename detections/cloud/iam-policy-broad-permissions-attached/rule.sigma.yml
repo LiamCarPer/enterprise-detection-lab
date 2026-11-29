@@ -1,0 +1,26 @@
+title: IAM Policy With Broad Permissions Attached
+id: 00000000-0000-4000-8000-000000000115
+status: test
+description: Detects IAM policy attachments to users, roles, or groups. The normalizer marks AdministratorAccess and wildcard inline policies with policy_broad_permissions; the native query uses that field.
+author: detection-engineering
+date: 2026/11/29
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName:
+      - AttachUserPolicy
+      - AttachRolePolicy
+      - AttachGroupPolicy
+      - PutUserPolicy
+      - PutRolePolicy
+      - PutGroupPolicy
+  condition: selection
+falsepositives:
+  - Approved administrative role setup
+  - Break-glass access with a change record
+level: high
+tags:
+  - attack.t1098.003

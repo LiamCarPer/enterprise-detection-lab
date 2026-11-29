@@ -771,7 +771,7 @@ def normalize_windows_security(raw: Mapping[str, Any]) -> dict[str, Any]:
     return _compact(document)
 
 
-def _principal_values(value: Any) -> list[str]:
+def _string_values(value: Any) -> list[str]:
     if isinstance(value, str):
         return [value]
     if isinstance(value, list):
@@ -836,9 +836,9 @@ def _cloudtrail_trust(raw: Mapping[str, Any]) -> dict[str, Any]:
         if isinstance(principal, str):
             aws_values = [principal]
         elif isinstance(principal, Mapping):
-            aws_values = _principal_values(principal.get("AWS"))
-            service_principals.update(_principal_values(principal.get("Service")))
-            federated_principals.update(_principal_values(principal.get("Federated")))
+            aws_values = _string_values(principal.get("AWS"))
+            service_principals.update(_string_values(principal.get("Service")))
+            federated_principals.update(_string_values(principal.get("Federated")))
         else:
             aws_values = []
         for value in aws_values:
@@ -903,6 +903,80 @@ def _cloudtrail_lambda(raw: Mapping[str, Any]) -> dict[str, Any]:
     return result
 
 
+def _policy_wildcards(statements: object) -> tuple[bool, bool]:
+    """Return whether allow statements contain wildcard actions or resources."""
+    if isinstance(statements, Mapping):
+        statements = [statements]
+    if not isinstance(statements, list):
+        return False, False
+    wildcard_action = False
+    wildcard_resource = False
+    for statement in statements:
+        if not isinstance(statement, Mapping) or statement.get("Effect") != "Allow":
+            continue
+        if "*" in _string_values(statement.get("Action")):
+            wildcard_action = True
+        if "*" in _string_values(statement.get("Resource")):
+            wildcard_resource = True
+    return wildcard_action, wildcard_resource
+
+
+def _parse_policy_document(value: Any) -> Mapping[str, Any] | None:
+    if isinstance(value, Mapping):
+        return value
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = json.loads(unquote(value))
+    except (TypeError, ValueError):
+        return None
+    return parsed if isinstance(parsed, Mapping) else None
+
+
+def _cloudtrail_iam_policy(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Derive IAM policy attachment attributes from a CloudTrail request body."""
+    if raw.get("eventName") not in {
+        "AttachUserPolicy",
+        "AttachRolePolicy",
+        "AttachGroupPolicy",
+        "PutUserPolicy",
+        "PutRolePolicy",
+        "PutGroupPolicy",
+    }:
+        return {}
+    parameters = raw.get("requestParameters")
+    if not isinstance(parameters, Mapping):
+        return {}
+
+    result = _compact(
+        {
+            "policy_arn": parameters.get("policyArn"),
+            "policy_name": parameters.get("policyName"),
+            "policy_attachment_target": (
+                parameters.get("userName")
+                or parameters.get("roleName")
+                or parameters.get("groupName")
+            ),
+        }
+    )
+    policy_document = parameters.get("policyDocument")
+    if policy_document is not None:
+        parsed = _parse_policy_document(policy_document)
+        if parsed is None:
+            result["policy_document_parsed"] = False
+        else:
+            wildcard_action, wildcard_resource = _policy_wildcards(parsed.get("Statement"))
+            result["policy_document_parsed"] = True
+            result["policy_wildcard_action"] = wildcard_action
+            result["policy_wildcard_resource"] = wildcard_resource
+            result["policy_broad_permissions"] = wildcard_action and wildcard_resource
+    policy_arn = result.get("policy_arn")
+    if isinstance(policy_arn, str) and policy_arn.rsplit("/", 1)[-1] == "AdministratorAccess":
+        result["policy_admin_arn"] = True
+        result["policy_broad_permissions"] = True
+    return result
+
+
 def normalize_aws_cloudtrail(raw: Mapping[str, Any]) -> dict[str, Any]:
     """Map AWS CloudTrail fields to the canonical cloud shape."""
     identity = raw.get("userIdentity")
@@ -929,6 +1003,7 @@ def normalize_aws_cloudtrail(raw: Mapping[str, Any]) -> dict[str, Any]:
     }
     document.update(_cloudtrail_trust(raw))
     document.update(_cloudtrail_lambda(raw))
+    document.update(_cloudtrail_iam_policy(raw))
     return _compact(document)
 
 

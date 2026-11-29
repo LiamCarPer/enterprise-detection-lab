@@ -18,6 +18,7 @@ CASES = (
     ("DET-CLD-002", BASELINE_DIR / "cloudtrail.json"),
     ("DET-CLD-003", BASELINE_DIR / "cloudtrail.json"),
     ("DET-CLD-004", BASELINE_DIR / "cloudtrail.json"),
+    ("DET-CLD-005", BASELINE_DIR / "cloudtrail.json"),
     ("DET-SAA-001", BASELINE_DIR / "m365-audit.json"),
     ("DET-SAA-001", BASELINE_DIR / "m365-forwarding.json"),
     ("DET-SAA-002", BASELINE_DIR / "github-audit.json"),

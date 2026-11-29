@@ -1,0 +1,24 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "source": "aws-cloudtrail" } },
+        { "term": { "service": "iam.amazonaws.com" } },
+        {
+          "terms": {
+            "action": [
+              "AttachUserPolicy",
+              "AttachRolePolicy",
+              "AttachGroupPolicy",
+              "PutUserPolicy",
+              "PutRolePolicy",
+              "PutGroupPolicy"
+            ]
+          }
+        },
+        { "term": { "result": "success" } },
+        { "term": { "policy_broad_permissions": true } }
+      ]
+    }
+  }
+}

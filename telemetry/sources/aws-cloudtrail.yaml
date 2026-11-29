@@ -38,6 +38,7 @@ known_gaps:
   - Organization trails and cross-account delivery are not replicated.
   - Role-trust parsing covers AWS account and wildcard principals; policy conditions and service or federated principals are not alert conditions.
   - Lambda code provenance and execution role permissions are not evaluated; only the role account is compared with the recipient account.
+  - IAM policy attachment parsing covers AdministratorAccess and wildcard action and resource combinations; policy conditions, NotAction, and NotResource are not evaluated.
 sample_data:
   path: lab/datasets/synthetic/aws-cloudtrail/reference.json
   synthetic: true

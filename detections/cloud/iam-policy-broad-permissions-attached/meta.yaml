@@ -1,0 +1,43 @@
+id: DET-CLD-005
+title: IAM Policy With Administrator or Wildcard Permissions Attached
+version: 1.0.0
+status: tested
+domain: cloud
+severity: high
+hypothesis: Attaching an administrator policy or an inline policy with wildcard actions and resources can provide privilege escalation or durable persistence.
+description: Detects a successful IAM Attach or Put policy operation that attaches the AWS AdministratorAccess policy or an inline policy allowing wildcard actions and wildcard resources.
+owner: detection-engineering
+created: "2026-11-29"
+updated: "2026-11-29"
+attack:
+  - T1098.003
+tags:
+  - cloud
+  - aws
+  - iam
+  - privilege-escalation
+  - persistence
+telemetry:
+  - source: aws-cloudtrail
+    event_class: management_event
+    required_fields:
+      - eventTime
+      - eventSource
+      - eventName
+      - userIdentity
+      - sourceIPAddress
+      - recipientAccountId
+      - eventID
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+  - Approved administrative role setup with a documented change record.
+  - A break-glass role created during an incident.
+  - Automation that attaches a broad policy to a constrained service role.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md
