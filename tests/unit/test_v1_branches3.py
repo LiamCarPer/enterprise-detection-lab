@@ -185,3 +185,93 @@ def test_validation_artifact_errors(tmp_path: Path) -> None:
     )
     _validate_rejected(tmp_path, report2)
     assert any(issue.code == "rejected.count" for issue in report2.global_issues)
+
+
+def test_validation_lifecycle_and_playbook_errors(tmp_path: Path) -> None:
+    from edl.artifacts import ArtifactRef
+    from edl.models import ArtifactResult
+    from edl.validation import _validate_detection, _validate_investigation
+
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "owners.yaml").write_text(
+        "version: 1\nowners:\n  - id: alpha\n    name: Alpha\n    contact: a@example.test\n"
+        "    backup: alpha\n    review_cadence_days: 90\n",
+        encoding="utf-8",
+    )
+    package = tmp_path / "detections" / "endpoint" / "x"
+    package.mkdir(parents=True)
+    (package / "meta.yaml").write_text(
+        "id: DET-END-001\nstatus: tested\nowner: alpha\n", encoding="utf-8"
+    )
+    result = ArtifactResult("detection", "DET-END-001", "detections/endpoint/x", "tested")
+    _validate_detection(
+        ArtifactRef("detection", package, package / "meta.yaml"), tmp_path, result, False
+    )
+    assert any(issue.code == "lifecycle" for issue in result.issues)
+
+    (package / "meta.yaml").write_text(
+        "id: DET-END-001\nstatus: production\nowner: alpha\n"
+        "backup_owner: alpha\nreview_date: '2027-01-01'\n",
+        encoding="utf-8",
+    )
+    (package / "metrics.json").write_text(
+        json.dumps({"detection_id": "DET-END-001"}), encoding="utf-8"
+    )
+    result = ArtifactResult("detection", "DET-END-001", "detections/endpoint/x", "production")
+    _validate_detection(
+        ArtifactRef("detection", package, package / "meta.yaml"), tmp_path, result, False
+    )
+    assert any(issue.code == "metrics.quality" for issue in result.issues)
+
+    investigation = tmp_path / "investigations" / "x"
+    investigation.mkdir(parents=True)
+    (investigation / "meta.yaml").write_text(
+        "id: INV-001\nstatus: tested\nowner: alpha\n", encoding="utf-8"
+    )
+    result = ArtifactResult("investigation", "INV-001", "investigations/x", "tested")
+    _validate_investigation(
+        ArtifactRef("investigation", investigation, investigation / "meta.yaml"),
+        result,
+        set(),
+        tmp_path,
+    )
+    assert any(issue.code == "lifecycle" for issue in result.issues)
+
+    from edl.models import ValidationReport
+
+    report = ValidationReport()
+    (tmp_path / "campaigns").mkdir()
+    (tmp_path / "campaigns" / "x.yaml").write_text(
+        "id: CMP-001\nname: camp name\ndescription: campaign description text\n"
+        "steps:\n  - id: S01\n    technique: T1078\n"
+        "    description: step description\n    expected_detections: [DET-END-999]\n",
+        encoding="utf-8",
+    )
+    _validate_campaign_artifacts(tmp_path, report, set(), set())
+    assert any("campaign" in issue.code for issue in report.global_issues)
+    (tmp_path / "hunts").mkdir()
+    (tmp_path / "hunts" / "x").mkdir()
+    (tmp_path / "hunts" / "x" / "meta.yaml").write_text(
+        "id: HUNT-001\ntitle: hunt title\nstatus: complete\nowner: alpha\n"
+        "hypothesis: hypothesis text here\ndata_sources: [x]\n"
+        "outcome: converted\nconverted_detection: DET-END-999\nfindings: [finding]\n",
+        encoding="utf-8",
+    )
+    _validate_hunt_artifacts(tmp_path, report, set())
+    assert any("hunt" in issue.code for issue in report.global_issues)
+    (tmp_path / "playbooks").mkdir()
+    (tmp_path / "playbooks" / "x.yaml").write_text(
+        "id: PB-001\nname: playbook\ndescription: playbook description\n"
+        "approval:\n  required: true\n  role: role\n  token_ttl_seconds: 900\n"
+        "actions:\n  - id: A01\n    type: revoke_sessions\n"
+        "    description: action\n    destructive: false\n"
+        "    verification: verify\n    rollback: rollback\n",
+        encoding="utf-8",
+    )
+    _validate_playbook_artifacts(tmp_path, report)
+    assert any("playbook" in issue.code for issue in report.global_issues)
+    (tmp_path / "playbooks" / "y.yaml").write_text(
+        (tmp_path / "playbooks" / "x.yaml").read_text(), encoding="utf-8"
+    )
+    _validate_playbook_artifacts(tmp_path, report)
+    assert any("playbook" in issue.code for issue in report.global_issues)
