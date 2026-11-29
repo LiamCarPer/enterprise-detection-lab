@@ -38,3 +38,6 @@ lab/data/
 
 # Logs
 *.log
+
+# Orchestration input
+/goal.md
