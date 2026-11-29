@@ -977,6 +977,111 @@ def _cloudtrail_iam_policy(raw: Mapping[str, Any]) -> dict[str, Any]:
     return result
 
 
+PUBLIC_ACL_VALUES: frozenset[str] = frozenset(
+    {"public-read", "public-read-write", "authenticated-read"}
+)
+PUBLIC_ACL_GROUPS: tuple[str, ...] = ("AllUsers", "AuthenticatedUsers")
+PUBLIC_ACCESS_BLOCK_KEYS: tuple[str, ...] = (
+    "BlockPublicAcls",
+    "IgnorePublicAcls",
+    "BlockPublicPolicy",
+    "RestrictPublicBuckets",
+)
+
+
+def _s3_public_acl(value: Any) -> bool:
+    if isinstance(value, str):
+        normalized = value.lower()
+        if normalized in PUBLIC_ACL_VALUES:
+            return True
+        return any(group.lower() in normalized for group in PUBLIC_ACL_GROUPS)
+    if isinstance(value, Mapping):
+        return any(_s3_public_acl(item) for item in value.values())
+    if isinstance(value, list):
+        return any(_s3_public_acl(item) for item in value)
+    return False
+
+
+def _s3_policy_public(document: Mapping[str, Any]) -> bool:
+    statements = document.get("Statement")
+    if isinstance(statements, Mapping):
+        statements = [statements]
+    if not isinstance(statements, list):
+        return False
+    for statement in statements:
+        if not isinstance(statement, Mapping) or statement.get("Effect") != "Allow":
+            continue
+        principal = statement.get("Principal")
+        if principal == "*":
+            return True
+        if isinstance(principal, Mapping) and "*" in _string_values(principal.get("AWS")):
+            return True
+    return False
+
+
+def _public_access_block_disabled(configuration: Any) -> bool:
+    if not isinstance(configuration, Mapping):
+        return False
+    flags = [
+        configuration.get(key, configuration.get(key[0].lower() + key[1:]))
+        for key in PUBLIC_ACCESS_BLOCK_KEYS
+    ]
+    return any(flag is False for flag in flags)
+
+
+def _cloudtrail_s3_public_access(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Derive S3 public-access attributes from a CloudTrail request body."""
+    action = raw.get("eventName")
+    if action not in {
+        "PutBucketAcl",
+        "PutBucketPolicy",
+        "DeletePublicAccessBlock",
+        "PutPublicAccessBlock",
+    }:
+        return {}
+    parameters = raw.get("requestParameters")
+    if not isinstance(parameters, Mapping):
+        return {}
+
+    result: dict[str, Any] = {}
+    bucket = parameters.get("bucketName")
+    if isinstance(bucket, str) and bucket:
+        result["bucket_name"] = bucket
+
+    reasons: set[str] = set()
+    if action == "PutBucketAcl" and _s3_public_acl(
+        parameters.get("accessControlPolicy") or parameters
+    ):
+        reasons.add("acl")
+    if action == "PutBucketPolicy":
+        document = _parse_policy_document(
+            parameters.get("policy") or parameters.get("policyDocument")
+        )
+        if document is None:
+            result["bucket_policy_parsed"] = False
+        else:
+            result["bucket_policy_parsed"] = True
+            if _s3_policy_public(document):
+                reasons.add("policy")
+    if action == "DeletePublicAccessBlock":
+        result["public_access_block_disabled"] = True
+        reasons.add("public_access_block")
+    elif action == "PutPublicAccessBlock":
+        configuration = parameters.get("publicAccessBlockConfiguration") or parameters.get(
+            "PublicAccessBlockConfiguration"
+        )
+        disabled = _public_access_block_disabled(configuration)
+        result["public_access_block_disabled"] = disabled
+        if disabled:
+            reasons.add("public_access_block")
+
+    result["bucket_public"] = bool({"acl", "policy"} & reasons)
+    result["s3_public_access"] = bool(reasons)
+    if reasons:
+        result["s3_public_access_reasons"] = sorted(reasons)
+    return result
+
+
 def normalize_aws_cloudtrail(raw: Mapping[str, Any]) -> dict[str, Any]:
     """Map AWS CloudTrail fields to the canonical cloud shape."""
     identity = raw.get("userIdentity")
@@ -1004,6 +1109,7 @@ def normalize_aws_cloudtrail(raw: Mapping[str, Any]) -> dict[str, Any]:
     document.update(_cloudtrail_trust(raw))
     document.update(_cloudtrail_lambda(raw))
     document.update(_cloudtrail_iam_policy(raw))
+    document.update(_cloudtrail_s3_public_access(raw))
     return _compact(document)
 
 

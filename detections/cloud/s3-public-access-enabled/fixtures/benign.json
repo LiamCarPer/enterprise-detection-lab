@@ -1,0 +1,138 @@
+[
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:00:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-private",
+        "x-amz-acl": "private"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009301",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Normal private ACL"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:05:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-private",
+        "policy": "%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%7B%22AWS%22%3A%20%22arn%3Aaws%3Aiam%3A%3A123456789012%3Arole/app%22%7D%2C%20%22Action%22%3A%20%22s3%3AGetObject%22%2C%20%22Resource%22%3A%20%22arn%3Aaws%3As3%3A%3A%3Alab/%2A%22%7D%5D%7D"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009302",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Scoped bucket policy"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:10:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutPublicAccessBlock",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-private",
+        "publicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009303",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Public-access block enabled"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:15:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketAcl",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-private"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009304",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Read-only ACL lookup"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T11:20:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {},
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009305",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Read-only bucket listing"
+  }
+]

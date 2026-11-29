@@ -39,6 +39,7 @@ known_gaps:
   - Role-trust parsing covers AWS account and wildcard principals; policy conditions and service or federated principals are not alert conditions.
   - Lambda code provenance and execution role permissions are not evaluated; only the role account is compared with the recipient account.
   - IAM policy attachment parsing covers AdministratorAccess and wildcard action and resource combinations; policy conditions, NotAction, and NotResource are not evaluated.
+  - S3 public-access parsing covers bucket ACLs, bucket policies, and public-access-block changes; object ACLs, presigned URLs, and bucket website configuration are not covered.
 sample_data:
   path: lab/datasets/synthetic/aws-cloudtrail/reference.json
   synthetic: true

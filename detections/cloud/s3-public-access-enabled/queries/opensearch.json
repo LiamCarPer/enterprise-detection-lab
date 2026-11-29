@@ -1,0 +1,22 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "source": "aws-cloudtrail" } },
+        { "term": { "service": "s3.amazonaws.com" } },
+        {
+          "terms": {
+            "action": [
+              "PutBucketAcl",
+              "PutBucketPolicy",
+              "DeletePublicAccessBlock",
+              "PutPublicAccessBlock"
+            ]
+          }
+        },
+        { "term": { "result": "success" } },
+        { "term": { "s3_public_access": true } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+id: DET-CLD-006
+title: S3 Bucket Public Access Enabled
+version: 1.0.0
+status: tested
+domain: cloud
+severity: high
+hypothesis: Enabling public access on an S3 bucket can expose stored data, allow unauthorized uploads, or create a durable exfiltration path.
+description: Detects a successful S3 PutBucketAcl, PutBucketPolicy, DeletePublicAccessBlock, or PutPublicAccessBlock operation that enables public ACLs, a public bucket policy, or disables public-access blocking.
+owner: detection-engineering
+created: "2026-11-29"
+updated: "2026-11-29"
+attack:
+  - T1530
+tags:
+  - cloud
+  - aws
+  - s3
+  - data-exposure
+  - resource-change
+telemetry:
+  - source: aws-cloudtrail
+    event_class: management_event
+    required_fields:
+      - eventTime
+      - eventSource
+      - eventName
+      - userIdentity
+      - sourceIPAddress
+      - recipientAccountId
+      - eventID
+queries:
+  opensearch: queries/opensearch.json
+tests:
+  positive: 5
+  negative: 5
+  benign: 5
+false_positives:
+  - An approved public website bucket with a documented data classification.
+  - A temporary public bucket used for a controlled file exchange.
+  - A public-access block change approved through a security exception.
+runbook: runbook.md
+metrics: metrics.json
+notes: notes.md

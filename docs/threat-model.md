@@ -110,6 +110,7 @@ The source contracts, event classes, and known gaps are listed in [`docs/telemet
 | Cloud role trust to external principal | External or wildcard trust change → potential cross-account access | T1098.003 | `DET-CLD-003` | [`INV-001`](../investigations/01-identity-to-cloud/) | Covered for the modeled path |
 | Lambda function external execution role | Function creation or configuration change → cross-account execution role | T1098 | `DET-CLD-004` | None | Covered for the modeled path |
 | Broad IAM policy attached | Administrator or wildcard policy → user, role, or group | T1098.003 | `DET-CLD-005` | None | Covered for the modeled path |
+| Public S3 bucket exposure | Public ACL, public bucket policy, or disabled public-access block → data exposure | T1530 | `DET-CLD-006` | None | Covered for the modeled path |
 | Cloud resource persistence | Other function or resource persistence | T1098 | None | None | Gap |
 
 `DET-END-000` is a draft reference package and is not counted as coverage.
@@ -146,6 +147,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 | Command and Control | T1071 Application Layer Protocol | Suricata | `DET-NET-002` | Partial | Signature-dependent |
 | Command and Control | T1071.004 DNS | Zeek | `DET-NET-001` | Partial | Long TXT queries only |
 | Exfiltration | T1048.003 Exfiltration Over Unencrypted Non-C2 Protocol | Exchange message trace, Purview DLP, ServiceNow approvals | `DET-SAA-007`, `DET-SAA-008`, `DET-SAA-009` | Covered for external email | Other exfiltration channels remain gaps |
+| Exfiltration | T1530 Data from Cloud Storage | CloudTrail | `DET-CLD-006` | Partial | Public access configuration only; object access and data volume are not correlated |
 | Lateral Movement | T1021 Remote Services | Sysmon, Windows Security | None | Gap | No tested lateral-movement detection |
 | Lateral Movement | T1550.001 Application Access Token | Entra sign-in/audit, CloudTrail | `DET-IDN-006`, `DET-IDN-007` | Partial | Session reuse and country change covered; token theft and other replay variants remain |
 | Impact | T1486 Data Encrypted for Impact | Endpoint telemetry | None | Gap | Ransomware behavior is not modeled |
@@ -158,6 +160,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 - **Identity persistence to cloud.** The modeled chain connects risky sign-in, service principal ownership, access-key creation, external role trust, and logging changes.
 - **Lambda external execution role.** The modeled path connects function creation or configuration changes to an execution role controlled by another AWS account.
 - **Broad IAM policy attachment.** The modeled path connects an administrator or wildcard policy attachment to a user, role, or group.
+- **Public S3 bucket exposure.** The modeled path connects public ACLs, public bucket policies, or a disabled public-access block to data exposure.
 - **Endpoint execution to cloud.** The modeled chain connects suspicious process execution to cloud credential and logging changes.
 - **Data-handling exception bypass.** The repository distinguishes an approved transfer from a denied or revoked request that was bypassed, including a DLP match.
 - **OAuth consent to application access.** The modeled chain connects a risky sign-in, a sensitive consent with offline access, an approved-application and publisher-reputation check, and application mail access.
@@ -182,7 +185,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 |---|---|---|---|---|
 | Token and session theft | Bypasses password and MFA controls and enables replay | Entra sign-in/audit, CloudTrail, SaaS audit | Full token-issuance context and cross-service token correlation | High |
 | OAuth access-review operations | Unused-grant discovery is covered, but owner context, business justification, review workflow, and stale-inventory refresh remain operational gaps | Entra audit, Microsoft 365 audit, tenant configuration | Review workflow and owner context | Medium |
-| Cloud resource persistence breadth | Persistence beyond roles, access keys, logging changes, external Lambda roles, and broad policy attachments | CloudTrail | Code provenance, public resource exposure, and other resource-change detections | High |
+| Cloud resource persistence breadth | Persistence beyond roles, access keys, logging changes, external Lambda roles, broad policy attachments, and public buckets | CloudTrail | Code provenance and other resource-change detections | High |
 | Endpoint credential access and lateral movement | Common path to ransomware and domain compromise | Sysmon, Windows Security | Credential-dumping and remote-service detections | High |
 | Kubernetes RBAC and host escape | Cluster compromise and container escape | Kubernetes audit, Falco | RBAC-abuse detection and host-escape investigation | High |
 | CI/CD and GitHub secret exposure | Supply-chain access and organization takeover | GitHub audit | Secret, token, and pipeline-change detections | Medium |
@@ -233,7 +236,7 @@ The matrix records the technique mappings used by tested detections, plus the ga
 ### Next detection candidates
 
 1. Full token issuance context and token-protection policy coverage across Entra sign-in and cloud/SaaS activity.
-2. IAM policy attachment and cloud resource-change detection.
+2. Lambda code provenance and approved-source configuration.
 3. Endpoint credential access and remote-service detection.
 4. Kubernetes RBAC escalation detection.
 5. GitHub secret and token abuse detection.

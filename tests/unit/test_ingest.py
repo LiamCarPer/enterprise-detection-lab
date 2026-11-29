@@ -1614,6 +1614,191 @@ def test_normalize_aws_cloudtrail_handles_invalid_policy_attachments() -> None:
     assert document["policy_broad_permissions"] is False
 
 
+def test_normalize_aws_cloudtrail_detects_public_bucket_acl() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketAcl",
+            "requestParameters": {"bucketName": "lab-public", "x-amz-acl": "public-read"},
+        }
+    )
+    assert document["bucket_name"] == "lab-public"
+    assert document["bucket_public"] is True
+    assert document["s3_public_access"] is True
+    assert document["s3_public_access_reasons"] == ["acl"]
+
+
+def test_normalize_aws_cloudtrail_detects_public_bucket_policy() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketPolicy",
+            "requestParameters": {
+                "bucketName": "lab-public",
+                "policy": _trust_policy_document(
+                    {"Effect": "Allow", "Principal": "*", "Action": "s3:GetObject"}
+                ),
+            },
+        }
+    )
+    assert document["bucket_policy_parsed"] is True
+    assert document["bucket_public"] is True
+    assert document["s3_public_access"] is True
+    assert document["s3_public_access_reasons"] == ["policy"]
+
+
+def test_normalize_aws_cloudtrail_detects_public_access_block_changes() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutPublicAccessBlock",
+            "requestParameters": {
+                "bucketName": "lab-public",
+                "publicAccessBlockConfiguration": {
+                    "BlockPublicAcls": False,
+                    "IgnorePublicAcls": False,
+                    "BlockPublicPolicy": False,
+                    "RestrictPublicBuckets": False,
+                },
+            },
+        }
+    )
+    assert document["public_access_block_disabled"] is True
+    assert document["bucket_public"] is False
+    assert document["s3_public_access"] is True
+    assert document["s3_public_access_reasons"] == ["public_access_block"]
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "DeletePublicAccessBlock",
+            "requestParameters": {"bucketName": "lab-public"},
+        }
+    )
+    assert document["public_access_block_disabled"] is True
+    assert document["s3_public_access"] is True
+
+
+def test_normalize_aws_cloudtrail_ignores_private_bucket_changes() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketAcl",
+            "requestParameters": {
+                "bucketName": "lab-private",
+                "x-amz-acl": "private",
+                "version": 1,
+            },
+        }
+    )
+    assert document["bucket_public"] is False
+    assert document["s3_public_access"] is False
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketPolicy",
+            "requestParameters": {
+                "bucketName": "lab-private",
+                "policy": _trust_policy_document(
+                    {
+                        "Effect": "Allow",
+                        "Principal": {"AWS": "arn:aws:iam::123456789012:root"},
+                        "Action": "s3:GetObject",
+                    }
+                ),
+            },
+        }
+    )
+    assert document["bucket_public"] is False
+    assert document["s3_public_access"] is False
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutPublicAccessBlock",
+            "requestParameters": {
+                "bucketName": "lab-private",
+                "PublicAccessBlockConfiguration": {
+                    "BlockPublicAcls": True,
+                    "IgnorePublicAcls": True,
+                    "BlockPublicPolicy": True,
+                    "RestrictPublicBuckets": True,
+                },
+            },
+        }
+    )
+    assert document["public_access_block_disabled"] is False
+    assert document["s3_public_access"] is False
+
+
+def test_normalize_aws_cloudtrail_handles_invalid_bucket_changes() -> None:
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketPolicy",
+            "requestParameters": {"bucketName": "lab-bucket", "policy": "%7Bnot-json"},
+        }
+    )
+    assert document["bucket_policy_parsed"] is False
+    assert document["s3_public_access"] is False
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketAcl",
+            "requestParameters": "not-a-mapping",
+        }
+    )
+    assert "bucket_name" not in document
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutPublicAccessBlock",
+            "requestParameters": {"bucketName": "lab-bucket"},
+        }
+    )
+    assert document["public_access_block_disabled"] is False
+    assert document["s3_public_access"] is False
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketPolicy",
+            "requestParameters": {
+                "bucketName": "lab-bucket",
+                "policy": {"Statement": "not-a-list"},
+            },
+        }
+    )
+    assert document["bucket_policy_parsed"] is True
+    assert document["s3_public_access"] is False
+
+    document = normalize_aws_cloudtrail(
+        {
+            **CLOUDTRAIL_RAW,
+            "eventName": "PutBucketPolicy",
+            "requestParameters": {
+                "bucketName": "lab-bucket",
+                "policy": {
+                    "Statement": [
+                        "not-a-mapping",
+                        {"Effect": "Deny", "Principal": "*", "Action": "s3:GetObject"},
+                        {
+                            "Effect": "Allow",
+                            "Principal": {"AWS": "*"},
+                            "Action": "s3:GetObject",
+                        },
+                    ]
+                },
+            },
+        }
+    )
+    assert document["s3_public_access"] is True
+    assert document["s3_public_access_reasons"] == ["policy"]
+
+
 def test_normalize_event_cloudtrail_uses_declared_key_and_event_class() -> None:
     event = normalize_event(
         _cloud_source(),

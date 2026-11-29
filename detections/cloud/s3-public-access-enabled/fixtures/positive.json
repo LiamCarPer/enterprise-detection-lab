@@ -1,0 +1,151 @@
+[
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:00:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-public",
+        "x-amz-acl": "public-read"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009101",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Public-read ACL"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:05:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-public",
+        "accessControlPolicy": {
+          "Grants": [
+            {
+              "Grantee": {
+                "Type": "Group",
+                "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
+              },
+              "Permission": "READ"
+            }
+          ]
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009102",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "AllUsers ACL grant"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:10:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-public",
+        "policy": "%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Principal%22%3A%20%22%2A%22%2C%20%22Action%22%3A%20%22s3%3AGetObject%22%2C%20%22Resource%22%3A%20%22arn%3Aaws%3As3%3A%3A%3Alab/%2A%22%7D%5D%7D"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009103",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Public bucket policy"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:15:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "DeletePublicAccessBlock",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-public"
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009104",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Public-access block deleted"
+  },
+  {
+    "event": {
+      "eventTime": "2026-11-29T09:20:00Z",
+      "eventVersion": "1.11",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutPublicAccessBlock",
+      "awsRegion": "eu-west-1",
+      "sourceIPAddress": "203.0.113.32",
+      "userAgent": "aws-cli/2.0",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::123456789012:user/analyst"
+      },
+      "requestParameters": {
+        "bucketName": "lab-public",
+        "publicAccessBlockConfiguration": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        }
+      },
+      "responseElements": null,
+      "errorCode": "",
+      "errorMessage": "",
+      "eventID": "00000000-0000-4000-8000-000000009105",
+      "recipientAccountId": "123456789012"
+    },
+    "source": "aws-cloudtrail",
+    "synthetic": true,
+    "note": "Public-access block disabled"
+  }
+]
