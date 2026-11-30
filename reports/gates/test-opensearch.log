@@ -1,0 +1,26 @@
+make[1]: Entering directory '/media/liamcarvajal/Storage/code/edl-v101'
+PYTHONPATH= uv run pytest -m lab \
+	tests/lab/test_ingest_integration.py \
+	tests/lab/test_detection_runner.py \
+	tests/lab/test_investigations.py \
+	tests/lab/test_benign_baseline.py \
+	tests/lab/test_benign_baselines.py \
+	tests/lab/test_campaigns.py \
+	tests/lab/test_quality_v1.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /media/liamcarvajal/Storage/code/edl-v101
+configfile: pyproject.toml
+plugins: cov-7.1.0, anyio-4.16.0
+collected 72 items
+
+tests/lab/test_ingest_integration.py ......                              [  8%]
+tests/lab/test_detection_runner.py ...                                   [ 12%]
+tests/lab/test_investigations.py ................                        [ 34%]
+tests/lab/test_benign_baseline.py ..                                     [ 37%]
+tests/lab/test_benign_baselines.py ....................................  [ 87%]
+tests/lab/test_campaigns.py .                                            [ 88%]
+tests/lab/test_quality_v1.py ........                                    [100%]
+
+======================== 72 passed in 158.40s (0:02:38) ========================
+make[1]: Leaving directory '/media/liamcarvajal/Storage/code/edl-v101'

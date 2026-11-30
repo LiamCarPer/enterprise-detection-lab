@@ -38,3 +38,6 @@ lab/data/
 
 # Logs
 *.log
+
+# Release gate evidence logs
+!reports/gates/*.log
