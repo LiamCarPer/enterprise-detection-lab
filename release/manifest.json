@@ -10,7 +10,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "457bea59465889c6dda5d08835f22a7aa7a2969e7680c3e5340b308eaed678e4"
+      "sha256": "17bc393af36b138e088933a955b8f4428a1e58d6e0f3622315acf5194f1046bd"
     },
     {
       "path": "docs/reviewer-guide.md",
@@ -18,7 +18,7 @@
     },
     {
       "path": "docs/evidence-index.md",
-      "sha256": "c6f4d4ca8e6ce508ee70ca522caba3653c32803c141040b5138be348d0e42f58"
+      "sha256": "ddc569ddce3a68496c00e033d6c774c3c0948bcdc1cbae208b1308075467512d"
     },
     {
       "path": "docs/threat-model.md",

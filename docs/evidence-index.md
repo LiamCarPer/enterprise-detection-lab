@@ -7,7 +7,7 @@ three is treated as a gap.
 |---|---|---|---|
 | Twenty telemetry contracts | `telemetry/sources/*.yaml` | `edl validate --strict`, `tests/integration/test_telemetry_contracts.py` | `docs/telemetry-matrix.md` |
 | Normalization, deduplication, and idempotent replay | `src/edl/ingest.py` | `tests/unit/test_ingest.py`, `tests/lab/test_ingest_integration.py` | `reports/repository-status.md` |
-| Fifty-five tested detections plus one retired package | `detections/` | `make test-detections`, `tests/lab/test_detection_runner.py` | `reports/detection-metrics.md` |
+| Fifty-five active detections plus one retired package | `detections/` | `make test-detections`, `tests/lab/test_detection_runner.py` | `reports/detection-metrics.md` |
 | Twenty-six correlated or multi-event detections | `detections/*/*/meta.yaml` | `detections/*/tests/`, correlation tests | `reports/repository-status.md` |
 | Detection quality with prevalence and confidence intervals | `detections/*/metrics.json` | `edl quality scorecards`, `edl validate --strict` | `reports/detection-scorecards.md` |
 | Recorded holdout, mutation, and drift evidence | `lab/datasets/synthetic/holdout/`, `reports/evidence/` | `edl quality evidence`, `edl shadow run` | `reports/shadow-evidence.md` |
