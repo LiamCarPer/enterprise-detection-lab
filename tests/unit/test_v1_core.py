@@ -346,7 +346,7 @@ def test_release_manifest_requires_evidence(tmp_path: Path) -> None:
 
     _write_owners(tmp_path)
     with pytest.raises(ValidationError, match="evidence"):
-        build_manifest()
+        build_manifest(evidence_path=tmp_path / "missing-evidence.json")
     assert counts()["detections"] == 55
     assert counts()["playbooks"] == 3
     assert verify_manifest(tmp_path / "missing.json")
