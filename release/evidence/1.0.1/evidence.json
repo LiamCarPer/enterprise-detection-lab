@@ -1,0 +1,83 @@
+{
+  "artifacts": {
+    "campaigns": "9183d7700842c537258c2d2d59433c4c266940114f648846f24e7e7ba93ed20b",
+    "ci_workflows": "f50247731680ff8dcbbb98ce1baeeb8133d260a6dd01681326b200f0e2a038b4",
+    "compose": "fffed6f6a32f7fa88e0e1fbd09edd13aec4f6650fa1a4c90ba4d28551b6b7ee4",
+    "config": "90d74ae57f6265fcd86027afe5e235fd36c24fe61516e68b5af3e34189471154",
+    "datasets_manifest": "d927d3c71124dce890fa6e10daaa776deaafd2e52751013cba24af3ad8ac437e",
+    "dependency_lock": "ffaf4e3ec36660aee244818200e1d02453277890da2d9ab189fcbd465d1f6a6b",
+    "detection_packages": "f8b944cc47583edd2595170cb22e372a7094039339eead4f533921b24646a5f0",
+    "fixtures": "4c6ef480a3b1fc0804592a8b447548501f660da8de4e82ab37140b68f49be9b6",
+    "holdout": "70fccd2fee33d925cc8b15068696bd6efe515e0b83fea1c4b24c4ac22176e859",
+    "hunts": "0da9876e95dbe94d84873af74479a9118c85e606b5df16bcf1746d0b49c82dce",
+    "investigations": "8eccf4fbe3d66a7e0f881e87837241432426c22840b073b98790a94588ba8d8b",
+    "opensearch_templates": "2fff01dac78c6a4c057604165345c298bd973c9fdac029ec47476c9ad566b410",
+    "playbooks": "f46a895fec0ec1de3f54e24696bd1d7e46634d48f4982672edeef14adb1f87a7",
+    "schemas": "fb03ae1930b50e1098bf88d8b5f599aabf3b1f0e3ba2df984ae9d5b04512f7ba",
+    "source_modules": "a8c4aae9106b43e53857f61d81b0c6df8520eb5b2dd3bbfc36a180d947a90e02",
+    "telemetry_contracts": "13615041f8b844ecd43747af4e2e641ec61356b956d1d91ba406b82d98a0ef04"
+  },
+  "bundle_digest": "cf829aa820bdecbd1493be47c4ae300fa4b96122d7879e22bc58afd32cb014bf",
+  "environment": {
+    "edl_version": "1.0.1",
+    "lab": {
+      "lab_versions_lock_sha256": "c300e75161a67e7e58dde9a2dccd7bd48c1140d26c9997ccc845b8d72caf1b3e"
+    },
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "gates": [
+    {
+      "command": "make check",
+      "duration_seconds": 652.489,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:37:07.482812Z",
+      "log_path": "reports/gates/make-check.log",
+      "name": "make-check",
+      "started_at": "2026-11-30T05:26:14.994040Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ae9d5b31130113f09459c25c77f929a095e482c68cb7d114c1a91044c577b310"
+    },
+    {
+      "command": "make test-opensearch",
+      "duration_seconds": 155.952,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:44.734627Z",
+      "log_path": "reports/gates/test-opensearch.log",
+      "name": "test-opensearch",
+      "started_at": "2026-11-30T05:37:08.782679Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d67ca2f66d686a3a23bedfeb00f59bd0e4002da8658e822615bf570f0fe5a428"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl validate --strict",
+      "duration_seconds": 5.413,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:51.638225Z",
+      "log_path": "reports/gates/validate-strict.log",
+      "name": "validate-strict",
+      "started_at": "2026-11-30T05:39:46.225261Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6901a7792238269a35b13af5421b5e7e8dd1046be8ce65cc1e0dee4d2fce5596"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl docs check",
+      "duration_seconds": 1.712,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:54.710344Z",
+      "log_path": "reports/gates/docs-check.log",
+      "name": "docs-check",
+      "started_at": "2026-11-30T05:39:52.998107Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
+    }
+  ],
+  "generated_at": "2026-11-30T05:39:56.594899Z",
+  "schema_version": "1",
+  "source_tree_digest": "23270d9ac492b19990b256d7880d90e2cbe7bde31e951af1f3b1c04b08cf2580",
+  "version": "1.0.1"
+}

@@ -2,35 +2,43 @@
   "artifacts": [
     {
       "path": "README.md",
-      "sha256": "c18831e06f7cdaa9fda5b1195ccf3e59f445bf5e298d3b114f0b3634c86cd333"
+      "sha256": "dbfbfbeca51f34571ce151a1393e6f521aa6529c78d577bc849bfc11128aa37a"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "3bf60f24e99b19abb2a4bf1055669ef9272a09789f6bb39c3a3589759921a66c"
+      "sha256": "de808be19dc9f884e113364ecfe333ed3fb7897b337d2336806dbd010925fa9c"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "1110e70e44be252156adc6553e484d36c3f543bf4cf989551227e8aed0f3a474"
+      "sha256": "17bc393af36b138e088933a955b8f4428a1e58d6e0f3622315acf5194f1046bd"
     },
     {
       "path": "docs/reviewer-guide.md",
-      "sha256": "f5199c283c413ca5326fe43a398f050fa50f0072eb85b60cfb1f4f08d310679e"
+      "sha256": "ca36c9e8c1e3bba5341980c5f5147d830dabe0a78d27acb96ce9b5c14e97d577"
     },
     {
       "path": "docs/evidence-index.md",
-      "sha256": "2b453d8cdd2744e685328bd9f7ee770a43a925bd2a94b7646ee2fbfaa6540599"
+      "sha256": "ddc569ddce3a68496c00e033d6c774c3c0948bcdc1cbae208b1308075467512d"
     },
     {
       "path": "docs/threat-model.md",
       "sha256": "580ce40a629a0f7c8aa53c3ee9655caf0f2a71ae787e95380edd97483f4bb7d2"
     },
     {
+      "path": "docs/quality.md",
+      "sha256": "729f24d05de2402268ab3d75f3b3b0f68b281935c1bc80f2fa1d6b6a4bdb538c"
+    },
+    {
+      "path": "docs/lifecycle.md",
+      "sha256": "619906d1355a3054fa59cbcf165db8fe39fee9169f206a4ae0871c174b837c47"
+    },
+    {
       "path": "reports/detection-metrics.md",
-      "sha256": "2197bf8d73951b645395c6674d4ee82a59598dcd355d2dcb08ce399280215ef8"
+      "sha256": "219229a7f8a3626c3818b68a5f408223d4b837b0b3dab290d97742df03e095ee"
     },
     {
       "path": "reports/campaign-coverage.md",
-      "sha256": "1418d41813362f98a52599f82ebf9a1a05d32f56a94149524ae2e8a44c7ef5a3"
+      "sha256": "4766116b9a4ba761c48fa43df98b085d406064441a662db8b6d852193a26b87b"
     },
     {
       "path": "reports/backend-conformance.md",
@@ -46,41 +54,99 @@
     },
     {
       "path": "reports/drift-results.md",
-      "sha256": "558a49f3d58d2812b07c638db47c3d0f376c9e26a0d8d7fe6ea802748624b3b2"
+      "sha256": "d24d5a8f9379cbd9b3270374143862276162d23843b14ef5e9ea5badc2be89cf"
     },
     {
       "path": "reports/hunt-results.md",
       "sha256": "cbd4d4ad6c9c82862df60a46de1d32768faa489e4e90533bee82551d2e83a64c"
     },
     {
+      "path": "reports/detection-scorecards.md",
+      "sha256": "9fe73175342ac3daab8c01fc73dcf019ad7c7671ce389bbdacb9dff4839d3789"
+    },
+    {
+      "path": "reports/detection-debt.md",
+      "sha256": "2323d4bf1ff5018f0338ea2e57c4a418f3d7b744d2fe00c1c621b0bfb5f317a0"
+    },
+    {
+      "path": "reports/repository-status.md",
+      "sha256": "93d95542ffc9032bf9be88f8fab52e01b252514deed0a3ebd93ba14034120606"
+    },
+    {
+      "path": "reports/translation-report.md",
+      "sha256": "9358ec66d208dd7204f278404937e99f0258469b4f369a639aaee614515588be"
+    },
+    {
       "path": "docs/telemetry-matrix.md",
       "sha256": "b1671c8f5e0f055ffff6b64327164cd402d947c778fc6e1e8034bd10d9e36af2"
+    },
+    {
+      "path": "docs/non-goals.md",
+      "sha256": "82c1d32d777f57f2efa2e085c9168fe51cbf3f16c39c6d283a296fa9f9645a2a"
     }
   ],
   "campaigns": 10,
-  "commit": "acb188cae45bc57f3a00546c94223d75432aeef0",
   "deploy": [
-    "verify the manifest and artifact hashes",
+    "verify the manifest, source-tree digest, and evidence bundle",
     "apply OpenSearch templates and index policies",
     "publish detection packages and backend queries",
     "enable replay-shadow evaluation",
-    "promote approved detections"
+    "promote evidence-eligible detections"
   ],
   "detections": 55,
+  "evidence": {
+    "path": "release/evidence/1.0.1/evidence.json",
+    "sha256": "58bd15cddd340c1a9387801fb07743d2581de0f254701f759342866743e9ffea"
+  },
   "gates": [
-    "make check",
-    "make test-opensearch",
-    "make test-lab",
-    "100 percent statement coverage",
-    "edl validate --strict",
-    "telemetry matrix freshness",
-    "metrics report freshness",
-    "campaign and hunt cross-reference checks",
-    "translation validation",
-    "lifecycle metadata validation",
-    "expired exception check",
-    "documentation link and style check",
-    "no secrets or production data"
+    {
+      "command": "make check",
+      "duration_seconds": 652.489,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:37:07.482812Z",
+      "log_path": "reports/gates/make-check.log",
+      "name": "make-check",
+      "started_at": "2026-11-30T05:26:14.994040Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ae9d5b31130113f09459c25c77f929a095e482c68cb7d114c1a91044c577b310"
+    },
+    {
+      "command": "make test-opensearch",
+      "duration_seconds": 155.952,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:44.734627Z",
+      "log_path": "reports/gates/test-opensearch.log",
+      "name": "test-opensearch",
+      "started_at": "2026-11-30T05:37:08.782679Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d67ca2f66d686a3a23bedfeb00f59bd0e4002da8658e822615bf570f0fe5a428"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl validate --strict",
+      "duration_seconds": 5.413,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:51.638225Z",
+      "log_path": "reports/gates/validate-strict.log",
+      "name": "validate-strict",
+      "started_at": "2026-11-30T05:39:46.225261Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6901a7792238269a35b13af5421b5e7e8dd1046be8ce65cc1e0dee4d2fce5596"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl docs check",
+      "duration_seconds": 1.712,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:54.710344Z",
+      "log_path": "reports/gates/docs-check.log",
+      "name": "docs-check",
+      "started_at": "2026-11-30T05:39:52.998107Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
+    }
   ],
   "hunts": 8,
   "investigations": 16,
@@ -91,6 +157,8 @@
     "restore the previous index templates",
     "verify replay and alerting health"
   ],
+  "source_revision": "v1.0.1",
+  "source_tree_digest": "23270d9ac492b19990b256d7880d90e2cbe7bde31e951af1f3b1c04b08cf2580",
   "sources": 20,
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
