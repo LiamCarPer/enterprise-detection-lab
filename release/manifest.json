@@ -10,7 +10,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "17bc393af36b138e088933a955b8f4428a1e58d6e0f3622315acf5194f1046bd"
+      "sha256": "69e99eecb5d3e5239f5b05b350908b845058630d8a1af1110efe0a37193a84a1"
     },
     {
       "path": "docs/reviewer-guide.md",
@@ -96,53 +96,53 @@
   "detections": 55,
   "evidence": {
     "path": "release/evidence/1.0.1/evidence.json",
-    "sha256": "58bd15cddd340c1a9387801fb07743d2581de0f254701f759342866743e9ffea"
+    "sha256": "a960f11cc41da0fdf9bf5efa70e229d2702b98f1646544c02a4e1e71522be58b"
   },
   "gates": [
     {
       "command": "make check",
-      "duration_seconds": 652.489,
+      "duration_seconds": 629.96,
       "exit_code": 0,
-      "finished_at": "2026-11-30T05:37:07.482812Z",
+      "finished_at": "2026-11-30T06:02:36.459529Z",
       "log_path": "reports/gates/make-check.log",
       "name": "make-check",
-      "started_at": "2026-11-30T05:26:14.994040Z",
+      "started_at": "2026-11-30T05:52:06.499248Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "ae9d5b31130113f09459c25c77f929a095e482c68cb7d114c1a91044c577b310"
+      "stdout_sha256": "3def95cadb4fcb5df270c74d08746c94c49a1606e8a57b10aec25a34f8be5881"
     },
     {
       "command": "make test-opensearch",
-      "duration_seconds": 155.952,
+      "duration_seconds": 159.364,
       "exit_code": 0,
-      "finished_at": "2026-11-30T05:39:44.734627Z",
+      "finished_at": "2026-11-30T06:05:17.292589Z",
       "log_path": "reports/gates/test-opensearch.log",
       "name": "test-opensearch",
-      "started_at": "2026-11-30T05:37:08.782679Z",
+      "started_at": "2026-11-30T06:02:37.928196Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "d67ca2f66d686a3a23bedfeb00f59bd0e4002da8658e822615bf570f0fe5a428"
+      "stdout_sha256": "7c36a47b5a584c4af8aa31fb2694abbad6f9b36eb535436da7714f743fe2eee4"
     },
     {
       "command": "PYTHONPATH= uv run edl validate --strict",
-      "duration_seconds": 5.413,
+      "duration_seconds": 5.329,
       "exit_code": 0,
-      "finished_at": "2026-11-30T05:39:51.638225Z",
+      "finished_at": "2026-11-30T06:05:23.973523Z",
       "log_path": "reports/gates/validate-strict.log",
       "name": "validate-strict",
-      "started_at": "2026-11-30T05:39:46.225261Z",
+      "started_at": "2026-11-30T06:05:18.644806Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "6901a7792238269a35b13af5421b5e7e8dd1046be8ce65cc1e0dee4d2fce5596"
     },
     {
       "command": "PYTHONPATH= uv run edl docs check",
-      "duration_seconds": 1.712,
+      "duration_seconds": 1.637,
       "exit_code": 0,
-      "finished_at": "2026-11-30T05:39:54.710344Z",
+      "finished_at": "2026-11-30T06:05:26.896383Z",
       "log_path": "reports/gates/docs-check.log",
       "name": "docs-check",
-      "started_at": "2026-11-30T05:39:52.998107Z",
+      "started_at": "2026-11-30T06:05:25.259382Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
@@ -158,7 +158,7 @@
     "verify replay and alerting health"
   ],
   "source_revision": "v1.0.1",
-  "source_tree_digest": "23270d9ac492b19990b256d7880d90e2cbe7bde31e951af1f3b1c04b08cf2580",
+  "source_tree_digest": "88b0ca84c39481b8f49a06587b2cb0d1c831c961bc2119cbc8b3a0292de3c915",
   "sources": 20,
   "version": "1.0.1"
 }
