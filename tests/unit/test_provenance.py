@@ -56,7 +56,7 @@ def test_source_digest_is_deterministic_and_content_bound(tmp_path: Path) -> Non
 def test_gate_records_and_evidence_verification(tmp_path: Path) -> None:
     _seed(tmp_path)
     for name in REQUIRED_GATES:
-        record = run_gate(name, "true", root=tmp_path)
+        record = run_gate(name, "SAMPLE=1 true", root=tmp_path)
         assert record.status == "passed"
     failed = run_gate("failed", "false", root=tmp_path)
     assert failed.status == "failed"
