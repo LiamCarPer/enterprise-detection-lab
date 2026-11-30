@@ -84,7 +84,6 @@ def test_all_detections_execute() -> None:
             "DET-END-006",
             "DET-END-007",
             "DET-END-008",
-            "DET-END-009",
             "DET-IDN-001",
             "DET-IDN-002",
             "DET-IDN-003",

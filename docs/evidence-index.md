@@ -10,11 +10,11 @@ three is treated as a gap.
 | Fifty-five tested detections plus one retired package | `detections/` | `make test-detections`, `tests/lab/test_detection_runner.py` | `reports/detection-metrics.md` |
 | Twenty-six correlated or multi-event detections | `detections/*/*/meta.yaml` | `detections/*/tests/`, correlation tests | `reports/repository-status.md` |
 | Detection quality with prevalence and confidence intervals | `detections/*/metrics.json` | `edl quality scorecards`, `edl validate --strict` | `reports/detection-scorecards.md` |
-| Sealed holdout and mutation evidence | `lab/datasets/synthetic/holdout/` | `edl shadow run` | `reports/shadow-evidence.md` |
+| Recorded holdout, mutation, and drift evidence | `lab/datasets/synthetic/holdout/`, `reports/evidence/` | `edl quality evidence`, `edl shadow run` | `reports/shadow-evidence.md` |
 | Thirty-day replay and backtest | `src/edl/replay.py` | `edl backtest run` | `reports/backtest.md` |
 | Five drift classes detected | `src/edl/drift.py` | `edl drift run --check` | `reports/drift-results.md` |
 | Source health mapped to dependent detections | `src/edl/drift.py` | `edl drift health --check` | `reports/telemetry-health.md` |
-| Ten adversary campaigns with coverage math | `campaigns/*.yaml` | `edl campaign validate`, `edl campaign report` | `reports/campaign-coverage.md` |
+| Ten adversary campaigns with rule-fixture support math | `campaigns/*.yaml` | `edl campaign validate`, `edl campaign report` | `reports/campaign-coverage.md` |
 | Three-state ATT&CK Navigator layer | `src/edl/campaigns.py` | `edl campaign report` | `reports/attack-navigator.json` |
 | Three executable backends | `src/edl/backends.py` | `make test-lab`, `edl backend conformance` | `reports/backend-conformance.md` |
 | Two translated backends | `detections/*/queries/splunk.spl`, `elastic.json` | `edl translation check` | `reports/translation-report.md` |

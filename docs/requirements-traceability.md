@@ -12,17 +12,17 @@ certification.
 |---|---|---|---|---|
 | **Telemetry contracts** | Source fields, event time, ingest time, deduplication, required fields, latency, retention, cost, and known gaps | `telemetry/sources/`, `docs/telemetry-matrix.md` | 20 source contracts, generated matrix, hash checks | Complete |
 | **Normalization and schema drift** | Canonical event shape, UTC enforcement, versioned mappings, tenant configuration, drift tests | `src/edl/ingest.py`, `src/edl/drift.py`, `config/`, `lab/bootstrap/opensearch/events-template.json` | 20 normalizers, policy validation, per-event classification, index mappings, five drift classes | Complete |
-| **Detection as code** | Rules are versioned, reviewed, tested, converted, promoted, and retired like software | `detections/`, `docs/artifact-model.md`, `.github/workflows/` | Package contract, schema, fixtures, 55 tested detections, 1 retired package, lifecycle metadata | Complete |
-| **Detection validation and regression** | Replay, negative tests, holdout, mutation, backend checks, and regression tests | `src/edl/validation.py`, `src/edl/detection.py`, `src/edl/mutations.py`, `tests/` | 55 tested detections pass OpenSearch replay; event-level slice passes DuckDB and Kusto conformance | Complete |
+| **Detection as code** | Rules are versioned, reviewed, tested, converted, promoted, and retired like software | `detections/`, `docs/artifact-model.md`, `.github/workflows/` | Package contract, schema, fixtures, 55 active detections (49 tested-only, 6 lab-promoted), 1 retired package, lifecycle metadata | Complete |
+| **Detection validation and regression** | Replay, negative tests, holdout, mutation, backend checks, and regression tests | `src/edl/validation.py`, `src/edl/detection.py`, `src/edl/mutations.py`, `tests/` | 55 active detections pass OpenSearch replay; event-level slice passes DuckDB and Kusto conformance | Complete |
 | **Benign baseline and false-positive control** | Measures noise against realistic benign activity | `lab/datasets/synthetic/benign-baseline/`, `detections/*/fixtures/benign.json`, `reports/` | 29 benign corpora, endpoint and SaaS tuning studies, and documented exceptions | Complete |
-| **Detection quality metrics** | Precision, recall, false-positive rate, latency, sample size, method, confidence interval, prevalence, and limitations | `schemas/metrics.schema.json`, `detections/*/metrics.json`, `reports/` | Metrics v2 for all 55 tested detections; 6 production candidates with holdout and shadow evidence | Complete |
+| **Detection quality metrics** | Precision, recall, false-positive rate, latency, sample size, method, confidence interval, prevalence, and limitations | `schemas/metrics.schema.json`, `detections/*/metrics.json`, `reports/` | Metrics v2 for all 55 active detections; 6 lab-promoted candidates with recorded holdout, mutation, and drift evidence | Complete |
 | **Enterprise telemetry breadth** | Identity, endpoint, cloud, SaaS, network, Kubernetes, and AI agent sources | `telemetry/sources/`, `docs/telemetry-matrix.md`, `lab/` | 20 contracts across seven domains; 20 ingested | Complete |
-| **Identity, cloud, SaaS, network, Kubernetes, macOS, and AI depth** | Entra, Okta, AWS, Azure, GCP, GuardDuty, SaaS audit, DNS and IDS, Kubernetes audit and runtime, macOS endpoint, AI agent runtime | `detections/`, `investigations/`, `config/agents.yaml` | 55 tested detections and 16 investigations, including the three flagships | Complete |
+| **Identity, cloud, SaaS, network, Kubernetes, macOS, and AI depth** | Entra, Okta, AWS, Azure, GCP, GuardDuty, SaaS audit, DNS and IDS, Kubernetes audit and runtime, macOS endpoint, AI agent runtime | `detections/`, `investigations/`, `config/agents.yaml` | 55 active detections and 16 investigations, including the three flagships | Complete |
 | **Threat modeling and ATT&CK mapping** | Attacker TTPs, attack paths, evasion, and telemetry implications | `docs/threat-model.md`, `campaigns/`, `reports/attack-navigator.json` | Asset and trust-boundary model, adversary profiles, 10 campaigns, three-state layer | Complete |
 | **Incident investigation** | Timeline, evidence, scope, containment, recovery, and lessons | `investigations/`, runbooks | 16 investigations with hashed evidence, timelines, response, and linked detection checks | Complete |
 | **Automation and response safety** | Enrichment, triage, evidence capture, containment proposals, approval gates, and effect verification | `playbooks/`, `src/edl/automation.py`, `docs/automation.md` | 3 approval-gated simulated playbooks with audit, idempotency, verification, and rollback | Complete |
 | **Backend portability** | Sigma plus native queries, backend-specific translation, and query validation | `detections/*/queries/`, `src/edl/backends.py`, `src/edl/translations.py` | OpenSearch for all, DuckDB and Kusto for 7, SPL and Elastic for all | Complete |
-| **Release and lifecycle** | Promotion, rollback, ownership, review, retirement, and release manifest | `src/edl/shadow.py`, `src/edl/release.py`, `release/manifest.json`, `config/owners.yaml` | 6 production candidates, 1 retired package, manifest, deploy and rollback records | Complete |
+| **Release and lifecycle** | Promotion, rollback, ownership, review, retirement, and release manifest | `src/edl/shadow.py`, `src/edl/release.py`, `release/manifest.json`, `config/owners.yaml` | 6 lab-promoted candidates, 1 retired package, evidence bundle, manifest, deploy and rollback records | Complete |
 | **Data safety and provenance** | Synthetic or licensed data, hashes, provenance, no production data, no secrets | `lab/datasets/manifest.yaml`, `telemetry/sources/`, validation | SHA-256 checks, manifest, synthetic samples, data rules | Complete |
 | **Operational documentation** | Architecture, setup, CLI, ingestion, quality, backends, flagships, limitations | `README.md`, `docs/`, `lab/README.md` | Reviewer guide, evidence index, ADRs, non-goals, generated reports | Complete |
 
@@ -32,7 +32,7 @@ certification.
 |---|---|
 | Requirements mapped | 15 / 15 |
 | Telemetry source contracts | 20 |
-| Detection packages implemented | 55 tested, 1 retired |
+| Detection packages implemented | 55 active (49 tested-only, 6 lab-promoted), 1 retired |
 | Correlated or multi-event detections | 26 |
 | Production candidates | 6 |
 | Investigations | 16 |

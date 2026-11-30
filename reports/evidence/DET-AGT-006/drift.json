@@ -1,0 +1,88 @@
+{
+  "applicable_cases": 5,
+  "corpus_sha256": "",
+  "detail": "All 5 applicable drift cases detected for ai-agent-runtime.",
+  "detection_id": "DET-AGT-006",
+  "evaluated_at": "2026-11-30T04:11:31.362838Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 5,
+  "kind": "drift",
+  "results": [
+    {
+      "affected_detections": [
+        "DET-AGT-001",
+        "DET-AGT-002",
+        "DET-AGT-003",
+        "DET-AGT-004",
+        "DET-AGT-005",
+        "DET-AGT-006"
+      ],
+      "applicable": true,
+      "detail": "ai-agent-runtime: missing required field(s): timestamp",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "ai-agent-runtime"
+    },
+    {
+      "affected_detections": [
+        "DET-AGT-001",
+        "DET-AGT-002",
+        "DET-AGT-003",
+        "DET-AGT-004",
+        "DET-AGT-005",
+        "DET-AGT-006"
+      ],
+      "applicable": true,
+      "detail": "ai-agent-runtime: classifier returned undeclared event class 'other'",
+      "detected": true,
+      "drift_class": "enum",
+      "source": "ai-agent-runtime"
+    },
+    {
+      "affected_detections": [
+        "DET-AGT-001",
+        "DET-AGT-002",
+        "DET-AGT-003",
+        "DET-AGT-004",
+        "DET-AGT-005",
+        "DET-AGT-006"
+      ],
+      "applicable": true,
+      "detail": "baseline=5 burst=25",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "ai-agent-runtime"
+    },
+    {
+      "affected_detections": [
+        "DET-AGT-001",
+        "DET-AGT-002",
+        "DET-AGT-003",
+        "DET-AGT-004",
+        "DET-AGT-005",
+        "DET-AGT-006"
+      ],
+      "applicable": true,
+      "detail": "late_events=5/5",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "ai-agent-runtime"
+    },
+    {
+      "affected_detections": [
+        "DET-AGT-001",
+        "DET-AGT-002",
+        "DET-AGT-003",
+        "DET-AGT-004",
+        "DET-AGT-005",
+        "DET-AGT-006"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=5",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "ai-agent-runtime"
+    }
+  ],
+  "status": "passed"
+}

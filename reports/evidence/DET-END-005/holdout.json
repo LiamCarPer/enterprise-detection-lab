@@ -1,0 +1,21 @@
+{
+  "applicable_cases": 15,
+  "confusion": {
+    "detection_id": "DET-END-005",
+    "false_negatives": 0,
+    "false_positives": 0,
+    "passed": true,
+    "sample_size": 15,
+    "true_negatives": 10,
+    "true_positives": 5
+  },
+  "corpus_sha256": "dbe893a38a266175963985500d29dc5759a1c2a978a2478d1be5d4f8929b04fb",
+  "detail": "holdout FN=0 FP=0",
+  "detection_id": "DET-END-005",
+  "evaluated_at": "2026-11-30T04:13:08.364126Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 15,
+  "holdout_sha256": "9c0012648f0515267c0eef01963a85f1c6dd9b5f57ab8e1859249ff16878ed19",
+  "kind": "holdout",
+  "status": "passed"
+}

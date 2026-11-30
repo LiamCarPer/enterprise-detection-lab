@@ -1,21 +1,41 @@
 {
   "detection_id": "DET-AGT-005",
-  "measured_at": "2026-12-01T00:00:00Z",
-  "sample_size": 3,
+  "measured_at": "2026-11-30T03:52:07.651730Z",
+  "sample_size": 9,
   "evaluation_unit": "scenario",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 3.0,
-  "latency_ms_p95": 6.0,
-  "prevalence_assumption": 0.001,
-  "holdout_size": 0,
-  "mutation_cases": 0,
-  "alerts_per_10k_events": 10.0,
-  "estimated_alerts_per_day": 10.0,
-  "cost_per_alert_usd": 0.02,
-  "drift_status": "clean",
-  "lifecycle_state": "tested",
+  "latency_ms_p50": 4.85,
+  "latency_ms_p95": 4.85,
+  "evaluation": {
+    "schema_version": "2",
+    "unit": "scenario",
+    "corpus": {
+      "id": "det-agt-005-fixtures-v1",
+      "sha256": "d3b8d9781a67a7960d26619307344100908dd491926aa67ecafb6463c10b3d94"
+    },
+    "detector": {
+      "id": "DET-AGT-005",
+      "version": "1.0.0"
+    },
+    "evaluator": {
+      "version": "1.0.1"
+    },
+    "sufficient_statistics": {
+      "true_positives": 3,
+      "false_positives": 0,
+      "true_negatives": 6,
+      "false_negatives": 0
+    },
+    "populations": {
+      "actual_positive": 3,
+      "actual_negative": 6,
+      "predicted_positive": 3
+    },
+    "candidate_query_hits": 12,
+    "completed_findings": 3
+  },
   "confidence_intervals": {
     "precision": {
       "method": "wilson",
@@ -33,14 +53,29 @@
       "method": "wilson",
       "level": 0.95,
       "lower": 0.0,
-      "upper": 0.561506
+      "upper": 0.390343
     }
   },
-  "method": "Synthetic scenario replay against OpenSearch; native query plus correlation evaluation.",
+  "prevalence_assumption": 0.001,
+  "projection_unit": "scenario",
+  "alerts_per_10k_units": 10.0,
+  "alerts_per_10k_events": null,
+  "estimated_alerts_per_day": null,
+  "prevalence_adjusted_precision": 1.0,
+  "cost_per_alert_usd": null,
+  "cost_basis": "unavailable",
+  "holdout_size": 0,
+  "mutation_cases": 8,
+  "drift_status": "clean",
+  "lifecycle_state": "tested",
+  "method": "Author-visible synthetic sequence replay against OpenSearch; native query plus correlation evaluation. Candidate query hits are reported separately from completed scenario findings.",
   "limitations": [
-    "Curated synthetic fixtures; sample size 3.",
+    "Author-visible synthetic fixtures; sample size 9.",
+    "Evaluation unit is scenario; event and scenario units are not interchangeable.",
     "Local OpenSearch latency; not representative of production.",
     "Sigma rule is not executed; the native OpenSearch query is the tested path.",
-    "Prevalence is an assumption used for illustration, not a measured production rate."
+    "Prevalence and alert-volume projections are assumptions, not measured deployment values.",
+    "Cost per alert is unavailable in this evaluation; the cost model is separate.",
+    "Observation independence is not established for correlated events."
   ]
 }

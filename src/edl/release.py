@@ -16,11 +16,21 @@ from .automation import load_playbooks
 from .campaigns import load_campaigns
 from .errors import ValidationError
 from .hunts import load_hunts
-from .loader import load_json, load_mapping
+from .inventory import load_inventory
+from .loader import load_json
+from .provenance import (
+    REQUIRED_GATES,
+    evidence_dir,
+    source_tree_digest,
+    verify_evidence,
+)
+from .provenance import (
+    sha256_file as provenance_sha256,
+)
 from .telemetry import load_sources
 from .utils import sha256_file
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 ARTIFACTS = (
     "README.md",
     "RELEASE_NOTES.md",
@@ -28,7 +38,8 @@ ARTIFACTS = (
     "docs/reviewer-guide.md",
     "docs/evidence-index.md",
     "docs/threat-model.md",
-    "docs/backend-conformance.md",
+    "docs/quality.md",
+    "docs/lifecycle.md",
     "reports/detection-metrics.md",
     "reports/campaign-coverage.md",
     "reports/backend-conformance.md",
@@ -36,7 +47,12 @@ ARTIFACTS = (
     "reports/cost-model.md",
     "reports/drift-results.md",
     "reports/hunt-results.md",
+    "reports/detection-scorecards.md",
+    "reports/detection-debt.md",
+    "reports/repository-status.md",
+    "reports/translation-report.md",
     "docs/telemetry-matrix.md",
+    "docs/non-goals.md",
 )
 GATES = (
     "make check",
@@ -70,21 +86,15 @@ def _commit(root: Path) -> str:
 
 
 def counts(root: Path = config.ROOT) -> dict[str, int]:
-    detections = 0
+    inventory = load_inventory(root)
     investigations = 0
     for ref in discover_artifacts(root):
-        meta = load_mapping(ref.meta_path)
-        if ref.kind == "detection":
-            if "_template" in ref.path.parts or meta.get("status") == "retired":
-                continue
-            detections += 1
-        else:
-            if "_template" in ref.path.parts:
-                continue
-            investigations += 1
+        if ref.kind != "investigation" or "_template" in ref.path.parts:
+            continue
+        investigations += 1
     return {
         "sources": len(load_sources(root)),
-        "detections": detections,
+        "detections": len(inventory.active),
         "investigations": investigations,
         "campaigns": len(load_campaigns(root)),
         "hunts": len(load_hunts(root)),
@@ -92,25 +102,46 @@ def counts(root: Path = config.ROOT) -> dict[str, int]:
     }
 
 
-def build_manifest(root: Path = config.ROOT) -> dict[str, Any]:
+def build_manifest(
+    root: Path = config.ROOT,
+    *,
+    evidence_path: Path | None = None,
+) -> dict[str, Any]:
     current = counts(root)
+    candidate_evidence = evidence_path or (evidence_dir(root) / "evidence.json")
+    evidence_errors = verify_evidence(candidate_evidence, root)
+    if evidence_errors:
+        raise ValidationError("; ".join(evidence_errors))
+    evidence = load_json(candidate_evidence)
+    if not isinstance(evidence, dict):
+        raise ValidationError(f"{candidate_evidence}: evidence must be an object")
     artifacts = []
+    missing: list[str] = []
     for relative in ARTIFACTS:
         path = root / relative
-        if path.is_file():
-            artifacts.append({"path": relative, "sha256": sha256_file(path)})
+        if not path.is_file():
+            missing.append(relative)
+            continue
+        artifacts.append({"path": relative, "sha256": sha256_file(path)})
+    if missing:
+        raise ValidationError(f"Required release artifacts are missing: {', '.join(missing)}")
     return {
         "version": VERSION,
-        "commit": _commit(root),
+        "source_revision": "v1.0.1",
+        "source_tree_digest": source_tree_digest(root),
+        "evidence": {
+            "path": candidate_evidence.relative_to(root).as_posix(),
+            "sha256": provenance_sha256(candidate_evidence),
+        },
         **current,
-        "gates": list(GATES),
+        "gates": evidence.get("gates", []),
         "artifacts": artifacts,
         "deploy": [
-            "verify the manifest and artifact hashes",
+            "verify the manifest, source-tree digest, and evidence bundle",
             "apply OpenSearch templates and index policies",
             "publish detection packages and backend queries",
             "enable replay-shadow evaluation",
-            "promote approved detections",
+            "promote evidence-eligible detections",
         ],
         "rollback": [
             "disable the current release manifest",
@@ -143,13 +174,38 @@ def verify_manifest(path: Path, root: Path = config.ROOT) -> list[str]:
     for key, value in current.items():
         if data.get(key) != value:
             errors.append(f"{key}: manifest={data.get(key)} current={value}")
-    for artifact in data.get("artifacts", []):
-        relative = str(artifact.get("path", ""))
+    if data.get("source_tree_digest") != source_tree_digest(root):
+        errors.append("source tree digest does not match the current source")
+    evidence = data.get("evidence")
+    if not isinstance(evidence, dict):
+        errors.append("evidence identity is missing")
+    else:
+        evidence_path = root / str(evidence.get("path", ""))
+        if not evidence_path.is_file():
+            errors.append(f"evidence bundle missing: {evidence.get('path')}")
+        else:
+            if provenance_sha256(evidence_path) != evidence.get("sha256"):
+                errors.append("evidence bundle hash mismatch")
+            errors.extend(verify_evidence(evidence_path, root))
+    declared = {str(item.get("path")): item.get("sha256") for item in data.get("artifacts", [])}
+    missing = [relative for relative in ARTIFACTS if relative not in declared]
+    if missing:
+        errors.append(f"required artifacts missing from manifest: {', '.join(missing)}")
+    for relative, digest in declared.items():
         target = root / relative
         if not target.is_file():
             errors.append(f"artifact missing: {relative}")
-        elif sha256_file(target) != artifact.get("sha256"):
+        elif sha256_file(target) != digest:
             errors.append(f"artifact hash mismatch: {relative}")
+    records = {
+        str(item.get("name")): item for item in data.get("gates", []) if isinstance(item, dict)
+    }
+    for name in REQUIRED_GATES:
+        record = records.get(name)
+        if record is None:
+            errors.append(f"required gate missing: {name}")
+        elif record.get("status") != "passed":
+            errors.append(f"required gate did not pass: {name}")
     return errors
 
 
@@ -160,7 +216,9 @@ def deploy(path: Path, root: Path = config.ROOT, *, dry_run: bool = True) -> dic
     manifest = load_json(path)
     payload = {
         "version": manifest.get("version"),
-        "commit": manifest.get("commit"),
+        "source_revision": manifest.get("source_revision"),
+        "source_tree_digest": manifest.get("source_tree_digest"),
+        "evidence": manifest.get("evidence"),
         "dry_run": dry_run,
         "status": "simulated",
         "steps": [
@@ -179,7 +237,9 @@ def rollback(path: Path, root: Path = config.ROOT) -> dict[str, Any]:
     manifest = load_json(path)
     payload = {
         "version": manifest.get("version"),
-        "commit": manifest.get("commit"),
+        "source_revision": manifest.get("source_revision"),
+        "source_tree_digest": manifest.get("source_tree_digest"),
+        "evidence": manifest.get("evidence"),
         "status": "simulated_rolled_back",
         "steps": [
             {"step": step, "status": "simulated_rolled_back"}
@@ -196,7 +256,7 @@ def rollback(path: Path, root: Path = config.ROOT) -> dict[str, Any]:
 def write_changelog(path: Path, root: Path = config.ROOT) -> Path:
     try:
         result = subprocess.run(
-            ["git", "log", "--oneline", "-50"],
+            ["git", "log", "v1.0.0..HEAD", "--oneline"],
             cwd=str(root),
             text=True,
             capture_output=True,

@@ -1,0 +1,83 @@
+{
+  "applicable_cases": 5,
+  "corpus_sha256": "",
+  "detail": "All 5 applicable drift cases detected for sysmon.",
+  "detection_id": "DET-END-001",
+  "evaluated_at": "2026-11-30T04:12:44.766987Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 5,
+  "kind": "drift",
+  "results": [
+    {
+      "affected_detections": [
+        "DET-END-000",
+        "DET-END-001",
+        "DET-END-002",
+        "DET-END-003",
+        "DET-END-009"
+      ],
+      "applicable": true,
+      "detail": "sysmon: missing required field(s): UtcTime",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "sysmon"
+    },
+    {
+      "affected_detections": [
+        "DET-END-000",
+        "DET-END-001",
+        "DET-END-002",
+        "DET-END-003",
+        "DET-END-009"
+      ],
+      "applicable": true,
+      "detail": "sysmon: classifier returned undeclared event class 'other'",
+      "detected": true,
+      "drift_class": "enum",
+      "source": "sysmon"
+    },
+    {
+      "affected_detections": [
+        "DET-END-000",
+        "DET-END-001",
+        "DET-END-002",
+        "DET-END-003",
+        "DET-END-009"
+      ],
+      "applicable": true,
+      "detail": "baseline=2 burst=10",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "sysmon"
+    },
+    {
+      "affected_detections": [
+        "DET-END-000",
+        "DET-END-001",
+        "DET-END-002",
+        "DET-END-003",
+        "DET-END-009"
+      ],
+      "applicable": true,
+      "detail": "late_events=2/2",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "sysmon"
+    },
+    {
+      "affected_detections": [
+        "DET-END-000",
+        "DET-END-001",
+        "DET-END-002",
+        "DET-END-003",
+        "DET-END-009"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=2",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "sysmon"
+    }
+  ],
+  "status": "passed"
+}

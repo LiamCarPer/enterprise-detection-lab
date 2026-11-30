@@ -24,7 +24,6 @@ from edl.mutations import (
     _uppercase_notes,
     run_mutations,
 )
-from edl.quality import _load_scorecard, _quality_block, quality_summary, upgrade_metrics
 from edl.release import _commit, deploy, verify_manifest, write_changelog
 
 
@@ -180,59 +179,3 @@ def test_drift_more_branches(tmp_path: Path) -> None:
     assert _shift_timestamp("2026-01-01T00:00:00Z", 1).startswith("2026-01-01T00:00:01")
     assert _shift_timestamp([1], 1) == [1]
     assert "Drift" in render_drift_report([])
-
-
-def test_quality_branches(tmp_path: Path) -> None:
-    meta = {
-        "status": "production",
-        "domain": "endpoint",
-        "quality": {
-            "prevalence_assumption": 0.5,
-            "holdout_size": 3,
-            "mutation_cases": 2,
-            "drift_status": "watch",
-        },
-    }
-    metrics = {"sample_size": 10, "precision": 1.0, "recall": 1.0, "false_positive_rate": 0.0}
-    block = _quality_block(meta, metrics)
-    assert block["prevalence_assumption"] == 0.5
-    assert block["drift_status"] == "watch"
-    package = tmp_path / "detections" / "endpoint" / "x"
-    package.mkdir(parents=True)
-    (package / "meta.yaml").write_text("id: DET-END-999\n", encoding="utf-8")
-    (package / "metrics.json").write_text("[]", encoding="utf-8")
-    with pytest.raises(DetectionError):
-        _load_scorecard(package / "metrics.json", tmp_path)
-    (package / "meta.yaml").write_text(
-        "id: DET-END-999\ntitle: T\ndomain: endpoint\nstatus: tested\nowner: a\n", encoding="utf-8"
-    )
-    (package / "metrics.json").write_text(
-        json.dumps(
-            {
-                "sample_size": 1,
-                "precision": 1.0,
-                "recall": 1.0,
-                "false_positive_rate": 0.0,
-                "latency_ms_p95": 1.0,
-                "drift_status": "clean",
-            }
-        ),
-        encoding="utf-8",
-    )
-    (package / "metrics.json").write_text(
-        json.dumps(
-            {
-                "sample_size": 1,
-                "precision": 1.0,
-                "recall": 1.0,
-                "false_positive_rate": 0.0,
-                "latency_ms_p95": 1.0,
-                "drift_status": "clean",
-            }
-        ),
-        encoding="utf-8",
-    )
-    assert quality_summary(tmp_path)["detections"] == 1
-    (package / "metrics.json").write_text("[]", encoding="utf-8")
-    with pytest.raises(DetectionError):
-        upgrade_metrics(tmp_path)

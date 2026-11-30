@@ -13,7 +13,7 @@ from .artifacts import discover_artifacts
 from .detection import run_detection
 from .errors import DetectionError
 from .holdout import holdout_path, run_holdout
-from .loader import load_json, load_mapping
+from .loader import load_mapping
 from .mutations import run_mutations
 
 
@@ -105,15 +105,15 @@ def promote(detection_id: str, *, root: Path = config.ROOT) -> ShadowResult:
     """Promote a detection after a passing shadow run and quality evidence."""
     path = _detection_path(detection_id, root)
     meta = load_mapping(path / "meta.yaml")
-    metrics = load_json(path / "metrics.json")
-    if not isinstance(metrics, dict):
-        raise DetectionError(f"{path}: metrics must be an object")
-    required = ("prevalence_assumption", "confidence_intervals", "holdout_size", "mutation_cases")
-    missing = [key for key in required if key not in metrics]
-    if missing:
-        raise DetectionError(f"{path}: metrics missing quality fields: {', '.join(missing)}")
-    if int(metrics.get("holdout_size", 0)) < 1:
-        raise DetectionError(f"{path}: production requires a sealed holdout corpus")
+    from .quality import load_evidence_profiles
+
+    profiles = {profile.detection_id: profile for profile in load_evidence_profiles(root)}
+    profile = profiles.get(detection_id)
+    if profile is None:
+        raise DetectionError(f"{detection_id}: not present in the active inventory")
+    if profile.promotion != "eligible":
+        reasons = "; ".join(profile.reasons) or "evidence profile is not eligible"
+        raise DetectionError(f"{detection_id}: promotion blocked: {reasons}")
     result = run_shadow(detection_id, root=root)
     if not result.passed:
         raise DetectionError(f"{detection_id}: shadow evidence did not pass: {result.detail}")

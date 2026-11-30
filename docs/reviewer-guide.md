@@ -38,7 +38,7 @@ Read [Campaigns](campaigns.md). Inspect:
 
 - `campaigns/cmp-*.yaml` for ordered steps, techniques, expected detections, evidence,
   and gap reasons.
-- `reports/campaign-coverage.md` for strict and lenient coverage.
+- `reports/campaign-coverage.md` for strict and lenient rule-fixture support.
 - `reports/attack-navigator.json` for the three-state layer.
 
 ## Flagships

@@ -1,0 +1,93 @@
+{
+  "applicable_cases": 4,
+  "corpus_sha256": "",
+  "detail": "All 4 applicable drift cases detected for aws-cloudtrail.",
+  "detection_id": "DET-CLD-007",
+  "evaluated_at": "2026-11-30T04:12:18.059988Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 4,
+  "kind": "drift",
+  "results": [
+    {
+      "affected_detections": [
+        "DET-CLD-001",
+        "DET-CLD-002",
+        "DET-CLD-003",
+        "DET-CLD-004",
+        "DET-CLD-005",
+        "DET-CLD-006",
+        "DET-CLD-007"
+      ],
+      "applicable": true,
+      "detail": "aws-cloudtrail: missing required field(s): eventTime",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "aws-cloudtrail"
+    },
+    {
+      "affected_detections": [
+        "DET-CLD-001",
+        "DET-CLD-002",
+        "DET-CLD-003",
+        "DET-CLD-004",
+        "DET-CLD-005",
+        "DET-CLD-006",
+        "DET-CLD-007"
+      ],
+      "applicable": false,
+      "detail": "source has no event classifier",
+      "detected": false,
+      "drift_class": "enum",
+      "source": "aws-cloudtrail"
+    },
+    {
+      "affected_detections": [
+        "DET-CLD-001",
+        "DET-CLD-002",
+        "DET-CLD-003",
+        "DET-CLD-004",
+        "DET-CLD-005",
+        "DET-CLD-006",
+        "DET-CLD-007"
+      ],
+      "applicable": true,
+      "detail": "baseline=3 burst=15",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "aws-cloudtrail"
+    },
+    {
+      "affected_detections": [
+        "DET-CLD-001",
+        "DET-CLD-002",
+        "DET-CLD-003",
+        "DET-CLD-004",
+        "DET-CLD-005",
+        "DET-CLD-006",
+        "DET-CLD-007"
+      ],
+      "applicable": true,
+      "detail": "late_events=3/3",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "aws-cloudtrail"
+    },
+    {
+      "affected_detections": [
+        "DET-CLD-001",
+        "DET-CLD-002",
+        "DET-CLD-003",
+        "DET-CLD-004",
+        "DET-CLD-005",
+        "DET-CLD-006",
+        "DET-CLD-007"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=3",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "aws-cloudtrail"
+    }
+  ],
+  "status": "passed"
+}

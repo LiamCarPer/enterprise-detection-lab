@@ -15,6 +15,15 @@ from uuid import uuid4
 from . import config
 from .artifacts import ArtifactRef, discover_artifacts
 from .errors import DetectionError, IngestError, ValidationError
+from .evaluation import (
+    DAILY_EVENTS_ASSUMPTION,
+    PREVALENCE_ASSUMPTION,
+    ConfusionMatrix,
+    confidence_intervals,
+    corpus_digest,
+    corpus_id,
+    prevalence_projection,
+)
 from .ingest import (
     CanonicalEvent,
     OpenSearchClient,
@@ -126,6 +135,20 @@ class DetectionResult:
     missed_ids: tuple[str, ...]
     false_positive_ids: tuple[str, ...]
     evaluation_unit: str = "event"
+    candidate_hits: int = 0
+    finding_count: int = 0
+
+    @property
+    def positive_population(self) -> int:
+        return self.true_positives + self.false_negatives
+
+    @property
+    def negative_population(self) -> int:
+        return self.false_positives + self.true_negatives
+
+    @property
+    def predicted_positive_population(self) -> int:
+        return self.true_positives + self.false_positives
 
     @property
     def passed(self) -> bool:
@@ -137,6 +160,8 @@ class DetectionResult:
             "title": self.title,
             "path": str(self.path),
             "evaluation_unit": self.evaluation_unit,
+            "candidate_hits": self.candidate_hits,
+            "finding_count": self.finding_count,
             "sample_size": self.sample_size,
             "fixtures": {
                 "positive": self.positive_count,
@@ -1049,6 +1074,8 @@ def _score_correlation(
         missed_ids=tuple(sorted(false_negative_ids)),
         false_positive_ids=tuple(sorted(false_positive_ids)),
         evaluation_unit="scenario",
+        candidate_hits=len(matched),
+        finding_count=true_positives + false_positives,
     )
 
 
@@ -1105,41 +1132,96 @@ def _score(
         matched_ids=tuple(sorted(matched)),
         missed_ids=tuple(sorted(false_negative_ids)),
         false_positive_ids=tuple(sorted(false_positive_ids)),
+        candidate_hits=len(matched),
+        finding_count=len(matched),
     )
 
 
 def write_detection_metrics(package: DetectionPackage, result: DetectionResult) -> Path:
-    """Write schema-compatible metrics for a passing detection."""
-    if result.evaluation_unit == "scenario":
-        method = (
-            "Synthetic sequence replay against OpenSearch; native query plus "
-            "correlation evaluation."
-        )
-        limitations = [
-            f"Curated synthetic scenarios; sample size {result.sample_size}.",
-            "Correlation metrics are scenario-level; each fixture scenario is one evaluation case.",
-            "Window and grouping are evaluated by the runner; production scheduling is out of "
-            "scope.",
-            "Sigma rule is not executed; the native OpenSearch query is the tested path.",
-        ]
-    else:
-        method = "Synthetic fixture replay against OpenSearch; native query only."
-        limitations = [
-            f"Curated synthetic fixtures; sample size {result.sample_size}.",
-            "Local OpenSearch latency; not representative of production.",
-            "Sigma rule is not executed; the native OpenSearch query is the tested path.",
-        ]
+    """Write sufficient statistics and derived statistical evidence."""
+    from . import __version__
 
+    meta = load_mapping(package.path / "meta.yaml")
+    matrix = ConfusionMatrix(
+        true_positives=result.true_positives,
+        false_positives=result.false_positives,
+        true_negatives=result.true_negatives,
+        false_negatives=result.false_negatives,
+    )
+    unit = result.evaluation_unit
+    precision = matrix.precision
+    recall = matrix.recall
+    false_positive_rate = matrix.false_positive_rate
+    prevalence = PREVALENCE_ASSUMPTION
+    projection = prevalence_projection(
+        matrix,
+        prevalence=prevalence,
+        unit=unit,  # type: ignore[arg-type]
+        daily_units=DAILY_EVENTS_ASSUMPTION,
+    )
+    if unit == "scenario":
+        method = (
+            "Author-visible synthetic sequence replay against OpenSearch; native query plus "
+            "correlation evaluation. Candidate query hits are reported separately from "
+            "completed scenario findings."
+        )
+    else:
+        method = "Author-visible synthetic fixture replay against OpenSearch; native query only."
+    limitations = [
+        f"Author-visible synthetic fixtures; sample size {matrix.sample_size}.",
+        f"Evaluation unit is {unit}; event and scenario units are not interchangeable.",
+        "Local OpenSearch latency; not representative of production.",
+        "Sigma rule is not executed; the native OpenSearch query is the tested path.",
+        "Prevalence and alert-volume projections are assumptions, not measured deployment values.",
+        "Cost per alert is unavailable in this evaluation; the cost model is separate.",
+        "Observation independence is not established for correlated events.",
+    ]
     metrics = {
         "detection_id": result.detection_id,
         "measured_at": format_timestamp(datetime.now(UTC)),
-        "sample_size": result.sample_size,
-        "evaluation_unit": result.evaluation_unit,
-        "precision": round(result.precision, 6),
-        "recall": round(result.recall, 6),
-        "false_positive_rate": round(result.false_positive_rate, 6),
+        "sample_size": matrix.sample_size,
+        "evaluation_unit": unit,
+        "precision": round(precision, 6) if precision is not None else None,
+        "recall": round(recall, 6) if recall is not None else None,
+        "false_positive_rate": (
+            round(false_positive_rate, 6) if false_positive_rate is not None else None
+        ),
         "latency_ms_p50": round(result.latency_ms_p50, 3),
         "latency_ms_p95": round(result.latency_ms_p95, 3),
+        "evaluation": {
+            "schema_version": "2",
+            "unit": unit,
+            "corpus": {
+                "id": corpus_id(result.detection_id),
+                "sha256": corpus_digest(package.path),
+            },
+            "detector": {
+                "id": result.detection_id,
+                "version": str(meta.get("version", "unknown")),
+            },
+            "evaluator": {"version": __version__},
+            "sufficient_statistics": matrix.as_dict(),
+            "populations": matrix.populations(),
+            "candidate_query_hits": result.candidate_hits,
+            "completed_findings": result.finding_count,
+        },
+        "confidence_intervals": confidence_intervals(matrix),
+        "prevalence_assumption": prevalence,
+        "projection_unit": projection["projection_unit"],
+        "alerts_per_10k_units": projection["alerts_per_10k_units"],
+        "alerts_per_10k_events": (projection["alerts_per_10k_units"] if unit == "event" else None),
+        "estimated_alerts_per_day": projection["estimated_alerts_per_day"],
+        "prevalence_adjusted_precision": projection["prevalence_adjusted_precision"],
+        "cost_per_alert_usd": None,
+        "cost_basis": "unavailable",
+        "holdout_size": 0,
+        "mutation_cases": 0,
+        "drift_status": "unknown",
+        "lifecycle_state": (
+            "lab_promoted"
+            if meta.get("status") == "production"
+            else str(meta.get("status", "tested"))
+        ),
         "method": method,
         "limitations": limitations,
     }
@@ -1341,6 +1423,16 @@ def run_detections(
         raise DetectionError(str(exc)) from exc
 
     selected = _select_detections(root, detection_id, include_templates=include_templates)
+    if detection_id is None:
+        selected_active: list[ArtifactRef] = []
+        for ref in selected:
+            meta = load_mapping(ref.meta_path)
+            if "_template" in ref.path.parts:
+                selected_active.append(ref)
+                continue
+            if meta.get("status") in {"tested", "shadow", "production"}:
+                selected_active.append(ref)
+        selected = selected_active
     if detection_id is not None and not selected:
         raise DetectionError(f"Detection not found: {detection_id}")
     if not selected:

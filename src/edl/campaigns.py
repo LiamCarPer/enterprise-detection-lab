@@ -212,19 +212,19 @@ def render_campaign_report(coverage: list[CampaignCoverage]) -> str:
         "",
         f"- Campaigns: {len(coverage)}",
         f"- Steps: {total_steps}",
-        f"- Strict coverage: {strict}/{total_steps} ({strict / total_steps:.0%})"
+        f"- Strict rule-fixture support: {strict}/{total_steps} ({strict / total_steps:.0%})"
         if total_steps
-        else "- Strict coverage: 0/0",
-        f"- Lenient coverage: {lenient}/{total_steps} ({lenient / total_steps:.0%})"
+        else "- Strict rule-fixture support: 0/0",
+        f"- Lenient rule-fixture support: {lenient}/{total_steps} ({lenient / total_steps:.0%})"
         if total_steps
-        else "- Lenient coverage: 0/0",
+        else "- Lenient rule-fixture support: 0/0",
         "",
         "| Campaign | Step | Technique | Expected detections | Status | Gap reason |",
         "|---|---|---|---|---|---|",
     ]
     for item in coverage:
         for step in item.steps:
-            status = "validated" if step.strict else ("partial" if step.lenient else "gap")
+            status = "fixture-supported" if step.strict else ("partial" if step.lenient else "gap")
             expected = ", ".join(step.expected_detections) or "none"
             lines.append(
                 f"| `{item.campaign_id}` | {step.step_id} | {step.technique} | {expected} | "
@@ -235,10 +235,9 @@ def render_campaign_report(coverage: list[CampaignCoverage]) -> str:
             "",
             "## Interpretation",
             "",
-            "Strict coverage requires every expected detection for a step to pass.",
-            "Lenient coverage requires at least one. A step with no expected detection is a",
-            "documented gap. Coverage is computed from committed fixture metrics in the fast",
-            "path and is exercised against OpenSearch in the lab test suite.",
+            "Strict rule-fixture support requires every expected detection for a step to pass",
+            "its own fixture evaluation. Lenient support requires at least one. A step with",
+            "no expected detection is a documented gap. This is not campaign-instance execution.",
             "",
         ]
     )
@@ -288,7 +287,7 @@ def attack_navigator_layer(
     technique_rows: list[dict[str, Any]] = []
     for technique in sorted(set(tested) | set(validated)):
         if technique in validated:
-            score, color, state = 2, "#2e7d32", "emulation-validated"
+            score, color, state = 2, "#2e7d32", "fixture-supported"
         elif tested.get(technique):
             score, color, state = 1, "#f9a825", "rule tested"
         else:
@@ -311,7 +310,7 @@ def attack_navigator_layer(
         "versions": {"attack": "16", "navigator": "5.1.0", "layer": "4.5"},
         "domain": "enterprise-attack",
         "description": (
-            "Three states: no rule (gray), rule tested (yellow), emulation-validated (green)."
+            "Three states: no rule (gray), rule tested (yellow), fixture-supported (green)."
         ),
         "sorting": 3,
         "hideDisabled": False,
@@ -324,7 +323,7 @@ def attack_navigator_layer(
         "legendItems": [
             {"label": "no rule", "color": "#9e9e9e"},
             {"label": "rule tested", "color": "#f9a825"},
-            {"label": "emulation-validated", "color": "#2e7d32"},
+            {"label": "fixture-supported", "color": "#2e7d32"},
         ],
     }
 

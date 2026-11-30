@@ -237,6 +237,8 @@ def test_shadow_run_uses_fake_results(monkeypatch: pytest.MonkeyPatch, tmp_path:
 
 
 def test_shadow_promote_and_rollback(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from types import SimpleNamespace
+
     package = tmp_path / "detections" / "endpoint" / "x"
     package.mkdir(parents=True)
     (package / "meta.yaml").write_text(
@@ -245,19 +247,13 @@ def test_shadow_promote_and_rollback(monkeypatch: pytest.MonkeyPatch, tmp_path: 
         "review_date: '2027-06-30'\n",
         encoding="utf-8",
     )
-    (package / "metrics.json").write_text(
-        json.dumps(
-            {
-                "detection_id": "DET-END-999",
-                "prevalence_assumption": 0.001,
-                "confidence_intervals": {},
-                "holdout_size": 2,
-                "mutation_cases": 8,
-            }
-        ),
-        encoding="utf-8",
-    )
     monkeypatch.setattr("edl.shadow._detection_path", lambda detection_id, root: package)
+    monkeypatch.setattr(
+        "edl.quality.load_evidence_profiles",
+        lambda root: [
+            SimpleNamespace(detection_id="DET-END-999", promotion="eligible", reasons=())
+        ],
+    )
     monkeypatch.setattr(
         "edl.shadow.run_shadow",
         lambda *a, **k: __import__("edl.shadow", fromlist=["ShadowResult"]).ShadowResult(

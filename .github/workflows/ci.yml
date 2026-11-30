@@ -33,6 +33,11 @@ jobs:
       - name: Run quality checks
         run: make check
 
+      - name: Ensure check-only validation did not modify tracked files
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+
   opensearch:
     name: OpenSearch-backed tests
     runs-on: ubuntu-latest

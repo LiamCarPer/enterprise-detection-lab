@@ -13,7 +13,7 @@ run.
 ## Decision
 
 Require a shadow run before production promotion. The run executes authoring fixtures,
-a sealed holdout corpus, and the mutation suite. Quality metrics and holdout size are
+an author-visible synthetic evaluation corpus, and the mutation suite. Recorded evidence
 prerequisites. Promotion and rollback are audited.
 
 ## Consequences

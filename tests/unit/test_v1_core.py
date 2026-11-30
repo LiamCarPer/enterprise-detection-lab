@@ -36,6 +36,7 @@ from edl.drift import (
     write_telemetry_health,
 )
 from edl.errors import AutomationError, DetectionError
+from edl.evaluation import wilson_interval
 from edl.hunts import load_hunts, render_hunt_report, validate_hunts, write_hunt_report
 from edl.lifecycle import (
     INVESTIGATION_STATES,
@@ -48,14 +49,12 @@ from edl.lifecycle import (
     write_lifecycle_report,
 )
 from edl.quality import (
+    load_evidence_profiles,
     load_quality_metadata,
-    load_scorecards,
     quality_summary,
-    raw_metrics_paths,
+    recompute_derived_metrics,
     render_debt_register,
     render_scorecards,
-    upgrade_metrics,
-    wilson_interval,
     write_debt_register,
     write_scorecards,
 )
@@ -66,7 +65,6 @@ from edl.release import (
     rollback,
     verify_manifest,
     write_changelog,
-    write_manifest,
 )
 from edl.translations import (
     build_translations,
@@ -144,7 +142,7 @@ def test_campaign_loading_and_coverage(tmp_path: Path) -> None:
     assert len(coverage) == 10
     assert all(item.steps for item in coverage)
     report = render_campaign_report(coverage)
-    assert "Strict coverage" in report
+    assert "Strict rule-fixture support" in report
     write_campaign_report(tmp_path / "campaigns.md", coverage)
     assert (tmp_path / "campaigns.md").is_file()
     layer = attack_navigator_layer(campaigns)
@@ -181,7 +179,7 @@ def test_drift_suite_and_health(tmp_path: Path) -> None:
         "latency",
         "duplicate_identity",
     }
-    assert all(result.detected for result in results)
+    assert all(result.detected for result in results if result.applicable)
     report = render_drift_report(results)
     assert "drift" in report.lower()
     write_drift_report(tmp_path / "drift.md", results)
@@ -192,7 +190,7 @@ def test_drift_suite_and_health(tmp_path: Path) -> None:
     write_telemetry_health(tmp_path / "health.md")
     assert (tmp_path / "health.md").is_file()
     assert _shift_timestamp("not-a-time", 1) == "not-a-time"
-    assert _shift_timestamp(1, 1) == 1
+    assert _shift_timestamp(1, 1) == 2
 
 
 def test_hunts_render_and_validate(tmp_path: Path) -> None:
@@ -263,22 +261,24 @@ def test_lifecycle_metadata_and_reports(tmp_path: Path) -> None:
 
 
 def test_quality_helpers_and_reports(tmp_path: Path) -> None:
-    assert wilson_interval(0, 0) == (0.0, 1.0)
-    assert wilson_interval(1, 1)[0] > 0.0
+    assert wilson_interval(0, 0) is None
+    bounds = wilson_interval(1, 1)
+    assert bounds is not None and bounds[0] > 0.0
     with pytest.raises(DetectionError):
         wilson_interval(2, 1)
-    assert raw_metrics_paths()
-    cards = load_scorecards()
-    assert len(cards) == 56
-    assert render_scorecards(cards).startswith("# Detection Scorecards")
+    profiles = load_evidence_profiles()
+    assert len(profiles) == 55
+    assert render_scorecards(profiles).startswith("# Detection Evidence Profiles")
     write_scorecards(tmp_path / "cards.md")
     assert (tmp_path / "cards.md").is_file()
     assert render_debt_register().startswith("# Detection Debt Register")
     write_debt_register(tmp_path / "debt.md")
     assert (tmp_path / "debt.md").is_file()
     summary = quality_summary()
-    assert summary["detections"] == 56
-    assert summary["production"] == 6
+    assert summary["active_detections"] == 55
+    assert summary["lab_promoted"] == 6
+    assert summary["eligible"] == 6
+    assert summary["blocked"] == 0
     assert load_quality_metadata(
         config.ROOT / "detections" / "identity" / "risky-signin-single-factor" / "meta.yaml"
     )
@@ -286,7 +286,7 @@ def test_quality_helpers_and_reports(tmp_path: Path) -> None:
         load_quality_metadata(tmp_path / "missing.yaml")
 
 
-def test_quality_upgrade_on_temp_repo(tmp_path: Path) -> None:
+def test_recompute_derived_metrics_on_temp_repo(tmp_path: Path) -> None:
     package = tmp_path / "detections" / "identity" / "x"
     package.mkdir(parents=True)
     (package / "meta.yaml").write_text(
@@ -298,8 +298,9 @@ def test_quality_upgrade_on_temp_repo(tmp_path: Path) -> None:
         json.dumps(
             {
                 "detection_id": "DET-IDN-999",
-                "measured_at": "2026-12-01T00:00:00Z",
+                "measured_at": "2026-11-30T00:00:00Z",
                 "sample_size": 10,
+                "evaluation_unit": "event",
                 "precision": 1.0,
                 "recall": 1.0,
                 "false_positive_rate": 0.0,
@@ -307,39 +308,77 @@ def test_quality_upgrade_on_temp_repo(tmp_path: Path) -> None:
                 "latency_ms_p95": 2.0,
                 "method": "test",
                 "limitations": ["small"],
+                "evaluation": {
+                    "schema_version": "2",
+                    "unit": "event",
+                    "corpus": {"id": "x", "sha256": "a" * 64},
+                    "detector": {"id": "DET-IDN-999", "version": "1.0.0"},
+                    "evaluator": {"version": "1.0.1"},
+                    "sufficient_statistics": {
+                        "true_positives": 5,
+                        "false_positives": 1,
+                        "true_negatives": 3,
+                        "false_negatives": 1,
+                    },
+                    "populations": {
+                        "actual_positive": 6,
+                        "actual_negative": 4,
+                        "predicted_positive": 6,
+                    },
+                    "candidate_query_hits": 6,
+                    "completed_findings": 6,
+                },
             }
         ),
         encoding="utf-8",
     )
-    written = upgrade_metrics(tmp_path)
+    written = recompute_derived_metrics(tmp_path)
     assert len(written) == 1
     data = json.loads(written[0].read_text())
-    assert "confidence_intervals" in data
-    assert any("Prevalence" in item for item in data["limitations"])
+    assert data["precision"] == 5 / 6
+    assert data["recall"] == 5 / 6
+    assert data["false_positive_rate"] == 1 / 4
+    assert data["confidence_intervals"]["precision"] is not None
 
 
-def test_release_manifest_and_simulation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_release_manifest_requires_evidence(tmp_path: Path) -> None:
+    from edl.errors import ValidationError
+
     _write_owners(tmp_path)
-    manifest = build_manifest()
-    assert manifest["version"] == "1.0.0"
-    assert manifest["detections"] == 55
-    target = write_manifest(tmp_path / "release" / "manifest.json")
-    assert verify_manifest(target) == []
+    with pytest.raises(ValidationError, match="evidence"):
+        build_manifest()
+    assert counts()["detections"] == 55
+    assert counts()["playbooks"] == 3
     assert verify_manifest(tmp_path / "missing.json")
-    data = json.loads(target.read_text())
-    data["detections"] = 1
-    target.write_text(json.dumps(data), encoding="utf-8")
-    assert any("detections" in error for error in verify_manifest(target))
-    data = manifest
-    target.write_text(json.dumps(data), encoding="utf-8")
+
+
+def test_release_deploy_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    manifest = {
+        "version": "1.0.1",
+        "source_revision": "v1.0.1",
+        "source_tree_digest": "a" * 64,
+        "evidence": {"path": "release/evidence/1.0.1/evidence.json", "sha256": "b" * 64},
+        "sources": 20,
+        "detections": 55,
+        "investigations": 16,
+        "campaigns": 10,
+        "hunts": 8,
+        "playbooks": 3,
+        "gates": [{"name": "make-check", "status": "passed"}],
+        "artifacts": [{"path": "README.md", "sha256": "c" * 64}],
+        "deploy": ["verify"],
+        "rollback": ["restore"],
+    }
+    target = tmp_path / "manifest.json"
+    target.write_text(json.dumps(manifest), encoding="utf-8")
     monkeypatch.setattr("edl.release.verify_manifest", lambda *a, **k: [])
     deployed = deploy(target, root=tmp_path, dry_run=False)
     assert deployed["status"] == "simulated"
+    assert deployed["source_tree_digest"] == "a" * 64
     rolled = rollback(target, root=tmp_path)
     assert rolled["status"] == "simulated_rolled_back"
     changelog = write_changelog(tmp_path / "CHANGELOG.md")
     assert "Changelog" in changelog.read_text()
-    assert counts()["playbooks"] == 3
 
 
 def test_translations(tmp_path: Path) -> None:
@@ -370,7 +409,9 @@ def test_status_report(tmp_path: Path) -> None:
 
     status = repository_status()
     assert status["sources"] == 20
-    assert status["tested_detections"] == 55
+    assert status["active_detections"] == 55
+    assert status["tested_detections"] == 49
+    assert status["lab_promoted_detections"] == 6
     assert status["correlated_detections"] == 26
     assert status["campaigns"] == 10
     assert status["hunts"] == 8

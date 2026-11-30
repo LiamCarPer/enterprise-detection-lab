@@ -6,13 +6,17 @@ detection exists.
 
 ## Coverage model
 
-- Strict coverage: every expected detection for a step passes.
-- Lenient coverage: at least one expected detection passes.
+- Strict support: every expected detection for a step passes its own fixture evaluation.
+- Lenient support: at least one expected detection passes.
 - A step with no expected detection is a documented gap.
 
-`edl campaign report` computes both rates from committed metrics and writes
-`reports/campaign-coverage.md`. The lab test suite re-evaluates the expected detections
-against OpenSearch.
+`edl campaign report` computes both rates from committed detection metrics and writes
+`reports/campaign-coverage.md`. This is rule-fixture support, not campaign-instance
+execution. A detection passing isolated fixtures does not prove that it detected the
+intended step of a particular campaign instance.
+
+Campaign-instance execution is not implemented in v1.0.1. The 47 of 49 figure must not be
+reported as campaign-instance recall.
 
 ## Three-state ATT&CK Navigator
 
@@ -20,7 +24,8 @@ against OpenSearch.
 
 - No rule: the technique appears only as a campaign gap.
 - Rule tested: a tested detection maps to the technique.
-- Emulation validated: a campaign step with expected detections is covered.
+- Fixture-supported: a campaign step has expected detections whose fixture support
+  passes. This state is a mapping indicator, not campaign-instance execution evidence.
 
 The layer avoids parent-technique inflation by using the technique values declared in
 detection metadata and campaign steps.

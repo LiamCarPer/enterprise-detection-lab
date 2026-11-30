@@ -9,7 +9,7 @@ artifact exists, is tested, and can be inspected.
 | Status | Meaning |
 |---|---|
 | **Complete** | Artifact exists, tests pass, and the behavior is documented. |
-| **Tested** | Detection fixtures pass the replay runner; production validation is pending. |
+| **Tested** | Detection fixtures pass the replay runner; deployment validation is pending. |
 | **In progress** | Part of the artifact exists; the remaining work is identified. |
 | **Planned** | Not implemented yet. |
 
@@ -25,14 +25,14 @@ artifact exists, is tested, and can be inspected.
 | **Network telemetry** | Zeek and Suricata normalization and replay | `telemetry/sources/zeek.yaml`, `suricata.yaml` | Complete |
 | **Kubernetes telemetry** | Kubernetes audit and Falco normalization and replay | `telemetry/sources/kubernetes-audit.yaml`, `falco.yaml` | Complete |
 | **AI agent telemetry** | Agent sessions, tool invocations, content trust, secret access, identity change, and data transfer | `telemetry/sources/ai-agent-runtime.yaml`, `config/agents.yaml` | Complete |
-| **Detection engineering** | 55 tested packages plus 1 retired package, each with metadata, Sigma, native query, fixtures, tests, runbook, metrics, and notes | `detections/`, `schemas/detection.schema.json` | Complete |
+| **Detection engineering** | 55 active packages (49 tested-only, 6 lab-promoted) plus 1 retired package, each with metadata, Sigma, native query, fixtures, tests, runbook, metrics, and notes | `detections/`, `schemas/detection.schema.json` | Complete |
 | **Detection validation** | Positive, negative, benign, holdout, mutation, backend, and replay checks | `src/edl/validation.py`, `src/edl/detection.py`, `src/edl/mutations.py`, `tests/` | Complete |
 | **Investigation** | 16 evidence-backed packages, including 3 flagships, with timelines, queries, evidence hashes, response, and lessons | `investigations/`, `schemas/investigation.schema.json` | Complete |
-| **Quality and measurement** | Metrics v2 with prevalence, Wilson intervals, holdout, mutation, 30-day replay, backtest, shadow, drift, scorecards, and debt | `schemas/metrics.schema.json`, `src/edl/quality.py`, `src/edl/replay.py`, `reports/` | Complete |
-| **Adversary emulation** | 10 campaigns, strict and lenient coverage, evidence chains, and a three-state ATT&CK Navigator layer | `campaigns/`, `src/edl/campaigns.py`, `reports/campaign-coverage.md` | Complete |
+| **Quality and measurement** | Sufficient statistics, metric-specific Wilson intervals, prevalence projections, recorded holdout/mutation/drift evidence, 30-day replay, backtest, evidence profiles, and debt | `schemas/metrics.schema.json`, `src/edl/quality.py`, `src/edl/replay.py`, `reports/` | Complete |
+| **Adversary emulation** | 10 campaigns, strict and lenient rule-fixture support, evidence chains, and a three-state ATT&CK Navigator layer. Campaign-instance execution is not implemented. | `campaigns/`, `src/edl/campaigns.py`, `reports/campaign-coverage.md` | In progress |
 | **Threat hunting** | 8 hunts with 4 conversions, 2 telemetry gaps, 1 negative, and 1 inconclusive result | `hunts/`, `src/edl/hunts.py`, `reports/hunt-results.md` | Complete |
 | **Multi-backend** | OpenSearch, DuckDB, and Kusto execution plus SPL and Elastic translation | `src/edl/backends.py`, `src/edl/translations.py`, `reports/backend-conformance.md` | Complete |
-| **Lifecycle and ownership** | Draft, tested, shadow, production, deprecated, retired; owners, backups, review dates, promotion, rollback, and retirement | `src/edl/lifecycle.py`, `src/edl/shadow.py`, `config/owners.yaml`, `reports/lifecycle.md` | Complete |
+| **Lifecycle and ownership** | Draft, tested, shadow, lab-promoted, deprecated, retired; owners, backups, review dates, evidence-gated promotion, rollback, and retirement | `src/edl/lifecycle.py`, `src/edl/shadow.py`, `config/owners.yaml`, `reports/lifecycle.md` | Complete |
 | **Response automation** | 3 approval-gated, simulated playbooks with audit, idempotency, verification, and rollback | `playbooks/`, `src/edl/automation.py` | Complete |
 | **Release engineering** | Manifest, verification, simulated deploy, rollback, changelog, and cost model | `release/manifest.json`, `src/edl/release.py`, `src/edl/cost.py` | Complete |
 | **Threat modeling** | Assets, trust boundaries, adversary profiles, attack paths, ATT&CK mapping, and gaps for identity, cloud, Kubernetes, CI/CD, macOS, and AI agents | `docs/threat-model.md` | Complete |
@@ -42,8 +42,8 @@ artifact exists, is tested, and can be inspected.
 ## Evidence standards
 
 - Every **Complete** artifact exists and can be inspected.
-- Detections include fixtures, holdout, mutation, replay, and quality evidence before
-  promotion.
+- Detections include recorded fixture, holdout, mutation, drift, and review evidence before
+  lab promotion.
 - Investigations distinguish observed evidence from inference.
 - Metrics include sample size, method, confidence interval, prevalence assumption, and
   limitations.

@@ -1,0 +1,183 @@
+{
+  "applicable_cases": 8,
+  "corpus_sha256": "",
+  "detail": "All 8 applicable drift cases detected for exchange-message-trace, m365-audit.",
+  "detection_id": "DET-SAA-007",
+  "evaluated_at": "2026-11-30T04:17:29.471852Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 8,
+  "kind": "drift",
+  "results": [
+    {
+      "affected_detections": [
+        "DET-SAA-007",
+        "DET-SAA-008",
+        "DET-SAA-009",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "exchange-message-trace: missing required field(s): Date",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "exchange-message-trace"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-007",
+        "DET-SAA-008",
+        "DET-SAA-009",
+        "DET-SAA-012"
+      ],
+      "applicable": false,
+      "detail": "source classifier has no enum transition to test",
+      "detected": false,
+      "drift_class": "enum",
+      "source": "exchange-message-trace"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-007",
+        "DET-SAA-008",
+        "DET-SAA-009",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "baseline=10 burst=50",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "exchange-message-trace"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-007",
+        "DET-SAA-008",
+        "DET-SAA-009",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "late_events=10/10",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "exchange-message-trace"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-007",
+        "DET-SAA-008",
+        "DET-SAA-009",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=10",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "exchange-message-trace"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-008",
+        "DET-IDN-009",
+        "DET-IDN-010",
+        "DET-IDN-011",
+        "DET-IDN-012",
+        "DET-SAA-001",
+        "DET-SAA-003",
+        "DET-SAA-004",
+        "DET-SAA-005",
+        "DET-SAA-006",
+        "DET-SAA-007",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "m365-audit: missing required field(s): CreationTime",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "m365-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-008",
+        "DET-IDN-009",
+        "DET-IDN-010",
+        "DET-IDN-011",
+        "DET-IDN-012",
+        "DET-SAA-001",
+        "DET-SAA-003",
+        "DET-SAA-004",
+        "DET-SAA-005",
+        "DET-SAA-006",
+        "DET-SAA-007",
+        "DET-SAA-012"
+      ],
+      "applicable": false,
+      "detail": "source classifier has no enum transition to test",
+      "detected": false,
+      "drift_class": "enum",
+      "source": "m365-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-008",
+        "DET-IDN-009",
+        "DET-IDN-010",
+        "DET-IDN-011",
+        "DET-IDN-012",
+        "DET-SAA-001",
+        "DET-SAA-003",
+        "DET-SAA-004",
+        "DET-SAA-005",
+        "DET-SAA-006",
+        "DET-SAA-007",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "baseline=9 burst=45",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "m365-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-008",
+        "DET-IDN-009",
+        "DET-IDN-010",
+        "DET-IDN-011",
+        "DET-IDN-012",
+        "DET-SAA-001",
+        "DET-SAA-003",
+        "DET-SAA-004",
+        "DET-SAA-005",
+        "DET-SAA-006",
+        "DET-SAA-007",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "late_events=9/9",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "m365-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-008",
+        "DET-IDN-009",
+        "DET-IDN-010",
+        "DET-IDN-011",
+        "DET-IDN-012",
+        "DET-SAA-001",
+        "DET-SAA-003",
+        "DET-SAA-004",
+        "DET-SAA-005",
+        "DET-SAA-006",
+        "DET-SAA-007",
+        "DET-SAA-012"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=9",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "m365-audit"
+    }
+  ],
+  "status": "passed"
+}
