@@ -79,7 +79,7 @@ Example: `DET-IDN-001`.
 |---|---|
 | `draft` | Metadata exists; rule/tests may be incomplete. |
 | `tested` | Positive, negative, and benign fixtures pass locally. |
-| `production` | Tested, reviewed, CI green, metrics recorded, runbook present. |
+| `production` | Lab-promoted only. Tested, reviewed, recorded evidence complete, runbook present. No deployment is claimed. |
 | `retired` | No longer deployed; reason and replacement documented. |
 
 A detection is not `production` just because it compiles. It must have evidence.
@@ -93,8 +93,9 @@ A detection is done when:
 - Positive, negative, and benign fixtures exist and pass.
 - False-positive analysis and tuning notes exist.
 - The runbook covers triage, evidence, escalation, and containment.
-- Metrics include prevalence, confidence intervals, holdout, mutation, drift, and limitations.
-- The detection passes a holdout corpus and mutation suite before promotion.
+- Metrics include sufficient statistics, corpus identity, evaluator version, confidence
+  intervals, holdout, mutation, drift, and limitations.
+- The detection passes recorded holdout, mutation, and drift evidence before lab promotion.
 - README/status tables are updated.
 - CI is green.
 
@@ -204,9 +205,11 @@ Non-draft detections declare an owner, backup owner, and review date from
 deprecated, and retired. Promotion requires fixture, holdout, and mutation evidence.
 Retired packages declare a retirement reason and replacement.
 
-Metrics v2 adds prevalence assumptions, alerts per 10k events, estimated alerts per day,
-cost per alert, Wilson confidence intervals, holdout size, mutation count, drift status,
-and lifecycle state.
+Metrics v2 stores true positives, false positives, true negatives, and false negatives,
+plus the evaluation unit, corpus digest, detector version, evaluator version, candidate
+query hits, and completed findings. Aggregate metrics and confidence intervals are
+derived from those counts. Prevalence projections, holdout, mutation, drift, and
+lifecycle state are recorded separately.
 
 ## Campaigns, hunts, and playbooks
 

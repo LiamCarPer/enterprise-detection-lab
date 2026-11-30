@@ -295,8 +295,9 @@ def test_run_detection_writes_metrics(tmp_path: Path) -> None:
     metrics = json.loads((path / "metrics.json").read_text())
     assert metrics["detection_id"] == "DET-END-000"
     assert metrics["sample_size"] == 3
-    assert metrics["method"].startswith("Synthetic fixture replay")
-    assert len(metrics["limitations"]) == 3
+    assert metrics["method"].startswith("Author-visible synthetic fixture replay")
+    assert len(metrics["limitations"]) >= 5
+    assert metrics["evaluation"]["sufficient_statistics"]["true_positives"] == 1
 
 
 def test_run_detection_does_not_write_metrics_on_failure(tmp_path: Path) -> None:
@@ -357,6 +358,9 @@ def test_run_detections_no_detections(tmp_path: Path) -> None:
 def test_run_detections_executes_non_template_packages(tmp_path: Path) -> None:
     shutil.copytree(config.ROOT / "telemetry", tmp_path / "telemetry")
     shutil.copytree(TEMPLATE, tmp_path / "detections" / "endpoint" / "reference")
+    _mutate_meta(
+        tmp_path / "detections" / "endpoint" / "reference", "status: draft", "status: tested"
+    )
     client = FakeDetectionClient()
     results = run_detections(
         tmp_path,
@@ -372,6 +376,9 @@ def test_run_detections_closes_owned_client(
 ) -> None:
     shutil.copytree(config.ROOT / "telemetry", tmp_path / "telemetry")
     shutil.copytree(TEMPLATE, tmp_path / "detections" / "endpoint" / "reference")
+    _mutate_meta(
+        tmp_path / "detections" / "endpoint" / "reference", "status: draft", "status: tested"
+    )
     client = FakeDetectionClient()
     monkeypatch.setattr("edl.detection.OpenSearchClient", lambda: client)
     results = run_detections(tmp_path, latency_runs=2)
@@ -514,7 +521,6 @@ def test_run_detections_includes_templates_when_requested() -> None:
         "DET-END-006",
         "DET-END-007",
         "DET-END-008",
-        "DET-END-009",
         "DET-IDN-001",
         "DET-IDN-002",
         "DET-IDN-003",

@@ -1,0 +1,68 @@
+{
+  "applicable_cases": 5,
+  "corpus_sha256": "",
+  "detail": "All 5 applicable drift cases detected for okta-system-log.",
+  "detection_id": "DET-IDN-014",
+  "evaluated_at": "2026-11-30T04:15:36.113777Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 5,
+  "kind": "drift",
+  "results": [
+    {
+      "affected_detections": [
+        "DET-IDN-013",
+        "DET-IDN-014"
+      ],
+      "applicable": true,
+      "detail": "okta-system-log: missing required field(s): published",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "okta-system-log"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-013",
+        "DET-IDN-014"
+      ],
+      "applicable": true,
+      "detail": "okta-system-log: classifier returned undeclared event class 'other'",
+      "detected": true,
+      "drift_class": "enum",
+      "source": "okta-system-log"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-013",
+        "DET-IDN-014"
+      ],
+      "applicable": true,
+      "detail": "baseline=5 burst=25",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "okta-system-log"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-013",
+        "DET-IDN-014"
+      ],
+      "applicable": true,
+      "detail": "late_events=5/5",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "okta-system-log"
+    },
+    {
+      "affected_detections": [
+        "DET-IDN-013",
+        "DET-IDN-014"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=5",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "okta-system-log"
+    }
+  ],
+  "status": "passed"
+}

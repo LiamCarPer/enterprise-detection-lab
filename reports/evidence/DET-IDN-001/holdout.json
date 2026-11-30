@@ -1,0 +1,21 @@
+{
+  "applicable_cases": 15,
+  "confusion": {
+    "detection_id": "DET-IDN-001",
+    "false_negatives": 0,
+    "false_positives": 0,
+    "passed": true,
+    "sample_size": 15,
+    "true_negatives": 10,
+    "true_positives": 5
+  },
+  "corpus_sha256": "e040d70241f29cbc96627eba04409fa12f196ea0b47dbbdb3901fe7dda5a3316",
+  "detail": "holdout FN=0 FP=0",
+  "detection_id": "DET-IDN-001",
+  "evaluated_at": "2026-11-30T04:13:39.737892Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 15,
+  "holdout_sha256": "d9a7272edaba79e06b54d46059988e23aae05bd26258adc054defc8d808115f6",
+  "kind": "holdout",
+  "status": "passed"
+}

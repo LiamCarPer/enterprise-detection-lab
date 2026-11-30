@@ -1,41 +1,11 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pytest
 
 from edl.docs_check import _reject_duplicate_keys, check_links, check_style
 from edl.errors import DetectionError
-from edl.quality import upgrade_metrics
-
-
-def test_quality_upgrade_non_list_limitations(tmp_path: Path) -> None:
-    package = tmp_path / "detections" / "endpoint" / "x"
-    package.mkdir(parents=True)
-    (package / "meta.yaml").write_text(
-        "id: DET-END-999\ndomain: endpoint\nstatus: tested\n", encoding="utf-8"
-    )
-    (package / "metrics.json").write_text(
-        json.dumps(
-            {
-                "detection_id": "DET-END-999",
-                "measured_at": "2026-12-01T00:00:00Z",
-                "sample_size": 1,
-                "precision": 1.0,
-                "recall": 1.0,
-                "false_positive_rate": 0.0,
-                "latency_ms_p50": 1.0,
-                "latency_ms_p95": 2.0,
-                "method": "test",
-                "limitations": "bad",
-            }
-        ),
-        encoding="utf-8",
-    )
-    written = upgrade_metrics(tmp_path)
-    assert written
-    assert isinstance(json.loads(written[0].read_text())["limitations"], list)
 
 
 def test_docs_more_branches(tmp_path: Path) -> None:

@@ -77,10 +77,13 @@ level: high
         "def test_placeholder():\n    assert True\n", encoding="utf-8"
     )
     (detection / "runbook.md").write_text("Triage the consent grant.\n", encoding="utf-8")
+    negative_population = 2
+    sample_size = positive_count + negative_population
     metrics = {
         "detection_id": detection_id,
         "measured_at": "2026-11-22T00:00:00Z",
-        "sample_size": 1,
+        "sample_size": sample_size,
+        "evaluation_unit": "event",
         "precision": 1.0,
         "recall": 1.0,
         "false_positive_rate": 0.0,
@@ -88,6 +91,26 @@ level: high
         "latency_ms_p95": 0,
         "method": "Reference fixture evaluation.",
         "limitations": ["Synthetic fixtures only."],
+        "evaluation": {
+            "schema_version": "2",
+            "unit": "event",
+            "corpus": {"id": "test-v1", "sha256": "a" * 64},
+            "detector": {"id": detection_id, "version": "1.0.0"},
+            "evaluator": {"version": "1.0.1"},
+            "sufficient_statistics": {
+                "true_positives": positive_count,
+                "false_positives": 0,
+                "true_negatives": negative_population,
+                "false_negatives": 0,
+            },
+            "populations": {
+                "actual_positive": positive_count,
+                "actual_negative": negative_population,
+                "predicted_positive": positive_count,
+            },
+            "candidate_query_hits": positive_count,
+            "completed_findings": positive_count,
+        },
     }
     (detection / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     (detection / "notes.md").write_text("Reference detection for tests.\n", encoding="utf-8")
@@ -185,6 +208,10 @@ def test_valid_repository(tmp_path: Path) -> None:
     assert report.ok, [issue.message for issue in report.errors]
     assert report.summary == {
         "detections": 1,
+        "retired_detections": 0,
+        "draft_detections": 0,
+        "deprecated_detections": 0,
+        "non_retired_detections": 1,
         "investigations": 1,
         "templates": 0,
         "telemetry_sources": 1,

@@ -127,7 +127,7 @@ def test_playbook_cli(tmp_path: Path) -> None:
 
 
 def test_quality_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("edl.cli.upgrade_metrics", lambda root: [])
+    monkeypatch.setattr("edl.cli.recompute_derived_metrics", lambda root: [])
     assert runner.invoke(app, ["quality", "upgrade"]).exit_code == 0
     cards = tmp_path / "cards.md"
     debt = tmp_path / "debt.md"
@@ -162,6 +162,7 @@ def test_cost_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_release_cli(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("edl.cli.write_manifest", lambda *a, **k: Path("manifest.json"))
+    monkeypatch.setattr("edl.cli.verify_manifest", lambda *a, **k: [])
     monkeypatch.setattr("edl.cli.deploy_release", lambda *a, **k: {"status": "simulated"})
     monkeypatch.setattr(
         "edl.cli.rollback_release", lambda *a, **k: {"status": "simulated_rolled_back"}
@@ -337,7 +338,8 @@ def test_cli_error_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Non
         == 1
     )
     monkeypatch.setattr(
-        "edl.cli.upgrade_metrics", lambda root: (_ for _ in ()).throw(ValidationError("bad"))
+        "edl.cli.recompute_derived_metrics",
+        lambda root: (_ for _ in ()).throw(ValidationError("bad")),
     )
     assert runner.invoke(app, ["quality", "upgrade"]).exit_code == 2
     monkeypatch.setattr(

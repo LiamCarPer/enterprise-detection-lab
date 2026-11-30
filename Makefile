@@ -1,4 +1,4 @@
-.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
+.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report quality-evidence release-gates release-candidate test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
 
 install:
 	uv sync --all-extras
@@ -33,7 +33,7 @@ hunt-check:
 
 translation-check:
 	PYTHONPATH= uv run edl translation check
-	PYTHONPATH= uv run edl translation report
+	PYTHONPATH= uv run edl translation report --check
 
 drift-check:
 	PYTHONPATH= uv run edl drift run --check
@@ -47,14 +47,27 @@ release-check:
 	PYTHONPATH= uv run edl release verify
 
 status-check:
-	PYTHONPATH= uv run edl status report
-	PYTHONPATH= uv run edl release verify
+	PYTHONPATH= uv run edl status report --check
 
 backend-check:
 	uv run edl backend conformance
 
 backtest-report:
 	uv run edl backtest run
+
+quality-evidence:
+	PYTHONPATH= uv run edl quality evidence
+
+release-gates:
+	PYTHONPATH= uv run edl release gate --name make-check --command "make check"
+	PYTHONPATH= uv run edl release gate --name test-opensearch --command "make test-opensearch"
+	PYTHONPATH= uv run edl release gate --name validate-strict --command "PYTHONPATH= uv run edl validate --strict"
+	PYTHONPATH= uv run edl release gate --name docs-check --command "PYTHONPATH= uv run edl docs check"
+
+release-candidate: release-gates
+	PYTHONPATH= uv run edl release evidence
+	PYTHONPATH= uv run edl release build
+	PYTHONPATH= uv run edl release verify
 
 test:
 	PYTHONPATH= uv run pytest -m "not lab" --cov=edl --cov-report=term-missing --cov-fail-under=90
@@ -80,7 +93,7 @@ test-opensearch:
 
 coverage: test
 
-check: lint validate telemetry-check metrics-check docs-check campaign-check hunt-check translation-check drift-check quality-check status-check release-check test
+check: lint validate telemetry-check metrics-check docs-check campaign-check hunt-check translation-check drift-check quality-check status-check test
 
 lab-up:
 	uv run edl lab up

@@ -22,6 +22,7 @@ from .campaigns import load_campaigns, validate_campaigns
 from .cloud import load_cloud_config
 from .errors import AutomationError, ValidationError
 from .hunts import load_hunts, validate_hunts
+from .inventory import load_inventory, validate_inventory
 from .lifecycle import INVESTIGATION_STATES, owner_ids, validate_lifecycle
 from .loader import load_json, load_mapping
 from .models import ArtifactResult, Issue, Severity, ValidationReport
@@ -565,6 +566,24 @@ def _validate_playbook_artifacts(root: Path, report: ValidationReport) -> None:
         _global_issue(report, "playbook.load", str(exc))
 
 
+def _validate_inventory(root: Path, report: ValidationReport) -> None:
+    try:
+        inventory = load_inventory(root)
+    except ValidationError as exc:
+        _global_issue(report, "inventory.load", str(exc))
+        return
+    for error in validate_inventory(inventory):
+        _global_issue(report, "inventory", error)
+    counts = inventory.counts()
+    domain_total = sum(counts["by_domain_active"].values())
+    if domain_total != counts["active"]:
+        _global_issue(
+            report,
+            "inventory.domain",
+            f"domain counts sum to {domain_total}, active inventory is {counts['active']}",
+        )
+
+
 def validate_repository(
     root: Path = config.ROOT,
     include_path: Path | None = None,
@@ -647,7 +666,13 @@ def validate_repository(
             _issue(result, "telemetry.load", str(exc))
         source_results.append(result)
 
+    _validate_inventory(root, report)
     _validate_exceptions(root, detection_ids, report)
+    try:
+        inventory = load_inventory(root)
+        active_detection_ids = inventory.active_ids
+    except ValidationError:
+        active_detection_ids = detection_ids
     investigation_ids = {result.artifact_id for result in investigation_results}
     evidence_ids: dict[str, set[str]] = {}
     for ref in investigation_refs:
@@ -662,8 +687,10 @@ def validate_repository(
                 str(item["id"]) for item in evidence if isinstance(item, dict) and "id" in item
             }
     _validate_rejected(root, report)
-    _validate_campaign_artifacts(root, report, detection_ids, investigation_ids, evidence_ids)
-    _validate_hunt_artifacts(root, report, detection_ids)
+    _validate_campaign_artifacts(
+        root, report, active_detection_ids, investigation_ids, evidence_ids
+    )
+    _validate_hunt_artifacts(root, report, active_detection_ids)
     _validate_playbook_artifacts(root, report)
     tenant_result = _validate_tenant_config(root, report)
     cloud_result = _validate_cloud_config(root, report)

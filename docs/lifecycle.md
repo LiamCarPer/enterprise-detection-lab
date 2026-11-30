@@ -8,7 +8,7 @@ stateDiagram-v2
     [*] --> draft
     draft --> tested: fixtures and metrics pass
     tested --> shadow: holdout and mutation evidence
-    shadow --> production: review and promotion gate
+    shadow --> production: lab promotion gate
     production --> deprecated: replacement or reduced value
     deprecated --> retired: coverage gap documented
     tested --> deprecated
@@ -35,7 +35,7 @@ declare `deprecated_reason`.
 | draft | Schema and package shape. |
 | tested | Positive, negative, and benign fixtures pass. Metrics exist. |
 | shadow | Tested evidence plus a holdout corpus and mutation results. |
-| production | Shadow evidence plus owner, backup, review date, quality metrics, and approval. |
+| production | Lab-promoted only. Requires recorded fixture, holdout, mutation, drift, review, and owner evidence. No deployment is claimed. |
 | deprecated | Reason and replacement path. |
 | retired | Retirement reason, replacement, and a coverage-gap note. |
 
@@ -52,9 +52,10 @@ entry has an owner, narrow scope, change ticket, expiry, and compensating contro
 
 ## Promotion and rollback
 
-`edl shadow run` executes fixtures, holdout, and mutations. `edl shadow promote` requires
-passing evidence and quality metrics. `edl shadow rollback` returns the artifact to
-tested state. The audit trail is written under `reports/shadow/`.
+`edl quality evidence` records actual holdout, mutation, and drift evidence.
+`edl shadow promote` requires an eligible evidence profile, not merely nonempty metric
+fields. `edl shadow rollback` returns the artifact to tested state. The audit trail is
+written under `reports/shadow/`.
 
 ## Retirement
 

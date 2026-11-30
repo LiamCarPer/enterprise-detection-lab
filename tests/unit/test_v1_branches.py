@@ -285,23 +285,55 @@ def test_shadow_promote_failures(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     (package / "meta.yaml").write_text("id: DET-END-999\n", encoding="utf-8")
     with pytest.raises(DetectionError, match="could not update status"):
         _set_status(package, "tested")
-    (package / "meta.yaml").write_text("id: DET-END-999\nstatus: tested\n", encoding="utf-8")
+    (package / "meta.yaml").write_text(
+        "id: DET-END-999\ntitle: Test\ndomain: endpoint\nstatus: production\n"
+        "owner: endpoint-platform\nbackup_owner: detection-engineering\n"
+        "review_date: '2027-06-30'\n",
+        encoding="utf-8",
+    )
     (package / "metrics.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr("edl.shadow._detection_path", lambda detection_id, root: package)
-    with pytest.raises(DetectionError, match="quality fields"):
+    with pytest.raises(DetectionError, match="evaluation"):
         promote("DET-END-999", root=tmp_path)
     (package / "metrics.json").write_text(
         json.dumps(
             {
-                "prevalence_assumption": 0.1,
-                "confidence_intervals": {},
-                "holdout_size": 0,
-                "mutation_cases": 1,
+                "detection_id": "DET-END-999",
+                "measured_at": "2026-11-30T00:00:00Z",
+                "sample_size": 3,
+                "evaluation_unit": "event",
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_positive_rate": 0.0,
+                "latency_ms_p50": 1.0,
+                "latency_ms_p95": 2.0,
+                "method": "test",
+                "limitations": ["small"],
+                "evaluation": {
+                    "schema_version": "2",
+                    "unit": "event",
+                    "corpus": {"id": "x", "sha256": "a" * 64},
+                    "detector": {"id": "DET-END-999", "version": "1.0.0"},
+                    "evaluator": {"version": "1.0.1"},
+                    "sufficient_statistics": {
+                        "true_positives": 1,
+                        "false_positives": 0,
+                        "true_negatives": 2,
+                        "false_negatives": 0,
+                    },
+                    "populations": {
+                        "actual_positive": 1,
+                        "actual_negative": 2,
+                        "predicted_positive": 1,
+                    },
+                    "candidate_query_hits": 1,
+                    "completed_findings": 1,
+                },
             }
         ),
         encoding="utf-8",
     )
-    with pytest.raises(DetectionError, match="sealed holdout"):
+    with pytest.raises(DetectionError, match="promotion blocked"):
         promote("DET-END-999", root=tmp_path)
 
 
@@ -369,29 +401,13 @@ def test_shadow_detection_path_success_and_fail_branches(
     assert _detection_path("DET-END-005", config.ROOT).name.startswith("macos-")
     package = tmp_path / "detections" / "endpoint" / "x"
     package.mkdir(parents=True)
-    (package / "meta.yaml").write_text("id: DET-END-999\nstatus: tested\n", encoding="utf-8")
+    (package / "meta.yaml").write_text(
+        "id: DET-END-999\ntitle: Test\ndomain: endpoint\nstatus: tested\n",
+        encoding="utf-8",
+    )
     (package / "metrics.json").write_text("[]", encoding="utf-8")
     monkeypatch.setattr("edl.shadow._detection_path", lambda detection_id, root: package)
     with pytest.raises(DetectionError, match="must be an object"):
-        promote("DET-END-999", root=tmp_path)
-    (package / "metrics.json").write_text(
-        json.dumps(
-            {
-                "prevalence_assumption": 0.1,
-                "confidence_intervals": {},
-                "holdout_size": 1,
-                "mutation_cases": 1,
-            }
-        ),
-        encoding="utf-8",
-    )
-    from edl.shadow import ShadowResult
-
-    monkeypatch.setattr(
-        "edl.shadow.run_shadow",
-        lambda *a, **k: ShadowResult("DET-END-999", False, True, True, True, "bad"),
-    )
-    with pytest.raises(DetectionError, match="did not pass"):
         promote("DET-END-999", root=tmp_path)
 
 

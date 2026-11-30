@@ -2,11 +2,11 @@
   "artifacts": [
     {
       "path": "README.md",
-      "sha256": "c18831e06f7cdaa9fda5b1195ccf3e59f445bf5e298d3b114f0b3634c86cd333"
+      "sha256": "5365dbbe0468e8a7cac98f18a01ae4b0f23863a58cef12b553b5f216eb7fed7e"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "3bf60f24e99b19abb2a4bf1055669ef9272a09789f6bb39c3a3589759921a66c"
+      "sha256": "de808be19dc9f884e113364ecfe333ed3fb7897b337d2336806dbd010925fa9c"
     },
     {
       "path": "CHANGELOG.md",
@@ -14,11 +14,11 @@
     },
     {
       "path": "docs/reviewer-guide.md",
-      "sha256": "f5199c283c413ca5326fe43a398f050fa50f0072eb85b60cfb1f4f08d310679e"
+      "sha256": "ca36c9e8c1e3bba5341980c5f5147d830dabe0a78d27acb96ce9b5c14e97d577"
     },
     {
       "path": "docs/evidence-index.md",
-      "sha256": "2b453d8cdd2744e685328bd9f7ee770a43a925bd2a94b7646ee2fbfaa6540599"
+      "sha256": "c6f4d4ca8e6ce508ee70ca522caba3653c32803c141040b5138be348d0e42f58"
     },
     {
       "path": "docs/threat-model.md",
@@ -26,11 +26,11 @@
     },
     {
       "path": "reports/detection-metrics.md",
-      "sha256": "2197bf8d73951b645395c6674d4ee82a59598dcd355d2dcb08ce399280215ef8"
+      "sha256": "219229a7f8a3626c3818b68a5f408223d4b837b0b3dab290d97742df03e095ee"
     },
     {
       "path": "reports/campaign-coverage.md",
-      "sha256": "1418d41813362f98a52599f82ebf9a1a05d32f56a94149524ae2e8a44c7ef5a3"
+      "sha256": "4766116b9a4ba761c48fa43df98b085d406064441a662db8b6d852193a26b87b"
     },
     {
       "path": "reports/backend-conformance.md",
@@ -46,7 +46,7 @@
     },
     {
       "path": "reports/drift-results.md",
-      "sha256": "558a49f3d58d2812b07c638db47c3d0f376c9e26a0d8d7fe6ea802748624b3b2"
+      "sha256": "d24d5a8f9379cbd9b3270374143862276162d23843b14ef5e9ea5badc2be89cf"
     },
     {
       "path": "reports/hunt-results.md",

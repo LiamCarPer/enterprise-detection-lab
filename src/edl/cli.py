@@ -29,6 +29,7 @@ from .detection import BaselineResult, DetectionResult, run_baseline, run_detect
 from .docs_check import check_all
 from .drift import evaluate_drift, write_drift_report, write_telemetry_health
 from .errors import EDLError, ValidationError
+from .evidence import write_all_evidence
 from .hunts import load_hunts, render_hunt_report, validate_hunts, write_hunt_report
 from .ingest import IngestResult
 from .ingest import ingest_domain as run_ingest_domain
@@ -40,9 +41,10 @@ from .metrics import (
     metrics_report_is_current,
     write_metrics_report,
 )
+from .provenance import run_gate, write_evidence
 from .quality import (
     quality_summary,
-    upgrade_metrics,
+    recompute_derived_metrics,
     write_debt_register,
     write_scorecards,
 )
@@ -998,13 +1000,27 @@ def playbook_rollback(
 
 @quality_app.command("upgrade")
 def quality_upgrade() -> None:
-    """Add prevalence, confidence intervals, and scorecard fields to metrics."""
+    """Recompute derived statistics from committed sufficient statistics."""
     try:
-        written = upgrade_metrics(config.ROOT)
+        written = recompute_derived_metrics(config.ROOT)
     except EDLError as exc:
         console.print(f"[red]Metric upgrade failed:[/red] {exc}")
         raise typer.Exit(2) from exc
-    console.print(f"[green]Upgraded metrics:[/green] {len(written)}")
+    console.print(f"[green]Recomputed metrics:[/green] {len(written)}")
+
+
+@quality_app.command("evidence")
+def quality_evidence(
+    detection_id: str | None = typer.Option(None, "--id", help="One detection ID."),
+) -> None:
+    """Record actual holdout, mutation, and drift evidence."""
+    try:
+        ids = [detection_id] if detection_id else None
+        written = write_all_evidence(config.ROOT, detection_ids=ids)
+    except EDLError as exc:
+        console.print(f"[red]Evidence run failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    console.print(f"[green]Wrote evidence artifacts:[/green] {len(written)}")
 
 
 @quality_app.command("scorecards")
@@ -1019,10 +1035,10 @@ def quality_scorecards(
     ),
 ) -> None:
     """Generate or verify per-detection scorecards."""
-    from .quality import load_scorecards, render_scorecards
+    from .quality import load_evidence_profiles, render_scorecards
 
     target = output if output.is_absolute() else config.ROOT / output
-    expected = render_scorecards(load_scorecards(config.ROOT))
+    expected = render_scorecards(load_evidence_profiles(config.ROOT))
     if check:
         if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
             console.print(f"[red]Scorecards are stale:[/red] {target}")
@@ -1272,9 +1288,19 @@ def translation_report(
         "--output",
         help="Translation report path.",
     ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
 ) -> None:
-    """Write the translation coverage report."""
+    """Write or verify the translation coverage report."""
+    from .translations import render_translation_report
+
     target = output if output.is_absolute() else config.ROOT / output
+    if check:
+        expected = render_translation_report(config.ROOT)
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Translation report is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Translation report is current.[/green]")
+        return
     write_translation_report(target, config.ROOT)
     console.print(f"[green]Wrote translation report:[/green] {target}")
 
@@ -1368,12 +1394,21 @@ def status_report(
         help="Status report path.",
     ),
     json_output: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed status is stale."),
 ) -> None:
-    """Write the generated repository status and counts."""
+    """Write or verify the generated repository status."""
     if json_output:
         typer.echo(json.dumps(repository_status(config.ROOT), indent=2, sort_keys=True))
         return
+    from .status import status_report_is_current
+
     target = output if output.is_absolute() else config.ROOT / output
+    if check:
+        if not status_report_is_current(target, config.ROOT):
+            console.print(f"[red]Repository status is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Repository status is current.[/green]")
+        return
     write_status(target, config.ROOT)
     console.print(f"[green]Wrote repository status:[/green] {target}")
 
@@ -1387,6 +1422,34 @@ def docs_check() -> None:
             console.print(f"[red]{error}[/red]")
         raise typer.Exit(1)
     console.print("[green]Documentation checks passed.[/green]")
+
+
+@release_app.command("gate")
+def release_gate(
+    name: str = typer.Option(..., "--name", help="Stable gate name."),
+    command: str = typer.Option(..., "--command", help="Command to execute."),
+) -> None:
+    """Execute one release gate and record the actual result."""
+    try:
+        record = run_gate(name, command, root=config.ROOT)
+    except OSError as exc:
+        console.print(f"[red]Gate execution failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    console.print(f"[green]{record.name}:[/green] {record.status} ({record.duration_seconds}s)")
+    if record.status != "passed":
+        raise typer.Exit(1)
+
+
+@release_app.command("evidence")
+def release_evidence() -> None:
+    """Build the detached evidence bundle from recorded gates."""
+    try:
+        path, digest = write_evidence(config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Evidence build failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    console.print(f"[green]Wrote evidence:[/green] {path}")
+    console.print(f"digest: {digest}")
 
 
 if __name__ == "__main__":  # pragma: no cover

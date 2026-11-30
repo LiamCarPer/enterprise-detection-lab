@@ -53,10 +53,16 @@ A detection with a missed positive or any unexpected hit fails the command.
 
 | Field | Meaning |
 |---|---|
-| `sample_size` | Total fixtures evaluated. |
-| `precision` | `TP / (TP + FP)`. |
-| `recall` | `TP / (TP + FN)`. |
-| `false_positive_rate` | `FP / (FP + TN)`. |
+| `sample_size` | Total cases evaluated in the stated unit. |
+| `evaluation.unit` | Event, scenario, finding, or incident. Units are not interchangeable. |
+| `sufficient_statistics` | TP, FP, TN, and FN integer counts. |
+| `populations` | Actual positive, actual negative, and predicted positive. |
+| `precision` | `TP / (TP + FP)`; undefined when predicted positives are zero. |
+| `recall` | `TP / (TP + FN)`; undefined when actual positives are zero. |
+| `false_positive_rate` | `FP / (FP + TN)`; undefined when actual negatives are zero. |
+| `confidence_intervals` | Wilson intervals using each metric's own denominator. |
+| `candidate_query_hits` | Native query hits before correlation evaluation. |
+| `completed_findings` | Completed findings after correlation evaluation. |
 | `latency_ms_p50` | Median local query latency. |
 | `latency_ms_p95` | 95th percentile local query latency. |
 | `method` | How the measurements were produced. |
@@ -231,9 +237,10 @@ edl shadow run --id DET-END-005
 edl shadow promote --id DET-END-005 --yes
 ```
 
-The shadow run executes the authoring fixtures, a sealed holdout corpus, and eight
-mutation classes. Promotion also requires quality metrics with prevalence, confidence
-intervals, holdout size, and mutation count. See [Quality](quality.md).
+The shadow run executes the authoring fixtures, an author-visible synthetic evaluation
+corpus, and eight mutation classes. Promotion also requires recorded, non-stale
+holdout, mutation, and drift evidence and an eligible evidence profile. See
+[Quality](quality.md).
 
 ## Backend conformance
 

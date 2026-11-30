@@ -1,0 +1,63 @@
+{
+  "applicable_cases": 4,
+  "corpus_sha256": "",
+  "detail": "All 4 applicable drift cases detected for suricata.",
+  "detection_id": "DET-NET-002",
+  "evaluated_at": "2026-11-30T04:16:20.147442Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 4,
+  "kind": "drift",
+  "results": [
+    {
+      "affected_detections": [
+        "DET-NET-002"
+      ],
+      "applicable": true,
+      "detail": "suricata: missing required field(s): timestamp",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "suricata"
+    },
+    {
+      "affected_detections": [
+        "DET-NET-002"
+      ],
+      "applicable": false,
+      "detail": "source classifier has no enum transition to test",
+      "detected": false,
+      "drift_class": "enum",
+      "source": "suricata"
+    },
+    {
+      "affected_detections": [
+        "DET-NET-002"
+      ],
+      "applicable": true,
+      "detail": "baseline=5 burst=25",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "suricata"
+    },
+    {
+      "affected_detections": [
+        "DET-NET-002"
+      ],
+      "applicable": true,
+      "detail": "late_events=5/5",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "suricata"
+    },
+    {
+      "affected_detections": [
+        "DET-NET-002"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=5",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "suricata"
+    }
+  ],
+  "status": "passed"
+}

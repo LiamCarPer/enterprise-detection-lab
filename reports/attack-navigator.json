@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Three states: no rule (gray), rule tested (yellow), emulation-validated (green).",
+  "description": "Three states: no rule (gray), rule tested (yellow), fixture-supported (green).",
   "sorting": 3,
   "hideDisabled": false,
   "techniques": [
@@ -14,13 +14,13 @@
       "techniqueID": "T1003.001",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-003; campaigns: CMP-009"
+      "comment": "fixture-supported; detections: DET-END-003; campaigns: CMP-009"
     },
     {
       "techniqueID": "T1021.002",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-004; campaigns: CMP-009"
+      "comment": "fixture-supported; detections: DET-END-004; campaigns: CMP-009"
     },
     {
       "techniqueID": "T1027",
@@ -38,25 +38,25 @@
       "techniqueID": "T1048",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-AGT-006; campaigns: CMP-008"
+      "comment": "fixture-supported; detections: DET-AGT-006; campaigns: CMP-008"
     },
     {
       "techniqueID": "T1048.003",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-SAA-008, DET-SAA-009, DET-SAA-012; campaigns: CMP-003, CMP-010"
+      "comment": "fixture-supported; detections: DET-SAA-008, DET-SAA-009, DET-SAA-012; campaigns: CMP-003, CMP-010"
     },
     {
       "techniqueID": "T1059",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-AGT-001, DET-AGT-002, DET-K8S-002; campaigns: CMP-006, CMP-008"
+      "comment": "fixture-supported; detections: DET-AGT-001, DET-AGT-002, DET-K8S-002; campaigns: CMP-006, CMP-008"
     },
     {
       "techniqueID": "T1059.001",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-001, DET-END-002, DET-END-009; campaigns: CMP-002"
+      "comment": "fixture-supported; detections: DET-END-001, DET-END-002, DET-END-009; campaigns: CMP-002"
     },
     {
       "techniqueID": "T1071",
@@ -74,49 +74,49 @@
       "techniqueID": "T1078",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-CLD-010, DET-IDN-001, DET-IDN-003, DET-IDN-004, DET-IDN-006, DET-IDN-007, DET-IDN-013, DET-IDN-014, DET-SAA-003, DET-SAA-004, DET-SAA-005, DET-SAA-006; campaigns: CMP-001, CMP-003"
+      "comment": "fixture-supported; detections: DET-CLD-010, DET-IDN-001, DET-IDN-003, DET-IDN-004, DET-IDN-006, DET-IDN-007, DET-IDN-013, DET-IDN-014, DET-SAA-003, DET-SAA-004, DET-SAA-005, DET-SAA-006; campaigns: CMP-001, CMP-003"
     },
     {
       "techniqueID": "T1098",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-CLD-004, DET-CLD-007, DET-CLD-008, DET-IDN-005, DET-IDN-014, DET-K8S-003, DET-SAA-002, DET-SAA-004, DET-SAA-005, DET-SAA-006, DET-SAA-011; campaigns: CMP-006, CMP-007"
+      "comment": "fixture-supported; detections: DET-CLD-004, DET-CLD-007, DET-CLD-008, DET-IDN-005, DET-IDN-014, DET-K8S-003, DET-SAA-002, DET-SAA-004, DET-SAA-005, DET-SAA-006, DET-SAA-011; campaigns: CMP-006, CMP-007"
     },
     {
       "techniqueID": "T1098.001",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-CLD-001, DET-CLD-009; campaigns: CMP-001, CMP-002, CMP-005, CMP-006, CMP-007"
+      "comment": "fixture-supported; detections: DET-CLD-001, DET-CLD-009; campaigns: CMP-001, CMP-002, CMP-005, CMP-006, CMP-007"
     },
     {
       "techniqueID": "T1098.002",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-IDN-002, DET-IDN-003; campaigns: CMP-001, CMP-003"
+      "comment": "fixture-supported; detections: DET-IDN-002, DET-IDN-003; campaigns: CMP-001, CMP-003"
     },
     {
       "techniqueID": "T1098.003",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-AGT-005, DET-CLD-003, DET-CLD-005; campaigns: CMP-001, CMP-008"
+      "comment": "fixture-supported; detections: DET-AGT-005, DET-CLD-003, DET-CLD-005; campaigns: CMP-001, CMP-008"
     },
     {
       "techniqueID": "T1105",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-005, DET-NET-002; campaigns: CMP-005"
+      "comment": "fixture-supported; detections: DET-END-005, DET-NET-002; campaigns: CMP-005"
     },
     {
       "techniqueID": "T1114.002",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-IDN-008, DET-IDN-009, DET-SAA-004, DET-SAA-005, DET-SAA-006; campaigns: CMP-003"
+      "comment": "fixture-supported; detections: DET-IDN-008, DET-IDN-009, DET-SAA-004, DET-SAA-005, DET-SAA-006; campaigns: CMP-003"
     },
     {
       "techniqueID": "T1114.003",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-SAA-001, DET-SAA-003, DET-SAA-006, DET-SAA-007; campaigns: CMP-003"
+      "comment": "fixture-supported; detections: DET-SAA-001, DET-SAA-003, DET-SAA-006, DET-SAA-007; campaigns: CMP-003"
     },
     {
       "techniqueID": "T1119",
@@ -134,31 +134,31 @@
       "techniqueID": "T1195",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-AGT-004; campaigns: CMP-008"
+      "comment": "fixture-supported; detections: DET-AGT-004; campaigns: CMP-008"
     },
     {
       "techniqueID": "T1195.002",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-SAA-010; campaigns: CMP-007"
+      "comment": "fixture-supported; detections: DET-SAA-010; campaigns: CMP-007"
     },
     {
       "techniqueID": "T1204.002",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-002, DET-END-005, DET-END-009; campaigns: CMP-002"
+      "comment": "fixture-supported; detections: DET-END-002, DET-END-005, DET-END-009; campaigns: CMP-002"
     },
     {
       "techniqueID": "T1213",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-IDN-011; campaigns: CMP-004"
+      "comment": "fixture-supported; detections: DET-IDN-011; campaigns: CMP-004"
     },
     {
       "techniqueID": "T1213.002",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-IDN-010; campaigns: CMP-004"
+      "comment": "fixture-supported; detections: DET-IDN-010; campaigns: CMP-004"
     },
     {
       "techniqueID": "T1486",
@@ -176,7 +176,7 @@
       "techniqueID": "T1528",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-IDN-004, DET-IDN-005, DET-IDN-008, DET-IDN-009, DET-IDN-010, DET-IDN-011, DET-IDN-012; campaigns: CMP-004"
+      "comment": "fixture-supported; detections: DET-IDN-004, DET-IDN-005, DET-IDN-008, DET-IDN-009, DET-IDN-010, DET-IDN-011, DET-IDN-012; campaigns: CMP-004"
     },
     {
       "techniqueID": "T1530",
@@ -194,31 +194,31 @@
       "techniqueID": "T1543.001",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-007; campaigns: CMP-005"
+      "comment": "fixture-supported; detections: DET-END-007; campaigns: CMP-005"
     },
     {
       "techniqueID": "T1543.003",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-004; campaigns: CMP-009"
+      "comment": "fixture-supported; detections: DET-END-004; campaigns: CMP-009"
     },
     {
       "techniqueID": "T1548",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-008; campaigns: CMP-005"
+      "comment": "fixture-supported; detections: DET-END-008; campaigns: CMP-005"
     },
     {
       "techniqueID": "T1550.001",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-IDN-006, DET-IDN-007; campaigns: CMP-005"
+      "comment": "fixture-supported; detections: DET-IDN-006, DET-IDN-007; campaigns: CMP-005"
     },
     {
       "techniqueID": "T1552.001",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-AGT-003, DET-SAA-011; campaigns: CMP-007, CMP-008"
+      "comment": "fixture-supported; detections: DET-AGT-003, DET-SAA-011; campaigns: CMP-007, CMP-008"
     },
     {
       "techniqueID": "T1554",
@@ -230,7 +230,7 @@
       "techniqueID": "T1555.003",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-END-006; campaigns: CMP-005"
+      "comment": "fixture-supported; detections: DET-END-006; campaigns: CMP-005"
     },
     {
       "techniqueID": "T1562.001",
@@ -242,13 +242,13 @@
       "techniqueID": "T1562.008",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-CLD-002, DET-CLD-010; campaigns: CMP-001, CMP-002"
+      "comment": "fixture-supported; detections: DET-CLD-002, DET-CLD-010; campaigns: CMP-001, CMP-002"
     },
     {
       "techniqueID": "T1566",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-AGT-001; campaigns: CMP-008"
+      "comment": "fixture-supported; detections: DET-AGT-001; campaigns: CMP-008"
     },
     {
       "techniqueID": "T1566.001",
@@ -266,7 +266,7 @@
       "techniqueID": "T1567.002",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-SAA-012; campaigns: CMP-010"
+      "comment": "fixture-supported; detections: DET-SAA-012; campaigns: CMP-010"
     },
     {
       "techniqueID": "T1609",
@@ -278,7 +278,7 @@
       "techniqueID": "T1610",
       "score": 2,
       "color": "#2e7d32",
-      "comment": "emulation-validated; detections: DET-K8S-001; campaigns: CMP-006"
+      "comment": "fixture-supported; detections: DET-K8S-001; campaigns: CMP-006"
     },
     {
       "techniqueID": "T1611",
@@ -312,7 +312,7 @@
       "color": "#f9a825"
     },
     {
-      "label": "emulation-validated",
+      "label": "fixture-supported",
       "color": "#2e7d32"
     }
   ]

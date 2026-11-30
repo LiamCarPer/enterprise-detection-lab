@@ -1,0 +1,69 @@
+{
+  "applicable_cases": 8,
+  "cases": [
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "field_order",
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "timestamp_format",
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "nulls",
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "unicode",
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "nested_flat",
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "case",
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "duplicate",
+      "passed": true
+    },
+    {
+      "applicable": true,
+      "detail": "FN=0 FP=0",
+      "detection_id": "DET-AGT-001",
+      "mutation": "out_of_order",
+      "passed": true
+    }
+  ],
+  "corpus_sha256": "6e43230843e4b809c8553f25840c3c064ea3c37fd1ce414ad79330bdf4e1be68",
+  "detail": "8 applicable mutation cases passed.",
+  "detection_id": "DET-AGT-001",
+  "evaluated_at": "2026-11-30T04:10:58.754382Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 8,
+  "kind": "mutation",
+  "status": "passed"
+}

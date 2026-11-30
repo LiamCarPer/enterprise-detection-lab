@@ -103,11 +103,20 @@ class ValidationReport:
         def is_template(artifact: ArtifactResult) -> bool:
             return "_template" in Path(artifact.path).parts
 
+        detections = [
+            artifact
+            for artifact in self.artifacts
+            if artifact.artifact_type == "detection" and not is_template(artifact)
+        ]
+        active_statuses = {"tested", "shadow", "production"}
         self.summary = {
-            "detections": sum(
-                artifact.artifact_type == "detection" and not is_template(artifact)
-                for artifact in self.artifacts
+            "detections": sum(artifact.status in active_statuses for artifact in detections),
+            "retired_detections": sum(artifact.status == "retired" for artifact in detections),
+            "draft_detections": sum(artifact.status == "draft" for artifact in detections),
+            "deprecated_detections": sum(
+                artifact.status == "deprecated" for artifact in detections
             ),
+            "non_retired_detections": sum(artifact.status != "retired" for artifact in detections),
             "investigations": sum(
                 artifact.artifact_type == "investigation" and not is_template(artifact)
                 for artifact in self.artifacts

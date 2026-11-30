@@ -207,7 +207,7 @@ wheels = [
 
 [[package]]
 name = "enterprise-detection-lab"
-version = "0.0.1"
+version = "1.0.1"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },

@@ -9,7 +9,7 @@ behavior, records quality metrics with confidence intervals, and links to an
 investigation, campaign, and response playbook. The thesis is that the lifecycle, not
 the rule count, is the unit of engineering quality.
 
-**Status:** v1.0.0. The repository contains 20 telemetry sources, 55 tested detections
+**Status:** v1.0.1. The repository contains 20 telemetry sources, 55 active detections
 plus 1 retired package, 26 correlated detections, 16 investigations, 10 adversary
 campaigns, 8 hunts, 3 executable backends, 2 translated backends, 5 drift classes, and 3
 approval-gated response playbooks.
@@ -53,17 +53,17 @@ the Kusto emulator has no authentication, and all ports bind to `127.0.0.1`.
 | Area | Count or state |
 |---|---|
 | Telemetry sources | 20, all with contracts, samples, and manifest hashes |
-| Tested detections | 55, plus 1 retired package |
+| Active detections | 55: 49 tested-only and 6 lab-promoted, plus 1 retired package |
 | Correlated or multi-event detections | 26 |
-| Production candidates | 6 with holdout, mutation, shadow, owner, review date, and quality metrics |
+| Lab-promoted candidates | 6 with recorded holdout, mutation, drift, owner, review date, and statistical evidence. No deployment is claimed. |
 | Investigations | 16, including 3 flagship cases |
-| Adversary campaigns | 10, with 47 of 49 steps strictly covered |
+| Adversary campaigns | 10. The 47 of 49 figure is rule-fixture detection support, not campaign-instance execution. |
 | Hunts | 8, including 4 conversions, 2 telemetry gaps, 1 negative, and 1 inconclusive |
 | Executable backends | OpenSearch, DuckDB, Kusto |
 | Translated backends | Splunk SPL, Elasticsearch Lucene |
 | Drift classes | Schema, enum, volume, latency, duplicate or identity |
 | Response playbooks | 3, approval gated and simulated |
-| Quality gate | `make check`, 90 percent coverage floor, current coverage above 95 percent |
+| Quality gate | `make check`, 90 percent statement-coverage floor, non-mutating verification |
 
 Counts are regenerated in [`reports/repository-status.md`](reports/repository-status.md)
 and [`release/manifest.json`](release/manifest.json).
@@ -148,28 +148,32 @@ edl release verify
 ## Lifecycle
 
 A detection moves through `draft`, `tested`, `shadow`, `production`, `deprecated`, and
-`retired`. Non-draft artifacts declare an owner, backup owner, and review date from
-[`config/owners.yaml`](config/owners.yaml). Promotion requires fixture, holdout, and
-mutation evidence. Expired exceptions fail validation. One package completes the full
-lifecycle to retirement.
+`retired`. The metadata status `production` is reported as **lab-promoted**; no
+deployment is claimed. Non-draft artifacts declare an owner, backup owner, and review
+date from [`config/owners.yaml`](config/owners.yaml). Promotion requires recorded
+fixture, holdout, mutation, drift, and review evidence. Expired exceptions fail
+validation. One package completes the full lifecycle to retirement.
 
 See [Lifecycle](docs/lifecycle.md) and [Quality](docs/quality.md).
 
 ## Quality model
 
-Every metrics file includes sample size, method, prevalence assumption, alerts per 10k
-events, estimated alerts per day, cost per alert, Wilson confidence intervals, holdout
-size, mutation cases, drift status, and limitations.
+Every metrics file stores sufficient statistics: true positives, false positives, true
+negatives, and false negatives, plus the evaluation unit, corpus digest, detector
+version, evaluator version, candidate query hits, completed findings, and confidence
+intervals. Precision, recall, and false-positive rate are derived from their own
+denominators. Zero-denominator metrics are reported as undefined.
 
 The quality surface includes:
 
-- sealed holdout corpora under `lab/datasets/synthetic/holdout/`
-- eight mutation classes
+- author-visible synthetic evaluation corpora under `lab/datasets/synthetic/holdout/`.
+  They are not independent, blinded, or sealed.
+- recorded mutation cases, including skipped and not-applicable cases
 - a deterministic 30-day replay with duplicates, late events, and injected fixtures
 - a backtest with noisy-rule ranking and latency
-- shadow promotion and rollback with an audit trail
+- recorded promotion evidence and an audit trail
 - five drift classes and a telemetry health report
-- per-detection scorecards and a debt register
+- multidimensional evidence profiles and a debt register
 
 See [Quality](docs/quality.md) and the reports in [`reports/`](reports/).
 
@@ -177,7 +181,7 @@ See [Quality](docs/quality.md) and the reports in [`reports/`](reports/).
 
 | Domain | Tested | Examples |
 |---|---:|---|
-| Identity | 12 | risky sign-in, OAuth consent, token anomalies, session replay, Okta MFA fatigue |
+| Identity | 14 | risky sign-in, OAuth consent, token anomalies, session replay, Okta MFA fatigue |
 | Endpoint | 8 | encoded PowerShell, Office child process, LSASS access, service install, macOS infostealer behaviors |
 | Cloud | 10 | CloudTrail, IAM, Lambda, S3, Azure role assignment, GCP service account key, GuardDuty |
 | SaaS | 12 | inbox forwarding, GitHub owner and workflow changes, Exchange delivery, DLP, approvals |
@@ -190,11 +194,11 @@ The full list is in [`reports/detection-metrics.md`](reports/detection-metrics.m
 
 ## Investigations and campaigns
 
-Ten investigations cover the modeled paths, with three flagship cases and six supporting
-cases added for network, Kubernetes, CI/CD, AI, macOS, and insider risk. Campaigns are
-deterministic YAML specifications with ordered steps, expected detections, evidence, and
-gap reasons. The three-state ATT&CK Navigator layer is in
-[`reports/attack-navigator.json`](reports/attack-navigator.json).
+Sixteen investigations cover the modeled paths: three flagship cases and thirteen
+supporting cases. Campaigns are deterministic YAML specifications with ordered steps,
+expected detections, evidence, and gap reasons. Campaign coverage is currently a
+rule-fixture support measure, not campaign-instance execution. The three-state ATT&CK
+Navigator layer is in [`reports/attack-navigator.json`](reports/attack-navigator.json).
 
 See [Campaigns](docs/campaigns.md) and [Hunts](docs/hunts.md).
 
@@ -215,8 +219,10 @@ Three approval-gated playbooks cover identity compromise, OAuth application cont
 and cloud key containment. Tokens are scoped, expiring, and role bound. Execution is
 simulated, audited, idempotent, verified, and reversible.
 
-`edl release build`, `verify`, `deploy`, and `rollback` produce a release manifest and
-simulated deployment records. The v1.0.0 tag and release notes are the final artifacts.
+`edl release gate`, `evidence`, `build`, `verify`, `deploy`, and `rollback` produce a
+source-bound evidence bundle, release manifest, and simulated deployment records. The
+release verifier fails closed on missing artifacts, mismatched source or corpus digests,
+missing gate records, or failed gates. Historical tags are not moved.
 
 See [Automation](docs/automation.md) and [Release](docs/release.md).
 
@@ -280,6 +286,8 @@ release/                 release manifest
 
 - All data is synthetic. Fixtures and replay prove contract and behavior stability, not
   production accuracy.
+- Holdout corpora are author-visible and derived from the same synthetic source shapes.
+  They are not independent, blinded, or sealed.
 - Samples are small. The lab does not model production scale, backpressure, retries,
   dead-letter queues, or multi-tenant isolation.
 - Backend conformance is a representative event-level slice. Correlation runs in the
@@ -290,6 +298,8 @@ release/                 release manifest
   EndpointSecurity streams.
 - Cost figures are planning estimates with explicit assumptions.
 - Response playbooks are simulated. No production containment is performed.
+- Campaign coverage is a rule-fixture support measure until campaign-instance execution
+  lands.
 
 See [Non-goals](docs/non-goals.md) for the full boundary.
 

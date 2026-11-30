@@ -1,0 +1,73 @@
+{
+  "applicable_cases": 4,
+  "corpus_sha256": "",
+  "detail": "All 4 applicable drift cases detected for github-audit.",
+  "detection_id": "DET-SAA-010",
+  "evaluated_at": "2026-11-30T04:17:59.115847Z",
+  "evaluator_version": "1.0.1",
+  "executed_cases": 4,
+  "kind": "drift",
+  "results": [
+    {
+      "affected_detections": [
+        "DET-SAA-002",
+        "DET-SAA-010",
+        "DET-SAA-011"
+      ],
+      "applicable": true,
+      "detail": "github-audit: missing required field(s): created_at",
+      "detected": true,
+      "drift_class": "schema",
+      "source": "github-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-002",
+        "DET-SAA-010",
+        "DET-SAA-011"
+      ],
+      "applicable": false,
+      "detail": "source classifier has no enum transition to test",
+      "detected": false,
+      "drift_class": "enum",
+      "source": "github-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-002",
+        "DET-SAA-010",
+        "DET-SAA-011"
+      ],
+      "applicable": true,
+      "detail": "baseline=2 burst=10",
+      "detected": true,
+      "drift_class": "volume",
+      "source": "github-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-002",
+        "DET-SAA-010",
+        "DET-SAA-011"
+      ],
+      "applicable": true,
+      "detail": "late_events=2/2",
+      "detected": true,
+      "drift_class": "latency",
+      "source": "github-audit"
+    },
+    {
+      "affected_detections": [
+        "DET-SAA-002",
+        "DET-SAA-010",
+        "DET-SAA-011"
+      ],
+      "applicable": true,
+      "detail": "duplicates=1 unique=2",
+      "detected": true,
+      "drift_class": "duplicate_identity",
+      "source": "github-audit"
+    }
+  ],
+  "status": "passed"
+}

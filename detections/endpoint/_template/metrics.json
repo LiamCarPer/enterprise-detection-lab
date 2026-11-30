@@ -1,14 +1,81 @@
 {
   "detection_id": "DET-END-000",
-  "measured_at": "2026-11-22T00:00:00Z",
+  "measured_at": "2026-11-30T03:52:25.505017Z",
   "sample_size": 3,
+  "evaluation_unit": "event",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 0,
-  "latency_ms_p95": 0,
-  "method": "Reference fixture evaluation; not a production measurement.",
+  "latency_ms_p50": 3.194,
+  "latency_ms_p95": 3.194,
+  "evaluation": {
+    "schema_version": "2",
+    "unit": "event",
+    "corpus": {
+      "id": "det-end-000-fixtures-v1",
+      "sha256": "73540e9494b9b33075f21dbd519edb4d5c80459f3af8d00bec72ac34c58d125f"
+    },
+    "detector": {
+      "id": "DET-END-000",
+      "version": "1.0.0"
+    },
+    "evaluator": {
+      "version": "1.0.1"
+    },
+    "sufficient_statistics": {
+      "true_positives": 1,
+      "false_positives": 0,
+      "true_negatives": 2,
+      "false_negatives": 0
+    },
+    "populations": {
+      "actual_positive": 1,
+      "actual_negative": 2,
+      "predicted_positive": 1
+    },
+    "candidate_query_hits": 1,
+    "completed_findings": 1
+  },
+  "confidence_intervals": {
+    "precision": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.206543,
+      "upper": 1.0
+    },
+    "recall": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.206543,
+      "upper": 1.0
+    },
+    "false_positive_rate": {
+      "method": "wilson",
+      "level": 0.95,
+      "lower": 0.0,
+      "upper": 0.657628
+    }
+  },
+  "prevalence_assumption": 0.001,
+  "projection_unit": "event",
+  "alerts_per_10k_units": 10.0,
+  "alerts_per_10k_events": 10.0,
+  "estimated_alerts_per_day": 1000.0,
+  "prevalence_adjusted_precision": 1.0,
+  "cost_per_alert_usd": null,
+  "cost_basis": "unavailable",
+  "holdout_size": 0,
+  "mutation_cases": 0,
+  "drift_status": "unknown",
+  "lifecycle_state": "draft",
+  "method": "Author-visible synthetic fixture replay against OpenSearch; native query only.",
   "limitations": [
-    "Synthetic fixtures only; this is a reference artifact, not a production measurement."
+    "Author-visible synthetic fixtures; sample size 3.",
+    "Evaluation unit is event; event and scenario units are not interchangeable.",
+    "Local OpenSearch latency; not representative of production.",
+    "Sigma rule is not executed; the native OpenSearch query is the tested path.",
+    "Prevalence and alert-volume projections are assumptions, not measured deployment values.",
+    "Cost per alert is unavailable in this evaluation; the cost model is separate.",
+    "Observation independence is not established for correlated events."
   ]
 }
