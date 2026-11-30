@@ -230,7 +230,7 @@ The template is a contract reference. `DET-IDN-001` is the first real detection 
 
 ## Holdout, mutation, and shadow
 
-Production candidates carry evidence beyond the authoring fixtures:
+Lab-promoted candidates carry evidence beyond the authoring fixtures:
 
 ```bash
 edl shadow run --id DET-END-005

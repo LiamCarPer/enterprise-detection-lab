@@ -34,7 +34,7 @@ certification.
 | Telemetry source contracts | 20 |
 | Detection packages implemented | 55 active (49 tested-only, 6 lab-promoted), 1 retired |
 | Correlated or multi-event detections | 26 |
-| Production candidates | 6 |
+| Lab-promoted candidates | 6 |
 | Investigations | 16 |
 | Campaigns | 10 |
 | Hunts | 8 |
