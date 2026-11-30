@@ -18,7 +18,7 @@ prerequisites. Promotion and rollback are audited.
 
 ## Consequences
 
-- Production candidates carry replay, holdout, mutation, and quality evidence.
+- Lab-promoted candidates carry replay, holdout, mutation, and quality evidence.
 - The shadow path is slower than a fixture-only run.
 - The holdout corpus is small and synthetic, so it measures stability rather than
   production accuracy.
