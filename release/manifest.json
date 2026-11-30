@@ -25,6 +25,14 @@
       "sha256": "580ce40a629a0f7c8aa53c3ee9655caf0f2a71ae787e95380edd97483f4bb7d2"
     },
     {
+      "path": "docs/quality.md",
+      "sha256": "729f24d05de2402268ab3d75f3b3b0f68b281935c1bc80f2fa1d6b6a4bdb538c"
+    },
+    {
+      "path": "docs/lifecycle.md",
+      "sha256": "619906d1355a3054fa59cbcf165db8fe39fee9169f206a4ae0871c174b837c47"
+    },
+    {
       "path": "reports/detection-metrics.md",
       "sha256": "219229a7f8a3626c3818b68a5f408223d4b837b0b3dab290d97742df03e095ee"
     },
@@ -53,34 +61,92 @@
       "sha256": "cbd4d4ad6c9c82862df60a46de1d32768faa489e4e90533bee82551d2e83a64c"
     },
     {
+      "path": "reports/detection-scorecards.md",
+      "sha256": "9fe73175342ac3daab8c01fc73dcf019ad7c7671ce389bbdacb9dff4839d3789"
+    },
+    {
+      "path": "reports/detection-debt.md",
+      "sha256": "2323d4bf1ff5018f0338ea2e57c4a418f3d7b744d2fe00c1c621b0bfb5f317a0"
+    },
+    {
+      "path": "reports/repository-status.md",
+      "sha256": "93d95542ffc9032bf9be88f8fab52e01b252514deed0a3ebd93ba14034120606"
+    },
+    {
+      "path": "reports/translation-report.md",
+      "sha256": "9358ec66d208dd7204f278404937e99f0258469b4f369a639aaee614515588be"
+    },
+    {
       "path": "docs/telemetry-matrix.md",
       "sha256": "b1671c8f5e0f055ffff6b64327164cd402d947c778fc6e1e8034bd10d9e36af2"
+    },
+    {
+      "path": "docs/non-goals.md",
+      "sha256": "82c1d32d777f57f2efa2e085c9168fe51cbf3f16c39c6d283a296fa9f9645a2a"
     }
   ],
   "campaigns": 10,
-  "commit": "ce4e91ddc6ec223a5f0728ef98d27741fffc281b",
   "deploy": [
-    "verify the manifest and artifact hashes",
+    "verify the manifest, source-tree digest, and evidence bundle",
     "apply OpenSearch templates and index policies",
     "publish detection packages and backend queries",
     "enable replay-shadow evaluation",
-    "promote approved detections"
+    "promote evidence-eligible detections"
   ],
   "detections": 55,
+  "evidence": {
+    "path": "release/evidence/1.0.1/evidence.json",
+    "sha256": "58bd15cddd340c1a9387801fb07743d2581de0f254701f759342866743e9ffea"
+  },
   "gates": [
-    "make check",
-    "make test-opensearch",
-    "make test-lab",
-    "100 percent statement coverage",
-    "edl validate --strict",
-    "telemetry matrix freshness",
-    "metrics report freshness",
-    "campaign and hunt cross-reference checks",
-    "translation validation",
-    "lifecycle metadata validation",
-    "expired exception check",
-    "documentation link and style check",
-    "no secrets or production data"
+    {
+      "command": "make check",
+      "duration_seconds": 652.489,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:37:07.482812Z",
+      "log_path": "reports/gates/make-check.log",
+      "name": "make-check",
+      "started_at": "2026-11-30T05:26:14.994040Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ae9d5b31130113f09459c25c77f929a095e482c68cb7d114c1a91044c577b310"
+    },
+    {
+      "command": "make test-opensearch",
+      "duration_seconds": 155.952,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:44.734627Z",
+      "log_path": "reports/gates/test-opensearch.log",
+      "name": "test-opensearch",
+      "started_at": "2026-11-30T05:37:08.782679Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d67ca2f66d686a3a23bedfeb00f59bd0e4002da8658e822615bf570f0fe5a428"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl validate --strict",
+      "duration_seconds": 5.413,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:51.638225Z",
+      "log_path": "reports/gates/validate-strict.log",
+      "name": "validate-strict",
+      "started_at": "2026-11-30T05:39:46.225261Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6901a7792238269a35b13af5421b5e7e8dd1046be8ce65cc1e0dee4d2fce5596"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl docs check",
+      "duration_seconds": 1.712,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T05:39:54.710344Z",
+      "log_path": "reports/gates/docs-check.log",
+      "name": "docs-check",
+      "started_at": "2026-11-30T05:39:52.998107Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
+    }
   ],
   "hunts": 8,
   "investigations": 16,
@@ -91,6 +157,8 @@
     "restore the previous index templates",
     "verify replay and alerting health"
   ],
+  "source_revision": "v1.0.1",
+  "source_tree_digest": "23270d9ac492b19990b256d7880d90e2cbe7bde31e951af1f3b1c04b08cf2580",
   "sources": 20,
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
