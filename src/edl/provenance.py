@@ -182,12 +182,20 @@ def run_gate(
     """Execute one gate and record the actual result."""
     started = datetime.now(UTC)
     started_monotonic = time.perf_counter()
+    tokens = shlex.split(command)
+    env = dict(__import__("os").environ)
+    while tokens and "=" in tokens[0] and not tokens[0].startswith("-"):
+        env_name, value = tokens.pop(0).split("=", 1)
+        if not env_name.isidentifier():
+            break
+        env[env_name] = value
     process = subprocess.run(
-        shlex.split(command),
+        tokens,
         cwd=str(root),
         text=True,
         capture_output=True,
         check=False,
+        env=env,
     )
     finished = datetime.now(UTC)
     duration = round(time.perf_counter() - started_monotonic, 3)
