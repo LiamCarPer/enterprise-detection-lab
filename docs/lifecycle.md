@@ -61,4 +61,4 @@ written under `reports/shadow/`.
 
 The retired `DET-END-009` package records a superseded egress heuristic and points to
 `DET-END-002`. The retired package remains inspectable, but it is not counted among the
-55 tested detections.
+55 active detections.
