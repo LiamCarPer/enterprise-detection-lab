@@ -23,19 +23,39 @@ Every `metrics.json` includes:
 `edl quality upgrade` adds the fields to existing files. `edl quality scorecards`,
 `edl quality debt`, and `edl quality summary` render the review surface.
 
-## Author-visible synthetic evaluation corpus
+## Corpus taxonomy
 
-Evaluation corpora live under `lab/datasets/synthetic/holdout/` and are stored separately
-from authoring fixtures. They are public, author-visible, and derived from the same
-synthetic source shapes. They are not independent, blinded, or sealed. They measure
-contract stability, not production accuracy.
+`lab/datasets/corpus.yaml` records each corpus, its class, version, digest, provenance,
+and availability. The classes are:
+
+| Class | Role |
+|---|---|
+| authoring | Fixtures written with detection packages |
+| regression | Benign and regression data |
+| synthetic_evaluation | Separate author-visible synthetic evaluation data |
+| independent_evaluation | Corpus authored outside the detector implementation |
+| unseen_evaluation | Future held-out data |
+| scenario | Campaign instance events and ground truth |
+| counterfactual | Semantic counterfactual pairs |
+
+`edl validate --strict` verifies every available corpus digest. Changed content
+invalidates the corresponding evidence. The independent and unseen classes are recorded
+as not executed because no such corpus exists in this repository. The synthetic
+evaluation corpus under `lab/datasets/synthetic/holdout/` is not independent, blinded,
+or sealed.
 
 ## Mutations
 
-The mutation suite covers field order, timestamp format, nulls, unicode, nested versus
-flat fields, case changes, duplicates, and out-of-order events. `edl quality evidence`
-records executed, skipped, and not-applicable cases. A skipped mutation is not a passed
-mutation.
+The input-format mutation suite covers field order, timestamp format, nulls, unicode,
+nested versus flat fields, case changes, duplicates, and out-of-order events.
+`edl quality evidence` records the mutation class, executed status, applicability, and
+outcome. A skipped mutation is not a passed mutation.
+
+Semantic counterfactuals are separate from input-format mutations. Each suite changes
+one security-relevant condition and declares expected outcomes independently of detector
+output. `edl counterfactual run` writes `reports/counterfactual-results.md`. The current
+six suites cover risk level, application identity, tenant scope, approved application,
+host identity, and agent session identity.
 
 ## Replay and backtest
 
@@ -80,3 +100,6 @@ its dependent detections in `reports/telemetry-health.md`.
 - `reports/shadow-evidence.md`
 - `reports/drift-results.md`
 - `reports/telemetry-health.md`
+- `reports/correlation-audit.md`
+- `reports/counterfactual-results.md`
+- `reports/campaign-execution.md`

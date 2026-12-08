@@ -3,66 +3,90 @@
   "cases": [
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "field_order",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "timestamp_format",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "nulls",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "unicode",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "nested_flat",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "case",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "duplicate",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-IDN-010",
+      "executed": true,
       "mutation": "out_of_order",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     }
   ],
   "corpus_sha256": "c499a4c3b1a5358b80659658f9776616808fb84e62141836f63a3ae1c41a0492",
   "detail": "8 applicable mutation cases passed.",
   "detection_id": "DET-IDN-010",
-  "evaluated_at": "2026-11-30T04:14:59.783117Z",
-  "evaluator_version": "1.0.1",
+  "evaluated_at": "2026-12-08T22:09:18.166976Z",
+  "evaluator_version": "1.0.2",
   "executed_cases": 8,
   "kind": "mutation",
   "status": "passed"

@@ -28,8 +28,8 @@ artifact exists, is tested, and can be inspected.
 | **Detection engineering** | 55 active packages (49 tested-only, 6 lab-promoted) plus 1 retired package, each with metadata, Sigma, native query, fixtures, tests, runbook, metrics, and notes | `detections/`, `schemas/detection.schema.json` | Complete |
 | **Detection validation** | Positive, negative, benign, holdout, mutation, backend, and replay checks | `src/edl/validation.py`, `src/edl/detection.py`, `src/edl/mutations.py`, `tests/` | Complete |
 | **Investigation** | 16 evidence-backed packages, including 3 flagships, with timelines, queries, evidence hashes, response, and lessons | `investigations/`, `schemas/investigation.schema.json` | Complete |
-| **Quality and measurement** | Sufficient statistics, metric-specific Wilson intervals, prevalence projections, recorded holdout/mutation/drift evidence, 30-day replay, backtest, evidence profiles, and debt | `schemas/metrics.schema.json`, `src/edl/quality.py`, `src/edl/replay.py`, `reports/` | Complete |
-| **Adversary emulation** | 10 campaigns, strict and lenient rule-fixture support, evidence chains, and a three-state ATT&CK Navigator layer. Campaign-instance execution is not implemented. | `campaigns/`, `src/edl/campaigns.py`, `reports/campaign-coverage.md` | In progress |
+| **Quality and measurement** | Sufficient statistics, metric-specific Wilson intervals, prevalence projections, corpus taxonomy, recorded holdout/mutation/drift evidence, semantic counterfactuals, 30-day replay, backtest, evidence profiles, and debt | `schemas/metrics.schema.json`, `src/edl/quality.py`, `src/edl/corpus.py`, `src/edl/counterfactual.py`, `src/edl/replay.py`, `reports/` | Complete |
+| **Adversary emulation** | 10 campaigns with 10 executable instances, independent ground truth, strict and lenient rule-fixture support, and a three-state ATT&CK Navigator layer | `campaigns/`, `campaigns/instances/`, `src/edl/campaigns.py`, `src/edl/campaign_runtime.py`, `reports/campaign-execution.md` | Complete |
 | **Threat hunting** | 8 hunts with 4 conversions, 2 telemetry gaps, 1 negative, and 1 inconclusive result | `hunts/`, `src/edl/hunts.py`, `reports/hunt-results.md` | Complete |
 | **Multi-backend** | OpenSearch, DuckDB, and Kusto execution plus SPL and Elastic translation | `src/edl/backends.py`, `src/edl/translations.py`, `reports/backend-conformance.md` | Complete |
 | **Lifecycle and ownership** | Draft, tested, shadow, lab-promoted, deprecated, retired; owners, backups, review dates, evidence-gated promotion, rollback, and retirement | `src/edl/lifecycle.py`, `src/edl/shadow.py`, `config/owners.yaml`, `reports/lifecycle.md` | Complete |
@@ -44,6 +44,8 @@ artifact exists, is tested, and can be inspected.
 - Every **Complete** artifact exists and can be inspected.
 - Detections include recorded fixture, holdout, mutation, drift, and review evidence before
   lab promotion.
+- Correlated findings are tenant-scoped and reviewed in `reports/correlation-audit.md`.
+- Campaign findings are executed against independent instance ground truth.
 - Investigations distinguish observed evidence from inference.
 - Metrics include sample size, method, confidence interval, prevalence assumption, and
   limitations.

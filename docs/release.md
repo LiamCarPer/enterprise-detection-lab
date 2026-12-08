@@ -18,8 +18,9 @@ flowchart LR
 
 - `source_tree_digest` hashes tracked implementation, contracts, fixtures, configuration,
   tests, and documentation. It excludes generated evidence and gate logs.
-- The evidence bundle records artifact-group digests, environment identity, actual gate
-  records, and a bundle digest.
+- The evidence bundle records artifact-group digests for source modules, schemas,
+  detection packages, campaign instances, counterfactual suites, corpus manifests,
+  environment identity, actual gate records, and a bundle digest.
 - The release manifest references the source tree digest and evidence bundle hash.
 - Verification recomputes the source tree digest, artifact digests, environment identity,
   bundle digest, required artifact set, and gate outcomes.
@@ -49,12 +50,16 @@ external system.
 
 ## Changelog
 
-`edl release changelog` uses the explicit range `v1.0.0..HEAD`, not the last 50 commits.
+`edl release changelog` uses the explicit range `v1.0.1..HEAD`, not the last 50 commits.
 
 ## Evidence
 
-- `release/evidence/1.0.1/evidence.json`
+- `release/evidence/1.0.2/evidence.json`
 - `release/manifest.json`
+- `reports/campaign-execution.md`
+- `reports/correlation-audit.md`
+- `reports/counterfactual-results.md`
+- `lab/datasets/corpus.yaml`
 - `reports/gates/`
 - `reports/release-deploy.json`
 - `reports/release-rollback.json`

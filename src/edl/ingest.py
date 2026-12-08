@@ -566,6 +566,7 @@ def normalize_entra_signin(raw: Mapping[str, Any]) -> dict[str, Any]:
     document: dict[str, Any] = {
         "action": "sign_in",
         "event_id": raw.get("id"),
+        "tenant_id": raw.get("tenantId"),
         "user": raw.get("userPrincipalName"),
         "src_ip": raw.get("ipAddress"),
         "app": raw.get("appDisplayName"),
@@ -642,6 +643,7 @@ def normalize_entra_audit(raw: Mapping[str, Any]) -> dict[str, Any]:
     document: dict[str, Any] = {
         "action": raw.get("operationName"),
         "event_id": raw.get("id"),
+        "tenant_id": raw.get("tenantId"),
         "user": user,
         "app": app,
         "src_ip": src_ip,
@@ -1254,6 +1256,7 @@ def normalize_m365_audit(raw: Mapping[str, Any]) -> dict[str, Any]:
         self_delegation = delegate.lower() == user.lower()
     document: dict[str, Any] = {
         "event_id": raw.get("Id"),
+        "tenant_id": raw.get("TenantId") or raw.get("tenantId"),
         "user": user,
         "src_ip": _meaningful(raw.get("ClientIP")),
         "action": raw.get("Operation"),

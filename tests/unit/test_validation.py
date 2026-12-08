@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -96,7 +97,7 @@ level: high
             "unit": "event",
             "corpus": {"id": "test-v1", "sha256": "a" * 64},
             "detector": {"id": detection_id, "version": "1.0.0"},
-            "evaluator": {"version": "1.0.1"},
+            "evaluator": {"version": "1.0.2"},
             "sufficient_statistics": {
                 "true_positives": positive_count,
                 "false_positives": 0,
@@ -141,6 +142,18 @@ evidence:
     source: entra-audit
     path: evidence/e1.json
     provenance: synthetic
+claims:
+  - id: c1
+    statement: The consent event is present in the recorded evidence.
+    state: observed
+    evidence:
+      - e1
+    impact: potential
+  - id: c2
+    statement: A benign administrative action remains a competing hypothesis.
+    state: competing_hypothesis
+    evidence: []
+    impact: none
 timeline:
   - timestamp: "2026-11-01T09:00:00Z"
     event: Consent grant observed
@@ -775,3 +788,26 @@ def test_correlation_filters_reject_invalid_shapes(tmp_path: Path, step_filters:
     _with_correlation(detection, _correlation_block(step_filters))
     report = validate_repository(tmp_path)
     assert any(issue.code == "schema" for issue in report.errors)
+
+
+def test_investigation_claim_and_evidence_integrity_errors(tmp_path: Path) -> None:
+    investigation = _write_investigation(tmp_path)
+    meta = investigation / "meta.yaml"
+    original = (investigation / "evidence" / "e1.json").read_bytes()
+    text = meta.read_text(encoding="utf-8")
+    text = text.replace(
+        "    provenance: synthetic",
+        f"    provenance: synthetic\n    sha256: {hashlib.sha256(original).hexdigest()}",
+        1,
+    )
+    text = text.replace(
+        "    evidence:\n      - e1\n    impact: potential",
+        "    evidence:\n      - missing\n    impact: confirmed",
+        1,
+    )
+    meta.write_text(text, encoding="utf-8")
+    (investigation / "evidence" / "e1.json").write_text('{"id": "changed"}\n', encoding="utf-8")
+    report = validate_repository(tmp_path)
+    messages = [issue.message for issue in report.errors]
+    assert any("unknown evidence" in message for message in messages)
+    assert any("hash mismatch" in message for message in messages)

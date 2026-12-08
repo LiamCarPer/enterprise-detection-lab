@@ -8,22 +8,25 @@ three is treated as a gap.
 | Twenty telemetry contracts | `telemetry/sources/*.yaml` | `edl validate --strict`, `tests/integration/test_telemetry_contracts.py` | `docs/telemetry-matrix.md` |
 | Normalization, deduplication, and idempotent replay | `src/edl/ingest.py` | `tests/unit/test_ingest.py`, `tests/lab/test_ingest_integration.py` | `reports/repository-status.md` |
 | Fifty-five active detections plus one retired package | `detections/` | `make test-detections`, `tests/lab/test_detection_runner.py` | `reports/detection-metrics.md` |
-| Twenty-six correlated or multi-event detections | `detections/*/*/meta.yaml` | `detections/*/tests/`, correlation tests | `reports/repository-status.md` |
+| Twenty-six correlated or multi-event detections | `detections/*/*/meta.yaml` | `detections/*/tests/`, `tests/unit/test_correlation_audit.py` | `reports/correlation-audit.md` |
 | Detection quality with prevalence and confidence intervals | `detections/*/metrics.json` | `edl quality scorecards`, `edl validate --strict` | `reports/detection-scorecards.md` |
 | Recorded holdout, mutation, and drift evidence | `lab/datasets/synthetic/holdout/`, `reports/evidence/` | `edl quality evidence`, `edl shadow run` | `reports/shadow-evidence.md` |
 | Thirty-day replay and backtest | `src/edl/replay.py` | `edl backtest run` | `reports/backtest.md` |
 | Five drift classes detected | `src/edl/drift.py` | `edl drift run --check` | `reports/drift-results.md` |
 | Source health mapped to dependent detections | `src/edl/drift.py` | `edl drift health --check` | `reports/telemetry-health.md` |
 | Ten adversary campaigns with rule-fixture support math | `campaigns/*.yaml` | `edl campaign validate`, `edl campaign report` | `reports/campaign-coverage.md` |
+| Ten executable campaign instances with independent ground truth | `campaigns/instances/*.yaml` | `edl campaign execute`, `tests/lab/test_campaign_instances.py` | `reports/campaign-execution.md` |
 | Three-state ATT&CK Navigator layer | `src/edl/campaigns.py` | `edl campaign report` | `reports/attack-navigator.json` |
 | Three executable backends | `src/edl/backends.py` | `make test-lab`, `edl backend conformance` | `reports/backend-conformance.md` |
 | Two translated backends | `detections/*/queries/splunk.spl`, `elastic.json` | `edl translation check` | `reports/translation-report.md` |
 | Three approval-gated playbooks | `playbooks/*.yaml` | `edl playbook validate`, `tests/unit/test_v1_core.py` | `reports/release-deploy.json` |
 | Release manifest, deploy, and rollback | `release/manifest.json` | `edl release verify`, `edl release deploy`, `edl release rollback` | `reports/release-deploy.json`, `reports/release-rollback.json` |
-| Sixteen investigations, including three flagships | `investigations/` | `make test-lab`, `tests/lab/test_investigations.py` | `reports/repository-status.md` |
+| Sixteen investigations with evidence-linked claims and uncertainty states | `investigations/` | `make test-lab`, `tests/lab/test_investigations.py`, `edl validate --strict` | `reports/repository-status.md` |
 | Eight hunts with outcomes | `hunts/` | `edl hunt validate` | `reports/hunt-results.md` |
 | Exception lifecycle | `detections/exceptions.yaml` | `edl validate --strict` | `reports/lifecycle.md` |
 | Owner and review-date coverage | `config/owners.yaml`, detection metadata | `edl validate --strict`, `edl lifecycle report` | `reports/lifecycle.md` |
 | Rejected and retired artifacts | `detections/rejected.yaml`, `detections/endpoint/retired-office-to-cloud-egress/` | `edl validate --strict` | `docs/rejected-detections.md` |
+| Corpus taxonomy and immutable digests | `lab/datasets/corpus.yaml` | `edl validate --strict`, `tests/unit/test_corpus.py` | `lab/datasets/corpus.yaml` |
+| Six semantic counterfactual suites | `counterfactuals/*.yaml` | `edl counterfactual run`, `tests/lab/test_counterfactuals.py` | `reports/counterfactual-results.md` |
 | Cost and scale model | `src/edl/cost.py` | `edl cost report` | `reports/cost-model.md` |
 | Clean-clone reproduction | `README.md`, `Makefile`, `pyproject.toml`, `uv.lock` | documented command sequence | `reports/repository-status.md` |

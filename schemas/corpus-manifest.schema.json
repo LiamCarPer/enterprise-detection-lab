@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LiamCarPer/enterprise-detection-lab/main/schemas/corpus-manifest.schema.json",
+  "title": "Evaluation corpus manifest",
+  "description": "Schema for lab/datasets/corpus.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "corpora"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "corpora": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "class",
+          "version",
+          "status",
+          "provenance",
+          "independent",
+          "description"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+          "class": {
+            "type": "string",
+            "enum": [
+              "authoring",
+              "regression",
+              "synthetic_evaluation",
+              "independent_evaluation",
+              "unseen_evaluation",
+              "scenario",
+              "counterfactual"
+            ]
+          },
+          "version": {"type": "string", "minLength": 1},
+          "status": {
+            "type": "string",
+            "enum": ["available", "not_executed", "external_blocked"]
+          },
+          "paths": {"type": "array", "items": {"type": "string"}},
+          "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "provenance": {"type": "string", "minLength": 10},
+          "independent": {"type": "boolean"},
+          "description": {"type": "string", "minLength": 10},
+          "reason": {"type": "string", "minLength": 10}
+        }
+      }
+    }
+  }
+}

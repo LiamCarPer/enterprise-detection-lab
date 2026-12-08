@@ -3,66 +3,90 @@
   "cases": [
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "field_order",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "timestamp_format",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "nulls",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "unicode",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "nested_flat",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "case",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "duplicate",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-SAA-011",
+      "executed": true,
       "mutation": "out_of_order",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     }
   ],
   "corpus_sha256": "97e8b96cb1c327958320a0b745f222959debae1b38d992c451053f180ee78314",
   "detail": "8 applicable mutation cases passed.",
   "detection_id": "DET-SAA-011",
-  "evaluated_at": "2026-11-30T04:18:07.305950Z",
-  "evaluator_version": "1.0.1",
+  "evaluated_at": "2026-12-08T22:15:08.364792Z",
+  "evaluator_version": "1.0.2",
   "executed_cases": 8,
   "kind": "mutation",
   "status": "passed"

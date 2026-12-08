@@ -4,56 +4,107 @@ version: 1.1.0
 status: tested
 category: supporting
 domains:
-  - identity
-  - saas
-scenario: An administrator grants admin consent to an external application outside the approved inventory with an unverified publisher, untrusted redirect URI, and untrusted publisher reputation, then creates a tenant-wide OAuth permission grant for the same application.
-hypothesis: An admin or tenant-wide OAuth grant to an untrusted application may provide durable access to tenant mail, files, or directory data.
+- identity
+- saas
+scenario: An administrator grants admin consent to an external application 
+  outside the approved inventory with an unverified publisher, untrusted 
+  redirect URI, and untrusted publisher reputation, then creates a tenant-wide 
+  OAuth permission grant for the same application.
+hypothesis: An admin or tenant-wide OAuth grant to an untrusted application may 
+  provide durable access to tenant mail, files, or directory data.
 detections:
-  - DET-IDN-005
+- DET-IDN-005
 owner: detection-engineering
 backup_owner: detection-platform
 review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-27"
 evidence:
-  - id: e1
-    type: event
-    source: entra-audit
-    path: evidence/e1.json
-    provenance: Synthetic event derived from lab/datasets/synthetic/entra-audit/reference.json
-    description: Admin consent to the non-approved Contoso Analytics application with an unverified publisher, untrusted redirect URI, and untrusted publisher reputation at 10:00 UTC.
-    sha256: e14fad176aa8d2caf371cb2a026517fc471d11428565e5895d0771fe6d0e12be
-  - id: e2
-    type: event
-    source: entra-audit
-    path: evidence/e2.json
-    provenance: Synthetic event derived from lab/datasets/synthetic/entra-audit/reference.json
-    description: Tenant-wide OAuth2 permission grant to the non-approved Contoso Analytics application at 10:05 UTC.
-    sha256: 0bd07a756017a3c3674e0ad3407991480552c607908ff101509903e3456e866b
+- id: e1
+  type: event
+  source: entra-audit
+  path: evidence/e1.json
+  provenance: Synthetic event derived from 
+    lab/datasets/synthetic/entra-audit/reference.json
+  description: Admin consent to the non-approved Contoso Analytics application 
+    with an unverified publisher, untrusted redirect URI, and untrusted 
+    publisher reputation at 10:00 UTC.
+  sha256: e14fad176aa8d2caf371cb2a026517fc471d11428565e5895d0771fe6d0e12be
+- id: e2
+  type: event
+  source: entra-audit
+  path: evidence/e2.json
+  provenance: Synthetic event derived from 
+    lab/datasets/synthetic/entra-audit/reference.json
+  description: Tenant-wide OAuth2 permission grant to the non-approved Contoso 
+    Analytics application at 10:05 UTC.
+  sha256: 0bd07a756017a3c3674e0ad3407991480552c607908ff101509903e3456e866b
 timeline:
-  - timestamp: "2026-11-02T10:00:00Z"
-    event: Admin consent to non-approved Contoso Analytics with failed publisher and redirect trust and untrusted publisher reputation
-    source: entra-audit
-    evidence_id: e1
-  - timestamp: "2026-11-02T10:05:00Z"
-    event: Tenant-wide OAuth2 permission grant to Contoso Analytics
-    source: entra-audit
-    evidence_id: e2
+- timestamp: "2026-11-02T10:00:00Z"
+  event: Admin consent to non-approved Contoso Analytics with failed publisher 
+    and redirect trust and untrusted publisher reputation
+  source: entra-audit
+  evidence_id: e1
+- timestamp: "2026-11-02T10:05:00Z"
+  event: Tenant-wide OAuth2 permission grant to Contoso Analytics
+  source: entra-audit
+  evidence_id: e2
 lessons:
-  - Admin consent bypasses individual user consent and can expose the whole tenant.
-  - Publisher verification, redirect-URI trust, and publisher reputation are explicit signals that should gate approval.
-  - The grant record identifies the application and scopes, but not the application's intent.
-  - A verified publisher can still be malicious or compromised.
-  - The application is absent from the approved inventory and has an untrusted publisher reputation; the inventory and reputation feed must be maintained.
+- Admin consent bypasses individual user consent and can expose the whole 
+  tenant.
+- Publisher verification, redirect-URI trust, and publisher reputation are 
+  explicit signals that should gate approval.
+- The grant record identifies the application and scopes, but not the 
+  application's intent.
+- A verified publisher can still be malicious or compromised.
+- The application is absent from the approved inventory and has an untrusted 
+  publisher reputation; the inventory and reputation feed must be maintained.
 response:
-  - Revoke the tenant-wide grant and refresh tokens.
-  - Disable or remove the application service principal after preserving evidence.
-  - Revoke application credentials and review granted permissions.
-  - Review tenant-wide access to mail, files, and directory data.
-  - Add the application to a tenant deny or approval workflow.
-  - Reset administrator credentials if the grant is associated with a suspicious session.
+- Revoke the tenant-wide grant and refresh tokens.
+- Disable or remove the application service principal after preserving evidence.
+- Revoke application credentials and review granted permissions.
+- Review tenant-wide access to mail, files, and directory data.
+- Add the application to a tenant deny or approval workflow.
+- Reset administrator credentials if the grant is associated with a suspicious 
+  session.
 references:
-  - https://attack.mitre.org/techniques/T1528/
-  - https://attack.mitre.org/techniques/T1098/
-executive_summary: A synthetic identity chain shows an administrator granting consent to an external application outside the approved inventory with an unverified publisher, untrusted redirect URI, and untrusted publisher reputation, followed by a tenant-wide OAuth permission grant. The grants are observed; application intent and downstream access remain inferred.
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+- https://attack.mitre.org/techniques/T1528/
+- https://attack.mitre.org/techniques/T1098/
+executive_summary: A synthetic identity chain shows an administrator granting 
+  consent to an external application outside the approved inventory with an 
+  unverified publisher, untrusted redirect URI, and untrusted publisher 
+  reputation, followed by a tenant-wide OAuth permission grant. The grants are 
+  observed; application intent and downstream access remain inferred.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  impact: potential
+- id: c2
+  statement: An admin or tenant-wide OAuth grant to an untrusted application may
+    provide durable access to tenant mail, files, or directory data.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  impact: unknown

@@ -3,66 +3,90 @@
   "cases": [
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "field_order",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "timestamp_format",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "nulls",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "unicode",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "nested_flat",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "case",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "duplicate",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     },
     {
       "applicable": true,
+      "class": "input_format",
       "detail": "FN=0 FP=0",
       "detection_id": "DET-CLD-003",
+      "executed": true,
       "mutation": "out_of_order",
-      "passed": true
+      "passed": true,
+      "status": "passed"
     }
   ],
   "corpus_sha256": "593f6d4956d240c2ed7e73f82065fcb4b5450adbb898b8d38d87137a42416be2",
   "detail": "8 applicable mutation cases passed.",
   "detection_id": "DET-CLD-003",
-  "evaluated_at": "2026-11-30T04:11:50.069775Z",
-  "evaluator_version": "1.0.1",
+  "evaluated_at": "2026-12-08T22:02:34.439701Z",
+  "evaluator_version": "1.0.2",
   "executed_cases": 8,
   "kind": "mutation",
   "status": "passed"

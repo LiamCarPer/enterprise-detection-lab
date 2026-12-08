@@ -8,10 +8,11 @@ domains:
 - identity
 - saas
 - cloud
-scenario: An unsigned process from a user cache reads browser credential stores, creates a launch agent,
-  and is followed by a SaaS sign-in from a new device and cloud key creation.
-hypothesis: Infostealer execution and browser credential access on macOS can lead to SaaS session replay
-  and cloud credential persistence.
+scenario: An unsigned process from a user cache reads browser credential stores,
+  creates a launch agent, and is followed by a SaaS sign-in from a new device 
+  and cloud key creation.
+hypothesis: Infostealer execution and browser credential access on macOS can 
+  lead to SaaS session replay and cloud credential persistence.
 detections:
 - DET-END-005
 - DET-END-006
@@ -29,49 +30,56 @@ evidence:
   type: event
   source: macos-endpoint
   path: evidence/e1.json
-  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/macos-endpoint/reference.json
   description: Unsigned execution from a user cache.
   sha256: 12ff18f9e9b3a580d2e4e24378d13f8e942123bc7e564c880a07b1b5eae49d4d
 - id: e2
   type: event
   source: macos-endpoint
   path: evidence/e2.json
-  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/macos-endpoint/reference.json
   description: Browser credential store access.
   sha256: d2da7b382633f598628710f3a3a774093d10198bb654493b5f6106f2012daa39
 - id: e3
   type: event
   source: macos-endpoint
   path: evidence/e3.json
-  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/macos-endpoint/reference.json
   description: Launch agent persistence.
   sha256: 4512a6e811e9d3f319b617ba95076ea259918d4973965742f9d9f9351fa5fd54
 - id: e4
   type: event
   source: macos-endpoint
   path: evidence/e4.json
-  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/macos-endpoint/reference.json
   description: Full Disk Access change.
   sha256: a0f3e1a6ab1b63786c78b507c5a5d3da0df9b2d1f7b4f4381ab28f048599faf1
 - id: e5
   type: event
   source: macos-endpoint
   path: evidence/e5.json
-  provenance: Synthetic event from lab/datasets/synthetic/macos-endpoint/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/macos-endpoint/reference.json
   description: Gatekeeper assessment.
   sha256: 068ac328d2b6c991cc2c438d466c52b32396953419e045fb66ed236c2ed56b57
 - id: e6
   type: event
   source: okta-system-log
   path: evidence/e6.json
-  provenance: Synthetic event from lab/datasets/synthetic/okta-system-log/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/okta-system-log/reference.json
   description: New device sign-in to SaaS.
   sha256: 06be5590c7d66028ba75183639d8841f7f6471b35a6ae7e7e923653bb729ec96
 - id: e7
   type: event
   source: aws-cloudtrail
   path: evidence/e7.json
-  provenance: Synthetic event from lab/datasets/synthetic/aws-cloudtrail/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/aws-cloudtrail/reference.json
   description: IAM access key creation.
   sha256: 6259086fdf538a631a280a6abc9de5750537a35adbc2531bc71a2af5239f1666
 timeline:
@@ -105,19 +113,21 @@ timeline:
   evidence_id: e7
 lessons:
 - Browser credential files are a high-value collection target on managed Macs.
-- Endpoint, identity, and cloud evidence are linked by timing and user, not a single trace identifier.
+- Endpoint, identity, and cloud evidence are linked by timing and user, not a 
+  single trace identifier.
 - Full Disk Access and launch agent changes need fleet-level review.
 response:
 - Isolate the Mac and preserve the process and file evidence.
 - Revoke SaaS sessions and reset the user credentials.
 - Deactivate the cloud access key and review its use.
 - Remove the launch agent and review Full Disk Access grants.
-executive_summary: An unsigned process from a user cache reads browser credential stores, creates a launch
-  agent, and is followed by a SaaS sign-in from a new device and cloud key creation. The evidence is synthetic
-  and the actor attribution remains an inference.
+executive_summary: An unsigned process from a user cache reads browser 
+  credential stores, creates a launch agent, and is followed by a SaaS sign-in 
+  from a new device and cloud key creation. The evidence is synthetic and the 
+  actor attribution remains an inference.
 hypotheses_tested:
-- hypothesis: Infostealer execution and browser credential access on macOS can lead to SaaS session replay
-    and cloud credential persistence.
+- hypothesis: Infostealer execution and browser credential access on macOS can 
+    lead to SaaS session replay and cloud credential persistence.
   result: accepted
   evidence:
   - e1
@@ -128,8 +138,8 @@ hypotheses_tested:
   - e6
   - e7
 hypotheses_rejected:
-- A benign administrative workflow explains every event without a shared identity, session, or timing
-  link.
+- A benign administrative workflow explains every event without a shared 
+  identity, session, or timing link.
 detection_gaps:
 - No memory capture or malware reverse engineering.
 - No browser token contents are collected.
@@ -146,4 +156,51 @@ post_incident_changes:
 - Update the runbook with the observed evidence.
 campaigns:
 - CMP-005
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  - e6
+  - e7
+  impact: potential
+- id: c2
+  statement: Infostealer execution and browser credential access on macOS can 
+    lead to SaaS session replay and cloud credential persistence.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  - e6
+  - e7
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  - e6
+  - e7
+  impact: unknown

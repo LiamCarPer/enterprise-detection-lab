@@ -1,0 +1,56 @@
+id: CMP-008-I01
+campaign_id: CMP-008
+name: AI agent or MCP to data exfiltration instance
+description: Executable scenario for AI agent or MCP to data exfiltration. Ground truth is declared before
+  execution.
+scenario: cmp-008-baseline
+ground_truth:
+- step_id: S01
+  expected_detections:
+  - DET-AGT-001
+  expected_status: validated
+- step_id: S02
+  expected_detections:
+  - DET-AGT-002
+  expected_status: validated
+- step_id: S03
+  expected_detections:
+  - DET-AGT-003
+  expected_status: validated
+- step_id: S04
+  expected_detections:
+  - DET-AGT-004
+  expected_status: validated
+- step_id: S05
+  expected_detections:
+  - DET-AGT-005
+  expected_status: validated
+- step_id: S06
+  expected_detections:
+  - DET-AGT-006
+  expected_status: validated
+events:
+- detection_id: DET-AGT-001
+  fixture: detections/agent/untrusted-content-sensitive-tool-call/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-AGT-002
+  fixture: detections/agent/agent-shell-execution-production/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-AGT-003
+  fixture: detections/agent/agent-secret-access-outside-allowlist/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-AGT-004
+  fixture: detections/agent/new-mcp-server-untrusted/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-AGT-005
+  fixture: detections/agent/agent-identity-privilege-change/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-AGT-006
+  fixture: detections/agent/agent-external-high-sensitivity-transfer/fixtures/positive.json
+  kind: positive
+  scenario: pos-1

@@ -4,131 +4,219 @@ version: 1.0.0
 status: tested
 category: supporting
 domains:
-  - identity
-  - saas
-scenario: A medium-risk single-factor sign-in is followed by self-delegation, mailbox access, an external forwarding rule, a forwarding-rule update, observed external message delivery, and a high-severity DLP alert for the delivered message for the same analyst on an executive mailbox.
-hypothesis: An identity compromise may have been used to grant mailbox access, collect email, and establish durable external forwarding; message trace confirms that mail left the tenant, and a DLP alert confirms that the delivered message matched a sensitive-content policy.
+- identity
+- saas
+scenario: A medium-risk single-factor sign-in is followed by self-delegation, 
+  mailbox access, an external forwarding rule, a forwarding-rule update, 
+  observed external message delivery, and a high-severity DLP alert for the 
+  delivered message for the same analyst on an executive mailbox.
+hypothesis: An identity compromise may have been used to grant mailbox access, 
+  collect email, and establish durable external forwarding; message trace 
+  confirms that mail left the tenant, and a DLP alert confirms that the 
+  delivered message matched a sensitive-content policy.
 detections:
-  - DET-SAA-001
-  - DET-SAA-003
-  - DET-SAA-005
-  - DET-SAA-006
-  - DET-SAA-007
-  - DET-SAA-008
+- DET-SAA-001
+- DET-SAA-003
+- DET-SAA-005
+- DET-SAA-006
+- DET-SAA-007
+- DET-SAA-008
 owner: detection-engineering
 backup_owner: detection-platform
 review_date: "2027-05-31"
 created: "2026-11-25"
 updated: "2026-11-25"
 evidence:
-  - id: e1
-    type: event
-    source: entra-signin
-    path: evidence/e1.json
-    provenance: Synthetic event from lab/datasets/synthetic/entra-signin/reference.json
-    description: Medium-risk single-factor sign-in for analyst@example.test at 08:55 UTC.
-    sha256: 9fcdb8728bdd5286408441645d3d47d6c5d05b153fd2ef96a8efdf1e449af477
-  - id: e2
-    type: event
-    source: m365-audit
-    path: evidence/e2.json
-    provenance: Synthetic event from lab/datasets/synthetic/m365-audit/reference.json
-    description: FullAccess self-delegation to the executive mailbox at 09:10 UTC.
-    sha256: 0642e22f6a9eaa9c1d9d5e10dd37eba1a3b8511b7265b6b26682f869c3b95146
-  - id: e3
-    type: event
-    source: m365-audit
-    path: evidence/e3.json
-    provenance: Synthetic event from lab/datasets/synthetic/m365-audit/reference.json
-    description: Mailbox access to the executive inbox at 09:20 UTC.
-    sha256: 3c1333137f2307aaedb859189f9427bca4d63c84274847e4326b7880ee57cd1e
-  - id: e4
-    type: event
-    source: m365-audit
-    path: evidence/e4.json
-    provenance: Synthetic event from lab/datasets/synthetic/m365-audit/reference.json
-    description: External forwarding rule created on the executive mailbox at 09:30 UTC.
-    sha256: 129fef000e204a35525c13d622917a6ef59e2e87a0705d45dc4b6b50b28a7cba
-  - id: e5
-    type: event
-    source: m365-audit
-    path: evidence/e5.json
-    provenance: Synthetic event from lab/datasets/synthetic/m365-audit/reference.json
-    description: Forwarding rule updated to a second external recipient at 09:40 UTC.
-    sha256: 948b6dc1395663b8020713c9e390649f40a66405fd6fd80154e1eeae3299690d
-  - id: e6
-    type: event
-    source: exchange-message-trace
-    path: evidence/e6.json
-    provenance: Synthetic event from lab/datasets/synthetic/exchange-message-trace/reference.json
-    description: Message REDIRECT from the executive mailbox to collector@example.org at 09:45 UTC.
-    sha256: f9791866c67ce2ef130ee27375861af24b2989c9d584e40932ee16e0416c1458
-  - id: e7
-    type: event
-    source: exchange-message-trace
-    path: evidence/e7.json
-    provenance: Synthetic event from lab/datasets/synthetic/exchange-message-trace/reference.json
-    description: External message DELIVER to collector@example.org at 09:46 UTC, related to the executive mailbox.
-    sha256: 6e4f50c5063ec466b8e0378d26a666883b06044adc0dd53a6e893be5aa4b1799
-  - id: e8
-    type: event
-    source: m365-dlp
-    path: evidence/e8.json
-    provenance: Synthetic event from lab/datasets/synthetic/m365-dlp/reference.json
-    description: High-severity DLP alert for the delivered message at 09:47 UTC.
-    sha256: 36e72486614640b6586d5eeb965968a78b476218f67aaf57591b120029a5da0e
+- id: e1
+  type: event
+  source: entra-signin
+  path: evidence/e1.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/entra-signin/reference.json
+  description: Medium-risk single-factor sign-in for analyst@example.test at 
+    08:55 UTC.
+  sha256: 9fcdb8728bdd5286408441645d3d47d6c5d05b153fd2ef96a8efdf1e449af477
+- id: e2
+  type: event
+  source: m365-audit
+  path: evidence/e2.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/m365-audit/reference.json
+  description: FullAccess self-delegation to the executive mailbox at 09:10 UTC.
+  sha256: 0642e22f6a9eaa9c1d9d5e10dd37eba1a3b8511b7265b6b26682f869c3b95146
+- id: e3
+  type: event
+  source: m365-audit
+  path: evidence/e3.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/m365-audit/reference.json
+  description: Mailbox access to the executive inbox at 09:20 UTC.
+  sha256: 3c1333137f2307aaedb859189f9427bca4d63c84274847e4326b7880ee57cd1e
+- id: e4
+  type: event
+  source: m365-audit
+  path: evidence/e4.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/m365-audit/reference.json
+  description: External forwarding rule created on the executive mailbox at 
+    09:30 UTC.
+  sha256: 129fef000e204a35525c13d622917a6ef59e2e87a0705d45dc4b6b50b28a7cba
+- id: e5
+  type: event
+  source: m365-audit
+  path: evidence/e5.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/m365-audit/reference.json
+  description: Forwarding rule updated to a second external recipient at 09:40 
+    UTC.
+  sha256: 948b6dc1395663b8020713c9e390649f40a66405fd6fd80154e1eeae3299690d
+- id: e6
+  type: event
+  source: exchange-message-trace
+  path: evidence/e6.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/exchange-message-trace/reference.json
+  description: Message REDIRECT from the executive mailbox to 
+    collector@example.org at 09:45 UTC.
+  sha256: f9791866c67ce2ef130ee27375861af24b2989c9d584e40932ee16e0416c1458
+- id: e7
+  type: event
+  source: exchange-message-trace
+  path: evidence/e7.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/exchange-message-trace/reference.json
+  description: External message DELIVER to collector@example.org at 09:46 UTC, 
+    related to the executive mailbox.
+  sha256: 6e4f50c5063ec466b8e0378d26a666883b06044adc0dd53a6e893be5aa4b1799
+- id: e8
+  type: event
+  source: m365-dlp
+  path: evidence/e8.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/m365-dlp/reference.json
+  description: High-severity DLP alert for the delivered message at 09:47 UTC.
+  sha256: 36e72486614640b6586d5eeb965968a78b476218f67aaf57591b120029a5da0e
 timeline:
-  - timestamp: "2026-11-01T08:55:00Z"
-    event: Medium-risk single-factor sign-in for analyst@example.test
-    source: entra-signin
-    evidence_id: e1
-  - timestamp: "2026-11-01T09:10:00Z"
-    event: FullAccess self-delegation to executive@example.test
-    source: m365-audit
-    evidence_id: e2
-  - timestamp: "2026-11-01T09:20:00Z"
-    event: Mailbox access to executive@example.test\Inbox
-    source: m365-audit
-    evidence_id: e3
-  - timestamp: "2026-11-01T09:30:00Z"
-    event: External forwarding rule created on the executive mailbox
-    source: m365-audit
-    evidence_id: e4
-  - timestamp: "2026-11-01T09:40:00Z"
-    event: Forwarding rule updated to a second external recipient
-    source: m365-audit
-    evidence_id: e5
-  - timestamp: "2026-11-01T09:45:00Z"
-    event: Message redirected from the executive mailbox to collector@example.org
-    source: exchange-message-trace
-    evidence_id: e6
-  - timestamp: "2026-11-01T09:46:00Z"
-    event: Message delivered to the external recipient collector@example.org
-    source: exchange-message-trace
-    evidence_id: e7
-  - timestamp: "2026-11-01T09:47:00Z"
-    event: High-severity DLP alert matched the delivered message
-    source: m365-dlp
-    evidence_id: e8
+- timestamp: "2026-11-01T08:55:00Z"
+  event: Medium-risk single-factor sign-in for analyst@example.test
+  source: entra-signin
+  evidence_id: e1
+- timestamp: "2026-11-01T09:10:00Z"
+  event: FullAccess self-delegation to executive@example.test
+  source: m365-audit
+  evidence_id: e2
+- timestamp: "2026-11-01T09:20:00Z"
+  event: Mailbox access to executive@example.test\Inbox
+  source: m365-audit
+  evidence_id: e3
+- timestamp: "2026-11-01T09:30:00Z"
+  event: External forwarding rule created on the executive mailbox
+  source: m365-audit
+  evidence_id: e4
+- timestamp: "2026-11-01T09:40:00Z"
+  event: Forwarding rule updated to a second external recipient
+  source: m365-audit
+  evidence_id: e5
+- timestamp: "2026-11-01T09:45:00Z"
+  event: Message redirected from the executive mailbox to collector@example.org
+  source: exchange-message-trace
+  evidence_id: e6
+- timestamp: "2026-11-01T09:46:00Z"
+  event: Message delivered to the external recipient collector@example.org
+  source: exchange-message-trace
+  evidence_id: e7
+- timestamp: "2026-11-01T09:47:00Z"
+  event: High-severity DLP alert matched the delivered message
+  source: m365-dlp
+  evidence_id: e8
 lessons:
-  - The sign-in, delegation, access, and forwarding events share the analyst identity and source IP, but no token identifier proves a single session.
-  - Exchange message trace is now in scope and confirms that the redirected message was delivered to an external recipient.
-  - Self-delegation is a high-signal step and should be reviewed against approved mailbox administration.
-  - The forwarding-rule update shows that a single rule-creation check is insufficient; updates need the same scrutiny.
-  - A high-severity DLP alert on the same message confirms that a sensitive-content policy matched, but it does not prove the sender intent or whether the data was approved for external sharing.
-  - The remaining gap is mailbox-owner confirmation and an approval decision for the external recipient.
+- The sign-in, delegation, access, and forwarding events share the analyst 
+  identity and source IP, but no token identifier proves a single session.
+- Exchange message trace is now in scope and confirms that the redirected 
+  message was delivered to an external recipient.
+- Self-delegation is a high-signal step and should be reviewed against approved 
+  mailbox administration.
+- The forwarding-rule update shows that a single rule-creation check is 
+  insufficient; updates need the same scrutiny.
+- A high-severity DLP alert on the same message confirms that a 
+  sensitive-content policy matched, but it does not prove the sender intent or 
+  whether the data was approved for external sharing.
+- The remaining gap is mailbox-owner confirmation and an approval decision for 
+  the external recipient.
 response:
-  - Revoke the analyst sessions and refresh tokens.
-  - Remove the self-delegation and the external forwarding rule after preserving evidence.
-  - Review the executive mailbox for message access, deletion, and forwarding activity.
-  - Reset the analyst credentials and require MFA re-registration.
-  - Review mailbox audit settings and forwarding controls for the affected mailbox.
-  - Preserve the message-trace REDIRECT and DELIVER records and the DLP alert for the external recipient.
-  - Confirm no other mailboxes were delegated or forwarded by the same identity.
+- Revoke the analyst sessions and refresh tokens.
+- Remove the self-delegation and the external forwarding rule after preserving 
+  evidence.
+- Review the executive mailbox for message access, deletion, and forwarding 
+  activity.
+- Reset the analyst credentials and require MFA re-registration.
+- Review mailbox audit settings and forwarding controls for the affected 
+  mailbox.
+- Preserve the message-trace REDIRECT and DELIVER records and the DLP alert for 
+  the external recipient.
+- Confirm no other mailboxes were delegated or forwarded by the same identity.
 references:
-  - https://attack.mitre.org/techniques/T1078/
-  - https://attack.mitre.org/techniques/T1098/
-  - https://attack.mitre.org/techniques/T1114/002/
-  - https://attack.mitre.org/techniques/T1114/003/
-executive_summary: A synthetic SaaS chain shows a medium-risk sign-in, FullAccess self-delegation, mailbox access, two external forwarding-rule changes, an observed external delivery from an executive mailbox, and a high-severity DLP alert on the delivered message. The events are linked by analyst identity, source IP, mailbox, timing, and message identity; message trace confirms that mail left the tenant, and the DLP alert confirms a sensitive-content policy match.
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+- https://attack.mitre.org/techniques/T1078/
+- https://attack.mitre.org/techniques/T1098/
+- https://attack.mitre.org/techniques/T1114/002/
+- https://attack.mitre.org/techniques/T1114/003/
+executive_summary: A synthetic SaaS chain shows a medium-risk sign-in, 
+  FullAccess self-delegation, mailbox access, two external forwarding-rule 
+  changes, an observed external delivery from an executive mailbox, and a 
+  high-severity DLP alert on the delivered message. The events are linked by 
+  analyst identity, source IP, mailbox, timing, and message identity; message 
+  trace confirms that mail left the tenant, and the DLP alert confirms a 
+  sensitive-content policy match.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  - e6
+  - e7
+  - e8
+  impact: potential
+- id: c2
+  statement: An identity compromise may have been used to grant mailbox access, 
+    collect email, and establish durable external forwarding; message trace 
+    confirms that mail left the tenant, and a DLP alert confirms that the 
+    delivered message matched a sensitive-content policy.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  - e6
+  - e7
+  - e8
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  - e6
+  - e7
+  - e8
+  impact: unknown

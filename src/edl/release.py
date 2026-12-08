@@ -10,7 +10,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from . import config
+from . import __version__, config
 from .artifacts import discover_artifacts
 from .automation import load_playbooks
 from .campaigns import load_campaigns
@@ -30,7 +30,7 @@ from .provenance import (
 from .telemetry import load_sources
 from .utils import sha256_file
 
-VERSION = "1.0.1"
+VERSION = __version__
 ARTIFACTS = (
     "README.md",
     "RELEASE_NOTES.md",
@@ -51,6 +51,12 @@ ARTIFACTS = (
     "reports/detection-debt.md",
     "reports/repository-status.md",
     "reports/translation-report.md",
+    "reports/correlation-audit.md",
+    "reports/campaign-execution.md",
+    "reports/counterfactual-results.md",
+    "lab/datasets/corpus.yaml",
+    "docs/campaigns.md",
+    "docs/quality.md",
     "docs/telemetry-matrix.md",
     "docs/non-goals.md",
 )
@@ -127,7 +133,7 @@ def build_manifest(
         raise ValidationError(f"Required release artifacts are missing: {', '.join(missing)}")
     return {
         "version": VERSION,
-        "source_revision": "v1.0.1",
+        "source_revision": f"v{VERSION}",
         "source_tree_digest": source_tree_digest(root),
         "evidence": {
             "path": candidate_evidence.relative_to(root).as_posix(),
@@ -256,7 +262,7 @@ def rollback(path: Path, root: Path = config.ROOT) -> dict[str, Any]:
 def write_changelog(path: Path, root: Path = config.ROOT) -> Path:
     try:
         result = subprocess.run(
-            ["git", "log", "v1.0.0..HEAD", "--oneline"],
+            ["git", "log", "v1.0.1..HEAD", "--oneline"],
             cwd=str(root),
             text=True,
             capture_output=True,

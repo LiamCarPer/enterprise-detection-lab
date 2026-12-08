@@ -1,0 +1,50 @@
+id: CMP-004-I01
+campaign_id: CMP-004
+name: OAuth to file and Teams data access instance
+description: Executable scenario for OAuth to file and Teams data access. Ground truth is declared before
+  execution.
+scenario: cmp-004-baseline
+ground_truth:
+- step_id: S01
+  expected_detections:
+  - DET-IDN-004
+  expected_status: validated
+- step_id: S02
+  expected_detections:
+  - DET-IDN-009
+  - DET-IDN-010
+  - DET-IDN-011
+  expected_status: validated
+- step_id: S03
+  expected_detections:
+  - DET-IDN-010
+  expected_status: validated
+- step_id: S04
+  expected_detections:
+  - DET-IDN-011
+  expected_status: validated
+- step_id: S05
+  expected_detections:
+  - DET-IDN-012
+  expected_status: validated
+events:
+- detection_id: DET-IDN-004
+  fixture: detections/identity/risky-signin-then-oauth-consent/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-IDN-009
+  fixture: detections/identity/sensitive-oauth-grant-then-app-mail-access/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-IDN-010
+  fixture: detections/identity/sensitive-oauth-grant-then-app-file-access/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-IDN-011
+  fixture: detections/identity/sensitive-oauth-grant-then-app-teams-activity/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-IDN-012
+  fixture: detections/identity/unused-sensitive-oauth-grant/fixtures/positive.json
+  kind: positive
+  scenario: pos-1

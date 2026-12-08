@@ -1,0 +1,16 @@
+id: CF-AGT-001-SESSION
+detection_id: DET-AGT-001
+description: A sensitive tool call in a different agent session must not satisfy the session correlation.
+base:
+  fixture: positive.json
+  scenario: pos-1
+  expected: fires
+counterfactual:
+  fixture: positive.json
+  scenario: pos-1
+  expected: does_not_fire
+  overrides:
+    - source: ai-agent-runtime
+      index: 1
+      path: session.id
+      value: s2

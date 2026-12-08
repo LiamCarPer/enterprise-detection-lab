@@ -20,7 +20,11 @@ metadata status is reported as `lab-promoted`; no deployment is claimed.
 - Investigations: 16
 - Campaigns: 10
 - Campaign steps: 49
-- Campaign step detection support: 47/49 (96%). This is rule-fixture support, not campaign-instance execution.
+- Campaign step rule-fixture support: 47/49 (96%)
+- Campaign instances: 10
+- Correlation audit records: 26
+- Counterfactual suites: 6
+- Corpus entries: 6 (4 available, 2 not executed)
 - Hunts: 8
 - Playbooks: 3
 - Executable backends: 3

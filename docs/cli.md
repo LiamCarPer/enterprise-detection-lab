@@ -153,6 +153,8 @@ edl quality upgrade
 edl quality scorecards
 edl quality debt
 edl quality summary
+edl counterfactual run
+edl counterfactual run --check
 edl shadow run --id DET-END-001
 edl shadow promote --id DET-END-001 --yes
 edl shadow rollback --id DET-END-001
@@ -168,6 +170,10 @@ edl drift health
 ```bash
 edl campaign validate
 edl campaign report
+edl campaign execute
+edl campaign execute --check
+edl correlation report
+edl correlation report --check
 edl hunt validate
 edl hunt report
 edl playbook validate

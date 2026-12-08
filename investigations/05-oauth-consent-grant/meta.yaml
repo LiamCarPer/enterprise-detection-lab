@@ -4,70 +4,125 @@ version: 1.2.0
 status: published
 category: flagship
 domains:
-  - identity
-  - saas
-scenario: A medium-risk single-factor sign-in is followed by user consent to an external application outside the approved inventory with mail and offline-access scopes, then the application reads an executive mailbox.
-hypothesis: Consent phishing or an illicit application grant may have provided durable access to mail without a second sign-in prompt.
+- identity
+- saas
+scenario: A medium-risk single-factor sign-in is followed by user consent to an 
+  external application outside the approved inventory with mail and 
+  offline-access scopes, then the application reads an executive mailbox.
+hypothesis: Consent phishing or an illicit application grant may have provided 
+  durable access to mail without a second sign-in prompt.
 detections:
-  - DET-IDN-001
-  - DET-IDN-004
-  - DET-IDN-009
+- DET-IDN-001
+- DET-IDN-004
+- DET-IDN-009
 owner: detection-engineering
 backup_owner: detection-platform
 review_date: "2027-05-31"
 created: "2026-11-26"
 updated: "2026-11-28"
 evidence:
-  - id: e1
-    type: event
-    source: entra-signin
-    path: evidence/e1.json
-    provenance: Synthetic event from lab/datasets/synthetic/entra-signin/reference.json
-    description: Medium-risk single-factor sign-in for analyst@example.test at 08:55 UTC.
-    sha256: 8243cac27a4740bd6c21e2adb1085b2bf3cfc10406c719cdd1f69d037af626db
-  - id: e2
-    type: event
-    source: entra-audit
-    path: evidence/e2.json
-    provenance: Synthetic event derived from lab/datasets/synthetic/entra-audit/reference.json
-    description: User consent to the non-approved Contoso Analytics application with Mail.Read, offline_access, and failed publisher and redirect trust at 09:05 UTC.
-    sha256: 5306739a0fb56a35d394508da09c67b6df6a29c02b1b298fd68f77a121472e61
-  - id: e3
-    type: event
-    source: m365-audit
-    path: evidence/e3.json
-    provenance: Synthetic event from lab/datasets/synthetic/m365-audit/reference.json
-    description: MailItemsAccessed by Contoso Analytics on the executive mailbox at 09:22 UTC.
-    sha256: aae1488d1b61138146a802734d519d3da2d1da347b1a757b48e9c02db25bb8b8
+- id: e1
+  type: event
+  source: entra-signin
+  path: evidence/e1.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/entra-signin/reference.json
+  description: Medium-risk single-factor sign-in for analyst@example.test at 
+    08:55 UTC.
+  sha256: 8243cac27a4740bd6c21e2adb1085b2bf3cfc10406c719cdd1f69d037af626db
+- id: e2
+  type: event
+  source: entra-audit
+  path: evidence/e2.json
+  provenance: Synthetic event derived from 
+    lab/datasets/synthetic/entra-audit/reference.json
+  description: User consent to the non-approved Contoso Analytics application 
+    with Mail.Read, offline_access, and failed publisher and redirect trust at 
+    09:05 UTC.
+  sha256: 5306739a0fb56a35d394508da09c67b6df6a29c02b1b298fd68f77a121472e61
+- id: e3
+  type: event
+  source: m365-audit
+  path: evidence/e3.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/m365-audit/reference.json
+  description: MailItemsAccessed by Contoso Analytics on the executive mailbox 
+    at 09:22 UTC.
+  sha256: aae1488d1b61138146a802734d519d3da2d1da347b1a757b48e9c02db25bb8b8
 timeline:
-  - timestamp: "2026-11-01T08:55:00Z"
-    event: Medium-risk single-factor sign-in for analyst@example.test
-    source: entra-signin
-    evidence_id: e1
-  - timestamp: "2026-11-01T09:05:00Z"
-    event: User consent grant to non-approved Contoso Analytics with mail, offline-access, and failed publisher and redirect trust
-    source: entra-audit
-    evidence_id: e2
-  - timestamp: "2026-11-01T09:22:00Z"
-    event: Contoso Analytics accessed the executive mailbox
-    source: m365-audit
-    evidence_id: e3
+- timestamp: "2026-11-01T08:55:00Z"
+  event: Medium-risk single-factor sign-in for analyst@example.test
+  source: entra-signin
+  evidence_id: e1
+- timestamp: "2026-11-01T09:05:00Z"
+  event: User consent grant to non-approved Contoso Analytics with mail, 
+    offline-access, and failed publisher and redirect trust
+  source: entra-audit
+  evidence_id: e2
+- timestamp: "2026-11-01T09:22:00Z"
+  event: Contoso Analytics accessed the executive mailbox
+  source: m365-audit
+  evidence_id: e3
 lessons:
-  - User consent with offline access can create durable application access without another password prompt.
-  - The consent record identifies the application and scopes, but not the application publisher's intent.
-  - Mail access by the application is observed; token exchange and actor attribution remain inferred.
-  - The application is absent from the approved inventory and has failed publisher and redirect trust; the inventory and reputation feed must be maintained.
-  - Admin consent is a separate path and is intentionally excluded from this detection.
+- User consent with offline access can create durable application access without
+  another password prompt.
+- The consent record identifies the application and scopes, but not the 
+  application publisher's intent.
+- Mail access by the application is observed; token exchange and actor 
+  attribution remain inferred.
+- The application is absent from the approved inventory and has failed publisher
+  and redirect trust; the inventory and reputation feed must be maintained.
+- Admin consent is a separate path and is intentionally excluded from this 
+  detection.
 response:
-  - Revoke the user's consent and refresh tokens.
-  - Disable or remove the application service principal after preserving evidence.
-  - Revoke application credentials and review granted permissions.
-  - Review mailbox and file access for the application and other consenting users.
-  - Reset the user's credentials if the originating sign-in is suspicious.
-  - Add the application to a tenant deny or approval workflow.
+- Revoke the user's consent and refresh tokens.
+- Disable or remove the application service principal after preserving evidence.
+- Revoke application credentials and review granted permissions.
+- Review mailbox and file access for the application and other consenting users.
+- Reset the user's credentials if the originating sign-in is suspicious.
+- Add the application to a tenant deny or approval workflow.
 references:
-  - https://attack.mitre.org/techniques/T1078/
-  - https://attack.mitre.org/techniques/T1528/
-  - https://attack.mitre.org/techniques/T1114/002/
-executive_summary: A synthetic identity chain shows a medium-risk single-factor sign-in, user consent to an external application outside the approved inventory with mail and offline-access scopes, and mail access by that application. The consent and access events are observed; token exchange and actor intent remain inferred.
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+- https://attack.mitre.org/techniques/T1078/
+- https://attack.mitre.org/techniques/T1528/
+- https://attack.mitre.org/techniques/T1114/002/
+executive_summary: A synthetic identity chain shows a medium-risk single-factor 
+  sign-in, user consent to an external application outside the approved 
+  inventory with mail and offline-access scopes, and mail access by that 
+  application. The consent and access events are observed; token exchange and 
+  actor intent remain inferred.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  - e3
+  impact: potential
+- id: c2
+  statement: Consent phishing or an illicit application grant may have provided 
+    durable access to mail without a second sign-in prompt.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  - e3
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  - e3
+  impact: unknown

@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 5 applicable drift cases detected for azure-activity.",
   "detection_id": "DET-CLD-008",
-  "evaluated_at": "2026-11-30T04:12:24.406873Z",
-  "evaluator_version": "1.0.1",
+  "evaluated_at": "2026-12-08T22:03:50.714766Z",
+  "evaluator_version": "1.0.2",
   "executed_cases": 5,
   "kind": "drift",
   "results": [

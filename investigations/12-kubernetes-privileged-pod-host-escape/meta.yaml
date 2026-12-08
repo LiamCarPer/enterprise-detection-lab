@@ -5,10 +5,10 @@ status: tested
 category: supporting
 domains:
 - kubernetes
-scenario: A privileged pod, a shell inside a container, and a cluster-admin role binding describe a synthetic
-  Kubernetes privilege path.
-hypothesis: A privileged workload that spawns a shell and gains cluster-admin rights can lead to host
-  or cluster compromise.
+scenario: A privileged pod, a shell inside a container, and a cluster-admin role
+  binding describe a synthetic Kubernetes privilege path.
+hypothesis: A privileged workload that spawns a shell and gains cluster-admin 
+  rights can lead to host or cluster compromise.
 detections:
 - DET-K8S-001
 - DET-K8S-002
@@ -23,21 +23,24 @@ evidence:
   type: event
   source: kubernetes-audit
   path: evidence/e1.json
-  provenance: Synthetic event from lab/datasets/synthetic/kubernetes-audit/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/kubernetes-audit/reference.json
   description: Privileged pod creation request.
   sha256: 5e743f1d0d9b5f61c5ce912d91d6295fe226f93e4cea59cfa8aaa102c9c376db
 - id: e2
   type: event
   source: kubernetes-audit
   path: evidence/e2.json
-  provenance: Synthetic event from lab/datasets/synthetic/kubernetes-audit/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/kubernetes-audit/reference.json
   description: Cluster-admin role binding request.
   sha256: fed034245627b55cebf181ea1f8b9d94e5a5cf9c5e55a452064ce2dbf66e0b8f
 - id: e3
   type: event
   source: kubernetes-audit
   path: evidence/e3.json
-  provenance: Synthetic event from lab/datasets/synthetic/kubernetes-audit/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/kubernetes-audit/reference.json
   description: Related Kubernetes audit event.
   sha256: 7dcf81ed285a23cef5f53c6776c2eaba1d6bd36c25410275de763d59a61f2318
 - id: e4
@@ -73,12 +76,12 @@ response:
 - Rotate service account tokens used by the pod.
 - Review node access and container runtime logs.
 - Require approval for privileged workload changes.
-executive_summary: A privileged pod, a shell inside a container, and a cluster-admin role binding describe
-  a synthetic Kubernetes privilege path. The evidence is synthetic and the actor attribution remains an
-  inference.
+executive_summary: A privileged pod, a shell inside a container, and a 
+  cluster-admin role binding describe a synthetic Kubernetes privilege path. The
+  evidence is synthetic and the actor attribution remains an inference.
 hypotheses_tested:
-- hypothesis: A privileged workload that spawns a shell and gains cluster-admin rights can lead to host
-    or cluster compromise.
+- hypothesis: A privileged workload that spawns a shell and gains cluster-admin 
+    rights can lead to host or cluster compromise.
   result: accepted
   evidence:
   - e1
@@ -86,8 +89,8 @@ hypotheses_tested:
   - e3
   - e4
 hypotheses_rejected:
-- A benign administrative workflow explains every event without a shared identity, session, or timing
-  link.
+- A benign administrative workflow explains every event without a shared 
+  identity, session, or timing link.
 detection_gaps:
 - No host filesystem or kernel telemetry.
 - No admission controller policy evidence.
@@ -104,4 +107,42 @@ post_incident_changes:
 - Update the runbook with the observed evidence.
 campaigns:
 - CMP-006
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: potential
+- id: c2
+  statement: A privileged workload that spawns a shell and gains cluster-admin 
+    rights can lead to host or cluster compromise.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: unknown

@@ -7,10 +7,12 @@ domains:
 - agent
 - cloud
 - saas
-scenario: An approved coding agent consumes untrusted content, invokes an untrusted shell tool, reads
-  a secret outside its allowlist, and transfers sensitive data to an external destination.
-hypothesis: Observable agent tool, identity, secret, and data-transfer events can reveal indirect prompt
-  injection or MCP tool abuse without inspecting prompt text.
+scenario: An approved coding agent consumes untrusted content, invokes an 
+  untrusted shell tool, reads a secret outside its allowlist, and transfers 
+  sensitive data to an external destination.
+hypothesis: Observable agent tool, identity, secret, and data-transfer events 
+  can reveal indirect prompt injection or MCP tool abuse without inspecting 
+  prompt text.
 detections:
 - DET-AGT-001
 - DET-AGT-002
@@ -28,35 +30,40 @@ evidence:
   type: event
   source: ai-agent-runtime
   path: evidence/e1.json
-  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/ai-agent-runtime/reference.json
   description: Agent session start.
   sha256: 99c7c85cc265456eb94fe89b1b3e7616e18bfe4835ed81fec75d6ff94db1a47c
 - id: e2
   type: event
   source: ai-agent-runtime
   path: evidence/e2.json
-  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/ai-agent-runtime/reference.json
   description: Untrusted content ingestion.
   sha256: 59f293dc2651a3b5656f7cee6d7bb3c9fd8117246906f175d50d8ea1daf4d3e6
 - id: e3
   type: event
   source: ai-agent-runtime
   path: evidence/e3.json
-  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/ai-agent-runtime/reference.json
   description: Untrusted shell tool invocation.
   sha256: 1eeb7af53a6232e1ae0809a6ff5b1ea20b79e20b7d86fbeb0fbf5bd123852f4f
 - id: e4
   type: event
   source: ai-agent-runtime
   path: evidence/e4.json
-  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/ai-agent-runtime/reference.json
   description: Secret access outside the allowlist.
   sha256: b95d70e7d0701eae71911d2cbf7db30b241bc2c8577eec9237d57a53ff337f70
 - id: e5
   type: event
   source: ai-agent-runtime
   path: evidence/e5.json
-  provenance: Synthetic event from lab/datasets/synthetic/ai-agent-runtime/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/ai-agent-runtime/reference.json
   description: External transfer of high-sensitivity data.
   sha256: c81f75711d3bb54615ba3b33537e7462828ba4cbf048abca8d147e1246527931
 timeline:
@@ -81,7 +88,8 @@ timeline:
   source: ai-agent-runtime
   evidence_id: e5
 lessons:
-- Behavioral telemetry reveals tool and data access without collecting prompt text.
+- Behavioral telemetry reveals tool and data access without collecting prompt 
+  text.
 - A single agent session can cross identity, secret, and data boundaries.
 - Agent inventory and tool trust must be maintained outside the model.
 response:
@@ -89,12 +97,14 @@ response:
 - Remove the untrusted MCP server and shell tool.
 - Rotate the accessed secret and review cloud role use.
 - Block the external destination and preserve the agent trace.
-executive_summary: An approved coding agent consumes untrusted content, invokes an untrusted shell tool,
-  reads a secret outside its allowlist, and transfers sensitive data to an external destination. The evidence
-  is synthetic and the actor attribution remains an inference.
+executive_summary: An approved coding agent consumes untrusted content, invokes 
+  an untrusted shell tool, reads a secret outside its allowlist, and transfers 
+  sensitive data to an external destination. The evidence is synthetic and the 
+  actor attribution remains an inference.
 hypotheses_tested:
-- hypothesis: Observable agent tool, identity, secret, and data-transfer events can reveal indirect prompt
-    injection or MCP tool abuse without inspecting prompt text.
+- hypothesis: Observable agent tool, identity, secret, and data-transfer events 
+    can reveal indirect prompt injection or MCP tool abuse without inspecting 
+    prompt text.
   result: accepted
   evidence:
   - e1
@@ -103,8 +113,8 @@ hypotheses_tested:
   - e4
   - e5
 hypotheses_rejected:
-- A benign administrative workflow explains every event without a shared identity, session, or timing
-  link.
+- A benign administrative workflow explains every event without a shared 
+  identity, session, or timing link.
 detection_gaps:
 - No model-level prompt or completion inspection.
 - No runtime attestation of the agent binary.
@@ -121,4 +131,46 @@ post_incident_changes:
 - Update the runbook with the observed evidence.
 campaigns:
 - CMP-008
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  impact: potential
+- id: c2
+  statement: Observable agent tool, identity, secret, and data-transfer events 
+    can reveal indirect prompt injection or MCP tool abuse without inspecting 
+    prompt text.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  - e5
+  impact: unknown

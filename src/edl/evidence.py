@@ -97,7 +97,15 @@ def write_mutation_evidence(root: Path, detection_id: str) -> Path:
         "corpus_sha256": corpus_sha,
         "evaluator_version": __version__,
         "evaluated_at": _now(),
-        "cases": [result.__dict__ for result in results],
+        "cases": [
+            {
+                **result.__dict__,
+                "status": result.status,
+                "class": result.mutation_class,
+                "executed": result.executed,
+            }
+            for result in results
+        ],
         "detail": detail,
     }
     return _write(evidence_path(root, detection_id, "mutation"), payload)

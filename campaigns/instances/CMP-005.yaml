@@ -1,0 +1,56 @@
+id: CMP-005-I01
+campaign_id: CMP-005
+name: macOS to SaaS session theft to cloud instance
+description: Executable scenario for macOS to SaaS session theft to cloud. Ground truth is declared before
+  execution.
+scenario: cmp-005-baseline
+ground_truth:
+- step_id: S01
+  expected_detections:
+  - DET-END-005
+  expected_status: validated
+- step_id: S02
+  expected_detections:
+  - DET-END-006
+  expected_status: validated
+- step_id: S03
+  expected_detections:
+  - DET-END-007
+  expected_status: validated
+- step_id: S04
+  expected_detections:
+  - DET-END-008
+  expected_status: validated
+- step_id: S05
+  expected_detections:
+  - DET-IDN-006
+  expected_status: validated
+- step_id: S06
+  expected_detections:
+  - DET-CLD-001
+  expected_status: validated
+events:
+- detection_id: DET-END-005
+  fixture: detections/endpoint/macos-unsigned-user-writable-execution/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-END-006
+  fixture: detections/endpoint/macos-browser-credential-store-access/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-END-007
+  fixture: detections/endpoint/macos-launch-agent-user-writable/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-END-008
+  fixture: detections/endpoint/macos-tcc-full-disk-access-unsigned/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-IDN-006
+  fixture: detections/identity/session-replay-new-ip/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-CLD-001
+  fixture: detections/cloud/iam-access-key-created/fixtures/positive.json
+  kind: positive
+  scenario: positive-001

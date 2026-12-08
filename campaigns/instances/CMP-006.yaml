@@ -1,0 +1,44 @@
+id: CMP-006-I01
+campaign_id: CMP-006
+name: Kubernetes to cloud credential access instance
+description: Executable scenario for Kubernetes to cloud credential access. Ground truth is declared before
+  execution.
+scenario: cmp-006-baseline
+ground_truth:
+- step_id: S01
+  expected_detections:
+  - DET-K8S-001
+  expected_status: validated
+- step_id: S02
+  expected_detections:
+  - DET-K8S-002
+  expected_status: validated
+- step_id: S03
+  expected_detections:
+  - DET-K8S-003
+  expected_status: validated
+- step_id: S04
+  expected_detections: []
+  expected_status: unobservable
+  observability_gap: No tested detection covers this step in the current corpus; tracked in the gap backlog.
+- step_id: S05
+  expected_detections:
+  - DET-CLD-001
+  expected_status: validated
+events:
+- detection_id: DET-K8S-001
+  fixture: detections/kubernetes/privileged-pod-created/fixtures/positive.json
+  kind: positive
+  scenario: positive-001
+- detection_id: DET-K8S-002
+  fixture: detections/kubernetes/shell-spawned-in-container/fixtures/positive.json
+  kind: positive
+  scenario: positive-001
+- detection_id: DET-K8S-003
+  fixture: detections/kubernetes/cluster-admin-role-binding/fixtures/positive.json
+  kind: positive
+  scenario: positive-001
+- detection_id: DET-CLD-001
+  fixture: detections/cloud/iam-access-key-created/fixtures/positive.json
+  kind: positive
+  scenario: positive-001

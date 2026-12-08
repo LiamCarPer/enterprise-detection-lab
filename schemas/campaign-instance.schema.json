@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LiamCarPer/enterprise-detection-lab/main/schemas/campaign-instance.schema.json",
+  "title": "Campaign instance",
+  "description": "Schema for campaigns/instances/*.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "campaign_id", "name", "description", "scenario", "ground_truth", "events"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^CMP-[0-9]{3}-I[0-9]{2}$"},
+    "campaign_id": {"type": "string", "pattern": "^CMP-[0-9]{3}$"},
+    "name": {"type": "string", "minLength": 5},
+    "description": {"type": "string", "minLength": 20},
+    "scenario": {"type": "string", "minLength": 5},
+    "ground_truth": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step_id", "expected_detections", "expected_status"],
+        "properties": {
+          "step_id": {"type": "string", "pattern": "^S[0-9]{2}$"},
+          "expected_detections": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^DET-(IDN|END|CLD|SAA|NET|K8S|AGT)-[0-9]{3}$"}
+          },
+          "expected_entities": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean"]}
+          },
+          "evidence_ids": {"type": "array", "items": {"type": "string"}},
+          "expected_status": {
+            "type": "string",
+            "enum": ["validated", "partial", "missed", "unobservable", "not_executed"]
+          },
+          "observability_gap": {"type": "string"}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["detection_id", "fixture"],
+        "properties": {
+          "detection_id": {"type": "string", "pattern": "^DET-(IDN|END|CLD|SAA|NET|K8S|AGT)-[0-9]{3}$"},
+          "fixture": {"type": "string", "minLength": 1},
+          "kind": {"type": "string", "enum": ["positive", "negative", "benign"]},
+          "scenario": {"type": "string"}
+        }
+      }
+    }
+  }
+}

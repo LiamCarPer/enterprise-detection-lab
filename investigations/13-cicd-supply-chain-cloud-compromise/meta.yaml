@@ -6,10 +6,10 @@ category: supporting
 domains:
 - saas
 - cloud
-scenario: A GitHub organization owner change, workflow tampering, and an IAM access key creation describe
-  a synthetic supply-chain path.
-hypothesis: A source control or CI/CD compromise can be used to reach cloud credentials and establish
-  persistence.
+scenario: A GitHub organization owner change, workflow tampering, and an IAM 
+  access key creation describe a synthetic supply-chain path.
+hypothesis: A source control or CI/CD compromise can be used to reach cloud 
+  credentials and establish persistence.
 detections:
 - DET-SAA-002
 - DET-SAA-010
@@ -25,28 +25,32 @@ evidence:
   type: event
   source: github-audit
   path: evidence/e1.json
-  provenance: Synthetic event from lab/datasets/synthetic/github-audit/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/github-audit/reference.json
   description: Organization owner change.
   sha256: 5588b4be37281d6862cc1ee9279cdbf5b59edfc342288f8176a039f3dba86d86
 - id: e2
   type: event
   source: github-audit
   path: evidence/e2.json
-  provenance: Synthetic event from lab/datasets/synthetic/github-audit/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/github-audit/reference.json
   description: Workflow update event.
   sha256: 6c90b22f3840084e1d7468954887509119f348eda9b31670d8e8b47e0d381f49
 - id: e3
   type: event
   source: aws-cloudtrail
   path: evidence/e3.json
-  provenance: Synthetic event from lab/datasets/synthetic/aws-cloudtrail/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/aws-cloudtrail/reference.json
   description: IAM access key creation.
   sha256: 6259086fdf538a631a280a6abc9de5750537a35adbc2531bc71a2af5239f1666
 - id: e4
   type: event
   source: aws-cloudtrail
   path: evidence/e4.json
-  provenance: Synthetic event from lab/datasets/synthetic/aws-cloudtrail/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/aws-cloudtrail/reference.json
   description: Related CloudTrail event.
   sha256: 42338fd2558d81fbeeafe32e65615be92503a42e7b8fe693bb9f8b7b1a8e6837
 timeline:
@@ -67,7 +71,8 @@ timeline:
   source: aws-cloudtrail
   evidence_id: e4
 lessons:
-- Source control and cloud evidence are linked by timing and actor, not a single session identifier.
+- Source control and cloud evidence are linked by timing and actor, not a single
+  session identifier.
 - The lab does not execute a workflow.
 - Owner and workflow changes need branch protection and review evidence.
 response:
@@ -75,12 +80,12 @@ response:
 - Revert the workflow change and rotate exposed secrets.
 - Deactivate the IAM access key and review its use.
 - Require signed commits and protected workflow files.
-executive_summary: A GitHub organization owner change, workflow tampering, and an IAM access key creation
-  describe a synthetic supply-chain path. The evidence is synthetic and the actor attribution remains
-  an inference.
+executive_summary: A GitHub organization owner change, workflow tampering, and 
+  an IAM access key creation describe a synthetic supply-chain path. The 
+  evidence is synthetic and the actor attribution remains an inference.
 hypotheses_tested:
-- hypothesis: A source control or CI/CD compromise can be used to reach cloud credentials and establish
-    persistence.
+- hypothesis: A source control or CI/CD compromise can be used to reach cloud 
+    credentials and establish persistence.
   result: accepted
   evidence:
   - e1
@@ -88,8 +93,8 @@ hypotheses_tested:
   - e3
   - e4
 hypotheses_rejected:
-- A benign administrative workflow explains every event without a shared identity, session, or timing
-  link.
+- A benign administrative workflow explains every event without a shared 
+  identity, session, or timing link.
 detection_gaps:
 - No CI runner logs.
 - No artifact or container image provenance.
@@ -106,4 +111,42 @@ post_incident_changes:
 - Update the runbook with the observed evidence.
 campaigns:
 - CMP-007
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: potential
+- id: c2
+  statement: A source control or CI/CD compromise can be used to reach cloud 
+    credentials and establish persistence.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: unknown

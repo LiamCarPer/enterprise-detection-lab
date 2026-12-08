@@ -26,6 +26,7 @@ SOURCE_PATHS = (
     "detections",
     "investigations",
     "campaigns",
+    "counterfactuals",
     "hunts",
     "playbooks",
     "lab/bootstrap",
@@ -104,7 +105,7 @@ def _digest_group(root: Path, relative: str, pattern: str = "*") -> str:
 
 def artifact_digests(root: Path = config.ROOT) -> dict[str, str]:
     """Return grouped digests that bind evidence to implementation inputs."""
-    return {
+    digests = {
         "source_modules": _digest_group(root, "src/edl", "*.py"),
         "schemas": _digest_group(root, "schemas", "*.json"),
         "telemetry_contracts": _digest_group(root, "telemetry/sources", "*.yaml"),
@@ -112,6 +113,8 @@ def artifact_digests(root: Path = config.ROOT) -> dict[str, str]:
         "detection_packages": _digest_group(root, "detections", "*"),
         "investigations": _digest_group(root, "investigations", "*"),
         "campaigns": _digest_group(root, "campaigns", "*.yaml"),
+        "campaign_instances": _digest_group(root, "campaigns/instances", "*.yaml"),
+        "counterfactuals": _digest_group(root, "counterfactuals", "*.yaml"),
         "hunts": _digest_group(root, "hunts", "*"),
         "playbooks": _digest_group(root, "playbooks", "*.yaml"),
         "fixtures": _digest_group(root, "detections", "*.json"),
@@ -122,6 +125,9 @@ def artifact_digests(root: Path = config.ROOT) -> dict[str, str]:
         "compose": sha256_file(root / "compose.yaml"),
         "ci_workflows": _digest_group(root, ".github/workflows", "*.yml"),
     }
+    if (root / "lab/datasets/corpus.yaml").is_file():
+        digests["corpus_manifest"] = sha256_file(root / "lab/datasets/corpus.yaml")
+    return digests
 
 
 def environment_identity(root: Path = config.ROOT) -> dict[str, Any]:

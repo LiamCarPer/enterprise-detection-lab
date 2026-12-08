@@ -26,6 +26,17 @@ from .ingest import OpenSearchClient, normalize_event
 from .loader import load_json, load_mapping
 from .telemetry import TelemetrySource, load_sources
 
+MUTATION_CLASSES = {
+    "field_order": "input_format",
+    "timestamp_format": "input_format",
+    "nulls": "input_format",
+    "unicode": "input_format",
+    "nested_flat": "input_format",
+    "case": "input_format",
+    "duplicate": "input_format",
+    "out_of_order": "input_format",
+}
+
 
 @dataclass(frozen=True)
 class MutationResult:
@@ -34,6 +45,20 @@ class MutationResult:
     applicable: bool
     passed: bool
     detail: str
+
+    @property
+    def mutation_class(self) -> str:
+        return MUTATION_CLASSES.get(self.mutation, "unknown")
+
+    @property
+    def status(self) -> str:
+        if not self.applicable:
+            return "not_applicable"
+        return "passed" if self.passed else "failed"
+
+    @property
+    def executed(self) -> bool:
+        return self.applicable
 
 
 def _shift_timestamps(value: Any) -> Any:

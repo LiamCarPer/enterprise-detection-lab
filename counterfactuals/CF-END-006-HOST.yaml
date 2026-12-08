@@ -1,0 +1,16 @@
+id: CF-END-006-HOST
+detection_id: DET-END-006
+description: A credential-store file access on a different host must not satisfy the macOS correlation.
+base:
+  fixture: positive.json
+  scenario: pos-1
+  expected: fires
+counterfactual:
+  fixture: positive.json
+  scenario: pos-1
+  expected: does_not_fire
+  overrides:
+    - source: macos-endpoint
+      index: 1
+      path: host
+      value: MAC-02

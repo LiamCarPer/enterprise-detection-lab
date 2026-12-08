@@ -5,7 +5,7 @@ status: tested
 domain: identity
 severity: high
 hypothesis: A consent or OAuth permission grant to an unapproved application with file scopes and offline access, followed by file access by that application, can indicate consent phishing and data collection from SharePoint or OneDrive.
-description: Correlates a successful Entra audit consent or OAuth permission grant to an application outside the approved inventory with a sensitive file scope and offline access, followed by successful Microsoft 365 file access by the same application within 60 minutes.
+description: Correlates a successful Entra audit consent or OAuth permission grant to an application outside the approved inventory with a sensitive file scope and offline access, followed by successful Microsoft 365 file access carrying the same application display name within 60 minutes. The display name is a correlation key, not verified application identity.
 owner: detection-engineering
 backup_owner: detection-platform
 review_date: "2027-05-31"

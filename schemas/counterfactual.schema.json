@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LiamCarPer/enterprise-detection-lab/main/schemas/counterfactual.schema.json",
+  "title": "Semantic counterfactual suite",
+  "description": "Schema for counterfactuals/*.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "detection_id", "description", "base", "counterfactual"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^CF-[A-Z0-9-]{3,40}$"},
+    "detection_id": {"type": "string", "pattern": "^DET-(IDN|END|CLD|SAA|NET|K8S|AGT)-[0-9]{3}$"},
+    "description": {"type": "string", "minLength": 20},
+    "base": {"$ref": "#/$defs/scenario"},
+    "counterfactual": {"$ref": "#/$defs/scenario"}
+  },
+  "$defs": {
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture", "scenario", "expected"],
+      "properties": {
+        "fixture": {"type": "string", "minLength": 1},
+        "scenario": {"type": "string", "minLength": 1},
+        "expected": {"type": "string", "enum": ["fires", "does_not_fire"]},
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "index", "path", "value"],
+            "properties": {
+              "source": {"type": "string", "minLength": 1},
+              "index": {"type": "integer", "minimum": 0},
+              "path": {"type": "string", "minLength": 1},
+              "value": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

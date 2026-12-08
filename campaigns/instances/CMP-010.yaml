@@ -1,0 +1,39 @@
+id: CMP-010-I01
+campaign_id: CMP-010
+name: Insider data exfiltration instance
+description: Executable scenario for Insider data exfiltration. Ground truth is declared before execution.
+scenario: cmp-010-baseline
+ground_truth:
+- step_id: S01
+  expected_detections:
+  - DET-SAA-012
+  expected_status: validated
+- step_id: S02
+  expected_detections:
+  - DET-SAA-007
+  expected_status: validated
+- step_id: S03
+  expected_detections:
+  - DET-SAA-008
+  expected_status: validated
+- step_id: S04
+  expected_detections:
+  - DET-SAA-009
+  expected_status: validated
+events:
+- detection_id: DET-SAA-012
+  fixture: detections/saas/finance-download-external-delivery/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-SAA-007
+  fixture: detections/saas/forwarding-rule-then-external-delivery/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-SAA-008
+  fixture: detections/saas/external-delivery-dlp-match/fixtures/positive.json
+  kind: positive
+  scenario: pos-1
+- detection_id: DET-SAA-009
+  fixture: detections/saas/denied-exception-dlp-delivery/fixtures/positive.json
+  kind: positive
+  scenario: pos-1

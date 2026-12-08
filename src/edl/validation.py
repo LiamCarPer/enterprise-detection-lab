@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import shutil
 import subprocess
 from datetime import date
@@ -18,8 +19,10 @@ from .artifacts import (
     relative_path,
 )
 from .automation import load_playbooks
+from .campaign_runtime import load_campaign_instances
 from .campaigns import load_campaigns, validate_campaigns
 from .cloud import load_cloud_config
+from .corpus import verify_corpus_manifest
 from .errors import AutomationError, ValidationError
 from .hunts import load_hunts, validate_hunts
 from .inventory import load_inventory, validate_inventory
@@ -341,6 +344,50 @@ def _validate_investigation(
                     _issue(result, "evidence.path", f"Evidence path is not safe: {path_value}")
                 elif not (ref.path / path_value).exists():
                     _issue(result, "evidence.missing", f"Evidence file not found: {path_value}")
+                else:
+                    expected_sha = item.get("sha256")
+                    if isinstance(expected_sha, str):
+                        actual_sha = hashlib.sha256(
+                            (ref.path / path_value).read_bytes()
+                        ).hexdigest()
+                        if actual_sha.lower() != expected_sha.lower():
+                            _issue(
+                                result,
+                                "evidence.integrity",
+                                f"Evidence hash mismatch: {path_value}",
+                            )
+
+    claims = meta.get("claims")
+    if isinstance(claims, list):
+        seen_claims: set[str] = set()
+        for claim in claims:
+            if not isinstance(claim, dict):
+                continue
+            claim_id = str(claim.get("id", ""))
+            if claim_id in seen_claims:
+                _issue(result, "claim.duplicate", f"Duplicate claim ID: {claim_id}")
+            seen_claims.add(claim_id)
+            for evidence_id in claim.get("evidence", []):
+                if isinstance(evidence_id, str) and evidence_id not in evidence_ids:
+                    _issue(
+                        result,
+                        "claim.evidence",
+                        f"Claim {claim_id} references unknown evidence: {evidence_id}",
+                    )
+            state = claim.get("state")
+            impact = claim.get("impact")
+            if impact == "confirmed" and not claim.get("evidence"):
+                _issue(
+                    result,
+                    "claim.impact",
+                    f"Claim {claim_id} cannot confirm impact without evidence",
+                )
+            if state in {"unresolved", "unobservable", "contradicted"} and impact == "confirmed":
+                _issue(
+                    result,
+                    "claim.state",
+                    f"Claim {claim_id} cannot confirm impact in state {state}",
+                )
 
     timeline = meta.get("timeline")
     if isinstance(timeline, list):
@@ -497,6 +544,13 @@ def _validate_cloud_config(root: Path, report: ValidationReport) -> ArtifactResu
     return result
 
 
+def _validate_corpus(root: Path, report: ValidationReport) -> None:
+    if not (root / "lab" / "datasets" / "corpus.yaml").is_file():
+        return
+    for error in verify_corpus_manifest(root):
+        _global_issue(report, "corpus.integrity", error)
+
+
 def _validate_rejected(root: Path, report: ValidationReport) -> None:
     path = root / "detections" / "rejected.yaml"
     if not path.exists():
@@ -533,6 +587,44 @@ def _validate_campaign_artifacts(
             _global_issue(report, "campaign", error)
     except ValidationError as exc:
         _global_issue(report, "campaign.load", str(exc))
+        return
+    try:
+        instances = load_campaign_instances(root)
+    except ValidationError as exc:
+        _global_issue(report, "campaign.instance.load", str(exc))
+        return
+    campaign_steps = {campaign.id: {step.id for step in campaign.steps} for campaign in campaigns}
+    for instance in instances:
+        steps = campaign_steps.get(instance.campaign_id)
+        if steps is None:
+            _global_issue(
+                report,
+                "campaign.instance.campaign",
+                f"{instance.id}: unknown campaign {instance.campaign_id}",
+            )
+            continue
+        for truth in instance.ground_truth:
+            if truth.step_id not in steps:
+                _global_issue(
+                    report,
+                    "campaign.instance.step",
+                    f"{instance.id}: unknown step {truth.step_id}",
+                )
+            for detection_id in truth.expected_detections:
+                if detection_id not in detection_ids:
+                    _global_issue(
+                        report,
+                        "campaign.instance.detection",
+                        f"{instance.id}: unknown detection {detection_id}",
+                    )
+        for event in instance.events:
+            detection_id = str(event.get("detection_id", ""))
+            if detection_id not in detection_ids:
+                _global_issue(
+                    report,
+                    "campaign.instance.event",
+                    f"{instance.id}: unknown detection {detection_id}",
+                )
 
 
 def _validate_hunt_artifacts(
@@ -687,6 +779,7 @@ def validate_repository(
                 str(item["id"]) for item in evidence if isinstance(item, dict) and "id" in item
             }
     _validate_rejected(root, report)
+    _validate_corpus(root, report)
     _validate_campaign_artifacts(
         root, report, active_detection_ids, investigation_ids, evidence_ids
     )

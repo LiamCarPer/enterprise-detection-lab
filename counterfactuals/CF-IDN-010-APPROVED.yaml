@@ -1,0 +1,20 @@
+id: CF-IDN-010-APPROVED
+detection_id: DET-IDN-010
+description: An approved application with an approved redirect URI must not satisfy the unapproved-application predicate.
+base:
+  fixture: positive.json
+  scenario: pos-1
+  expected: fires
+counterfactual:
+  fixture: positive.json
+  scenario: pos-1
+  expected: does_not_fire
+  overrides:
+    - source: entra-audit
+      index: 0
+      path: targetResources.0.appId
+      value: 00000000-0000-4000-8000-000000009101
+    - source: entra-audit
+      index: 0
+      path: targetResources.0.redirectUri
+      value: https://login.approved.example/callback

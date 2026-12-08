@@ -1,0 +1,16 @@
+id: CF-IDN-004-RISK
+detection_id: DET-IDN-004
+description: A medium-risk sign-in followed by consent must not fire when the sign-in risk condition is removed.
+base:
+  fixture: positive.json
+  scenario: pos-1
+  expected: fires
+counterfactual:
+  fixture: positive.json
+  scenario: pos-1
+  expected: does_not_fire
+  overrides:
+    - source: entra-signin
+      index: 0
+      path: riskLevelDuringSignIn
+      value: none

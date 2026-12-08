@@ -14,6 +14,12 @@ from . import lab as lab_controller
 from .artifacts import discover_artifacts
 from .automation import execute_playbook, issue_approval, load_playbooks, rollback_playbook
 from .backends import run_conformance, write_conformance
+from .campaign_runtime import (
+    evaluate_campaign_instances,
+    load_campaign_instances,
+    render_campaign_execution_report,
+    write_campaign_execution_report,
+)
 from .campaigns import (
     attack_navigator_layer,
     evaluate_campaigns,
@@ -24,7 +30,17 @@ from .campaigns import (
     write_attack_navigator,
     write_campaign_report,
 )
+from .correlation import (
+    audit_correlations,
+    render_correlation_report,
+    write_correlation_report,
+)
 from .cost import write_cost_model
+from .counterfactual import (
+    render_counterfactual_report,
+    run_counterfactuals,
+    write_counterfactual_report,
+)
 from .detection import BaselineResult, DetectionResult, run_baseline, run_detections
 from .docs_check import check_all
 from .drift import evaluate_drift, write_drift_report, write_telemetry_health
@@ -71,6 +87,12 @@ new_app = typer.Typer(no_args_is_help=True, help="Scaffold reference artifacts."
 ingest_app = typer.Typer(no_args_is_help=True, help="Ingest telemetry into the local lab.")
 detection_app = typer.Typer(no_args_is_help=True, help="Execute detection packages.")
 campaign_app = typer.Typer(no_args_is_help=True, help="Validate and report adversary campaigns.")
+correlation_app = typer.Typer(
+    no_args_is_help=True, help="Audit correlation keys, tenant scope, and attribution."
+)
+counterfactual_app = typer.Typer(
+    no_args_is_help=True, help="Run semantic counterfactual validation suites."
+)
 hunt_app = typer.Typer(no_args_is_help=True, help="Validate and report threat hunts.")
 playbook_app = typer.Typer(
     no_args_is_help=True, help="Approval-gated simulated response playbooks."
@@ -92,6 +114,8 @@ app.add_typer(new_app, name="new")
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(detection_app, name="detection")
 app.add_typer(campaign_app, name="campaign")
+app.add_typer(correlation_app, name="correlation")
+app.add_typer(counterfactual_app, name="counterfactual")
 app.add_typer(hunt_app, name="hunt")
 app.add_typer(playbook_app, name="playbook")
 app.add_typer(quality_app, name="quality")
@@ -820,6 +844,85 @@ def campaign_validate() -> None:
             console.print(f"[red]{error}[/red]")
         raise typer.Exit(1)
     console.print(f"[green]Campaigns valid:[/green] {len(campaigns)}")
+
+
+@campaign_app.command("execute")
+def campaign_execute(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "campaign-execution.md",
+        "--output",
+        help="Campaign instance execution report path.",
+    ),
+    check: bool = typer.Option(
+        False, "--check", help="Fail if the committed execution report is stale."
+    ),
+) -> None:
+    """Execute campaign instances through the detection pipeline."""
+    target = output if output.is_absolute() else config.ROOT / output
+    try:
+        instances = load_campaign_instances(config.ROOT)
+        results = evaluate_campaign_instances(instances, root=config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Campaign execution failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    expected = render_campaign_execution_report(results)
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Campaign execution report is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Campaign execution report is current.[/green]")
+        return
+    write_campaign_execution_report(target, results)
+    console.print(f"[green]Wrote campaign execution report:[/green] {target}")
+
+
+@correlation_app.command("report")
+def correlation_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "correlation-audit.md",
+        "--output",
+        help="Correlation audit path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed audit is stale."),
+) -> None:
+    """Write or verify the correlation semantics audit."""
+    target = output if output.is_absolute() else config.ROOT / output
+    expected = render_correlation_report(audit_correlations(config.ROOT))
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Correlation audit is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Correlation audit is current.[/green]")
+        return
+    write_correlation_report(target, config.ROOT)
+    console.print(f"[green]Wrote correlation audit:[/green] {target}")
+
+
+@counterfactual_app.command("run")
+def counterfactual_run(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "counterfactual-results.md",
+        "--output",
+        help="Counterfactual results report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Run semantic counterfactual suites and write or verify the report."""
+    target = output if output.is_absolute() else config.ROOT / output
+    try:
+        results = run_counterfactuals(root=config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Counterfactual run failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    expected = render_counterfactual_report(results)
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Counterfactual report is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Counterfactual report is current.[/green]")
+        return
+    write_counterfactual_report(target, results)
+    console.print(f"[green]Wrote counterfactual report:[/green] {target}")
 
 
 @campaign_app.command("report")

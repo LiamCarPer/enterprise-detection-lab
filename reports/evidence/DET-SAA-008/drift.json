@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 8 applicable drift cases detected for exchange-message-trace, m365-dlp.",
   "detection_id": "DET-SAA-008",
-  "evaluated_at": "2026-11-30T04:17:39.322396Z",
-  "evaluator_version": "1.0.1",
+  "evaluated_at": "2026-12-08T22:14:15.330088Z",
+  "evaluator_version": "1.0.2",
   "executed_cases": 8,
   "kind": "drift",
   "results": [

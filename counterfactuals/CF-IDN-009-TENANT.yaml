@@ -1,0 +1,29 @@
+id: CF-IDN-009-TENANT
+detection_id: DET-IDN-009
+description: The same application name in a different tenant must not satisfy the OAuth correlation.
+base:
+  fixture: positive.json
+  scenario: pos-1
+  expected: fires
+  overrides:
+    - source: entra-audit
+      index: 0
+      path: tenantId
+      value: tenant-a
+    - source: m365-audit
+      index: 0
+      path: tenantId
+      value: tenant-a
+counterfactual:
+  fixture: positive.json
+  scenario: pos-1
+  expected: does_not_fire
+  overrides:
+    - source: entra-audit
+      index: 0
+      path: tenantId
+      value: tenant-a
+    - source: m365-audit
+      index: 0
+      path: tenantId
+      value: tenant-b

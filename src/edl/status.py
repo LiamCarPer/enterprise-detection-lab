@@ -6,7 +6,10 @@ from pathlib import Path
 from typing import Any
 
 from . import config
+from .campaign_runtime import load_campaign_instances
 from .campaigns import evaluate_campaigns, load_campaigns, results_from_metrics
+from .corpus import corpus_summary
+from .correlation import correlation_summary
 from .hunts import load_hunts
 from .inventory import load_inventory
 from .loader import load_mapping
@@ -58,6 +61,10 @@ def repository_status(root: Path = config.ROOT) -> dict[str, Any]:
         "holdout_corpora": len(
             list((root / "lab" / "datasets" / "synthetic" / "holdout").glob("*.json"))
         ),
+        "campaign_instances": len(load_campaign_instances(root)),
+        "correlation": correlation_summary(root),
+        "corpus": corpus_summary(root),
+        "counterfactual_suites": len(list((root / "counterfactuals").glob("*.yaml"))),
     }
 
 
@@ -86,9 +93,14 @@ def render_status(status: dict[str, Any]) -> str:
         f"- Investigations: {status['investigations']}",
         f"- Campaigns: {status['campaigns']}",
         f"- Campaign steps: {status['campaign_steps']}",
-        f"- Campaign step detection support: {status['campaign_step_support']}/"
-        f"{status['campaign_steps']} ({status['campaign_step_support_rate']:.0%}). "
-        "This is rule-fixture support, not campaign-instance execution.",
+        f"- Campaign step rule-fixture support: {status['campaign_step_support']}/"
+        f"{status['campaign_steps']} ({status['campaign_step_support_rate']:.0%})",
+        f"- Campaign instances: {status['campaign_instances']}",
+        f"- Correlation audit records: {status['correlation']['correlated_detections']}",
+        f"- Counterfactual suites: {status['counterfactual_suites']}",
+        f"- Corpus entries: {status['corpus']['corpora']} "
+        f"({status['corpus']['available']} available, "
+        f"{status['corpus']['not_executed']} not executed)",
         f"- Hunts: {status['hunts']}",
         f"- Playbooks: {status['playbooks']}",
         f"- Executable backends: {status['executable_backends']}",

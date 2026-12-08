@@ -1,0 +1,16 @@
+id: CF-IDN-009-APP
+detection_id: DET-IDN-009
+description: A mail access by a different application must not satisfy the OAuth consent correlation.
+base:
+  fixture: positive.json
+  scenario: pos-1
+  expected: fires
+counterfactual:
+  fixture: positive.json
+  scenario: pos-1
+  expected: does_not_fire
+  overrides:
+    - source: m365-audit
+      index: 0
+      path: UserId
+      value: Other Analytics

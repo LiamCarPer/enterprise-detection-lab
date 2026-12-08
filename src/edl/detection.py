@@ -97,6 +97,7 @@ class CorrelationSpec:
     window_seconds: int
     group_by: tuple[str, ...]
     steps: tuple[CorrelationStep, ...]
+    tenant_field: str = "tenant_id"
 
 
 @dataclass(frozen=True)
@@ -456,6 +457,10 @@ def _load_correlation(
     ):
         raise DetectionError(f"{path}: correlation.group_by must be a string array")
 
+    tenant_field = raw.get("tenant_field", "tenant_id")
+    if not isinstance(tenant_field, str) or not tenant_field:
+        raise DetectionError(f"{path}: correlation.tenant_field must be a non-empty string")
+
     raw_steps = raw.get("steps")
     if not isinstance(raw_steps, list) or len(raw_steps) < 2:
         raise DetectionError(f"{path}: correlation.steps must contain at least two steps")
@@ -632,6 +637,7 @@ def _load_correlation(
         window_seconds=window,
         group_by=tuple(group_by),
         steps=tuple(steps),
+        tenant_field=tenant_field,
     )
 
 
@@ -979,6 +985,12 @@ def _match_steps(
 
 
 def _correlation_hit(cases: Sequence[DetectionCase], spec: CorrelationSpec) -> bool:
+    explicit_tenants = {
+        value
+        for case in cases
+        if (value := _lookup_document(case.event.document, spec.tenant_field)) not in (None, "")
+    }
+    single_tenant = next(iter(explicit_tenants)) if len(explicit_tenants) == 1 else None
     grouped: dict[tuple[Any, ...], list[list[DetectionCase]]] = {}
     for step_index, step in enumerate(spec.steps):
         for case in cases:
@@ -986,8 +998,13 @@ def _correlation_hit(cases: Sequence[DetectionCase], spec: CorrelationSpec) -> b
                 continue
             if not _filters_match(case.event.document, step.filters):
                 continue
-            key = tuple(_lookup_document(case.event.document, field) for field in spec.group_by)
-            if any(value is None or value == "" for value in key):
+            tenant = _lookup_document(case.event.document, spec.tenant_field)
+            if tenant is None or tenant == "":
+                tenant = single_tenant or "lab-default"
+            key = (tenant,) + tuple(
+                _lookup_document(case.event.document, field) for field in spec.group_by
+            )
+            if any(value is None or value == "" for value in key[1:]):
                 continue
             groups = grouped.setdefault(key, [[] for _ in spec.steps])
             groups[step_index].append(case)

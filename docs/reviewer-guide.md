@@ -20,6 +20,7 @@ Read [Lifecycle](lifecycle.md), [Quality](quality.md), and
 - `reports/detection-scorecards.md` for per-detection quality.
 - `reports/detection-debt.md` for known gaps.
 - `reports/shadow-evidence.md` for promotion evidence.
+- `reports/correlation-audit.md` for tenant scope and attribution limits.
 
 ## Measurement and replay
 
@@ -31,6 +32,8 @@ Read [Quality](quality.md) and [Detection testing](detection-testing.md). Inspec
   latency.
 - `reports/drift-results.md` and `reports/telemetry-health.md` for drift classes and
   source health.
+- `reports/counterfactual-results.md` for semantic predicate checks.
+- `lab/datasets/corpus.yaml` for corpus classes, versions, and digests.
 
 ## Adversary emulation
 
@@ -39,6 +42,8 @@ Read [Campaigns](campaigns.md). Inspect:
 - `campaigns/cmp-*.yaml` for ordered steps, techniques, expected detections, evidence,
   and gap reasons.
 - `reports/campaign-coverage.md` for strict and lenient rule-fixture support.
+- `campaigns/instances/` and `reports/campaign-execution.md` for instance execution
+  against independent ground truth.
 - `reports/attack-navigator.json` for the three-state layer.
 
 ## Flagships

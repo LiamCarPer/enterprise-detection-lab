@@ -50,7 +50,9 @@ Validated by [`schemas/detection.schema.json`](../schemas/detection.schema.json)
 - ATT&CK mapping
 - telemetry contract
 - query references
-- optional sequence correlation specification
+- optional sequence correlation specification with tenant-scoped grouping
+- campaign instance references and independent ground truth
+- semantic counterfactual coverage for critical predicates
 - test counts
 - false positives
 - runbook path
@@ -141,6 +143,10 @@ Example: `INV-001`.
 - Every evidence item has provenance: source, query, timestamp, and a hash where practical.
 - Raw evidence is stored as a small, redacted fixture; large datasets are downloaded by script and never committed.
 - The investigation must distinguish observed evidence from inference.
+- Every material claim declares one state: observed, supported inference, competing
+  hypothesis, unresolved, contradicted, or unobservable.
+- A confirmed impact claim requires supporting evidence. Unresolved, unobservable, and
+  contradicted claims cannot confirm impact.
 
 ### Definition of done
 
@@ -202,7 +208,7 @@ Approved exceptions are recorded centrally under [`docs/exception-policy.md`](ex
 
 Non-draft detections declare an owner, backup owner, and review date from
 `config/owners.yaml`. The lifecycle states are draft, tested, shadow, production,
-deprecated, and retired. Promotion requires fixture, holdout, and mutation evidence.
+deprecated, and retired. Promotion requires fixture, holdout, mutation, and drift evidence.
 Retired packages declare a retirement reason and replacement.
 
 Metrics v2 stores true positives, false positives, true negatives, and false negatives,
@@ -215,6 +221,8 @@ lifecycle state are recorded separately.
 
 - `campaigns/*.yaml` is an ordered campaign specification with techniques, expected
   detections, evidence, and gap reasons.
+- `campaigns/instances/*.yaml` declares scenario events, independent ground truth,
+  expected entity attribution, evidence identity, and observability gaps.
 - `hunts/*/meta.yaml` records a hypothesis, data sources, findings, and outcome.
 - `playbooks/*.yaml` records approval role, actions, destructive flags, verification, and
   rollback for simulated response.

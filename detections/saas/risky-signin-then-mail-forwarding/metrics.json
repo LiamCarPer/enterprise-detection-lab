@@ -1,13 +1,13 @@
 {
   "detection_id": "DET-SAA-003",
-  "measured_at": "2026-11-30T03:52:16.966181Z",
+  "measured_at": "2026-12-08T22:00:11.723785Z",
   "sample_size": 6,
   "evaluation_unit": "scenario",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 3.539,
-  "latency_ms_p95": 3.539,
+  "latency_ms_p50": 3.298,
+  "latency_ms_p95": 3.44,
   "evaluation": {
     "schema_version": "2",
     "unit": "scenario",
@@ -20,7 +20,7 @@
       "version": "1.0.0"
     },
     "evaluator": {
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     "sufficient_statistics": {
       "true_positives": 2,

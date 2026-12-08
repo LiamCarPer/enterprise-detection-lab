@@ -4,19 +4,48 @@ A campaign is an ordered, deterministic YAML specification of an attack path. Ea
 records a technique, expected detections, evidence references, and a gap reason when no
 detection exists.
 
-## Coverage model
+## Three evaluation layers
 
-- Strict support: every expected detection for a step passes its own fixture evaluation.
-- Lenient support: at least one expected detection passes.
-- A step with no expected detection is a documented gap.
+1. **Static mapping.** Campaign steps map techniques to expected detections.
+2. **Rule-fixture support.** Each expected detection passes or fails its own fixture
+   evaluation. `edl campaign report` writes `reports/campaign-coverage.md`.
+3. **Campaign-instance execution.** `edl campaign execute` loads executable instances
+   from `campaigns/instances/`, runs their scenario events through the normal detection
+   query and correlation path, and compares actual findings with independently declared
+   ground truth. It writes `reports/campaign-execution.md`.
 
-`edl campaign report` computes both rates from committed detection metrics and writes
-`reports/campaign-coverage.md`. This is rule-fixture support, not campaign-instance
-execution. A detection passing isolated fixtures does not prove that it detected the
-intended step of a particular campaign instance.
+The historical 47 of 49 figure is rule-fixture support. It is not campaign-instance
+recall.
 
-Campaign-instance execution is not implemented in v1.0.1. The 47 of 49 figure must not be
-reported as campaign-instance recall.
+## Instance model
+
+Each instance declares:
+
+- a stable instance identifier and campaign identifier,
+- a synthetic scenario identity,
+- scenario events and their source fixtures,
+- expected detections per step,
+- expected entity attribution where declared,
+- expected evidence identities,
+- an expected status of validated, partial, missed, unobservable, or not executed,
+- an observability gap when no detection is expected.
+
+The executor runs the normal OpenSearch query and correlation path. A candidate query
+hit does not count as a completed finding. A finding that satisfies a detection but
+fails the declared entity constraint does not satisfy the step.
+
+## Current execution result
+
+- Instances: 10
+- Steps: 49
+- Validated: 43
+- Partial: 0
+- Missed: 4
+- Unobservable: 2
+
+The missed steps are retained as evidence rather than being converted into fixture
+support. The unobservable steps are the Kubernetes host-escape and ransomware encryption
+gaps.
 
 ## Three-state ATT&CK Navigator
 
@@ -25,10 +54,10 @@ reported as campaign-instance recall.
 - No rule: the technique appears only as a campaign gap.
 - Rule tested: a tested detection maps to the technique.
 - Fixture-supported: a campaign step has expected detections whose fixture support
-  passes. This state is a mapping indicator, not campaign-instance execution evidence.
+  passes.
 
-The layer avoids parent-technique inflation by using the technique values declared in
-detection metadata and campaign steps.
+The layer is a mapping view. It does not display campaign-instance execution as
+empirical ATT&CK coverage.
 
 ## Campaigns
 

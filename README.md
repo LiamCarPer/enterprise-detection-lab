@@ -9,7 +9,7 @@ behavior, records quality metrics with confidence intervals, and links to an
 investigation, campaign, and response playbook. The thesis is that the lifecycle, not
 the rule count, is the unit of engineering quality.
 
-**Status:** v1.0.1. The repository contains 20 telemetry sources, 55 active detections
+**Status:** v1.0.2. The repository contains 20 telemetry sources, 55 active detections
 plus 1 retired package, 26 correlated detections, 16 investigations, 10 adversary
 campaigns, 8 hunts, 3 executable backends, 2 translated backends, 5 drift classes, and 3
 approval-gated response playbooks.
@@ -39,7 +39,7 @@ flowchart TB
     Replay --> Shadow[Shadow promotion]
     Shadow --> Promoted[Lab-promoted candidates]
     Promoted --> Response[Approval-gated playbooks]
-    Detect --> Campaigns[Campaign coverage]
+    Detect --> Campaigns[Campaign instance execution]
     Campaigns --> Navigator[ATT&CK Navigator]
     Detect --> Backends[OpenSearch, DuckDB, Kusto]
     Detect --> Translations[SPL and Elastic translation]
@@ -57,13 +57,15 @@ the Kusto emulator has no authentication, and all ports bind to `127.0.0.1`.
 | Correlated or multi-event detections | 26 |
 | Lab-promoted candidates | 6 with recorded holdout, mutation, drift, owner, review date, and statistical evidence. No deployment is claimed. |
 | Investigations | 16, including 3 flagship cases |
-| Adversary campaigns | 10. The 47 of 49 figure is rule-fixture detection support, not campaign-instance execution. |
+| Adversary campaigns | 10 campaigns with 10 executable instances. Instance execution currently validates 43 of 49 steps, with 4 missed steps and 2 unobservable steps. The 47 of 49 figure remains rule-fixture support, not campaign-instance recall. |
 | Hunts | 8, including 4 conversions, 2 telemetry gaps, 1 negative, and 1 inconclusive |
 | Executable backends | OpenSearch, DuckDB, Kusto |
 | Translated backends | Splunk SPL, Elasticsearch Lucene |
 | Drift classes | Schema, enum, volume, latency, duplicate or identity |
 | Response playbooks | 3, approval gated and simulated |
 | Quality gate | `make check`, 90 percent statement-coverage floor, non-mutating verification |
+| Campaign execution | 10 instances, 43 validated, 4 missed, 2 unobservable |
+| Semantic counterfactuals | 6 suites covering principal, session, tenant, application, host, and risk conditions |
 
 Counts are regenerated in [`reports/repository-status.md`](reports/repository-status.md)
 and [`release/manifest.json`](release/manifest.json).
@@ -196,9 +198,12 @@ The full list is in [`reports/detection-metrics.md`](reports/detection-metrics.m
 
 Sixteen investigations cover the modeled paths: three flagship cases and thirteen
 supporting cases. Campaigns are deterministic YAML specifications with ordered steps,
-expected detections, evidence, and gap reasons. Campaign coverage is currently a
-rule-fixture support measure, not campaign-instance execution. The three-state ATT&CK
-Navigator layer is in [`reports/attack-navigator.json`](reports/attack-navigator.json).
+expected detections, evidence, and gap reasons. Executable instances under
+`campaigns/instances/` declare scenario events and independent ground truth. The
+executor runs those events through the normal query and correlation path and compares
+actual findings by campaign, entity, and evidence identity. The three-state ATT&CK
+Navigator layer remains a mapping view in
+[`reports/attack-navigator.json`](reports/attack-navigator.json).
 
 See [Campaigns](docs/campaigns.md) and [Hunts](docs/hunts.md).
 
@@ -233,12 +238,13 @@ src/edl/                 CLI, ingestion, validation, detection runner, quality, 
 telemetry/sources/       20 telemetry contracts
 detections/              detection packages, rejected catalog, retired package
 investigations/          16 evidence-backed investigations
-campaigns/               10 deterministic adversary campaigns
+campaigns/               10 campaigns and executable instances
+counterfactuals/         6 semantic counterfactual suites
 hunts/                   8 threat hunts with outcomes
 playbooks/               3 approval-gated response playbooks
 config/                  owners, tenant policy, cloud policy, AI agent inventory
 schemas/                 JSON schemas for every artifact
-lab/                     compose bootstrap, synthetic datasets, holdout corpora
+lab/                     compose bootstrap, synthetic datasets, corpus taxonomy
 docs/                    reviewer guide, ADRs, lifecycle, quality, backends, flagships
 reports/                 generated metrics, coverage, backtest, drift, cost, release
 tests/                   unit, integration, and OpenSearch-backed lab tests
@@ -298,8 +304,13 @@ release/                 release manifest
   EndpointSecurity streams.
 - Cost figures are planning estimates with explicit assumptions.
 - Response playbooks are simulated. No production containment is performed.
-- Campaign coverage is a rule-fixture support measure until campaign-instance execution
-  lands.
+- Campaign-instance execution is synthetic and currently validates 43 of 49 declared
+  steps. Missed and unobservable steps remain explicit rather than being counted as
+  success.
+- Correlation keys are tenant-scoped, but weak and moderate keys do not establish a
+  common process or principal. See `reports/correlation-audit.md`.
+- Six semantic counterfactual suites cover representative predicates. They are not a
+  universal attack generator or a complete predicate-proof system.
 
 See [Non-goals](docs/non-goals.md) for the full boundary.
 

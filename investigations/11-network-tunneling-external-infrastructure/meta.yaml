@@ -5,10 +5,11 @@ status: tested
 category: supporting
 domains:
 - network
-scenario: A long TXT DNS query and a high-severity malware alert describe a synthetic network path from
-  an endpoint to external infrastructure.
-hypothesis: DNS tunneling or a malware signature alert indicates command-and-control or payload retrieval
-  outside the modeled endpoint and identity sources.
+scenario: A long TXT DNS query and a high-severity malware alert describe a 
+  synthetic network path from an endpoint to external infrastructure.
+hypothesis: DNS tunneling or a malware signature alert indicates 
+  command-and-control or payload retrieval outside the modeled endpoint and 
+  identity sources.
 detections:
 - DET-NET-001
 - DET-NET-002
@@ -36,14 +37,16 @@ evidence:
   type: event
   source: suricata
   path: evidence/e3.json
-  provenance: Synthetic event from lab/datasets/synthetic/suricata/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/suricata/reference.json
   description: High-severity Suricata alert.
   sha256: 847f50bec3ddc6653e32ce9287af737a57aada77eb2578d89ae8f65cda24e4bd
 - id: e4
   type: event
   source: suricata
   path: evidence/e4.json
-  provenance: Synthetic event from lab/datasets/synthetic/suricata/reference.json
+  provenance: Synthetic event from 
+    lab/datasets/synthetic/suricata/reference.json
   description: Related flow metadata for the alert.
   sha256: 63b1298b891557747391411e5630fc60f23c61a5cb52b6f4b8a8c3dc34b08678
 timeline:
@@ -66,18 +69,20 @@ timeline:
 lessons:
 - Network detections provide transport evidence but not process attribution.
 - The lab does not capture packet payloads.
-- DNS and IDS coverage must be correlated with endpoint and proxy telemetry in production.
+- DNS and IDS coverage must be correlated with endpoint and proxy telemetry in 
+  production.
 response:
 - Block the resolved domain and destination at the egress control.
 - Isolate the endpoint if the alert is confirmed.
 - Preserve DNS, flow, and IDS evidence.
 - Review other hosts that queried the same domain.
-executive_summary: A long TXT DNS query and a high-severity malware alert describe a synthetic network
-  path from an endpoint to external infrastructure. The evidence is synthetic and the actor attribution
-  remains an inference.
+executive_summary: A long TXT DNS query and a high-severity malware alert 
+  describe a synthetic network path from an endpoint to external infrastructure.
+  The evidence is synthetic and the actor attribution remains an inference.
 hypotheses_tested:
-- hypothesis: DNS tunneling or a malware signature alert indicates command-and-control or payload retrieval
-    outside the modeled endpoint and identity sources.
+- hypothesis: DNS tunneling or a malware signature alert indicates 
+    command-and-control or payload retrieval outside the modeled endpoint and 
+    identity sources.
   result: accepted
   evidence:
   - e1
@@ -85,8 +90,8 @@ hypotheses_tested:
   - e3
   - e4
 hypotheses_rejected:
-- A benign administrative workflow explains every event without a shared identity, session, or timing
-  link.
+- A benign administrative workflow explains every event without a shared 
+  identity, session, or timing link.
 detection_gaps:
 - No packet capture evidence.
 - No proxy or TLS inspection telemetry.
@@ -103,4 +108,43 @@ post_incident_changes:
 - Update the runbook with the observed evidence.
 campaigns:
 - CMP-004
-notes: Synthetic investigation built from the local lab datasets. No production or customer data.
+notes: Synthetic investigation built from the local lab datasets. No production 
+  or customer data.
+claims:
+- id: c1
+  statement: The recorded evidence contains the events described in this 
+    investigation.
+  state: observed
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: potential
+- id: c2
+  statement: DNS tunneling or a malware signature alert indicates 
+    command-and-control or payload retrieval outside the modeled endpoint and 
+    identity sources.
+  state: supported_inference
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: potential
+- id: c3
+  statement: Benign administrative or user activity remains a competing 
+    explanation for the observed sequence.
+  state: competing_hypothesis
+  evidence: []
+  impact: none
+- id: c4
+  statement: Actor intent and unreported affected data remain unresolved by the 
+    available telemetry.
+  state: unresolved
+  evidence:
+  - e1
+  - e2
+  - e3
+  - e4
+  impact: unknown

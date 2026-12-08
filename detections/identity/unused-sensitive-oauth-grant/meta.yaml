@@ -5,7 +5,7 @@ status: tested
 domain: identity
 severity: medium
 hypothesis: A sensitive OAuth grant that is never followed by application activity may be abandoned, over-scoped, or created for persistence and left dormant.
-description: Retrospective review detection for a successful unapproved consent or OAuth permission grant with a sensitive scope and offline access when the same application has no successful Microsoft 365 mail, file, or Teams activity in the following 30 days.
+description: Retrospective review detection for a successful unapproved consent or OAuth permission grant with a sensitive scope and offline access when no successful Microsoft 365 mail, file, or Teams activity carries the same application display name in the following 30 days. The display name is a correlation key, not verified application identity.
 owner: detection-engineering
 backup_owner: detection-platform
 review_date: "2027-05-31"

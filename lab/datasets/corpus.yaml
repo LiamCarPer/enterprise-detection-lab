@@ -1,0 +1,66 @@
+version: 1
+corpora:
+- id: authoring-detection-fixtures
+  class: authoring
+  version: '1.0.2'
+  status: available
+  paths:
+  - detections
+  sha256: 5b00fac45261bd199a700ed9f4417be1bc42b8e1aaf9c185234fd0aca41881ca
+  provenance: Fixtures authored with each detection package. Author-visible and 
+    not independent.
+  independent: false
+  description: Positive, negative, and benign fixtures used to author and 
+    regression-test detections.
+- id: benign-baseline-corpus
+  class: regression
+  version: '1.0.2'
+  status: available
+  paths:
+  - lab/datasets/synthetic/benign-baseline
+  sha256: 9f89718eb93e56c6578264e8ecf1537340418d784670b96e058b664492a488b2
+  provenance: Synthetic benign data generated for this repository. No real 
+    users, hosts, or traffic.
+  independent: false
+  description: Benign regression corpus used to measure false-positive behavior.
+- id: synthetic-evaluation-holdout
+  class: synthetic_evaluation
+  version: '1.0.2'
+  status: available
+  paths:
+  - lab/datasets/synthetic/holdout
+  sha256: e8327534ea2595532bc3624558ec0d12845f5eadcb7734b5d66e0153f68162e9
+  provenance: Author-visible synthetic events derived from related fixture 
+    shapes. Not blinded or independently authored.
+  independent: false
+  description: Separate synthetic evaluation corpus for stability checks. It is 
+    not an independent holdout.
+- id: campaign-scenario-corpus
+  class: scenario
+  version: '1.0.2'
+  status: available
+  paths:
+  - campaigns
+  sha256: a0c67cfe6af9bd98466e240bd2ae0a56f0b6aa391a8a19ba9597ae6cc4085159
+  provenance: Synthetic campaign definitions and scenario instances authored for
+    this repository.
+  independent: false
+  description: Campaign definitions, expected findings, and scenario events used
+    for campaign-instance execution.
+- id: independently-authored-evaluation
+  class: independent_evaluation
+  version: '0'
+  status: not_executed
+  provenance: No independently authored corpus exists in this repository.
+  independent: true
+  description: Reserved class for a corpus authored outside the detector 
+    implementation.
+  reason: No independently authored corpus is available.
+- id: future-unseen-evaluation
+  class: unseen_evaluation
+  version: '0'
+  status: not_executed
+  provenance: No unseen corpus exists in this repository.
+  independent: true
+  description: Reserved class for a future corpus withheld from authoring.
+  reason: No future unseen corpus is available.
