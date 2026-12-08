@@ -1,6 +1,11 @@
 {
-  "at": "2026-11-29T12:10:24.802940Z",
-  "commit": "701aba6e6562a2899aace04a30892fc1ddca8661",
+  "at": "2026-12-08T17:39:50.652117Z",
+  "evidence": {
+    "path": "release/evidence/1.0.1/evidence.json",
+    "sha256": "ee5a6b30bcbc5cd8e75c741cda2a5887d3769cc630e9db4ec5f8c41063009eac"
+  },
+  "source_revision": "v1.0.1",
+  "source_tree_digest": "2123e73e770df016dfbe5edc09309a4f9434551d669cfdf23c2a5a9ecbbe5419",
   "status": "simulated_rolled_back",
   "steps": [
     {
@@ -20,5 +25,5 @@
       "step": "verify replay and alerting health"
     }
   ],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

@@ -1,4 +1,4 @@
-make[1]: Entering directory '/media/liamcarvajal/Storage/code/edl-v101'
+make[1]: Entering directory '/media/liamcarvajal/Storage/code/enterprise-detection-lab'
 PYTHONPATH= uv run ruff check .
 All checks passed!
 PYTHONPATH= uv run ruff format --check .
@@ -110,10 +110,12 @@ PYTHONPATH= uv run edl validate
                             0 error(s), 0 warning(s)                            
 PYTHONPATH= uv run edl telemetry matrix --check
 Telemetry matrix is current: 
-/media/liamcarvajal/Storage/code/edl-v101/docs/telemetry-matrix.md
+/media/liamcarvajal/Storage/code/enterprise-detection-lab/docs/telemetry-matrix.
+md
 PYTHONPATH= uv run edl detection report --check
 Detection metrics report is current: 
-/media/liamcarvajal/Storage/code/edl-v101/reports/detection-metrics.md
+/media/liamcarvajal/Storage/code/enterprise-detection-lab/reports/detection-metr
+ics.md
 PYTHONPATH= uv run edl docs check
 Documentation checks passed.
 PYTHONPATH= uv run edl campaign validate
@@ -141,7 +143,7 @@ Repository status is current.
 PYTHONPATH= uv run pytest -m "not lab" --cov=edl --cov-report=term-missing --cov-fail-under=90
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
-rootdir: /media/liamcarvajal/Storage/code/edl-v101
+rootdir: /media/liamcarvajal/Storage/code/enterprise-detection-lab
 configfile: pyproject.toml
 testpaths: tests, detections
 plugins: cov-7.1.0, anyio-4.16.0
@@ -347,5 +349,5 @@ src/edl/validation.py       411      2    99%   576, 580
 -------------------------------------------------------
 TOTAL                      6228    148    98%
 Required test coverage of 90% reached. Total coverage: 97.62%
-================ 967 passed, 74 deselected in 584.55s (0:09:44) ================
-make[1]: Leaving directory '/media/liamcarvajal/Storage/code/edl-v101'
+================ 967 passed, 74 deselected in 457.14s (0:07:37) ================
+make[1]: Leaving directory '/media/liamcarvajal/Storage/code/enterprise-detection-lab'
