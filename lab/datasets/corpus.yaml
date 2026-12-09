@@ -6,12 +6,15 @@ corpora:
   status: available
   paths:
   - detections
-  sha256: 5b00fac45261bd199a700ed9f4417be1bc42b8e1aaf9c185234fd0aca41881ca
+  sha256: e91ef07f5c7e0599538ad4fa040a6d7517db9f0823f54c326878ae23e33e6ce6
   provenance: Fixtures authored with each detection package. Author-visible and 
     not independent.
   independent: false
   description: Positive, negative, and benign fixtures used to author and 
     regression-test detections.
+  patterns:
+  - detections/*/*/fixtures/*.json
+  - detections/*/*/queries/*
 - id: benign-baseline-corpus
   class: regression
   version: '1.0.2'

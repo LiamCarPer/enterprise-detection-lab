@@ -136,7 +136,7 @@ def environment_identity(root: Path = config.ROOT) -> dict[str, Any]:
     if lock.is_file():
         versions["lab_versions_lock_sha256"] = sha256_file(lock)
     return {
-        "python": sys.version.split()[0],
+        "python": f"{sys.version_info.major}.{sys.version_info.minor}",
         "platform": platform.platform(),
         "edl_version": __version__,
         "lab": versions,

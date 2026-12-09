@@ -48,6 +48,7 @@ class CorpusEntry:
     version: str
     status: CorpusStatus
     paths: tuple[str, ...]
+    patterns: tuple[str, ...]
     sha256: str | None
     provenance: str
     independent: bool
@@ -59,18 +60,34 @@ def corpus_manifest_path(root: Path = config.ROOT) -> Path:
     return root / "lab" / "datasets" / "corpus.yaml"
 
 
-def _path_digest(root: Path, paths: tuple[str, ...]) -> str:
+EXCLUDED_PARTS = frozenset({"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"})
+
+
+def _path_digest(
+    root: Path,
+    paths: tuple[str, ...],
+    patterns: tuple[str, ...] = (),
+) -> str:
     digest = hashlib.sha256()
     files: list[Path] = []
-    for relative in paths:
-        path = root / relative
-        if path.is_file():
-            files.append(path)
-        elif path.is_dir():
-            files.extend(sorted(item for item in path.rglob("*") if item.is_file()))
-        else:
-            raise ValidationError(f"Corpus path does not exist: {relative}")
-    for path in sorted(files):
+    if patterns:
+        for pattern in patterns:
+            files.extend(path for path in root.glob(pattern) if path.is_file())
+    else:
+        for relative in paths:
+            path = root / relative
+            if path.is_file():
+                files.append(path)
+            elif path.is_dir():
+                files.extend(item for item in path.rglob("*") if item.is_file())
+            else:
+                raise ValidationError(f"Corpus path does not exist: {relative}")
+    files = [
+        path
+        for path in files
+        if not EXCLUDED_PARTS.intersection(path.parts) and path.suffix != ".pyc"
+    ]
+    for path in sorted(set(files)):
         digest.update(path.relative_to(root).as_posix().encode("utf-8"))
         digest.update(b"\0")
         digest.update(hashlib.sha256(path.read_bytes()).digest())
@@ -102,6 +119,7 @@ def load_corpus_manifest(root: Path = config.ROOT) -> tuple[CorpusEntry, ...]:
                 version=str(item["version"]),
                 status=str(item.get("status", "available")),  # type: ignore[arg-type]
                 paths=tuple(str(value) for value in item.get("paths", [])),
+                patterns=tuple(str(value) for value in item.get("patterns", [])),
                 sha256=(str(item["sha256"]) if item.get("sha256") else None),
                 provenance=str(item["provenance"]),
                 independent=bool(item["independent"]),
@@ -140,7 +158,7 @@ def verify_corpus_manifest(root: Path = config.ROOT) -> list[str]:
             errors.append(f"{entry.id}: an available corpus needs at least one path")
             continue
         try:
-            actual = _path_digest(root, entry.paths)
+            actual = _path_digest(root, entry.paths, entry.patterns)
         except ValidationError as exc:
             errors.append(f"{entry.id}: {exc}")
             continue

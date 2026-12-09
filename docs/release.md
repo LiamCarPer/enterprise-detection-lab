@@ -21,6 +21,8 @@ flowchart LR
 - The evidence bundle records artifact-group digests for source modules, schemas,
   detection packages, campaign instances, counterfactual suites, corpus manifests,
   environment identity, actual gate records, and a bundle digest.
+- Environment identity records the platform, Python major and minor version, evaluator
+  version, and lab version lock. It does not require an identical Python patch release.
 - The release manifest references the source tree digest and evidence bundle hash.
 - Verification recomputes the source tree digest, artifact digests, environment identity,
   bundle digest, required artifact set, and gate outcomes.

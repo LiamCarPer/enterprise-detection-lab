@@ -43,6 +43,7 @@
             "enum": ["available", "not_executed", "external_blocked"]
           },
           "paths": {"type": "array", "items": {"type": "string"}},
+          "patterns": {"type": "array", "items": {"type": "string"}},
           "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
           "provenance": {"type": "string", "minLength": 10},
           "independent": {"type": "boolean"},
