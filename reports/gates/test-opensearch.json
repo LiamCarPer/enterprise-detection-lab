@@ -1,12 +1,12 @@
 {
   "command": "make test-opensearch",
-  "duration_seconds": 527.746,
+  "duration_seconds": 694.438,
   "exit_code": 0,
-  "finished_at": "2026-12-08T17:39:33.637521Z",
+  "finished_at": "2026-12-09T07:41:22.588148Z",
   "log_path": "reports/gates/test-opensearch.log",
   "name": "test-opensearch",
-  "started_at": "2026-12-08T17:30:45.891241Z",
+  "started_at": "2026-12-09T07:29:48.150158Z",
   "status": "passed",
   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "stdout_sha256": "9c06c8e411ad20eabb5077eb99f768946ca9d707c6c73dcaaa0a43c9a66c50cc"
+  "stdout_sha256": "613e53a6ddb72b41f95778f5738b84e8183e7d00c1bf1e3d7d3e318ca6e757cb"
 }

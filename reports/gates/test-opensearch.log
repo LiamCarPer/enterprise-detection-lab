@@ -6,21 +6,31 @@ PYTHONPATH= uv run pytest -m lab \
 	tests/lab/test_benign_baseline.py \
 	tests/lab/test_benign_baselines.py \
 	tests/lab/test_campaigns.py \
+	tests/lab/test_campaign_instances.py \
+	tests/lab/test_counterfactuals.py \
 	tests/lab/test_quality_v1.py
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
 rootdir: /media/liamcarvajal/Storage/code/enterprise-detection-lab
 configfile: pyproject.toml
 plugins: cov-7.1.0, anyio-4.16.0
-collected 72 items
+collected 74 items
 
 tests/lab/test_ingest_integration.py ......                              [  8%]
 tests/lab/test_detection_runner.py ...                                   [ 12%]
-tests/lab/test_investigations.py ................                        [ 34%]
-tests/lab/test_benign_baseline.py ..                                     [ 37%]
-tests/lab/test_benign_baselines.py ....................................  [ 87%]
-tests/lab/test_campaigns.py .                                            [ 88%]
+tests/lab/test_investigations.py ................                        [ 33%]
+tests/lab/test_benign_baseline.py ..                                     [ 36%]
+tests/lab/test_benign_baselines.py ....................................  [ 85%]
+tests/lab/test_campaigns.py .                                            [ 86%]
+tests/lab/test_campaign_instances.py .                                   [ 87%]
+tests/lab/test_counterfactuals.py .                                      [ 89%]
 tests/lab/test_quality_v1.py ........                                    [100%]
 
-======================== 72 passed in 527.24s (0:08:47) ========================
+======================== 74 passed in 635.70s (0:10:35) ========================
+PYTHONPATH= uv run edl correlation report --check
+Correlation audit is current.
+PYTHONPATH= uv run edl campaign execute --check
+Campaign execution report is current.
+PYTHONPATH= uv run edl counterfactual run --check
+Counterfactual report is current.
 make[1]: Leaving directory '/media/liamcarvajal/Storage/code/enterprise-detection-lab'
