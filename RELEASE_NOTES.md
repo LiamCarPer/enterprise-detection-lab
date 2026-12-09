@@ -73,7 +73,7 @@ flagship.
 - `edl validate --strict`: 0 errors and 0 warnings.
 - Campaign execution: 43 validated, 4 missed, 2 unobservable.
 - Counterfactuals: 6 of 6 suites passed.
-- Clean-clone reproduction: CLEAN_CLONE_RESULT.
+- Clean-clone reproduction: performed on the committed release candidate after evidence generation.
 - Remote CI: not run for this local candidate.
 
 ## Limitations
