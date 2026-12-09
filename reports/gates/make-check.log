@@ -322,7 +322,7 @@ src/edl/campaigns.py            167      0   100%
 src/edl/cli.py                  777     74    90%   861-876, 889-898, 911-925, 1120-1126, 1401-1406, 1510-1514, 1536-1543, 1549-1555
 src/edl/cloud.py                 46      0   100%
 src/edl/config.py                22      0   100%
-src/edl/corpus.py                97     12    88%   68, 83, 94-95, 119-120, 124, 128, 130, 136, 140-141
+src/edl/corpus.py               103     12    88%   80, 100, 111-112, 137-138, 142, 146, 148, 154, 158-159
 src/edl/correlation.py           75      3    96%   170-172
 src/edl/cost.py                  35      0   100%
 src/edl/counterfactual.py       146    110    25%   47-48, 52-58, 62-77, 86-104, 108-112, 128-173, 183-222, 240-249, 253-277, 284-286
@@ -356,7 +356,7 @@ src/edl/translations.py          77      0   100%
 src/edl/utils.py                 40      0   100%
 src/edl/validation.py           466     15    97%   365, 368, 380, 386, 551, 593-595, 600-605, 608, 615, 623, 668, 672
 -----------------------------------------------------------
-TOTAL                          6849    418    94%
+TOTAL                          6855    418    94%
 Required test coverage of 90% reached. Total coverage: 93.90%
-================ 974 passed, 76 deselected in 471.66s (0:07:51) ================
+================ 974 passed, 76 deselected in 443.87s (0:07:23) ================
 make[1]: Leaving directory '/media/liamcarvajal/Storage/code/enterprise-detection-lab'
