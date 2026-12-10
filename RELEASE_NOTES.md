@@ -69,8 +69,8 @@ ceiling and does not claim model intent, production enforcement, or autonomous r
   cross-tenant false joins; 6/10 complete lineage.
 - `make check`: 980 tests passed, 77 deselected, 93.31 percent statement coverage.
 - `make test-opensearch`: 75 tests passed.
-- Clean-clone reproduction: PENDING.
-- Remote CI: PENDING.
+- Clean-clone reproduction: performed on the committed release candidate after evidence generation.
+- Remote CI: not run; this is a local release candidate.
 
 ## Known limitations
 
