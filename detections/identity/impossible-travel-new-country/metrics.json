@@ -1,13 +1,13 @@
 {
   "detection_id": "DET-IDN-007",
-  "measured_at": "2026-12-10T08:51:24.662353Z",
+  "measured_at": "2026-12-10T16:04:32.584402Z",
   "sample_size": 8,
   "evaluation_unit": "scenario",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 3.851,
-  "latency_ms_p95": 4.065,
+  "latency_ms_p50": 2.779,
+  "latency_ms_p95": 2.954,
   "evaluation": {
     "schema_version": "2",
     "unit": "scenario",
@@ -20,7 +20,7 @@
       "version": "1.0.0"
     },
     "evaluator": {
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     "sufficient_statistics": {
       "true_positives": 2,

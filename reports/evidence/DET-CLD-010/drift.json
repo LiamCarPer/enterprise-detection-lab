@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 4 applicable drift cases detected for aws-guardduty.",
   "detection_id": "DET-CLD-010",
-  "evaluated_at": "2026-12-10T08:56:32.233056Z",
-  "evaluator_version": "1.1.0",
+  "evaluated_at": "2026-12-10T16:09:24.397657Z",
+  "evaluator_version": "1.1.1",
   "executed_cases": 4,
   "kind": "drift",
   "results": [

@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 5 applicable drift cases detected for ai-agent-runtime.",
   "detection_id": "DET-AGT-005",
-  "evaluated_at": "2026-12-10T08:53:35.066819Z",
-  "evaluator_version": "1.1.0",
+  "evaluated_at": "2026-12-10T16:06:37.756091Z",
+  "evaluator_version": "1.1.1",
   "executed_cases": 5,
   "kind": "drift",
   "results": [

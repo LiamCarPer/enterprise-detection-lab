@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 5 applicable drift cases detected for macos-endpoint.",
   "detection_id": "DET-END-008",
-  "evaluated_at": "2026-12-10T08:58:58.930278Z",
-  "evaluator_version": "1.1.0",
+  "evaluated_at": "2026-12-10T16:11:39.932088Z",
+  "evaluator_version": "1.1.1",
   "executed_cases": 5,
   "kind": "drift",
   "results": [

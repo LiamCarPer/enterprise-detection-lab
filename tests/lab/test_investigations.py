@@ -125,7 +125,10 @@ def test_investigation_evidence_query_and_detections(path: Path) -> None:
         payload = client.search("edl-events-*", query)
         hits = payload.get("hits", {}).get("hits", [])
         assert isinstance(hits, list)
-        assert len(hits) >= len(meta["evidence"])
+        query_backed = [
+            item for item in meta["evidence"] if item.get("type") not in {"note", "screenshot"}
+        ]
+        assert len(hits) >= len(query_backed)
 
         for detection_id in sorted(linked_detections):
             results = run_detections(

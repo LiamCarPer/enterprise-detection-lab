@@ -9,7 +9,7 @@ behavior, records quality metrics with confidence intervals, and links to an
 investigation, campaign, and response playbook. The thesis is that the lifecycle, not
 the rule count, is the unit of engineering quality.
 
-**Status:** v1.1.0. The repository contains 25 telemetry sources, 55 active detections
+**Status:** v1.1.1. The repository contains 25 telemetry sources, 55 active detections
 plus 1 retired package, 26 correlated detections, 16 investigations, 10 adversary
 campaigns, 8 hunts, 3 executable backends, 2 translated backends, 5 drift classes, and 3
 approval-gated response playbooks.

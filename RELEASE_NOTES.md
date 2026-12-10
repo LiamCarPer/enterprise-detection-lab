@@ -1,8 +1,14 @@
-# v1.1.0 Release Notes
+# v1.1.1 Release Notes
+
+## Patch
+
+v1.1.1 fixes a CI-only investigation test assumption. The test counted note evidence as
+though every evidence item must produce an OpenSearch hit. It now counts only query-backed
+evidence. No detection, authority-model, or runtime behavior changed.
 
 ## Scope
 
-v1.1.0 adds the Agent Authority Lineage flagship. It preserves the 55-package detection
+v1.1.0 introduced the Agent Authority Lineage flagship. It preserves the 55-package detection
 ceiling and does not claim model intent, production enforcement, or autonomous response.
 
 ## What changed
@@ -90,4 +96,4 @@ ceiling and does not claim model intent, production enforcement, or autonomous r
 3. `reports/agent-authority-evaluation.md`
 4. `authority/scenarios/`
 5. `investigations/14-ai-agent-mcp-data-exfiltration/`
-6. `release/evidence/1.1.0/evidence.json`
+6. `release/evidence/1.1.1/evidence.json`
