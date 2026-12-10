@@ -28,7 +28,7 @@ tests/lab/test_counterfactuals.py .                                      [ 88%]
 tests/lab/test_authority_lab.py .                                        [ 89%]
 tests/lab/test_quality_v1.py ........                                    [100%]
 
-======================== 75 passed in 562.39s (0:09:22) ========================
+======================== 75 passed in 603.11s (0:10:03) ========================
 PYTHONPATH= uv run edl correlation report --check
 Correlation audit is current.
 PYTHONPATH= uv run edl campaign execute --check

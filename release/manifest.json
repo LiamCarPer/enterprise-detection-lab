@@ -2,23 +2,23 @@
   "artifacts": [
     {
       "path": "README.md",
-      "sha256": "a91df76d9a571cba37fa39081ed7eb7c6c950954f8454cab14d089d41eabf189"
+      "sha256": "01d1f53ad2c0d81bdd95dcd12424677d74e4b199c7f637e196eec522e273fab4"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "8523df6d1666697ff79a81bbd5bb577c707722ce6250ef94d9d6b936f280fba8"
+      "sha256": "07b043238a60007297f9b26fced03eda08b0f5327a5eaa0fe3885317211db7e3"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "e3e0715e3c4181346fadf3ad0cf1f2a99f440892b62385c0ca3bb91425634373"
+      "sha256": "b70fccf12cd0b8816ad854c08d1575200b62089dfabc741762cf991265dbe549"
     },
     {
       "path": "docs/reviewer-guide.md",
-      "sha256": "07f801ca3d05801eca134326113ba34c41f70d75d06004e7e4c23bb60740e7ed"
+      "sha256": "22daf6351b3038b804ad7d4205b048da1d84350fc8b08e996938fa040997e84d"
     },
     {
       "path": "docs/evidence-index.md",
-      "sha256": "31d6d27140cb818dd84cdfad3b3c813706624d2f491c486d38923e73ff27bfdb"
+      "sha256": "ff358e398d6b916da44ab4bf825b76fb4609befe783dbb981d6d88b05ea9170a"
     },
     {
       "path": "docs/threat-model.md",
@@ -34,7 +34,7 @@
     },
     {
       "path": "reports/detection-metrics.md",
-      "sha256": "2ce5362e486e91f7288b0d60d4354c1c34495c32c4d6fb51888e648e5a63731f"
+      "sha256": "bb71e3c063ca003226f5e9cf30b03bfd429e9543f28062d49f3c006a6d6965d1"
     },
     {
       "path": "reports/campaign-coverage.md",
@@ -97,6 +97,38 @@
       "sha256": "795eb4224e090de9dda1327b745891ffee9a5d942fa4d1b642a622f67dc9f02b"
     },
     {
+      "path": "reports/workload-smoke.md",
+      "sha256": "df2934fae46d01a912ebfd83a8c876860bcb002422760c58855ded5e5c6e44f2"
+    },
+    {
+      "path": "reports/workload-functional.md",
+      "sha256": "b264aacb3410fd6845a3a6db51f6d42a133f9411035f58b9d7a6ff3785c00ca0"
+    },
+    {
+      "path": "reports/streaming-smoke.md",
+      "sha256": "3cec98928d266cfb0ad611c103b0f3a73ea0c93795c7d0a1649110d422857dac"
+    },
+    {
+      "path": "reports/streaming-functional.md",
+      "sha256": "639ea8618e1784fb38aa9001c772e7540e9ee7cdedfd93cd08910dafda511541"
+    },
+    {
+      "path": "reports/detection-health.md",
+      "sha256": "cb7da22be1e16c7643bc5fd46f865ac864d796bc5af4f07a6286f5c355c07d60"
+    },
+    {
+      "path": "reports/shadow-comparison.md",
+      "sha256": "158aa74c86950898608cd73937138f8d2cba4012fed05645cbf71ff795368bd9"
+    },
+    {
+      "path": "reports/activation-state.md",
+      "sha256": "73ab374107656f26a11bc9300a62105496abcc80a5bc3ea05ff49e44e848d945"
+    },
+    {
+      "path": "docs/operational-assurance.md",
+      "sha256": "64e7236047cd94793925af93a186dde97f88995977e0bb258b9cf83e880f8a62"
+    },
+    {
       "path": "docs/agent-authority.md",
       "sha256": "af5d6e3e596f230f4629524a9bbf54ef24d757fe701b98268eed44bf225f2f28"
     },
@@ -135,54 +167,54 @@
   ],
   "detections": 55,
   "evidence": {
-    "path": "release/evidence/1.1.1/evidence.json",
-    "sha256": "21ad1ce1483a2325d4f49d1fd7c155bb178de88871f1048c6b9186325591a1b1"
+    "path": "release/evidence/1.2.0/evidence.json",
+    "sha256": "5b8bf07e78ce817703e6c6f946e4d2820f515aa4aa81bb0d55d8b4bc80ec8b2c"
   },
   "gates": [
     {
       "command": "make check",
-      "duration_seconds": 485.086,
+      "duration_seconds": 586.404,
       "exit_code": 0,
-      "finished_at": "2026-12-10T16:46:10.577920Z",
+      "finished_at": "2026-12-10T18:41:57.243955Z",
       "log_path": "reports/gates/make-check.log",
       "name": "make-check",
-      "started_at": "2026-12-10T16:38:05.491843Z",
+      "started_at": "2026-12-10T18:32:10.839827Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "7749e79c25998712f0accb7d334a5ec0e5a7571c03b1afea057c5c9e9c7a405f"
+      "stdout_sha256": "ef54fd3a278145c44e0730137be5b2640a16175881f603a9786d440cd77d3a7e"
     },
     {
       "command": "make test-opensearch",
-      "duration_seconds": 616.706,
+      "duration_seconds": 666.887,
       "exit_code": 0,
-      "finished_at": "2026-12-10T16:56:28.006917Z",
+      "finished_at": "2026-12-10T18:53:05.122668Z",
       "log_path": "reports/gates/test-opensearch.log",
       "name": "test-opensearch",
-      "started_at": "2026-12-10T16:46:11.300533Z",
+      "started_at": "2026-12-10T18:41:58.235316Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "318f516452cc87c5c3cff68d5c7cc6a19e757c1324180c2bce078a3178cb1ed8"
+      "stdout_sha256": "de9f6a7d58d4806281e9e65028951a0c89da1dfb8d79b98e19e37617f5f1b7f5"
     },
     {
       "command": "PYTHONPATH= uv run edl validate --strict",
-      "duration_seconds": 3.617,
+      "duration_seconds": 4.112,
       "exit_code": 0,
-      "finished_at": "2026-12-10T16:56:32.360138Z",
+      "finished_at": "2026-12-10T18:53:10.157063Z",
       "log_path": "reports/gates/validate-strict.log",
       "name": "validate-strict",
-      "started_at": "2026-12-10T16:56:28.743033Z",
+      "started_at": "2026-12-10T18:53:06.044963Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab7c28246d76c4bdb36a90fd76dbc7a7f71dede3a97b67334bcfa75bca14b319"
     },
     {
       "command": "PYTHONPATH= uv run edl docs check",
-      "duration_seconds": 0.834,
+      "duration_seconds": 1.095,
       "exit_code": 0,
-      "finished_at": "2026-12-10T16:56:33.936349Z",
+      "finished_at": "2026-12-10T18:53:12.247705Z",
       "log_path": "reports/gates/docs-check.log",
       "name": "docs-check",
-      "started_at": "2026-12-10T16:56:33.102304Z",
+      "started_at": "2026-12-10T18:53:11.153191Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
@@ -197,8 +229,8 @@
     "restore the previous index templates",
     "verify replay and alerting health"
   ],
-  "source_revision": "v1.1.1",
-  "source_tree_digest": "aedbc4b29b2240340f836d5917a11d2cc35c88c0f17fecc14d694cb55e19cb06",
+  "source_revision": "v1.2.0",
+  "source_tree_digest": "aa13d77a38e0a5398d553d8517851b62d8a75c8308e89cb42bc2c4793fc5370d",
   "sources": 25,
-  "version": "1.1.1"
+  "version": "1.2.0"
 }
