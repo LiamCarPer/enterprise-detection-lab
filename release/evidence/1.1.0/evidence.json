@@ -1,0 +1,87 @@
+{
+  "artifacts": {
+    "authority_scenarios": "70a32f356bdf44613d6ee4aad488bb1bd83c30e29a1487d7e12d297c5464e3ca",
+    "campaign_instances": "36a9ed291b9c525231c8326ed00b5f0b0cfad03ea256f7aa7501a77599e38975",
+    "campaigns": "0739552a93527b9b1c3b7a53525fcb83203196d18d647ed1be0ee21ea8114b97",
+    "ci_workflows": "f50247731680ff8dcbbb98ce1baeeb8133d260a6dd01681326b200f0e2a038b4",
+    "compose": "fffed6f6a32f7fa88e0e1fbd09edd13aec4f6650fa1a4c90ba4d28551b6b7ee4",
+    "config": "90d74ae57f6265fcd86027afe5e235fd36c24fe61516e68b5af3e34189471154",
+    "corpus_manifest": "a6350a23252e9d64c0bf2e3847f68855b364b42dcbf75dd7138afbbfeee60c6b",
+    "counterfactuals": "a9f73a85f39e1adef2a488ff382db2867f667fe98a4d91e71ae142caadadb51d",
+    "datasets_manifest": "807aac1427927b483187f92e686a1b93d1c7b5f82dde597bbff01166dfd1fdb5",
+    "dependency_lock": "233fc17759f00d04b5fdb5ef2d5f5ddf7546f9531001214bd8bd10a50f4601dc",
+    "detection_packages": "454d08757a7ba5769924622f548ea928a9923eafff6b51caff199bf1d65cacb6",
+    "fixtures": "f2784df741edd47e9b79de04b770e2c3d8c76579e0b0f1aae57b8c86b8c08212",
+    "holdout": "70fccd2fee33d925cc8b15068696bd6efe515e0b83fea1c4b24c4ac22176e859",
+    "hunts": "0da9876e95dbe94d84873af74479a9118c85e606b5df16bcf1746d0b49c82dce",
+    "investigations": "1c6157473a63f3ebe8dc7f8af8a2e03148409d3e2f66114961e39eb5a9878f9d",
+    "opensearch_templates": "2fff01dac78c6a4c057604165345c298bd973c9fdac029ec47476c9ad566b410",
+    "playbooks": "f46a895fec0ec1de3f54e24696bd1d7e46634d48f4982672edeef14adb1f87a7",
+    "schemas": "776f4980a53aef8f7c919ba75c246d5c3f01700969e582c162a2f4ad62a2028e",
+    "source_modules": "b11991f4da72440f6475c1b033d2cdd01f55ab512d384a791bfb69c526ee9f09",
+    "telemetry_contracts": "b6d15e69c418abd617e16e8556298dcaab243954dd4a385e82937c66f4cfa25e"
+  },
+  "bundle_digest": "0391935ad0bc2c3aa38a55f11f5bafd026785734e63b278f9bbb1daf98ccf6fe",
+  "environment": {
+    "edl_version": "1.1.0",
+    "lab": {
+      "lab_versions_lock_sha256": "c300e75161a67e7e58dde9a2dccd7bd48c1140d26c9997ccc845b8d72caf1b3e"
+    },
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "python": "3.12"
+  },
+  "gates": [
+    {
+      "command": "make check",
+      "duration_seconds": 492.715,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T09:55:37.328276Z",
+      "log_path": "reports/gates/make-check.log",
+      "name": "make-check",
+      "started_at": "2026-12-10T09:47:24.613134Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "397a43a01f2047652318e0fe6c2a8758404dc6aed8f191b932649c6c5143cd41"
+    },
+    {
+      "command": "make test-opensearch",
+      "duration_seconds": 634.197,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T10:06:12.274925Z",
+      "log_path": "reports/gates/test-opensearch.log",
+      "name": "test-opensearch",
+      "started_at": "2026-12-10T09:55:38.078162Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ec128ae344acc5ba2dac47061f311b19b00df3e2cd1588311a2df8aabe17a6fe"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl validate --strict",
+      "duration_seconds": 3.642,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T10:06:16.662051Z",
+      "log_path": "reports/gates/validate-strict.log",
+      "name": "validate-strict",
+      "started_at": "2026-12-10T10:06:13.020307Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ab7c28246d76c4bdb36a90fd76dbc7a7f71dede3a97b67334bcfa75bca14b319"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl docs check",
+      "duration_seconds": 0.804,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T10:06:18.180054Z",
+      "log_path": "reports/gates/docs-check.log",
+      "name": "docs-check",
+      "started_at": "2026-12-10T10:06:17.376022Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
+    }
+  ],
+  "generated_at": "2026-12-10T10:06:19.356773Z",
+  "schema_version": "1",
+  "source_tree_digest": "bfda71a42375fe9a89b00693b1281f83119a1c66d36e8f7b869c883af862eabb",
+  "version": "1.1.0"
+}

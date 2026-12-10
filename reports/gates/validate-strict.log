@@ -76,6 +76,11 @@
 │ investigati… │ INV-015      │ published  │      0 │        0 │ investigatio… │
 │ investigati… │ INV-016      │ tested     │      0 │        0 │ investigatio… │
 │ investigati… │ INV-000      │ draft      │      0 │        0 │ investigatio… │
+│ telemetry-s… │ agent-egress │ ingested   │      0 │        0 │ telemetry/so… │
+│ telemetry-s… │ agent-ident… │ ingested   │      0 │        0 │ telemetry/so… │
+│ telemetry-s… │ agent-policy │ ingested   │      0 │        0 │ telemetry/so… │
+│ telemetry-s… │ agent-resou… │ ingested   │      0 │        0 │ telemetry/so… │
+│ telemetry-s… │ agent-tool-… │ ingested   │      0 │        0 │ telemetry/so… │
 │ telemetry-s… │ ai-agent-ru… │ ingested   │      0 │        0 │ telemetry/so… │
 │ telemetry-s… │ aws-cloudtr… │ ingested   │      0 │        0 │ telemetry/so… │
 │ telemetry-s… │ aws-guarddu… │ ingested   │      0 │        0 │ telemetry/so… │
