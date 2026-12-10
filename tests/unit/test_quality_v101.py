@@ -29,7 +29,7 @@ def test_evidence_states(tmp_path: Path) -> None:
         path,
         {
             "status": "passed",
-            "evaluator_version": "1.1.0",
+            "evaluator_version": "1.1.1",
             "corpus_sha256": expected,
             "executed_cases": 5,
             "applicable_cases": 5,
@@ -57,7 +57,7 @@ def test_evidence_states(tmp_path: Path) -> None:
         path,
         {
             "status": "passed",
-            "evaluator_version": "1.1.0",
+            "evaluator_version": "1.1.1",
             "corpus_sha256": "b" * 64,
             "executed_cases": 5,
             "applicable_cases": 5,
@@ -71,7 +71,7 @@ def test_evidence_states(tmp_path: Path) -> None:
         path,
         {
             "status": "passed",
-            "evaluator_version": "1.1.0",
+            "evaluator_version": "1.1.1",
             "corpus_sha256": expected,
             "executed_cases": 2,
             "applicable_cases": 5,
@@ -85,7 +85,7 @@ def test_evidence_states(tmp_path: Path) -> None:
         path,
         {
             "status": "failed",
-            "evaluator_version": "1.1.0",
+            "evaluator_version": "1.1.1",
             "corpus_sha256": expected,
             "executed_cases": 5,
             "applicable_cases": 5,

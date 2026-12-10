@@ -313,7 +313,7 @@ def test_recompute_derived_metrics_on_temp_repo(tmp_path: Path) -> None:
                     "unit": "event",
                     "corpus": {"id": "x", "sha256": "a" * 64},
                     "detector": {"id": "DET-IDN-999", "version": "1.0.0"},
-                    "evaluator": {"version": "1.1.0"},
+                    "evaluator": {"version": "1.1.1"},
                     "sufficient_statistics": {
                         "true_positives": 5,
                         "false_positives": 1,
@@ -354,10 +354,10 @@ def test_release_manifest_requires_evidence(tmp_path: Path) -> None:
 
 def test_release_deploy_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     manifest = {
-        "version": "1.1.0",
-        "source_revision": "v1.1.0",
+        "version": "1.1.1",
+        "source_revision": "v1.1.1",
         "source_tree_digest": "a" * 64,
-        "evidence": {"path": "release/evidence/1.1.0/evidence.json", "sha256": "b" * 64},
+        "evidence": {"path": "release/evidence/1.1.1/evidence.json", "sha256": "b" * 64},
         "sources": 25,
         "detections": 55,
         "investigations": 16,

@@ -11,8 +11,8 @@ from edl.release import build_manifest, verify_manifest
 
 def _manifest() -> dict:
     return {
-        "version": "1.1.0",
-        "source_revision": "v1.1.0",
+        "version": "1.1.1",
+        "source_revision": "v1.1.1",
         "source_tree_digest": "a" * 64,
         "evidence": {"path": "evidence.json", "sha256": "b" * 64},
         "sources": 25,

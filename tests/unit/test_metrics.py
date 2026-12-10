@@ -43,7 +43,7 @@ def _package(tmp_path: Path, **overrides: object) -> Path:
             "unit": "event",
             "corpus": {"id": "test-v1", "sha256": "a" * 64},
             "detector": {"id": "DET-IDN-001", "version": "1.0.0"},
-            "evaluator": {"version": "1.1.0"},
+            "evaluator": {"version": "1.1.1"},
             "sufficient_statistics": {
                 "true_positives": 1,
                 "false_positives": 0,
