@@ -159,6 +159,13 @@ edl authority report
 edl authority report --check
 edl authority evaluate
 edl authority evaluate --check
+edl workload run --profile smoke
+edl stream run --profile smoke
+edl health report
+edl health report --check
+edl shadow compare
+edl shadow compare --check
+edl activation show
 edl shadow run --id DET-END-001
 edl shadow promote --id DET-END-001 --yes
 edl shadow rollback --id DET-END-001

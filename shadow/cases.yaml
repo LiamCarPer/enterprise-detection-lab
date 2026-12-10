@@ -1,0 +1,100 @@
+cases:
+- detection_id: DET-IDN-009
+  ground_truth:
+  - [tenant-a, analyst, oauth_mail]
+  - [tenant-a, finance, oauth_mail]
+  incumbent:
+    version: 1.0.0
+    digest: sha256:incumbent-idn-009
+    findings:
+    - [tenant-a, analyst, oauth_mail]
+    - [tenant-a, finance, oauth_mail]
+    evidence_completeness: 0.98
+    attribution_correct: 2
+    attribution_total: 2
+    latency_ms_p95: 40.0
+    resource_units: 1.0
+    telemetry_complete: true
+  candidate:
+    version: 1.1.0
+    digest: sha256:candidate-idn-009-worse
+    findings:
+    - [tenant-a, analyst, oauth_mail]
+    - [tenant-b, other, oauth_mail]
+    evidence_completeness: 0.90
+    attribution_correct: 1
+    attribution_total: 2
+    latency_ms_p95: 55.0
+    resource_units: 1.4
+    telemetry_complete: true
+  policy:
+    max_recall_drop: 0.0
+    max_false_increase: 0
+    min_evidence_completeness: 0.95
+    min_attribution_accuracy: 0.95
+    require_complete_telemetry: true
+- detection_id: DET-AGT-003
+  ground_truth:
+  - [tenant-a, agent-01, secret_read]
+  - [tenant-a, agent-02, secret_read]
+  incumbent:
+    version: 1.0.0
+    digest: sha256:incumbent-agt-003
+    findings:
+    - [tenant-a, agent-01, secret_read]
+    evidence_completeness: 0.96
+    attribution_correct: 1
+    attribution_total: 2
+    latency_ms_p95: 60.0
+    resource_units: 1.0
+    telemetry_complete: true
+  candidate:
+    version: 1.1.0
+    digest: sha256:candidate-agt-003-better
+    findings:
+    - [tenant-a, agent-01, secret_read]
+    - [tenant-a, agent-02, secret_read]
+    evidence_completeness: 0.99
+    attribution_correct: 2
+    attribution_total: 2
+    latency_ms_p95: 62.0
+    resource_units: 1.1
+    telemetry_complete: true
+  policy:
+    max_recall_drop: 0.0
+    max_false_increase: 0
+    min_evidence_completeness: 0.95
+    min_attribution_accuracy: 0.95
+    require_complete_telemetry: true
+- detection_id: DET-END-006
+  ground_truth:
+  - [tenant-a, MAC-01, credential_store]
+  incumbent:
+    version: 1.0.0
+    digest: sha256:incumbent-end-006
+    findings:
+    - [tenant-a, MAC-01, credential_store]
+    evidence_completeness: 0.99
+    attribution_correct: 1
+    attribution_total: 1
+    latency_ms_p95: 45.0
+    resource_units: 1.0
+    telemetry_complete: true
+  candidate:
+    version: 1.1.0
+    digest: sha256:candidate-end-006-ambiguous
+    findings:
+    - [tenant-a, MAC-01, credential_store]
+    - [tenant-a, MAC-02, credential_store]
+    evidence_completeness: 0.99
+    attribution_correct: 1
+    attribution_total: 1
+    latency_ms_p95: 44.0
+    resource_units: 1.0
+    telemetry_complete: false
+  policy:
+    max_recall_drop: 0.0
+    max_false_increase: 0
+    min_evidence_completeness: 0.95
+    min_attribution_accuracy: 0.95
+    require_complete_telemetry: true

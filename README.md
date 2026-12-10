@@ -9,7 +9,7 @@ behavior, records quality metrics with confidence intervals, and links to an
 investigation, campaign, and response playbook. The thesis is that the lifecycle, not
 the rule count, is the unit of engineering quality.
 
-**Status:** v1.1.1. The repository contains 25 telemetry sources, 55 active detections
+**Status:** v1.2.0. The repository contains 25 telemetry sources, 55 active detections
 plus 1 retired package, 26 correlated detections, 16 investigations, 10 adversary
 campaigns, 8 hunts, 3 executable backends, 2 translated backends, 5 drift classes, and 3
 approval-gated response playbooks.
@@ -67,6 +67,9 @@ the Kusto emulator has no authentication, and all ports bind to `127.0.0.1`.
 | Campaign execution | 10 instances, 43 validated, 4 missed, 2 unobservable |
 | Semantic counterfactuals | 6 suites covering principal, session, tenant, application, host, and risk conditions |
 | Agent authority lab | 10 scenarios across authorized, denied, unauthorized, expired, conflicting, and incomplete evidence conditions |
+| Streaming workload | Smoke 10,000 events; functional 100,000; benchmark 1,000,000; optional stress 10,000,000 |
+| Detection health | Healthy, degraded, blind, and unknown states from required telemetry dependencies |
+| Shadow comparison | Rejected, promoted, and inconclusive candidate examples |
 
 Counts are regenerated in [`reports/repository-status.md`](reports/repository-status.md)
 and [`release/manifest.json`](release/manifest.json).
@@ -285,6 +288,7 @@ release/                 release manifest
 | [Release](docs/release.md) | Manifest, deploy, rollback |
 | [macOS flagship](docs/macos.md) | Enterprise macOS attack path |
 | [AI agent authority](docs/agent-authority.md) | Delegated authority, lineage, and evidence-backed conclusions |
+| [Operational assurance](docs/operational-assurance.md) | Streaming workload, event time, health, shadow, and rollback |
 | [AI agent flagship](docs/ai-agent.md) | Non-human identity and tool abuse |
 | [Threat model](docs/threat-model.md) | Assets, boundaries, paths, and gaps |
 | [Non-goals](docs/non-goals.md) | What this does not prove |

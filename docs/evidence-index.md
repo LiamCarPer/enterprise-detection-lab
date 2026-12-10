@@ -28,6 +28,9 @@ three is treated as a gap.
 | Rejected and retired artifacts | `detections/rejected.yaml`, `detections/endpoint/retired-office-to-cloud-egress/` | `edl validate --strict` | `docs/rejected-detections.md` |
 | Corpus taxonomy and immutable digests | `lab/datasets/corpus.yaml` | `edl validate --strict`, `tests/unit/test_corpus.py` | `lab/datasets/corpus.yaml` |
 | Six semantic counterfactual suites | `counterfactuals/*.yaml` | `edl counterfactual run`, `tests/lab/test_counterfactuals.py` | `reports/counterfactual-results.md` |
+| Streaming workload, event-time replay, and recovery | `src/edl/workload.py`, `src/edl/streaming.py` | `edl workload run`, `edl stream run`, `tests/unit/test_streaming.py` | `reports/workload-smoke.md`, `reports/streaming-smoke.md` |
+| Observability-aware detection health | `src/edl/health.py` | `edl health report`, `tests/unit/test_health.py` | `reports/detection-health.md` |
+| Genuine shadow comparison and activation | `src/edl/shadow_eval.py`, `src/edl/activation.py`, `shadow/cases.yaml` | `edl shadow compare`, `edl activation show`, `tests/unit/test_activation.py` | `reports/shadow-comparison.md`, `reports/activation-state.md` |
 | Agent authority lineage and assessment | `authority/scenarios/*.yaml`, `telemetry/sources/agent-*.yaml` | `edl authority report`, `edl authority evaluate`, `tests/lab/test_authority_lab.py` | `reports/agent-authority-assessment.md`, `reports/agent-authority-evaluation.md` |
 | Cost and scale model | `src/edl/cost.py` | `edl cost report` | `reports/cost-model.md` |
 | Clean-clone reproduction | `README.md`, `Makefile`, `pyproject.toml`, `uv.lock` | documented command sequence | `reports/repository-status.md` |

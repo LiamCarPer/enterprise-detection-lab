@@ -1,99 +1,81 @@
-# v1.1.1 Release Notes
-
-## Patch
-
-v1.1.1 fixes a CI-only investigation test assumption. The test counted note evidence as
-though every evidence item must produce an OpenSearch hit. It now counts only query-backed
-evidence. No detection, authority-model, or runtime behavior changed.
+# v1.2.0 Release Notes
 
 ## Scope
 
-v1.1.0 introduced the Agent Authority Lineage flagship. It preserves the 55-package detection
-ceiling and does not claim model intent, production enforcement, or autonomous response.
+v1.2.0 adds operational assurance and detection reliability. It preserves the 55-package
+detection ceiling and does not claim production scale, exactly-once delivery, or
+production enforcement.
 
 ## What changed
 
-### Canonical authority model
+### Streaming workload generation
 
-- Added tenant-scoped principals, agent instances, sessions, delegation grants, opaque
-  credential references, tools, authorization decisions, resource operations, and egress
-  observations.
-- Grants carry actions, resource scope, audience, validity, revocation, parent grant, and
-  policy version.
-- Credential material is never stored.
+- Added seeded, entity-aware workload generation with ordinary, administrative, and
+  security-relevant activity.
+- Added smoke, functional, benchmark, and optional stress targets.
+- Entity cardinality and scenario counts are reported.
+- Ground-truth labels remain outside detector payloads.
 
-### Independent telemetry producers
+### Event-time semantics and recovery
 
-- Added five authority-lab sources: `agent-identity`, `agent-tool-gateway`,
-  `agent-policy`, `agent-resource`, and `agent-egress`.
-- Each producer emits only the facts it is positioned to observe.
-- The agent runtime cannot establish authorization success on its own.
+- Added bounded event-time replay with watermarks and allowed lateness.
+- Added duplicate handling, checkpoint and recovery, bounded correlation state, explicit
+  backpressure, and event accounting.
+- Delivery is at-least-once with idempotent finding revisions.
+- Late and invalid events are counted rather than silently discarded.
 
-### Lineage reconstruction
+### Observability-aware health
 
-- Added bounded authority-chain reconstruction with explicit missing and conflicting
-  relationships.
-- Tenant mismatches, invalid credentials, expired or revoked grants, and mismatched
-  delegates remain visible.
-- The model separates observed, inferred, conflicting, and missing relationships.
+- Added healthy, degraded, blind, and unknown assurance states.
+- Health reflects required sources, classes, fields, schema compatibility, freshness,
+  duplicate rate, identity enrichment, authorization context, and recovery verification.
+- Missing health evidence does not default to healthy.
+- Retired detections are excluded.
 
-### Authority-aware conclusions
+### Genuine shadow comparison
 
-- Findings keep behavioral, authorization, operation, and evidence dimensions separate.
-- A denied request is not a successful unauthorized operation.
-- Authorized operations can still be behaviorally suspicious.
-- Missing or conflicting evidence produces an indeterminate or insufficient-evidence
-  finding.
-- Findings retain their supporting evidence and lineage.
+- Added immutable incumbent and candidate comparison on common ground truth.
+- Added reject, promote, and inconclusive decisions.
+- Incomplete telemetry cannot authorize promotion.
+- Candidate differences include new and removed findings, evidence completeness,
+  attribution, latency, and resource use.
 
-### Existing agent detections
+### Versioned activation and rollback
 
-- All six existing agent detection IDs remain unchanged.
-- Detection metadata and runbooks now declare authority assessment alongside behavioral
-  predicates.
-- No new detection IDs were added.
-
-### Flagship campaign and investigation
-
-- Extended CMP-008 to describe authority-aware agent evaluation.
-- Updated INV-014 with execution-backed authority evidence, explicit claims, and
-  authorized, denied, unauthorized, conflicting, and incomplete scenario outcomes.
-- Added a non-destructive response recommendation path.
-
-### Agent security evaluation
-
-- Added 10 deterministic authority scenarios covering authorized, denied, unauthorized,
-  expired, conflicting, missing-policy, incomplete-resource, and cross-tenant conditions.
-- Added execution-backed classification and confusion metrics.
-- Added `reports/agent-authority-assessment.md` and
-  `reports/agent-authority-evaluation.md`.
+- Added activation records with version, immutable digest, evidence, approver, and time.
+- Repeated activation of the same digest is idempotent.
+- Rollback restores the exact previous digest and can be verified.
+- Invalid rollback targets are rejected.
 
 ## Validation
 
-- `edl authority evaluate`: 10 scenarios, 10/10 authorization, operation, evidence, and
-  finding classification; 3 true positives; 0 false positives; 0 false confirmations; 0
-  cross-tenant false joins; 6/10 complete lineage.
-- `make check`: 980 tests passed, 77 deselected, 93.31 percent statement coverage.
+- `edl workload run --profile smoke`: 10,000 events generated.
+- `edl workload run --profile functional`: 100,000 events generated across 3 tenants, 150 users, 60 hosts, 30 agents, and 60 applications.
+- `edl stream run --profile smoke`: 9,902 processed, 98 late, 282 findings.
+- `edl stream run --profile functional`: 99,049 processed, 951 late, 1,454 deduplicated findings, maximum queue depth 376.
+- `edl health report`: 55 healthy under default contract observations.
+- `edl shadow compare`: one rejected, one promoted, and one inconclusive candidate.
+- `make check`: 990 tests passed, 77 deselected, 92.57 percent statement coverage.
 - `make test-opensearch`: 75 tests passed.
-- Clean-clone reproduction: performed on the committed release candidate after evidence generation.
-- Remote CI: not run; this is a local release candidate.
+- Clean-clone reproduction: PENDING.
+- Remote CI: PENDING.
 
 ## Known limitations
 
-- The authority lab runs synthetic producers in one local process. They are logically
-  independent but not production security boundaries.
-- Lineage is incomplete for scenarios that intentionally omit policy, resource, or egress
-  evidence.
-- The model does not infer prompt injection or attacker intent.
-- Metrics remain synthetic and are not production efficacy claims.
-- No independently authored corpus exists.
-- Response actions remain simulated.
+- Workloads are synthetic and generated locally.
+- The streaming layer is a bounded replay engine, not a distributed platform.
+- Throughput figures are experimental local measurements.
+- Shadow comparison uses a small fixed corpus.
+- Activation is simulated and does not change a production detection engine.
+- CMP-010 campaign misses from earlier releases remain.
+- No independently authored or unseen corpus exists.
 
 ## Inspect first
 
-1. `docs/agent-authority.md`
-2. `reports/agent-authority-assessment.md`
-3. `reports/agent-authority-evaluation.md`
-4. `authority/scenarios/`
-5. `investigations/14-ai-agent-mcp-data-exfiltration/`
-6. `release/evidence/1.1.1/evidence.json`
+1. `docs/operational-assurance.md`
+2. `reports/workload-smoke.md`
+3. `reports/streaming-smoke.md`
+4. `reports/detection-health.md`
+5. `reports/shadow-comparison.md`
+6. `reports/activation-state.md`
+7. `release/evidence/1.2.0/evidence.json`

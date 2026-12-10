@@ -56,13 +56,20 @@ external system.
 
 ## Evidence
 
-- `release/evidence/1.1.1/evidence.json`
+- `release/evidence/1.2.0/evidence.json`
 - `release/manifest.json`
 - `reports/campaign-execution.md`
 - `reports/correlation-audit.md`
 - `reports/counterfactual-results.md`
 - `reports/agent-authority-assessment.md`
 - `reports/agent-authority-evaluation.md`
+- `reports/workload-smoke.md`
+- `reports/workload-functional.md`
+- `reports/streaming-smoke.md`
+- `reports/streaming-functional.md`
+- `reports/detection-health.md`
+- `reports/shadow-comparison.md`
+- `reports/activation-state.md`
 - `lab/datasets/corpus.yaml`
 - `reports/gates/`
 - `reports/release-deploy.json`

@@ -35,6 +35,9 @@ Read [Quality](quality.md) and [Detection testing](detection-testing.md). Inspec
 - `reports/counterfactual-results.md` for semantic predicate checks.
 - `reports/agent-authority-assessment.md` and `reports/agent-authority-evaluation.md` for
   delegated authority, operation outcome, and evidence quality.
+- `reports/workload-smoke.md`, `reports/streaming-smoke.md`, `reports/detection-health.md`,
+  `reports/shadow-comparison.md`, and `reports/activation-state.md` for operational
+  assurance.
 - `lab/datasets/corpus.yaml` for corpus classes, versions, and digests.
 
 ## Adversary emulation

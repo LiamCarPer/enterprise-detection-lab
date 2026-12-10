@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 5 applicable drift cases detected for okta-system-log.",
   "detection_id": "DET-IDN-013",
-  "evaluated_at": "2026-12-10T16:15:13.723753Z",
-  "evaluator_version": "1.1.1",
+  "evaluated_at": "2026-12-10T17:56:46.905731Z",
+  "evaluator_version": "1.2.0",
   "executed_cases": 5,
   "kind": "drift",
   "results": [

@@ -13,60 +13,60 @@ false-positive rate use different denominators.
 | Detection | Domain | Status | Unit | TP | FP | TN | FN | Precision | Recall | FPR | p95 ms |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `DET-AGT-001` | agent | production | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
-| `DET-AGT-002` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
-| `DET-AGT-003` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.9 |
-| `DET-AGT-004` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
-| `DET-AGT-005` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
-| `DET-AGT-006` | agent | production | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.1 |
+| `DET-AGT-002` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
+| `DET-AGT-003` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
+| `DET-AGT-004` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
+| `DET-AGT-005` | agent | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
+| `DET-AGT-006` | agent | production | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
 | `DET-CLD-001` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.2 |
 | `DET-CLD-002` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
-| `DET-CLD-003` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
+| `DET-CLD-003` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
 | `DET-CLD-004` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.4 |
-| `DET-CLD-005` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
-| `DET-CLD-006` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
-| `DET-CLD-007` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
-| `DET-CLD-008` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
-| `DET-CLD-009` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
-| `DET-CLD-010` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
-| `DET-END-001` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
-| `DET-END-002` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 3.6 |
-| `DET-END-003` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
-| `DET-END-004` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
-| `DET-END-005` | endpoint | production | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 4.1 |
-| `DET-END-006` | endpoint | production | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
-| `DET-END-007` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 5.3 |
+| `DET-CLD-005` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
+| `DET-CLD-006` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
+| `DET-CLD-007` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
+| `DET-CLD-008` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.9 |
+| `DET-CLD-009` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
+| `DET-CLD-010` | cloud | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
+| `DET-END-001` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
+| `DET-END-002` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
+| `DET-END-003` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
+| `DET-END-004` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
+| `DET-END-005` | endpoint | production | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 4.9 |
+| `DET-END-006` | endpoint | production | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
+| `DET-END-007` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 4.7 |
 | `DET-END-008` | endpoint | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
-| `DET-IDN-001` | identity | production | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.4 |
-| `DET-IDN-002` | identity | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
-| `DET-IDN-003` | identity | tested | scenario | 2 | 0 | 4 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
-| `DET-IDN-004` | identity | production | scenario | 2 | 0 | 7 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
-| `DET-IDN-005` | identity | tested | event | 6 | 0 | 11 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
-| `DET-IDN-006` | identity | tested | scenario | 2 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
-| `DET-IDN-007` | identity | tested | scenario | 2 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
-| `DET-IDN-008` | identity | tested | scenario | 2 | 0 | 8 | 0 | 1.00 | 1.00 | 0.00 | 3.4 |
-| `DET-IDN-009` | identity | tested | scenario | 3 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 3.2 |
+| `DET-IDN-001` | identity | production | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
+| `DET-IDN-002` | identity | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.4 |
+| `DET-IDN-003` | identity | tested | scenario | 2 | 0 | 4 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
+| `DET-IDN-004` | identity | production | scenario | 2 | 0 | 7 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
+| `DET-IDN-005` | identity | tested | event | 6 | 0 | 11 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
+| `DET-IDN-006` | identity | tested | scenario | 2 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
+| `DET-IDN-007` | identity | tested | scenario | 2 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
+| `DET-IDN-008` | identity | tested | scenario | 2 | 0 | 8 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
+| `DET-IDN-009` | identity | tested | scenario | 3 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
 | `DET-IDN-010` | identity | tested | scenario | 3 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
-| `DET-IDN-011` | identity | tested | scenario | 3 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 3.4 |
-| `DET-IDN-012` | identity | tested | scenario | 3 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 2.9 |
-| `DET-IDN-013` | identity | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.2 |
-| `DET-IDN-014` | identity | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
+| `DET-IDN-011` | identity | tested | scenario | 3 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
+| `DET-IDN-012` | identity | tested | scenario | 3 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
+| `DET-IDN-013` | identity | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.9 |
+| `DET-IDN-014` | identity | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.8 |
 | `DET-K8S-001` | kubernetes | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
-| `DET-K8S-002` | kubernetes | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.4 |
+| `DET-K8S-002` | kubernetes | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
 | `DET-K8S-003` | kubernetes | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.4 |
-| `DET-NET-001` | network | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
-| `DET-NET-002` | network | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
-| `DET-SAA-001` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.6 |
-| `DET-SAA-002` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.9 |
-| `DET-SAA-003` | saas | tested | scenario | 2 | 0 | 4 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
-| `DET-SAA-004` | saas | tested | scenario | 4 | 0 | 8 | 0 | 1.00 | 1.00 | 0.00 | 3.3 |
-| `DET-SAA-005` | saas | tested | scenario | 2 | 0 | 5 | 0 | 1.00 | 1.00 | 0.00 | 3.6 |
-| `DET-SAA-006` | saas | tested | scenario | 2 | 0 | 4 | 0 | 1.00 | 1.00 | 0.00 | 3.5 |
-| `DET-SAA-007` | saas | tested | scenario | 3 | 0 | 5 | 0 | 1.00 | 1.00 | 0.00 | 3.3 |
+| `DET-NET-001` | network | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.4 |
+| `DET-NET-002` | network | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
+| `DET-SAA-001` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.5 |
+| `DET-SAA-002` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
+| `DET-SAA-003` | saas | tested | scenario | 2 | 0 | 4 | 0 | 1.00 | 1.00 | 0.00 | 2.9 |
+| `DET-SAA-004` | saas | tested | scenario | 4 | 0 | 8 | 0 | 1.00 | 1.00 | 0.00 | 3.2 |
+| `DET-SAA-005` | saas | tested | scenario | 2 | 0 | 5 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
+| `DET-SAA-006` | saas | tested | scenario | 2 | 0 | 4 | 0 | 1.00 | 1.00 | 0.00 | 3.6 |
+| `DET-SAA-007` | saas | tested | scenario | 3 | 0 | 5 | 0 | 1.00 | 1.00 | 0.00 | 2.9 |
 | `DET-SAA-008` | saas | tested | scenario | 2 | 0 | 5 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
-| `DET-SAA-009` | saas | tested | scenario | 6 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 5.1 |
-| `DET-SAA-010` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
-| `DET-SAA-011` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.3 |
-| `DET-SAA-012` | saas | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 3.0 |
+| `DET-SAA-009` | saas | tested | scenario | 6 | 0 | 9 | 0 | 1.00 | 1.00 | 0.00 | 6.6 |
+| `DET-SAA-010` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.2 |
+| `DET-SAA-011` | saas | tested | event | 5 | 0 | 10 | 0 | 1.00 | 1.00 | 0.00 | 2.4 |
+| `DET-SAA-012` | saas | tested | scenario | 3 | 0 | 6 | 0 | 1.00 | 1.00 | 0.00 | 2.7 |
 
 ## Method
 
@@ -87,7 +87,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 10
 - Completed findings: 3
 - Corpus: `det-agt-001-fixtures-v1` (6e43230843e4...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -106,7 +106,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 12
 - Completed findings: 3
 - Corpus: `det-agt-002-fixtures-v1` (acd480e42a71...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -125,7 +125,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 12
 - Completed findings: 3
 - Corpus: `det-agt-003-fixtures-v1` (c91ba85c2249...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -144,7 +144,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 12
 - Completed findings: 3
 - Corpus: `det-agt-004-fixtures-v1` (cab488f4484a...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -163,7 +163,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 12
 - Completed findings: 3
 - Corpus: `det-agt-005-fixtures-v1` (d3b8d9781a67...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -182,7 +182,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 10
 - Completed findings: 3
 - Corpus: `det-agt-006-fixtures-v1` (a09439b18be0...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -201,7 +201,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-001-fixtures-v1` (00c868a9ec09...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -220,7 +220,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-002-fixtures-v1` (f93012bb627b...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -239,7 +239,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-003-fixtures-v1` (593f6d4956d2...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -258,7 +258,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-004-fixtures-v1` (cf26b3989437...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -277,7 +277,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-005-fixtures-v1` (a5fbec9d6dfd...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -296,7 +296,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-006-fixtures-v1` (eee28f0bf376...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -315,7 +315,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-007-fixtures-v1` (da62eb70e2dd...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -334,7 +334,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-008-fixtures-v1` (0f224c286c51...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -353,7 +353,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-009-fixtures-v1` (4a3a5a3f1728...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -372,7 +372,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-cld-010-fixtures-v1` (803c2a1e9912...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -391,7 +391,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-end-001-fixtures-v1` (3417291a209d...)
-- Evaluator: 1.1.1; detector version: 1.1.0
+- Evaluator: 1.2.0; detector version: 1.1.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -410,7 +410,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-end-002-fixtures-v1` (3102736427bc...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -429,7 +429,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-end-003-fixtures-v1` (5ddc7878f8ff...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -448,7 +448,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-end-004-fixtures-v1` (827aa40a6cff...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -467,7 +467,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-end-005-fixtures-v1` (dbe893a38a26...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -486,7 +486,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 12
 - Completed findings: 3
 - Corpus: `det-end-006-fixtures-v1` (d4a38b0085f9...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -505,7 +505,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-end-007-fixtures-v1` (4d428bd0d101...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -524,7 +524,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-end-008-fixtures-v1` (fb06348665d6...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -543,7 +543,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-idn-001-fixtures-v1` (e040d70241f2...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -562,7 +562,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-idn-002-fixtures-v1` (17d0207cae1a...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -581,7 +581,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 8
 - Completed findings: 2
 - Corpus: `det-idn-003-fixtures-v1` (18867017445e...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 6.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -600,7 +600,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 10
 - Completed findings: 2
 - Corpus: `det-idn-004-fixtures-v1` (0f7996e779be...)
-- Evaluator: 1.1.1; detector version: 1.1.0
+- Evaluator: 1.2.0; detector version: 1.1.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -619,7 +619,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 6
 - Completed findings: 6
 - Corpus: `det-idn-005-fixtures-v1` (cf871c7bc74b...)
-- Evaluator: 1.1.1; detector version: 1.1.0
+- Evaluator: 1.2.0; detector version: 1.1.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 17.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -638,7 +638,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 12
 - Completed findings: 2
 - Corpus: `det-idn-006-fixtures-v1` (480deadf9879...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 8.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -657,7 +657,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 11
 - Completed findings: 2
 - Corpus: `det-idn-007-fixtures-v1` (ed3aecb91428...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 8.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -676,7 +676,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 13
 - Completed findings: 2
 - Corpus: `det-idn-008-fixtures-v1` (d9c42c4e85c4...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 10.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -695,7 +695,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 16
 - Completed findings: 3
 - Corpus: `det-idn-009-fixtures-v1` (e2c68426e933...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 12.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -714,7 +714,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 16
 - Completed findings: 3
 - Corpus: `det-idn-010-fixtures-v1` (c499a4c3b1a5...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 12.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -733,7 +733,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 16
 - Completed findings: 3
 - Corpus: `det-idn-011-fixtures-v1` (24c472966f69...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 12.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -752,7 +752,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 13
 - Completed findings: 3
 - Corpus: `det-idn-012-fixtures-v1` (997ae897cf46...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 12.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -771,7 +771,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 16
 - Completed findings: 3
 - Corpus: `det-idn-013-fixtures-v1` (099d625077df...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -790,7 +790,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 13
 - Completed findings: 3
 - Corpus: `det-idn-014-fixtures-v1` (fd5ef471e239...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -809,7 +809,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-k8s-001-fixtures-v1` (2dfdb5dc5b8a...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -828,7 +828,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-k8s-002-fixtures-v1` (898e6120e1fd...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -847,7 +847,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-k8s-003-fixtures-v1` (29af23f49a65...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -866,7 +866,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-net-001-fixtures-v1` (af4016d6a9c4...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -885,7 +885,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-net-002-fixtures-v1` (2ce18bc6fe47...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -904,7 +904,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-saa-001-fixtures-v1` (6a5f5385bb61...)
-- Evaluator: 1.1.1; detector version: 1.2.1
+- Evaluator: 1.2.0; detector version: 1.2.1
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -923,7 +923,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-saa-002-fixtures-v1` (c7dc803c6d76...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -942,7 +942,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 10
 - Completed findings: 2
 - Corpus: `det-saa-003-fixtures-v1` (10832c118cd8...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 6.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -961,7 +961,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 18
 - Completed findings: 4
 - Corpus: `det-saa-004-fixtures-v1` (138885c89d9d...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 12.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -980,7 +980,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 18
 - Completed findings: 2
 - Corpus: `det-saa-005-fixtures-v1` (0f469b9a43d4...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 7.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -999,7 +999,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 21
 - Completed findings: 2
 - Corpus: `det-saa-006-fixtures-v1` (3b6f2a79b96c...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 6.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -1018,7 +1018,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 12
 - Completed findings: 3
 - Corpus: `det-saa-007-fixtures-v1` (41f9636440da...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 8.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -1037,7 +1037,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 10
 - Completed findings: 2
 - Corpus: `det-saa-008-fixtures-v1` (fd27e15914fb...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 7.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -1056,7 +1056,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 54
 - Completed findings: 6
 - Corpus: `det-saa-009-fixtures-v1` (40df127f7894...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.
@@ -1075,7 +1075,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-saa-010-fixtures-v1` (671b7e384b4d...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -1094,7 +1094,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 5
 - Completed findings: 5
 - Corpus: `det-saa-011-fixtures-v1` (97e8b96cb1c3...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 15.
   - Evaluation unit is event; event and scenario units are not interchangeable.
@@ -1113,7 +1113,7 @@ recorded separately from completed scenario findings.
 - Candidate query hits: 10
 - Completed findings: 3
 - Corpus: `det-saa-012-fixtures-v1` (2abf31d25ce1...)
-- Evaluator: 1.1.1; detector version: 1.0.0
+- Evaluator: 1.2.0; detector version: 1.0.0
 - Limitations:
   - Author-visible synthetic fixtures; sample size 9.
   - Evaluation unit is scenario; event and scenario units are not interchangeable.

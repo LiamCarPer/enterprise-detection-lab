@@ -85,8 +85,8 @@
   "corpus_sha256": "2dfdb5dc5b8a19c3d096114815031c81c31322150614ca72b5d06bf84d32363b",
   "detail": "8 applicable mutation cases passed.",
   "detection_id": "DET-K8S-001",
-  "evaluated_at": "2026-12-10T16:15:48.155080Z",
-  "evaluator_version": "1.1.1",
+  "evaluated_at": "2026-12-10T17:57:22.880443Z",
+  "evaluator_version": "1.2.0",
   "executed_cases": 8,
   "kind": "mutation",
   "status": "passed"
