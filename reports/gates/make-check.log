@@ -371,5 +371,5 @@ src/edl/validation.py           484     20    96%   366, 369, 381, 387, 553-555,
 -----------------------------------------------------------
 TOTAL                          7312    489    93%
 Required test coverage of 90% reached. Total coverage: 93.31%
-================ 980 passed, 77 deselected in 462.33s (0:07:42) ================
+================ 980 passed, 77 deselected in 456.73s (0:07:36) ================
 make[1]: Leaving directory '/media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab'

@@ -2,15 +2,15 @@
   "artifacts": [
     {
       "path": "README.md",
-      "sha256": "f45a000fec8969e05f7d9affed331664cf358d9df7d364a871499e3235273a4b"
+      "sha256": "a91df76d9a571cba37fa39081ed7eb7c6c950954f8454cab14d089d41eabf189"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "eb4449d407bec56ebfad2b036d1133da071ae186ba1bf3c3067dd53b7d2e453c"
+      "sha256": "8523df6d1666697ff79a81bbd5bb577c707722ce6250ef94d9d6b936f280fba8"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "35bc41755080b64213f413fd2fd91534fc4ba44ac7f75cea7236fb8740e8969d"
+      "sha256": "e3e0715e3c4181346fadf3ad0cf1f2a99f440892b62385c0ca3bb91425634373"
     },
     {
       "path": "docs/reviewer-guide.md",
@@ -34,7 +34,7 @@
     },
     {
       "path": "reports/detection-metrics.md",
-      "sha256": "01183bb230516ed6f5e8e3136a45bfce46fc019a764d24c4f5ec7220d20421cb"
+      "sha256": "2ce5362e486e91f7288b0d60d4354c1c34495c32c4d6fb51888e648e5a63731f"
     },
     {
       "path": "reports/campaign-coverage.md",
@@ -135,54 +135,54 @@
   ],
   "detections": 55,
   "evidence": {
-    "path": "release/evidence/1.1.0/evidence.json",
-    "sha256": "92893ec87bf9ae2aa2cacff5a17f647f4fcf2eb5da0ad1845fea5ca038f89177"
+    "path": "release/evidence/1.1.1/evidence.json",
+    "sha256": "21ad1ce1483a2325d4f49d1fd7c155bb178de88871f1048c6b9186325591a1b1"
   },
   "gates": [
     {
       "command": "make check",
-      "duration_seconds": 492.715,
+      "duration_seconds": 485.086,
       "exit_code": 0,
-      "finished_at": "2026-12-10T09:55:37.328276Z",
+      "finished_at": "2026-12-10T16:46:10.577920Z",
       "log_path": "reports/gates/make-check.log",
       "name": "make-check",
-      "started_at": "2026-12-10T09:47:24.613134Z",
+      "started_at": "2026-12-10T16:38:05.491843Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "397a43a01f2047652318e0fe6c2a8758404dc6aed8f191b932649c6c5143cd41"
+      "stdout_sha256": "7749e79c25998712f0accb7d334a5ec0e5a7571c03b1afea057c5c9e9c7a405f"
     },
     {
       "command": "make test-opensearch",
-      "duration_seconds": 634.197,
+      "duration_seconds": 616.706,
       "exit_code": 0,
-      "finished_at": "2026-12-10T10:06:12.274925Z",
+      "finished_at": "2026-12-10T16:56:28.006917Z",
       "log_path": "reports/gates/test-opensearch.log",
       "name": "test-opensearch",
-      "started_at": "2026-12-10T09:55:38.078162Z",
+      "started_at": "2026-12-10T16:46:11.300533Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "ec128ae344acc5ba2dac47061f311b19b00df3e2cd1588311a2df8aabe17a6fe"
+      "stdout_sha256": "318f516452cc87c5c3cff68d5c7cc6a19e757c1324180c2bce078a3178cb1ed8"
     },
     {
       "command": "PYTHONPATH= uv run edl validate --strict",
-      "duration_seconds": 3.642,
+      "duration_seconds": 3.617,
       "exit_code": 0,
-      "finished_at": "2026-12-10T10:06:16.662051Z",
+      "finished_at": "2026-12-10T16:56:32.360138Z",
       "log_path": "reports/gates/validate-strict.log",
       "name": "validate-strict",
-      "started_at": "2026-12-10T10:06:13.020307Z",
+      "started_at": "2026-12-10T16:56:28.743033Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab7c28246d76c4bdb36a90fd76dbc7a7f71dede3a97b67334bcfa75bca14b319"
     },
     {
       "command": "PYTHONPATH= uv run edl docs check",
-      "duration_seconds": 0.804,
+      "duration_seconds": 0.834,
       "exit_code": 0,
-      "finished_at": "2026-12-10T10:06:18.180054Z",
+      "finished_at": "2026-12-10T16:56:33.936349Z",
       "log_path": "reports/gates/docs-check.log",
       "name": "docs-check",
-      "started_at": "2026-12-10T10:06:17.376022Z",
+      "started_at": "2026-12-10T16:56:33.102304Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
@@ -197,8 +197,8 @@
     "restore the previous index templates",
     "verify replay and alerting health"
   ],
-  "source_revision": "v1.1.0",
-  "source_tree_digest": "bfda71a42375fe9a89b00693b1281f83119a1c66d36e8f7b869c883af862eabb",
+  "source_revision": "v1.1.1",
+  "source_tree_digest": "aedbc4b29b2240340f836d5917a11d2cc35c88c0f17fecc14d694cb55e19cb06",
   "sources": 25,
-  "version": "1.1.0"
+  "version": "1.1.1"
 }

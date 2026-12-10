@@ -1,12 +1,12 @@
 {
   "command": "make check",
-  "duration_seconds": 492.715,
+  "duration_seconds": 485.086,
   "exit_code": 0,
-  "finished_at": "2026-12-10T09:55:37.328276Z",
+  "finished_at": "2026-12-10T16:46:10.577920Z",
   "log_path": "reports/gates/make-check.log",
   "name": "make-check",
-  "started_at": "2026-12-10T09:47:24.613134Z",
+  "started_at": "2026-12-10T16:38:05.491843Z",
   "status": "passed",
   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "stdout_sha256": "397a43a01f2047652318e0fe6c2a8758404dc6aed8f191b932649c6c5143cd41"
+  "stdout_sha256": "7749e79c25998712f0accb7d334a5ec0e5a7571c03b1afea057c5c9e9c7a405f"
 }
