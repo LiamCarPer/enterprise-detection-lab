@@ -13,16 +13,17 @@ from edl.corpus import (
 def test_repository_corpus_manifest_is_valid() -> None:
     assert verify_corpus_manifest() == []
     entries = load_corpus_manifest()
-    assert len(entries) == 6
+    assert len(entries) == 7
     classes = corpus_class_counts()
     assert classes["authoring"] == 1
     assert classes["regression"] == 1
     assert classes["synthetic_evaluation"] == 1
     assert classes["scenario"] == 1
+    assert classes["authority_scenario"] == 1
     assert classes["independent_evaluation"] == 1
     assert classes["unseen_evaluation"] == 1
     summary = corpus_summary()
-    assert summary["available"] == 4
+    assert summary["available"] == 5
     assert summary["not_executed"] == 2
 
 

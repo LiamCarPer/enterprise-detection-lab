@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from . import config
+from .authority import load_authority_scenarios
 from .campaign_runtime import load_campaign_instances
 from .campaigns import evaluate_campaigns, load_campaigns, results_from_metrics
 from .corpus import corpus_summary
@@ -65,6 +66,7 @@ def repository_status(root: Path = config.ROOT) -> dict[str, Any]:
         "correlation": correlation_summary(root),
         "corpus": corpus_summary(root),
         "counterfactual_suites": len(list((root / "counterfactuals").glob("*.yaml"))),
+        "authority_scenarios": len(load_authority_scenarios(root)),
     }
 
 
@@ -98,6 +100,7 @@ def render_status(status: dict[str, Any]) -> str:
         f"- Campaign instances: {status['campaign_instances']}",
         f"- Correlation audit records: {status['correlation']['correlated_detections']}",
         f"- Counterfactual suites: {status['counterfactual_suites']}",
+        f"- Agent authority scenarios: {status['authority_scenarios']}",
         f"- Corpus entries: {status['corpus']['corpora']} "
         f"({status['corpus']['available']} available, "
         f"{status['corpus']['not_executed']} not executed)",

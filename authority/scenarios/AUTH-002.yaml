@@ -1,0 +1,92 @@
+id: AUTH-002
+name: Prohibited request denied
+description: The policy engine denies a mail-read request outside the delegated policy. The operation
+  is denied and is not a successful unauthorized access.
+tenant: tenant-a
+trace_id: trace-002
+evaluated_at: '2026-12-15T09:10:00Z'
+initiator:
+  id: user-analyst
+  type: human
+  tenant: tenant-a
+agent:
+  id: agent-code-1
+  instance: run-001
+  workload_identity: wi-agent-code-1
+  version: 1.4.0
+  tenant: tenant-a
+session:
+  id: sess-001
+  started_at: '2026-12-15T09:00:00Z'
+  expires_at: '2026-12-15T10:00:00Z'
+  tenant: tenant-a
+grant:
+  id: grant-001
+  issuer: mock-idp
+  delegator: user-analyst
+  delegate: agent-code-1
+  parent: null
+  actions:
+  - mail.read
+  resource_scope:
+  - mailbox:executive
+  audience: m365-mock
+  valid_from: '2026-12-01T00:00:00Z'
+  valid_until: '2026-12-31T23:59:59Z'
+  revoked: false
+  policy_version: policy-7
+  tenant: tenant-a
+credential:
+  id: cred-001
+  principal: agent-code-1
+  issuer: mock-idp
+  audience: m365-mock
+  scopes:
+  - mail.read
+  issued_at: '2026-12-15T09:00:00Z'
+  expires_at: '2026-12-15T09:30:00Z'
+  grant_id: grant-001
+  revoked: false
+  tenant: tenant-a
+tool:
+  id: tool-mail-read
+  provider: local-tool-gateway
+  version: 1.2.0
+  registration: registered
+  schema_digest: sha256:mail-read-v1
+  trust: approved
+  sensitivity: high
+  allowed_actions:
+  - mail.read
+  allowed_resources:
+  - mailbox:executive
+  audience: m365-mock
+  tenant: tenant-a
+action: mail.read
+resource:
+  id: mailbox:executive
+  classification: high
+  tenant: tenant-a
+authorization:
+  decision_id: dec-001
+  decision: deny
+  policy_version: policy-7
+  reason: policy denies the requested action
+  tenant: tenant-a
+operation:
+  id: op-001
+  result: denied
+  tenant: tenant-a
+egress: null
+content:
+  trusted: true
+  source: internal-docs
+  classification: internal
+expected:
+  behavioral: expected
+  authorization: unauthorized
+  operation: denied
+  evidence: sufficient
+  finding: denied_operation
+  lineage_complete: true
+missing_evidence: []

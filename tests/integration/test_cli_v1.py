@@ -435,3 +435,8 @@ def test_cli_more_errors(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Non
         == 0
     )
     assert runner.invoke(app, ["docs", "check"]).exit_code == 0
+
+
+def test_authority_cli_reports_are_current() -> None:
+    assert runner.invoke(app, ["authority", "report", "--check"]).exit_code == 0
+    assert runner.invoke(app, ["authority", "evaluate", "--check"]).exit_code == 0

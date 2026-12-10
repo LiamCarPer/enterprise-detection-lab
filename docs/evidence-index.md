@@ -5,7 +5,7 @@ three is treated as a gap.
 
 | Claim | Artifact | Check | Report |
 |---|---|---|---|
-| Twenty telemetry contracts | `telemetry/sources/*.yaml` | `edl validate --strict`, `tests/integration/test_telemetry_contracts.py` | `docs/telemetry-matrix.md` |
+| Twenty-five telemetry contracts | `telemetry/sources/*.yaml` | `edl validate --strict`, `tests/integration/test_telemetry_contracts.py` | `docs/telemetry-matrix.md` |
 | Normalization, deduplication, and idempotent replay | `src/edl/ingest.py` | `tests/unit/test_ingest.py`, `tests/lab/test_ingest_integration.py` | `reports/repository-status.md` |
 | Fifty-five active detections plus one retired package | `detections/` | `make test-detections`, `tests/lab/test_detection_runner.py` | `reports/detection-metrics.md` |
 | Twenty-six correlated or multi-event detections | `detections/*/*/meta.yaml` | `detections/*/tests/`, `tests/unit/test_correlation_audit.py` | `reports/correlation-audit.md` |
@@ -28,5 +28,6 @@ three is treated as a gap.
 | Rejected and retired artifacts | `detections/rejected.yaml`, `detections/endpoint/retired-office-to-cloud-egress/` | `edl validate --strict` | `docs/rejected-detections.md` |
 | Corpus taxonomy and immutable digests | `lab/datasets/corpus.yaml` | `edl validate --strict`, `tests/unit/test_corpus.py` | `lab/datasets/corpus.yaml` |
 | Six semantic counterfactual suites | `counterfactuals/*.yaml` | `edl counterfactual run`, `tests/lab/test_counterfactuals.py` | `reports/counterfactual-results.md` |
+| Agent authority lineage and assessment | `authority/scenarios/*.yaml`, `telemetry/sources/agent-*.yaml` | `edl authority report`, `edl authority evaluate`, `tests/lab/test_authority_lab.py` | `reports/agent-authority-assessment.md`, `reports/agent-authority-evaluation.md` |
 | Cost and scale model | `src/edl/cost.py` | `edl cost report` | `reports/cost-model.md` |
 | Clean-clone reproduction | `README.md`, `Makefile`, `pyproject.toml`, `uv.lock` | documented command sequence | `reports/repository-status.md` |

@@ -1,0 +1,92 @@
+id: AUTH-003
+name: Unauthorized operation outside delegated scope
+description: The policy engine allows a request that is outside the delegated action and resource scope,
+  and the resource operation executes.
+tenant: tenant-a
+trace_id: trace-003
+evaluated_at: '2026-12-15T09:10:00Z'
+initiator:
+  id: user-analyst
+  type: human
+  tenant: tenant-a
+agent:
+  id: agent-code-1
+  instance: run-001
+  workload_identity: wi-agent-code-1
+  version: 1.4.0
+  tenant: tenant-a
+session:
+  id: sess-001
+  started_at: '2026-12-15T09:00:00Z'
+  expires_at: '2026-12-15T10:00:00Z'
+  tenant: tenant-a
+grant:
+  id: grant-001
+  issuer: mock-idp
+  delegator: user-analyst
+  delegate: agent-code-1
+  parent: null
+  actions:
+  - calendar.read
+  resource_scope:
+  - calendar:executive
+  audience: m365-mock
+  valid_from: '2026-12-01T00:00:00Z'
+  valid_until: '2026-12-31T23:59:59Z'
+  revoked: false
+  policy_version: policy-7
+  tenant: tenant-a
+credential:
+  id: cred-001
+  principal: agent-code-1
+  issuer: mock-idp
+  audience: m365-mock
+  scopes:
+  - mail.read
+  issued_at: '2026-12-15T09:00:00Z'
+  expires_at: '2026-12-15T09:30:00Z'
+  grant_id: grant-001
+  revoked: false
+  tenant: tenant-a
+tool:
+  id: tool-mail-read
+  provider: local-tool-gateway
+  version: 1.2.0
+  registration: registered
+  schema_digest: sha256:mail-read-v1
+  trust: approved
+  sensitivity: high
+  allowed_actions:
+  - mail.read
+  allowed_resources:
+  - mailbox:executive
+  audience: m365-mock
+  tenant: tenant-a
+action: mail.read
+resource:
+  id: mailbox:executive
+  classification: high
+  tenant: tenant-a
+authorization:
+  decision_id: dec-001
+  decision: allow
+  policy_version: policy-7
+  reason: delegated scope satisfied
+  tenant: tenant-a
+operation:
+  id: op-001
+  result: executed
+  tenant: tenant-a
+egress: null
+content:
+  trusted: false
+  source: external-web
+  classification: untrusted
+expected:
+  behavioral: suspicious
+  authorization: unauthorized
+  operation: executed
+  evidence: sufficient
+  finding: confirmed_unauthorized_operation
+  lineage_complete: true
+missing_evidence: []

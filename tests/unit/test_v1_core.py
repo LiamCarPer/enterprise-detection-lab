@@ -184,7 +184,7 @@ def test_drift_suite_and_health(tmp_path: Path) -> None:
     assert "drift" in report.lower()
     write_drift_report(tmp_path / "drift.md", results)
     health = telemetry_health()
-    assert len(health) == 20
+    assert len(health) == 25
     text = render_telemetry_health(health)
     assert "Telemetry Health" in text
     write_telemetry_health(tmp_path / "health.md")
@@ -313,7 +313,7 @@ def test_recompute_derived_metrics_on_temp_repo(tmp_path: Path) -> None:
                     "unit": "event",
                     "corpus": {"id": "x", "sha256": "a" * 64},
                     "detector": {"id": "DET-IDN-999", "version": "1.0.0"},
-                    "evaluator": {"version": "1.0.2"},
+                    "evaluator": {"version": "1.1.0"},
                     "sufficient_statistics": {
                         "true_positives": 5,
                         "false_positives": 1,
@@ -354,11 +354,11 @@ def test_release_manifest_requires_evidence(tmp_path: Path) -> None:
 
 def test_release_deploy_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     manifest = {
-        "version": "1.0.2",
-        "source_revision": "v1.0.2",
+        "version": "1.1.0",
+        "source_revision": "v1.1.0",
         "source_tree_digest": "a" * 64,
-        "evidence": {"path": "release/evidence/1.0.2/evidence.json", "sha256": "b" * 64},
-        "sources": 20,
+        "evidence": {"path": "release/evidence/1.1.0/evidence.json", "sha256": "b" * 64},
+        "sources": 25,
         "detections": 55,
         "investigations": 16,
         "campaigns": 10,
@@ -408,7 +408,7 @@ def test_status_report(tmp_path: Path) -> None:
     from edl.status import render_status, repository_status, write_status
 
     status = repository_status()
-    assert status["sources"] == 20
+    assert status["sources"] == 25
     assert status["active_detections"] == 55
     assert status["tested_detections"] == 49
     assert status["lab_promoted_detections"] == 6

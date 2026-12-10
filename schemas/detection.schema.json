@@ -443,6 +443,35 @@
           ]
         }
       }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment",
+        "report"
+      ],
+      "properties": {
+        "assessment": {
+          "type": "boolean"
+        },
+        "report": {
+          "type": "string",
+          "minLength": 5
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "behavioral",
+              "authorization",
+              "operation",
+              "evidence"
+            ]
+          }
+        }
+      }
     }
   },
   "$defs": {

@@ -306,94 +306,117 @@ datasets:
   path: lab/datasets/synthetic/okta-system-log/reference.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
-    or keys.
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts, or keys.
   sha256: 840b75775f62a13993cd96bf29b3341c83e60a2c886700960894ba217475d80c
 - id: synthetic-azure-activity-reference
   source: azure-activity
   path: lab/datasets/synthetic/azure-activity/reference.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
-    or keys.
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts, or keys.
   sha256: a213711e687d6fffae352ed6dd0920b3f5b523ac9404471fe3596d157a37833f
 - id: synthetic-gcp-audit-reference
   source: gcp-audit
   path: lab/datasets/synthetic/gcp-audit/reference.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
-    or keys.
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts, or keys.
   sha256: 2f28f2e309d37b763987f32e0db01d21e862d46758b9618b6658e9b09447a6cc
 - id: synthetic-aws-guardduty-reference
   source: aws-guardduty
   path: lab/datasets/synthetic/aws-guardduty/reference.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
-    or keys.
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts, or keys.
   sha256: e3a9191f14c4e2f513c8c6a1765a634870015e4fbcc5e7dea8b97e22ef4113b7
 - id: synthetic-macos-endpoint-reference
   source: macos-endpoint
   path: lab/datasets/synthetic/macos-endpoint/reference.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
-    or keys.
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts, or keys.
   sha256: fc7462b68803c6b020efa3fd356594bfd209b21e28a3bb46be2e5ab81a0751c5
 - id: synthetic-ai-agent-runtime-reference
   source: ai-agent-runtime
   path: lab/datasets/synthetic/ai-agent-runtime/reference.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository. No real users, tenants, hosts, accounts,
-    or keys.
+  provenance: Generated for this repository. No real users, tenants, hosts, accounts, or keys.
   sha256: d068a83485485a489af573059bbe966572e9059a922fa094e1f62cd902d809eb
 - id: synthetic-holdout-det-idn-001
   source: multi
   path: lab/datasets/synthetic/holdout/DET-IDN-001.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository from altered synthetic fixtures. No real
-    data.
+  provenance: Generated for this repository from altered synthetic fixtures. No real data.
   sha256: d9a7272edaba79e06b54d46059988e23aae05bd26258adc054defc8d808115f6
 - id: synthetic-holdout-det-idn-004
   source: multi
   path: lab/datasets/synthetic/holdout/DET-IDN-004.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository from altered synthetic fixtures. No real
-    data.
+  provenance: Generated for this repository from altered synthetic fixtures. No real data.
   sha256: bac06a951f246c9f625b3f4532cb15f0e07b06a048a7c179b4698ed8db6101e9
 - id: synthetic-holdout-det-end-005
   source: multi
   path: lab/datasets/synthetic/holdout/DET-END-005.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository from altered synthetic fixtures. No real
-    data.
+  provenance: Generated for this repository from altered synthetic fixtures. No real data.
   sha256: 9c0012648f0515267c0eef01963a85f1c6dd9b5f57ab8e1859249ff16878ed19
 - id: synthetic-holdout-det-end-006
   source: multi
   path: lab/datasets/synthetic/holdout/DET-END-006.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository from altered synthetic fixtures. No real
-    data.
+  provenance: Generated for this repository from altered synthetic fixtures. No real data.
   sha256: ad9688cc1d6f8e0641a9a715cc4bcbf730703033cd72ef4b33715696943e6bf0
 - id: synthetic-holdout-det-agt-001
   source: multi
   path: lab/datasets/synthetic/holdout/DET-AGT-001.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository from altered synthetic fixtures. No real
-    data.
+  provenance: Generated for this repository from altered synthetic fixtures. No real data.
   sha256: 49ed89a652f826fe1207195408ff869b6e8ccc90beaa824e754ba6a68802a61f
 - id: synthetic-holdout-det-agt-006
   source: multi
   path: lab/datasets/synthetic/holdout/DET-AGT-006.json
   synthetic: true
   license: synthetic
-  provenance: Generated for this repository from altered synthetic fixtures. No real
-    data.
+  provenance: Generated for this repository from altered synthetic fixtures. No real data.
   sha256: badddb47d9f7b81b81fea4921002c9ab7cdd77f2d96ddbaa56206cb6fc077529
+- id: synthetic-agent-identity-reference
+  source: agent-identity
+  path: lab/datasets/synthetic/agent-identity/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real principals, grants, or resources.
+  sha256: 71ba6ebb2d3b83cfe5ae23bf11a789065d20efdf8b4be1dfe3e39d76add0f998
+- id: synthetic-agent-tool-gateway-reference
+  source: agent-tool-gateway
+  path: lab/datasets/synthetic/agent-tool-gateway/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real principals, grants, or resources.
+  sha256: 934d3b1b038dfe1ace4c1fbd43da0f9e1545c7a77698ccdf66101fe0016beb87
+- id: synthetic-agent-policy-reference
+  source: agent-policy
+  path: lab/datasets/synthetic/agent-policy/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real principals, grants, or resources.
+  sha256: afddcd68f66cd460c6913e41ee591bce0d5110c4ab8c143428bf6082af118e38
+- id: synthetic-agent-resource-reference
+  source: agent-resource
+  path: lab/datasets/synthetic/agent-resource/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real principals, grants, or resources.
+  sha256: e10511cb3c32c6bcaa2d0920095717091efd190bdedf0a4ce6f89efff035272a
+- id: synthetic-agent-egress-reference
+  source: agent-egress
+  path: lab/datasets/synthetic/agent-egress/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real principals, grants, or resources.
+  sha256: 3c1d97d2415eb2113a13b2a6cd88438190b3736129fc3d13fd2ba768e8d0b3f2

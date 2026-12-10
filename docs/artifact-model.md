@@ -217,6 +217,13 @@ query hits, and completed findings. Aggregate metrics and confidence intervals a
 derived from those counts. Prevalence projections, holdout, mutation, drift, and
 lifecycle state are recorded separately.
 
+## Authority scenarios
+
+`authority/scenarios/*.yaml` defines deterministic delegated-authority scenarios for the
+agent flagship. Each scenario declares the principal, agent instance, session, delegation
+grant, credential reference, tool, action, resource, authorization decision, operation,
+egress, expected assessment dimensions, and any intentionally missing evidence.
+
 ## Campaigns, hunts, and playbooks
 
 - `campaigns/*.yaml` is an ordered campaign specification with techniques, expected

@@ -148,7 +148,7 @@ def test_release_error_branches(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
             {
                 "version": "1.0.0",
                 "commit": "abcdefg",
-                "sources": 20,
+                "sources": 25,
                 "detections": 55,
                 "investigations": 16,
                 "campaigns": 10,

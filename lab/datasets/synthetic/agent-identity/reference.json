@@ -1,0 +1,14 @@
+[
+  {
+    "event_id": "id-001",
+    "timestamp": "2026-12-15T09:00:00Z",
+    "event_class": "identity_assertion",
+    "tenant_id": "tenant-a",
+    "principal_id": "user-analyst",
+    "agent_id": "agent-code-1",
+    "session_id": "sess-001",
+    "producer": "identity-issuer",
+    "issuer": "mock-idp",
+    "trace_id": "trace-001"
+  }
+]

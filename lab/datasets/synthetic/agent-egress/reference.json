@@ -1,0 +1,13 @@
+[
+  {
+    "event_id": "eg-001",
+    "timestamp": "2026-12-15T09:00:04Z",
+    "event_class": "egress_operation",
+    "tenant_id": "tenant-a",
+    "trace_id": "trace-001",
+    "transfer_id": "xfer-001",
+    "destination": "external-sink",
+    "result": "executed",
+    "producer": "egress-observer"
+  }
+]

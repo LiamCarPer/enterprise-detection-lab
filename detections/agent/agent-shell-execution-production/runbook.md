@@ -44,3 +44,7 @@ Document the decision, evidence, containment actions, verification, rollback, an
 
 - MITRE ATT&CK: T1059
 - Repository artifact model and detection testing guide.
+
+## Authority assessment
+
+Keep behavioral suspicion separate from authorization and operation outcome. A denied request is not a successful unauthorized operation. Missing or conflicting policy evidence produces an indeterminate finding, not a confirmation. See `reports/agent-authority-assessment.md`.

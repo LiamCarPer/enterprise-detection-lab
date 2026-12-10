@@ -1,0 +1,44 @@
+id: agent-policy
+name: Agent Authorization Decision Telemetry
+provider: Local policy evaluator
+product: Agent authority lab
+event_classes:
+- authorization_decision
+schema_version: '1.0'
+status: ingested
+owner: detection-engineering
+event_time_field: timestamp
+ingest_time_field: ingest_time
+timezone: UTC
+ordering: unordered
+dedup_key:
+- event_id
+required_fields:
+- event_id
+- timestamp
+- event_class
+- tenant_id
+- trace_id
+- decision_id
+- decision
+- policy_version
+- producer
+sensitive_fields:
+- principal_id
+expected_volume: Synthetic local scenarios only.
+expected_latency: Immediate local event emission.
+retention: Local lab lifetime; reset with the lab.
+cost: No external cost.
+late_arrival: Expected; authority assessment uses event time and explicit observation time.
+duplicates: Deduplicate with event_id.
+known_gaps:
+- Synthetic authority lab only; no real identity provider, policy engine, resource service, or egress
+  sink is connected.
+- Producer events are independently emitted in the local simulator but share one process.
+sample_data:
+  path: lab/datasets/synthetic/agent-policy/reference.json
+  synthetic: true
+  license: synthetic
+  provenance: Generated for this repository. No real principals, grants, credentials, resources, or transfers.
+  sha256: afddcd68f66cd460c6913e41ee591bce0d5110c4ab8c143428bf6082af118e38
+notes: Independent authority-lab producer contract. Does not contain credential material.

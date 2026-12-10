@@ -1,0 +1,13 @@
+[
+  {
+    "event_id": "pol-001",
+    "timestamp": "2026-12-15T09:00:02Z",
+    "event_class": "authorization_decision",
+    "tenant_id": "tenant-a",
+    "trace_id": "trace-001",
+    "decision_id": "dec-001",
+    "decision": "allow",
+    "policy_version": "policy-7",
+    "producer": "policy-engine"
+  }
+]

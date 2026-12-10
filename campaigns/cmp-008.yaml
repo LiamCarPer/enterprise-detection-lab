@@ -1,6 +1,8 @@
 id: CMP-008
 name: AI agent or MCP to data exfiltration
-description: Untrusted content, untrusted tool, secret access, and external high-sensitivity transfer.
+description: AI agent or MCP tool abuse evaluated with independently produced identity, tool gateway,
+  policy, resource, and egress evidence. Includes authorized, denied, unauthorized, expired, conflicting,
+  and incomplete authority scenarios.
 steps:
 - id: S01
   technique: T1566

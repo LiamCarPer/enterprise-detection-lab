@@ -97,7 +97,7 @@ level: high
             "unit": "event",
             "corpus": {"id": "test-v1", "sha256": "a" * 64},
             "detector": {"id": detection_id, "version": "1.0.0"},
-            "evaluator": {"version": "1.0.2"},
+            "evaluator": {"version": "1.1.0"},
             "sufficient_statistics": {
                 "true_positives": positive_count,
                 "false_positives": 0,

@@ -56,11 +56,13 @@ external system.
 
 ## Evidence
 
-- `release/evidence/1.0.2/evidence.json`
+- `release/evidence/1.1.0/evidence.json`
 - `release/manifest.json`
 - `reports/campaign-execution.md`
 - `reports/correlation-audit.md`
 - `reports/counterfactual-results.md`
+- `reports/agent-authority-assessment.md`
+- `reports/agent-authority-evaluation.md`
 - `lab/datasets/corpus.yaml`
 - `reports/gates/`
 - `reports/release-deploy.json`

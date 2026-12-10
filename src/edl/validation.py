@@ -18,6 +18,7 @@ from .artifacts import (
     expected_domain_from_id,
     relative_path,
 )
+from .authority import assess_authority, load_authority_scenarios
 from .automation import load_playbooks
 from .campaign_runtime import load_campaign_instances
 from .campaigns import load_campaigns, validate_campaigns
@@ -544,6 +545,30 @@ def _validate_cloud_config(root: Path, report: ValidationReport) -> ArtifactResu
     return result
 
 
+def _validate_authority(root: Path, report: ValidationReport) -> None:
+    if not (root / "authority" / "scenarios").is_dir():
+        return
+    try:
+        scenarios = load_authority_scenarios(root)
+    except ValidationError as exc:
+        _global_issue(report, "authority.load", str(exc))
+        return
+    seen: set[str] = set()
+    for scenario in scenarios:
+        if scenario.id in seen:
+            _global_issue(
+                report, "authority.duplicate", f"Duplicate authority scenario: {scenario.id}"
+            )
+        seen.add(scenario.id)
+        assessment = assess_authority(scenario)
+        if not assessment.matches_expected:
+            _global_issue(
+                report,
+                "authority.expectation",
+                f"{scenario.id}: assessment does not match declared ground truth",
+            )
+
+
 def _validate_corpus(root: Path, report: ValidationReport) -> None:
     if not (root / "lab" / "datasets" / "corpus.yaml").is_file():
         return
@@ -780,6 +805,7 @@ def validate_repository(
             }
     _validate_rejected(root, report)
     _validate_corpus(root, report)
+    _validate_authority(root, report)
     _validate_campaign_artifacts(
         root, report, active_detection_ids, investigation_ids, evidence_ids
     )

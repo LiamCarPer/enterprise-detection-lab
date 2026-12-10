@@ -314,7 +314,7 @@ def test_shadow_promote_failures(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
                     "unit": "event",
                     "corpus": {"id": "x", "sha256": "a" * 64},
                     "detector": {"id": "DET-END-999", "version": "1.0.0"},
-                    "evaluator": {"version": "1.0.2"},
+                    "evaluator": {"version": "1.1.0"},
                     "sufficient_statistics": {
                         "true_positives": 1,
                         "false_positives": 0,

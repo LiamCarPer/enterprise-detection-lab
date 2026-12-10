@@ -28,6 +28,11 @@ activity:
 
 The source deliberately does not collect prompt text, completion text, or model output.
 
+v1.1.0 adds independent authority evidence from `agent-identity`, `agent-tool-gateway`,
+`agent-policy`, `agent-resource`, and `agent-egress`. The lineage engine reconstructs the
+delegation chain and the assessment separates behavioral suspicion from authorization and
+operation outcome. See [Agent Authority](agent-authority.md).
+
 ## Agent inventory
 
 `config/agents.yaml` records approved agents, owners, environments, allowed tools, data

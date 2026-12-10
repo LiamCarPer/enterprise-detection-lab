@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 5 applicable drift cases detected for windows-security.",
   "detection_id": "DET-END-004",
-  "evaluated_at": "2026-12-08T22:05:21.724501Z",
-  "evaluator_version": "1.0.2",
+  "evaluated_at": "2026-12-10T08:57:37.925680Z",
+  "evaluator_version": "1.1.0",
   "executed_cases": 5,
   "kind": "drift",
   "results": [

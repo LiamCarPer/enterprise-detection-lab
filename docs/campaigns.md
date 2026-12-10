@@ -47,6 +47,10 @@ The missed steps are retained as evidence rather than being converted into fixtu
 support. The unobservable steps are the Kubernetes host-escape and ransomware encryption
 gaps.
 
+CMP-008 is additionally exercised by `authority/scenarios/`, which covers authorized,
+denied, unauthorized, expired, conflicting, and incomplete authority conditions. See
+[Agent Authority](agent-authority.md).
+
 ## Three-state ATT&CK Navigator
 
 `reports/attack-navigator.json` uses three states:
@@ -70,7 +74,7 @@ empirical ATT&CK coverage.
 | CMP-005 | macOS to SaaS session theft to cloud | endpoint, identity, cloud |
 | CMP-006 | Kubernetes to cloud credential access | Kubernetes, cloud |
 | CMP-007 | CI/CD supply chain to cloud | SaaS, cloud |
-| CMP-008 | AI agent or MCP to data exfiltration | agent, SaaS |
+| CMP-008 | AI agent or MCP authority and data exfiltration | agent, SaaS |
 | CMP-009 | Ransomware precursor | endpoint |
 | CMP-010 | Insider data exfiltration | SaaS |
 

@@ -68,3 +68,11 @@ correlation:
         mcp_new: true
     match_fields:
     - session_id
+authority:
+  assessment: true
+  report: reports/agent-authority-assessment.md
+  dimensions:
+  - behavioral
+  - authorization
+  - operation
+  - evidence

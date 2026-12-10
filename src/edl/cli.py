@@ -12,6 +12,8 @@ from rich.table import Table
 from . import __version__, config
 from . import lab as lab_controller
 from .artifacts import discover_artifacts
+from .authority import assess_authority, load_authority_scenarios, render_assessment_report
+from .authority_eval import evaluate_authority, render_authority_evaluation
 from .automation import execute_playbook, issue_approval, load_playbooks, rollback_playbook
 from .backends import run_conformance, write_conformance
 from .campaign_runtime import (
@@ -107,6 +109,7 @@ translation_app = typer.Typer(no_args_is_help=True, help="Sigma translation vali
 release_app = typer.Typer(no_args_is_help=True, help="Release manifest, deploy, and rollback.")
 cost_app = typer.Typer(no_args_is_help=True, help="Scale and cost model.")
 status_app = typer.Typer(no_args_is_help=True, help="Generated repository status.")
+authority_app = typer.Typer(no_args_is_help=True, help="Agent authority lineage and evaluation.")
 docs_app = typer.Typer(no_args_is_help=True, help="Documentation style and link checks.")
 app.add_typer(lab_app, name="lab")
 app.add_typer(telemetry_app, name="telemetry")
@@ -128,6 +131,7 @@ app.add_typer(translation_app, name="translation")
 app.add_typer(release_app, name="release")
 app.add_typer(cost_app, name="cost")
 app.add_typer(status_app, name="status")
+app.add_typer(authority_app, name="authority")
 app.add_typer(docs_app, name="docs")
 
 
@@ -1514,6 +1518,54 @@ def status_report(
         return
     write_status(target, config.ROOT)
     console.print(f"[green]Wrote repository status:[/green] {target}")
+
+
+@authority_app.command("report")
+def authority_report(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "agent-authority-assessment.md",
+        "--output",
+        help="Authority assessment report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Write or verify the authority assessment report."""
+    target = output if output.is_absolute() else config.ROOT / output
+    expected = render_assessment_report(
+        [assess_authority(scenario) for scenario in load_authority_scenarios(config.ROOT)]
+    )
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Authority assessment is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Authority assessment is current.[/green]")
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(expected, encoding="utf-8")
+    console.print(f"[green]Wrote authority assessment:[/green] {target}")
+
+
+@authority_app.command("evaluate")
+def authority_evaluate(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "agent-authority-evaluation.md",
+        "--output",
+        help="Authority evaluation report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Write or verify the execution-backed authority evaluation report."""
+    target = output if output.is_absolute() else config.ROOT / output
+    expected = render_authority_evaluation(evaluate_authority(config.ROOT))
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Authority evaluation is stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Authority evaluation is current.[/green]")
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(expected, encoding="utf-8")
+    console.print(f"[green]Wrote authority evaluation:[/green] {target}")
 
 
 @docs_app.command("check")

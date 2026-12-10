@@ -1,0 +1,13 @@
+[
+  {
+    "event_id": "res-001",
+    "timestamp": "2026-12-15T09:00:03Z",
+    "event_class": "resource_operation",
+    "tenant_id": "tenant-a",
+    "trace_id": "trace-001",
+    "operation_id": "op-001",
+    "resource_id": "mailbox:executive",
+    "result": "executed",
+    "producer": "resource-service"
+  }
+]

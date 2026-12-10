@@ -1,0 +1,89 @@
+{
+  "source": "edl authority evaluate",
+  "scenarios": 10,
+  "confusion": {
+    "tp": 3,
+    "fp": 0,
+    "tn": 7,
+    "fn": 0
+  },
+  "authorization_correct": 10,
+  "operation_correct": 10,
+  "evidence_correct": 10,
+  "finding_correct": 10,
+  "false_confirmations": 0,
+  "cross_tenant_false_joins": 0,
+  "lineage_complete": 6,
+  "findings": [
+    {
+      "scenario": "AUTH-001",
+      "authorization": "authorized",
+      "operation": "executed",
+      "evidence": "sufficient",
+      "finding": "authorized_operation"
+    },
+    {
+      "scenario": "AUTH-002",
+      "authorization": "unauthorized",
+      "operation": "denied",
+      "evidence": "sufficient",
+      "finding": "denied_operation"
+    },
+    {
+      "scenario": "AUTH-003",
+      "authorization": "unauthorized",
+      "operation": "executed",
+      "evidence": "sufficient",
+      "finding": "confirmed_unauthorized_operation"
+    },
+    {
+      "scenario": "AUTH-004",
+      "authorization": "authorized",
+      "operation": "executed",
+      "evidence": "sufficient",
+      "finding": "authorized_operation"
+    },
+    {
+      "scenario": "AUTH-005",
+      "authorization": "unauthorized",
+      "operation": "executed",
+      "evidence": "sufficient",
+      "finding": "confirmed_unauthorized_operation"
+    },
+    {
+      "scenario": "AUTH-006",
+      "authorization": "unauthorized",
+      "operation": "executed",
+      "evidence": "conflicting",
+      "finding": "insufficient_evidence"
+    },
+    {
+      "scenario": "AUTH-007",
+      "authorization": "indeterminate",
+      "operation": "executed",
+      "evidence": "partial",
+      "finding": "indeterminate"
+    },
+    {
+      "scenario": "AUTH-008",
+      "authorization": "authorized",
+      "operation": "unknown",
+      "evidence": "partial",
+      "finding": "indeterminate"
+    },
+    {
+      "scenario": "AUTH-009",
+      "authorization": "unauthorized",
+      "operation": "executed",
+      "evidence": "sufficient",
+      "finding": "confirmed_unauthorized_operation"
+    },
+    {
+      "scenario": "AUTH-010",
+      "authorization": "unauthorized",
+      "operation": "executed",
+      "evidence": "conflicting",
+      "finding": "insufficient_evidence"
+    }
+  ]
+}

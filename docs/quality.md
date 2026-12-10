@@ -37,6 +37,7 @@ and availability. The classes are:
 | unseen_evaluation | Future held-out data |
 | scenario | Campaign instance events and ground truth |
 | counterfactual | Semantic counterfactual pairs |
+| authority_scenario | Agent authority lineage and assessment scenarios |
 
 `edl validate --strict` verifies every available corpus digest. Changed content
 invalidates the corresponding evidence. The independent and unseen classes are recorded
@@ -56,6 +57,10 @@ one security-relevant condition and declares expected outcomes independently of 
 output. `edl counterfactual run` writes `reports/counterfactual-results.md`. The current
 six suites cover risk level, application identity, tenant scope, approved application,
 host identity, and agent session identity.
+
+`authority/scenarios/` separately evaluates delegated authority, operation outcome, and
+evidence quality. `edl authority evaluate` writes
+`reports/agent-authority-evaluation.md`.
 
 ## Replay and backtest
 

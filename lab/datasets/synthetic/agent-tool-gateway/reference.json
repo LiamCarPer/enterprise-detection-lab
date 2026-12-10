@@ -1,0 +1,13 @@
+[
+  {
+    "event_id": "tg-001",
+    "timestamp": "2026-12-15T09:00:01Z",
+    "event_class": "tool_request",
+    "tenant_id": "tenant-a",
+    "trace_id": "trace-001",
+    "tool_id": "tool-mail-read",
+    "action": "mail.read",
+    "resource_id": "mailbox:executive",
+    "producer": "tool-gateway"
+  }
+]

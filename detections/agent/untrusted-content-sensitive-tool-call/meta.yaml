@@ -72,3 +72,11 @@ quality:
   holdout_size: 15
   mutation_cases: 8
   drift_status: clean
+authority:
+  assessment: true
+  report: reports/agent-authority-assessment.md
+  dimensions:
+  - behavioral
+  - authorization
+  - operation
+  - evidence

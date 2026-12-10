@@ -1,4 +1,4 @@
-.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check campaign-execute correlation-check counterfactual-run hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report quality-evidence release-gates release-candidate test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
+.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check campaign-execute correlation-check counterfactual-run authority-check authority-evaluate hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report quality-evidence release-gates release-candidate test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
 
 install:
 	uv sync --all-extras
@@ -35,6 +35,13 @@ correlation-check:
 
 counterfactual-run:
 	PYTHONPATH= uv run edl counterfactual run
+
+authority-check:
+	PYTHONPATH= uv run edl authority report --check
+	PYTHONPATH= uv run edl authority evaluate --check
+
+authority-evaluate:
+	PYTHONPATH= uv run edl authority evaluate
 
 hunt-check:
 	PYTHONPATH= uv run edl hunt validate
@@ -100,6 +107,7 @@ test-opensearch:
 		tests/lab/test_campaigns.py \
 		tests/lab/test_campaign_instances.py \
 		tests/lab/test_counterfactuals.py \
+		tests/lab/test_authority_lab.py \
 		tests/lab/test_quality_v1.py
 	PYTHONPATH= uv run edl correlation report --check
 	PYTHONPATH= uv run edl campaign execute --check
@@ -107,7 +115,7 @@ test-opensearch:
 
 coverage: test
 
-check: lint validate telemetry-check metrics-check docs-check campaign-check correlation-check hunt-check translation-check drift-check quality-check status-check test
+check: lint validate telemetry-check metrics-check docs-check campaign-check correlation-check authority-check hunt-check translation-check drift-check quality-check status-check test
 
 lab-up:
 	uv run edl lab up

@@ -11,11 +11,11 @@ from edl.release import build_manifest, verify_manifest
 
 def _manifest() -> dict:
     return {
-        "version": "1.0.2",
-        "source_revision": "v1.0.2",
+        "version": "1.1.0",
+        "source_revision": "v1.1.0",
         "source_tree_digest": "a" * 64,
         "evidence": {"path": "evidence.json", "sha256": "b" * 64},
-        "sources": 20,
+        "sources": 25,
         "detections": 55,
         "investigations": 16,
         "campaigns": 10,
@@ -40,7 +40,7 @@ def test_verify_manifest_is_fail_closed(tmp_path: Path, monkeypatch: pytest.Monk
     monkeypatch.setattr(
         "edl.release.counts",
         lambda root: {
-            "sources": 20,
+            "sources": 25,
             "detections": 55,
             "investigations": 16,
             "campaigns": 10,
@@ -73,7 +73,7 @@ def test_verify_manifest_rejects_missing_gate(
     monkeypatch.setattr(
         "edl.release.counts",
         lambda root: {
-            "sources": 20,
+            "sources": 25,
             "detections": 55,
             "investigations": 16,
             "campaigns": 10,

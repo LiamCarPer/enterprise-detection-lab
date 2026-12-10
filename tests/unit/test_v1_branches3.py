@@ -95,7 +95,7 @@ def test_release_hash_mismatch(tmp_path: Path) -> None:
             {
                 "version": "1.0.0",
                 "commit": "abcdefg",
-                "sources": 20,
+                "sources": 25,
                 "detections": 55,
                 "investigations": 16,
                 "campaigns": 10,

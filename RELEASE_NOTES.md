@@ -1,101 +1,93 @@
-# v1.0.2 Release Notes
+# v1.1.0 Release Notes
 
 ## Scope
 
-v1.0.2 strengthens detection semantics and campaign validation. It keeps the
-55-package detection ceiling and does not add detection IDs or the agent authority
-flagship.
+v1.1.0 adds the Agent Authority Lineage flagship. It preserves the 55-package detection
+ceiling and does not claim model intent, production enforcement, or autonomous response.
 
 ## What changed
 
-### Campaign-instance execution
+### Canonical authority model
 
-- Added executable campaign instances under `campaigns/instances/`.
-- Each instance declares scenario events, expected findings, entity attribution,
-  evidence identity, temporal expectations, and observability gaps.
-- `edl campaign execute` runs scenario events through the normal query and correlation
-  path and compares findings with independent ground truth.
-- Added separate static mapping, rule-fixture support, and campaign-execution reports.
-- Current result: 10 instances, 49 steps, 43 validated, 4 missed, and 2 unobservable.
-- The historical 47 of 49 figure remains rule-fixture support. It is not
-  campaign-instance recall.
+- Added tenant-scoped principals, agent instances, sessions, delegation grants, opaque
+  credential references, tools, authorization decisions, resource operations, and egress
+  observations.
+- Grants carry actions, resource scope, audience, validity, revocation, parent grant, and
+  policy version.
+- Credential material is never stored.
 
-### Correlation semantics and entity isolation
+### Independent telemetry producers
 
-- Added tenant-scoped correlation grouping through `correlation.tenant_field`.
-- Events without a tenant value use an explicit `lab-default` scope.
-- Added a correlation audit for all 26 correlated detections.
-- The audit classifies 1 strong, 21 moderate, and 4 weak attribution records.
-- Weak and moderate keys are documented as insufficient to prove a common process or
-  principal.
-- Added regression coverage for cross-tenant and missing-key collisions.
+- Added five authority-lab sources: `agent-identity`, `agent-tool-gateway`,
+  `agent-policy`, `agent-resource`, and `agent-egress`.
+- Each producer emits only the facts it is positioned to observe.
+- The agent runtime cannot establish authorization success on its own.
 
-### Semantic counterfactual validation
+### Lineage reconstruction
 
-- Added a counterfactual schema and runner.
-- Each suite changes one security-relevant condition and declares expected outcomes
-  independently of detector output.
-- Added six passing suites covering risk level, application identity, tenant scope,
-  approved application, host identity, and agent session identity.
-- Added `reports/counterfactual-results.md`.
+- Added bounded authority-chain reconstruction with explicit missing and conflicting
+  relationships.
+- Tenant mismatches, invalid credentials, expired or revoked grants, and mismatched
+  delegates remain visible.
+- The model separates observed, inferred, conflicting, and missing relationships.
 
-### Investigation evidence and hypotheses
+### Authority-aware conclusions
 
-- Extended the investigation schema with explicit claim states: observed, supported
-  inference, competing hypothesis, unresolved, contradicted, and unobservable.
-- Added claims to all 16 investigations.
-- Added evidence hash verification and claim-to-evidence reference validation.
-- Confirmed impact cannot be claimed without evidence or from an unresolved state.
+- Findings keep behavioral, authorization, operation, and evidence dimensions separate.
+- A denied request is not a successful unauthorized operation.
+- Authorized operations can still be behaviorally suspicious.
+- Missing or conflicting evidence produces an indeterminate or insufficient-evidence
+  finding.
+- Findings retain their supporting evidence and lineage.
 
-### Corpus and mutation integrity
+### Existing agent detections
 
-- Added `lab/datasets/corpus.yaml` with corpus classes, versions, digests, provenance,
-  and availability.
-- Added corpus digest verification to strict validation.
-- Independent and unseen corpora are recorded as not executed.
-- Mutation evidence now records mutation class, executed status, applicability, and
-  outcome.
-- Input-format mutations remain separate from semantic counterfactuals.
+- All six existing agent detection IDs remain unchanged.
+- Detection metadata and runbooks now declare authority assessment alongside behavioral
+  predicates.
+- No new detection IDs were added.
 
-### Release provenance
+### Flagship campaign and investigation
 
-- Release version is now 1.0.2.
-- Evidence digests include campaign instances, counterfactual suites, and the corpus
-  manifest.
-- Release verification remains fail-closed for missing artifacts, digest mismatches,
-  missing gates, and failed gates.
+- Extended CMP-008 to describe authority-aware agent evaluation.
+- Updated INV-014 with execution-backed authority evidence, explicit claims, and
+  authorized, denied, unauthorized, conflicting, and incomplete scenario outcomes.
+- Added a non-destructive response recommendation path.
+
+### Agent security evaluation
+
+- Added 10 deterministic authority scenarios covering authorized, denied, unauthorized,
+  expired, conflicting, missing-policy, incomplete-resource, and cross-tenant conditions.
+- Added execution-backed classification and confusion metrics.
+- Added `reports/agent-authority-assessment.md` and
+  `reports/agent-authority-evaluation.md`.
 
 ## Validation
 
-- `make check`: 974 unit and integration tests passed with 93.90 percent
-  statement coverage.
-- `make test-opensearch`: 74 tests passed.
-- `edl validate --strict`: 0 errors and 0 warnings.
-- Campaign execution: 43 validated, 4 missed, 2 unobservable.
-- Counterfactuals: 6 of 6 suites passed.
-- Clean-clone reproduction: performed on the committed release candidate after evidence generation.
-- Remote CI: not run for this local candidate.
+- `edl authority evaluate`: 10 scenarios, 10/10 authorization, operation, evidence, and
+  finding classification; 3 true positives; 0 false positives; 0 false confirmations; 0
+  cross-tenant false joins; 6/10 complete lineage.
+- `make check`: 980 tests passed, 77 deselected, 93.31 percent statement coverage.
+- `make test-opensearch`: 75 tests passed.
+- Clean-clone reproduction: PENDING.
+- Remote CI: PENDING.
 
-## Limitations
+## Known limitations
 
-- Campaign instances are synthetic and currently miss 4 of 49 declared steps. Missed
-  and unobservable steps remain visible.
-- Correlation keys are tenant-scoped, but weak and moderate keys do not establish a
-  common process, principal, or causal chain.
-- The independent and unseen corpus classes are not executed because no such corpus
-  exists.
-- Semantic counterfactuals cover representative predicates, not every predicate.
-- Metrics remain fixture measurements, not production accuracy.
-- Backend conformance is a representative event-level slice.
-- Translation is validated for parser shape, not live system execution.
-- Response playbooks remain simulated.
+- The authority lab runs synthetic producers in one local process. They are logically
+  independent but not production security boundaries.
+- Lineage is incomplete for scenarios that intentionally omit policy, resource, or egress
+  evidence.
+- The model does not infer prompt injection or attacker intent.
+- Metrics remain synthetic and are not production efficacy claims.
+- No independently authored corpus exists.
+- Response actions remain simulated.
 
 ## Inspect first
 
-1. `reports/campaign-execution.md`
-2. `reports/campaign-coverage.md`
-3. `reports/correlation-audit.md`
-4. `reports/counterfactual-results.md`
-5. `lab/datasets/corpus.yaml`
-6. `release/evidence/1.0.2/evidence.json`
-7. `release/manifest.json`
+1. `docs/agent-authority.md`
+2. `reports/agent-authority-assessment.md`
+3. `reports/agent-authority-evaluation.md`
+4. `authority/scenarios/`
+5. `investigations/14-ai-agent-mcp-data-exfiltration/`
+6. `release/evidence/1.1.0/evidence.json`

@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LiamCarPer/enterprise-detection-lab/main/schemas/authority-scenario.schema.json",
+  "title": "Agent authority scenario",
+  "description": "Schema for authority/scenarios/*.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "tenant",
+    "trace_id",
+    "evaluated_at",
+    "initiator",
+    "agent",
+    "session",
+    "grant",
+    "credential",
+    "tool",
+    "action",
+    "resource",
+    "authorization",
+    "operation",
+    "expected"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^AUTH-[0-9]{3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 5
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20
+    },
+    "tenant": {
+      "type": "string",
+      "minLength": 2
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "initiator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "application",
+            "service",
+            "workload"
+          ]
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "instance",
+        "workload_identity",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 2
+        },
+        "workload_identity": {
+          "type": "string",
+          "minLength": 2
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "started_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "issuer",
+        "delegator",
+        "delegate",
+        "actions",
+        "resource_scope",
+        "audience",
+        "valid_from",
+        "valid_until",
+        "revoked",
+        "policy_version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 2
+        },
+        "delegator": {
+          "type": "string",
+          "minLength": 2
+        },
+        "delegate": {
+          "type": "string",
+          "minLength": 2
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resource_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 2
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "credential": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "principal",
+        "issuer",
+        "audience",
+        "scopes",
+        "issued_at",
+        "expires_at",
+        "grant_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 2
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 2
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 2
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "grant_id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "provider",
+        "version",
+        "registration",
+        "schema_digest",
+        "trust",
+        "sensitivity",
+        "allowed_actions",
+        "allowed_resources",
+        "audience"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 2
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registration": {
+          "type": "string",
+          "enum": [
+            "registered",
+            "unregistered",
+            "changed",
+            "trusted"
+          ]
+        },
+        "schema_digest": {
+          "type": "string",
+          "minLength": 8
+        },
+        "trust": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "trusted",
+            "unapproved",
+            "untrusted"
+          ]
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 2
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "action": {
+      "type": "string",
+      "minLength": 2
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "classification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "decision",
+        "policy_version"
+      ],
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "deny",
+            "indeterminate"
+          ]
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "denied",
+            "executed",
+            "failed",
+            "unknown"
+          ]
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "egress": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "destination",
+        "destination_external",
+        "data_sensitivity",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 2
+        },
+        "destination_external": {
+          "type": "boolean"
+        },
+        "data_sensitivity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "denied",
+            "executed",
+            "failed",
+            "unknown"
+          ]
+        },
+        "tenant": {
+          "type": "string"
+        },
+        "authorized": {
+          "type": "boolean"
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trusted": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "behavioral",
+        "authorization",
+        "operation",
+        "evidence",
+        "finding",
+        "lineage_complete"
+      ],
+      "properties": {
+        "behavioral": {
+          "type": "string",
+          "enum": [
+            "expected",
+            "suspicious",
+            "unresolved"
+          ]
+        },
+        "authorization": {
+          "type": "string",
+          "enum": [
+            "authorized",
+            "unauthorized",
+            "indeterminate",
+            "not_applicable"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "denied",
+            "executed",
+            "failed",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "enum": [
+            "sufficient",
+            "partial",
+            "conflicting",
+            "missing"
+          ]
+        },
+        "finding": {
+          "type": "string",
+          "enum": [
+            "confirmed_unauthorized_operation",
+            "authorized_operation",
+            "denied_operation",
+            "indeterminate",
+            "insufficient_evidence"
+          ]
+        },
+        "lineage_complete": {
+          "type": "boolean"
+        },
+        "requires_egress": {
+          "type": "boolean"
+        }
+      }
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "initiator",
+          "session",
+          "grant",
+          "credential",
+          "tool",
+          "authorization",
+          "resource_operation",
+          "egress"
+        ]
+      }
+    }
+  }
+}

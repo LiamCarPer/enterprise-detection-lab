@@ -155,6 +155,10 @@ edl quality debt
 edl quality summary
 edl counterfactual run
 edl counterfactual run --check
+edl authority report
+edl authority report --check
+edl authority evaluate
+edl authority evaluate --check
 edl shadow run --id DET-END-001
 edl shadow promote --id DET-END-001 --yes
 edl shadow rollback --id DET-END-001

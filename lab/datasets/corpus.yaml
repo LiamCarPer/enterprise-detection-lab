@@ -2,7 +2,7 @@ version: 1
 corpora:
 - id: authoring-detection-fixtures
   class: authoring
-  version: '1.0.2'
+  version: 1.0.2
   status: available
   paths:
   - detections
@@ -17,7 +17,7 @@ corpora:
   - detections/*/*/queries/*
 - id: benign-baseline-corpus
   class: regression
-  version: '1.0.2'
+  version: 1.0.2
   status: available
   paths:
   - lab/datasets/synthetic/benign-baseline
@@ -28,7 +28,7 @@ corpora:
   description: Benign regression corpus used to measure false-positive behavior.
 - id: synthetic-evaluation-holdout
   class: synthetic_evaluation
-  version: '1.0.2'
+  version: 1.0.2
   status: available
   paths:
   - lab/datasets/synthetic/holdout
@@ -40,11 +40,11 @@ corpora:
     not an independent holdout.
 - id: campaign-scenario-corpus
   class: scenario
-  version: '1.0.2'
+  version: 1.0.2
   status: available
   paths:
   - campaigns
-  sha256: a0c67cfe6af9bd98466e240bd2ae0a56f0b6aa391a8a19ba9597ae6cc4085159
+  sha256: 82945670aedb3e069b73cd8612ec7372b6bdb4a0077609ef76db019562f6a5c5
   provenance: Synthetic campaign definitions and scenario instances authored for
     this repository.
   independent: false
@@ -67,3 +67,15 @@ corpora:
   independent: true
   description: Reserved class for a future corpus withheld from authoring.
   reason: No future unseen corpus is available.
+- id: agent-authority-scenarios
+  class: authority_scenario
+  version: 1.1.0
+  status: available
+  paths:
+  - authority/scenarios
+  provenance: Synthetic authority scenarios authored for this repository. No 
+    real principals, grants, credentials, or resources.
+  independent: false
+  description: Authorized, denied, unauthorized, expired, conflicting, and 
+    incomplete authority scenarios for lineage and assessment evaluation.
+  sha256: d8bf670f4ec3f052ca09907524874a71e2f8c8da657080ddb5c4930b4989d690

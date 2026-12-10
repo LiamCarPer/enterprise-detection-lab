@@ -3,8 +3,8 @@
   "corpus_sha256": "2abf31d25ce10483cd85517f7f33fe4518b2f44c7aa80ef8c01481e0a44227f1",
   "detail": "No holdout corpus is present for this detection.",
   "detection_id": "DET-SAA-012",
-  "evaluated_at": "2026-12-08T22:15:09.932756Z",
-  "evaluator_version": "1.0.2",
+  "evaluated_at": "2026-12-10T09:08:06.656509Z",
+  "evaluator_version": "1.1.0",
   "executed_cases": 0,
   "kind": "holdout",
   "status": "not_executed"

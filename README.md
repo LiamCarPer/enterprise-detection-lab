@@ -9,7 +9,7 @@ behavior, records quality metrics with confidence intervals, and links to an
 investigation, campaign, and response playbook. The thesis is that the lifecycle, not
 the rule count, is the unit of engineering quality.
 
-**Status:** v1.0.2. The repository contains 20 telemetry sources, 55 active detections
+**Status:** v1.1.0. The repository contains 25 telemetry sources, 55 active detections
 plus 1 retired package, 26 correlated detections, 16 investigations, 10 adversary
 campaigns, 8 hunts, 3 executable backends, 2 translated backends, 5 drift classes, and 3
 approval-gated response playbooks.
@@ -52,7 +52,7 @@ the Kusto emulator has no authentication, and all ports bind to `127.0.0.1`.
 
 | Area | Count or state |
 |---|---|
-| Telemetry sources | 20, all with contracts, samples, and manifest hashes |
+| Telemetry sources | 25, all with contracts, samples, and manifest hashes |
 | Active detections | 55: 49 tested-only and 6 lab-promoted, plus 1 retired package |
 | Correlated or multi-event detections | 26 |
 | Lab-promoted candidates | 6 with recorded holdout, mutation, drift, owner, review date, and statistical evidence. No deployment is claimed. |
@@ -66,6 +66,7 @@ the Kusto emulator has no authentication, and all ports bind to `127.0.0.1`.
 | Quality gate | `make check`, 90 percent statement-coverage floor, non-mutating verification |
 | Campaign execution | 10 instances, 43 validated, 4 missed, 2 unobservable |
 | Semantic counterfactuals | 6 suites covering principal, session, tenant, application, host, and risk conditions |
+| Agent authority lab | 10 scenarios across authorized, denied, unauthorized, expired, conflicting, and incomplete evidence conditions |
 
 Counts are regenerated in [`reports/repository-status.md`](reports/repository-status.md)
 and [`release/manifest.json`](release/manifest.json).
@@ -94,7 +95,11 @@ and [`campaigns/cmp-005.yaml`](campaigns/cmp-005.yaml).
 An approved agent consumes untrusted content, invokes an untrusted shell tool, reads a
 secret outside its allowlist, and transfers high-sensitivity data to an external
 destination. The detections observe runtime behavior only. They do not classify prompt
-text. Start with [`telemetry/sources/ai-agent-runtime.yaml`](telemetry/sources/ai-agent-runtime.yaml),
+text. The authority lab reconstructs the delegation chain from independent identity, tool
+gateway, policy, resource, and egress evidence. Start with
+[`docs/agent-authority.md`](docs/agent-authority.md),
+[`authority/scenarios/`](authority/scenarios/), and
+[`telemetry/sources/ai-agent-runtime.yaml`](telemetry/sources/ai-agent-runtime.yaml),
 [`config/agents.yaml`](config/agents.yaml), [`detections/agent/`](detections/agent/),
 [`investigations/14-ai-agent-mcp-data-exfiltration/`](investigations/14-ai-agent-mcp-data-exfiltration/),
 and [`campaigns/cmp-008.yaml`](campaigns/cmp-008.yaml).
@@ -235,7 +240,7 @@ See [Automation](docs/automation.md) and [Release](docs/release.md).
 
 ```text
 src/edl/                 CLI, ingestion, validation, detection runner, quality, backends
-telemetry/sources/       20 telemetry contracts
+telemetry/sources/       25 telemetry contracts
 detections/              detection packages, rejected catalog, retired package
 investigations/          16 evidence-backed investigations
 campaigns/               10 campaigns and executable instances
@@ -279,6 +284,7 @@ release/                 release manifest
 | [Automation](docs/automation.md) | Approval-gated response |
 | [Release](docs/release.md) | Manifest, deploy, rollback |
 | [macOS flagship](docs/macos.md) | Enterprise macOS attack path |
+| [AI agent authority](docs/agent-authority.md) | Delegated authority, lineage, and evidence-backed conclusions |
 | [AI agent flagship](docs/ai-agent.md) | Non-human identity and tool abuse |
 | [Threat model](docs/threat-model.md) | Assets, boundaries, paths, and gaps |
 | [Non-goals](docs/non-goals.md) | What this does not prove |

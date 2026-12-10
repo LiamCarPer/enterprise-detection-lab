@@ -2128,6 +2128,23 @@ def normalize_ai_agent_runtime(raw: Mapping[str, Any]) -> dict[str, Any]:
     return _compact(document)
 
 
+def normalize_authority_event(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """Preserve an independently produced authority-lab event.
+
+    The authority sources use a flat contract so each producer can emit only the
+    facts it is positioned to observe. Credential material is never accepted.
+    """
+    return {
+        key: value
+        for key, value in raw.items()
+        if key not in {"event_class", "credential_secret", "secret_value"}
+    }
+
+
+def classify_authority_event(raw: Mapping[str, Any]) -> str:
+    return str(raw.get("event_class", ""))
+
+
 NORMALIZERS.update(
     {
         "sysmon": normalize_sysmon,
@@ -2148,6 +2165,11 @@ NORMALIZERS.update(
         "aws-guardduty": normalize_aws_guardduty,
         "macos-endpoint": normalize_macos_endpoint,
         "ai-agent-runtime": normalize_ai_agent_runtime,
+        "agent-identity": normalize_authority_event,
+        "agent-tool-gateway": normalize_authority_event,
+        "agent-policy": normalize_authority_event,
+        "agent-resource": normalize_authority_event,
+        "agent-egress": normalize_authority_event,
     }
 )
 
@@ -2165,6 +2187,11 @@ CLASSIFIERS: dict[str, Classifier] = {
     "aws-guardduty": classify_aws_guardduty,
     "macos-endpoint": classify_macos_endpoint,
     "ai-agent-runtime": classify_ai_agent_runtime,
+    "agent-identity": classify_authority_event,
+    "agent-tool-gateway": classify_authority_event,
+    "agent-policy": classify_authority_event,
+    "agent-resource": classify_authority_event,
+    "agent-egress": classify_authority_event,
 }
 
 

@@ -33,6 +33,8 @@ Read [Quality](quality.md) and [Detection testing](detection-testing.md). Inspec
 - `reports/drift-results.md` and `reports/telemetry-health.md` for drift classes and
   source health.
 - `reports/counterfactual-results.md` for semantic predicate checks.
+- `reports/agent-authority-assessment.md` and `reports/agent-authority-evaluation.md` for
+  delegated authority, operation outcome, and evidence quality.
 - `lab/datasets/corpus.yaml` for corpus classes, versions, and digests.
 
 ## Adversary emulation

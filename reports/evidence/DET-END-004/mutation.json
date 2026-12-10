@@ -85,8 +85,8 @@
   "corpus_sha256": "827aa40a6cff4288d827e285d822ab67202eeb8b4cff4e829e1f00f02ee848d3",
   "detail": "8 applicable mutation cases passed.",
   "detection_id": "DET-END-004",
-  "evaluated_at": "2026-12-08T22:05:20.907903Z",
-  "evaluator_version": "1.0.2",
+  "evaluated_at": "2026-12-10T08:57:36.725512Z",
+  "evaluator_version": "1.1.0",
   "executed_cases": 8,
   "kind": "mutation",
   "status": "passed"

@@ -26,6 +26,7 @@ CorpusClass = Literal[
     "unseen_evaluation",
     "scenario",
     "counterfactual",
+    "authority_scenario",
 ]
 CorpusStatus = Literal["available", "not_executed", "external_blocked"]
 
@@ -37,6 +38,7 @@ CORPUS_CLASSES: tuple[str, ...] = (
     "unseen_evaluation",
     "scenario",
     "counterfactual",
+    "authority_scenario",
 )
 CORPUS_STATUSES: tuple[str, ...] = ("available", "not_executed", "external_blocked")
 
