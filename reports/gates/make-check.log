@@ -166,7 +166,7 @@ testpaths: tests, detections
 plugins: cov-7.1.0, anyio-4.16.0
 collected 1068 items / 77 deselected / 991 selected
 
-tests/integration/test_cli.py F......................................... [  4%]
+tests/integration/test_cli.py .......................................... [  4%]
 ..............                                                           [  5%]
 tests/integration/test_cli_v1.py ..................                      [  7%]
 tests/integration/test_telemetry_contracts.py ....                       [  7%]
@@ -196,7 +196,7 @@ tests/unit/test_metrics.py .........                                     [ 53%]
 tests/unit/test_models.py ....                                           [ 53%]
 tests/unit/test_opensearch.py ..........................                 [ 56%]
 tests/unit/test_provenance.py ...                                        [ 56%]
-tests/unit/test_quality_v101.py F..                                      [ 57%]
+tests/unit/test_quality_v101.py ...                                      [ 57%]
 tests/unit/test_release_v101.py ...                                      [ 57%]
 tests/unit/test_report.py ......                                         [ 57%]
 tests/unit/test_shadow_eval.py .                                         [ 58%]
@@ -305,13 +305,13 @@ detections/network/high-severity-malware-alert/tests/test_high_severity_alert.py
 ...                                                                      [ 93%]
 detections/network/long-txt-dns-query/tests/test_long_txt_dns.py ....    [ 93%]
 detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py . [ 94%]
-FF.....                                                                  [ 94%]
+.......                                                                  [ 94%]
 detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py . [ 94%]
-FF....                                                                   [ 95%]
+......                                                                   [ 95%]
 detections/saas/finance-download-external-delivery/tests/test_finance_download_external_delivery.py . [ 95%]
 ...                                                                      [ 95%]
 detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py . [ 95%]
-FF.F...                                                                  [ 96%]
+.......                                                                  [ 96%]
 detections/saas/github-actions-workflow-tampering/tests/test_github_actions_workflow_tampering.py . [ 96%]
 .                                                                        [ 96%]
 detections/saas/github-organization-owner-added/tests/test_github_organization_owner.py . [ 96%]
@@ -329,115 +329,6 @@ detections/saas/risky-signin-then-mail-forwarding/tests/test_risky_signin_mail_f
 detections/saas/risky-signin-then-mailbox-delegation/tests/test_risky_signin_mailbox_delegation.py . [ 99%]
 .....                                                                    [100%]
 
-=================================== FAILURES ===================================
-_________________________________ test_version _________________________________
-
-    def test_version() -> None:
-        result = runner.invoke(app, ["version"])
-        assert result.exit_code == 0
->       assert "edl 1.2.0" in result.stdout
-E       AssertionError: assert 'edl 1.2.0' in 'edl 1.2.1\n'
-E        +  where 'edl 1.2.1\n' = <Result okay>.stdout
-
-tests/integration/test_cli.py:21: AssertionError
-_____________________________ test_evidence_states _____________________________
-
-tmp_path = PosixPath('/tmp/pytest-of-liamcarvajal/pytest-237/test_evidence_states0')
-
-    def test_evidence_states(tmp_path: Path) -> None:
-        expected = "a" * 64
-        assert (
-            _load_evidence(tmp_path, "DET-END-001", "holdout", expected_corpus=expected).state
-            == "not_executed"
-        )
-        path = tmp_path / "reports" / "evidence" / "DET-END-001" / "holdout.json"
-        _write(
-            path,
-            {
-                "status": "passed",
-                "evaluator_version": "1.2.0",
-                "corpus_sha256": expected,
-                "executed_cases": 5,
-                "applicable_cases": 5,
-            },
-        )
->       assert (
-            _load_evidence(tmp_path, "DET-END-001", "holdout", expected_corpus=expected).state
-            == "passed"
-        )
-E       AssertionError: assert 'stale' == 'passed'
-E         
-E         - passed
-E         + stale
-
-tests/unit/test_quality_v101.py:38: AssertionError
-_________ test_correlation_metadata_uses_required_and_exclusion_steps __________
-
-    def test_correlation_metadata_uses_required_and_exclusion_steps() -> None:
-        meta = (PACKAGE / "meta.yaml").read_text()
-        assert "window_seconds: 86400" in meta
->       assert "group_by:\n    - delivery_recipient" in meta
-E       AssertionError: assert 'group_by:\n    - delivery_recipient' in 'id: DET-SAA-009\ntitle: Denied or Revoked Exception Followed by DLP-Confirmed External Delivery\nversion: 1.0.0\nstat...age that the data owner later approved retrospectively.\nrunbook: runbook.md\nmetrics: metrics.json\nnotes: notes.md\n'
-
-detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py:34: AssertionError
-______________________ test_fixtures_use_paired_scenarios ______________________
-
-    def test_fixtures_use_paired_scenarios() -> None:
-        for kind in FIXTURE_KINDS:
-            fixtures = json.loads((PACKAGE / "fixtures" / f"{kind}.json").read_text())
->           assert len(fixtures) == EXPECTED_FIXTURE_COUNTS[kind]
-E           AssertionError: assert 27 == 24
-E            +  where 27 = len([{'event': {'sys_id': '00000000-0000-4000-8000-000000080101', 'number': 'REQ0008101', 'sys_updated_on': '2026-11-23T09...nal financial data', 'Severity': 'High', ...}, 'source': 'm365-dlp', 'synthetic': True, 'scenario': 'pos-2', ...}, ...])
-
-detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py:55: AssertionError
-____________ test_correlation_metadata_matches_on_message_identity _____________
-
-    def test_correlation_metadata_matches_on_message_identity() -> None:
-        meta = (PACKAGE / "meta.yaml").read_text()
-        assert "window_seconds: 1800" in meta
->       assert "group_by:\n    - message_id" in meta
-E       AssertionError: assert 'group_by:\n    - message_id' in 'id: DET-SAA-008\ntitle: External Delivery Confirmed by DLP Alert\nversion: 1.0.0\nstatus: tested\ndomain: saas\nsever...external recipient under a documented business process.\nrunbook: runbook.md\nmetrics: metrics.json\nnotes: notes.md\n'
-
-detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py:30: AssertionError
-______________________ test_fixtures_use_paired_scenarios ______________________
-
-    def test_fixtures_use_paired_scenarios() -> None:
-        for kind in FIXTURE_KINDS:
-            fixtures = json.loads((PACKAGE / "fixtures" / f"{kind}.json").read_text())
->           assert len(fixtures) == EXPECTED_FIXTURE_COUNTS[kind]
-E           AssertionError: assert 6 == 4
-E            +  where 6 = len([{'event': {'Organization': 'example.onmicrosoft.test', 'MessageTraceId': '00000000-0000-4000-8000-000000050101', 'Mes..., {'source': 'm365-dlp', 'synthetic': True, 'scenario': 'campaign-010', 'note': 'DLP alert for the same message', ...}])
-
-detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py:39: AssertionError
-______________ test_correlation_metadata_defines_window_and_steps ______________
-
-    def test_correlation_metadata_defines_window_and_steps() -> None:
-        meta = (PACKAGE / "meta.yaml").read_text()
-        assert "window_seconds: 3600" in meta
->       assert "group_by:\n    - mailbox" in meta
-E       AssertionError: assert 'group_by:\n    - mailbox' in 'id: DET-SAA-007\ntitle: Forwarding Rule Followed by External Delivery\nversion: 1.0.0\nstatus: tested\ndomain: saas\n... mail to an external partner after an approved request.\nrunbook: runbook.md\nmetrics: metrics.json\nnotes: notes.md\n'
-
-detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py:30: AssertionError
-______________________ test_fixtures_use_paired_scenarios ______________________
-
-    def test_fixtures_use_paired_scenarios() -> None:
-        for kind in FIXTURE_KINDS:
-            fixtures = json.loads((PACKAGE / "fixtures" / f"{kind}.json").read_text())
->           assert len(fixtures) == EXPECTED_FIXTURE_COUNTS[kind]
-E           AssertionError: assert 8 == 6
-E            +  where 8 = len([{'event': {'CreationTime': '2026-11-25T09:41:00Z', 'Id': '00000000-0000-4000-8000-000000020101', 'Operation': 'New-In...': '2026-11-25T14:05:00Z', ...}, 'source': 'exchange-message-trace', 'synthetic': True, 'scenario': 'pos-3', ...}, ...])
-
-detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py:41: AssertionError
-__________ test_positive_message_trace_events_are_external_deliveries __________
-
-    def test_positive_message_trace_events_are_external_deliveries() -> None:
-        fixtures = json.loads((PACKAGE / "fixtures" / "positive.json").read_text())
-        traces = [item for item in fixtures if item["source"] == "exchange-message-trace"]
->       assert len(traces) == 3
-E       AssertionError: assert 4 == 3
-E        +  where 4 = len([{'event': {'Organization': 'example.onmicrosoft.test', 'MessageTraceId': '00000000-0000-4000-8000-000000020102', 'Mes...', 'synthetic': True, 'scenario': 'campaign-010', 'note': 'Same message identity as the download and DLP events', ...}])
-
-detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py:58: AssertionError
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.5-final-0 ________________
 
@@ -479,7 +370,7 @@ src/edl/metrics.py                152     18    88%   49, 53, 57, 63, 65, 72, 90
 src/edl/models.py                  72      0   100%
 src/edl/mutations.py              166      0   100%
 src/edl/provenance.py             158     12    92%   73, 131, 139, 198, 261, 295-296, 298, 303, 305, 319, 321
-src/edl/quality.py                199     21    89%   70-77, 102-103, 105, 108, 112, 116, 120, 122, 124, 136, 169, 177, 185, 187, 255, 319-320, 401
+src/edl/quality.py                199     18    91%   70-77, 102-103, 105, 112, 120, 122, 136, 169, 177, 185, 187, 255, 319-320, 401
 src/edl/release.py                131     19    85%   102, 134-147, 175-179, 227
 src/edl/replay.py                 159      0   100%
 src/edl/report.py                  38      0   100%
@@ -495,20 +386,7 @@ src/edl/utils.py                   40      0   100%
 src/edl/validation.py             484     20    96%   366, 369, 381, 387, 553-555, 559, 565, 576, 618-620, 625-630, 633, 640, 648, 693, 697
 src/edl/workload.py               128      1    99%   70
 -------------------------------------------------------------
-TOTAL                            7977    612    92%
-Required test coverage of 90% reached. Total coverage: 92.33%
-=========================== short test summary info ============================
-FAILED tests/integration/test_cli.py::test_version - AssertionError: assert '...
-FAILED tests/unit/test_quality_v101.py::test_evidence_states - AssertionError...
-FAILED detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py::test_correlation_metadata_uses_required_and_exclusion_steps
-FAILED detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py::test_fixtures_use_paired_scenarios
-FAILED detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py::test_correlation_metadata_matches_on_message_identity
-FAILED detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py::test_fixtures_use_paired_scenarios
-FAILED detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py::test_correlation_metadata_defines_window_and_steps
-FAILED detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py::test_fixtures_use_paired_scenarios
-FAILED detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py::test_positive_message_trace_events_are_external_deliveries
-=========== 9 failed, 982 passed, 77 deselected in 690.08s (0:11:30) ===========
+TOTAL                            7977    609    92%
+Required test coverage of 90% reached. Total coverage: 92.37%
+=============== 991 passed, 77 deselected in 1150.77s (0:19:10) ================
 make[1]: Leaving directory '/media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab'
-
---- stderr ---
-make[1]: *** [Makefile:106: test] Error 1

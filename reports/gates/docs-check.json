@@ -1,11 +1,11 @@
 {
   "command": "PYTHONPATH= uv run edl docs check",
-  "duration_seconds": 1.095,
+  "duration_seconds": 2.821,
   "exit_code": 0,
-  "finished_at": "2026-12-10T18:53:12.247705Z",
+  "finished_at": "2026-12-12T12:43:09.040729Z",
   "log_path": "reports/gates/docs-check.log",
   "name": "docs-check",
-  "started_at": "2026-12-10T18:53:11.153191Z",
+  "started_at": "2026-12-12T12:43:06.219704Z",
   "status": "passed",
   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"

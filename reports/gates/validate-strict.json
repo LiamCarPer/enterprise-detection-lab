@@ -1,11 +1,11 @@
 {
   "command": "PYTHONPATH= uv run edl validate --strict",
-  "duration_seconds": 4.112,
+  "duration_seconds": 10.599,
   "exit_code": 0,
-  "finished_at": "2026-12-10T18:53:10.157063Z",
+  "finished_at": "2026-12-12T12:43:02.938112Z",
   "log_path": "reports/gates/validate-strict.log",
   "name": "validate-strict",
-  "started_at": "2026-12-10T18:53:06.044963Z",
+  "started_at": "2026-12-12T12:42:52.338664Z",
   "status": "passed",
   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "stdout_sha256": "ab7c28246d76c4bdb36a90fd76dbc7a7f71dede3a97b67334bcfa75bca14b319"

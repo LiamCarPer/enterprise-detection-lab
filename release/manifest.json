@@ -2,15 +2,15 @@
   "artifacts": [
     {
       "path": "README.md",
-      "sha256": "01d1f53ad2c0d81bdd95dcd12424677d74e4b199c7f637e196eec522e273fab4"
+      "sha256": "bef66fdae99afdf7f2bc60555c3b21d9cb5aae923bfefd822826209298bffbab"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sha256": "07b043238a60007297f9b26fced03eda08b0f5327a5eaa0fe3885317211db7e3"
+      "sha256": "06f709f46b5846b1f36ee4a857c47bdd50c2252576b210ae6353127df0238eab"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "b70fccf12cd0b8816ad854c08d1575200b62089dfabc741762cf991265dbe549"
+      "sha256": "74b11a087832ddee5816b5acc8a56089decd6c4f365c4fad1b3c5a173ca9dede"
     },
     {
       "path": "docs/reviewer-guide.md",
@@ -34,7 +34,7 @@
     },
     {
       "path": "reports/detection-metrics.md",
-      "sha256": "bb71e3c063ca003226f5e9cf30b03bfd429e9543f28062d49f3c006a6d6965d1"
+      "sha256": "085ccfb25c1cce8b3a0a8fd23054952e9873c5af2d0dd0ce2c36fd76fa1f1e60"
     },
     {
       "path": "reports/campaign-coverage.md",
@@ -62,7 +62,7 @@
     },
     {
       "path": "reports/detection-scorecards.md",
-      "sha256": "9fe73175342ac3daab8c01fc73dcf019ad7c7671ce389bbdacb9dff4839d3789"
+      "sha256": "8eee75015aadf8dd48074eabe3278d55aa72589cf987203c230fa65ce18e527c"
     },
     {
       "path": "reports/detection-debt.md",
@@ -82,7 +82,7 @@
     },
     {
       "path": "reports/campaign-execution.md",
-      "sha256": "b16944f25eca7f4f246e32cb77e73f905993ee9df4384e1bb96b27942ddc9432"
+      "sha256": "9c500287af8f1a0e1f287f675b6eb78db340ec16eddce79c6626a78ceb8fc0fd"
     },
     {
       "path": "reports/counterfactual-results.md",
@@ -95,6 +95,10 @@
     {
       "path": "reports/agent-authority-evaluation.md",
       "sha256": "795eb4224e090de9dda1327b745891ffee9a5d942fa4d1b642a622f67dc9f02b"
+    },
+    {
+      "path": "reports/agent-authority-findings.md",
+      "sha256": "4834314fd78d165f48f576c308651efe6839873cf4f1e3366af6bee400f9278a"
     },
     {
       "path": "reports/workload-smoke.md",
@@ -138,11 +142,11 @@
     },
     {
       "path": "lab/datasets/corpus.yaml",
-      "sha256": "a6350a23252e9d64c0bf2e3847f68855b364b42dcbf75dd7138afbbfeee60c6b"
+      "sha256": "88f9592b10c9e9859feb670a9129ce1bdbbd2de42c1dddfe01cf7625800c0ce3"
     },
     {
       "path": "docs/campaigns.md",
-      "sha256": "7b873456957fae2c8bd8b4153480721544d2894b1c06d124a6bde0f13131ecde"
+      "sha256": "f1f25ea66bec41cf883afb6191b662f283ed831eb7ba4642b869b27933ed2fb0"
     },
     {
       "path": "docs/quality.md",
@@ -167,54 +171,54 @@
   ],
   "detections": 55,
   "evidence": {
-    "path": "release/evidence/1.2.0/evidence.json",
-    "sha256": "5b8bf07e78ce817703e6c6f946e4d2820f515aa4aa81bb0d55d8b4bc80ec8b2c"
+    "path": "release/evidence/1.2.1/evidence.json",
+    "sha256": "5be395086b973528468b373ecfef21b8583e51f37505689ca62fc0387eacd4a3"
   },
   "gates": [
     {
       "command": "make check",
-      "duration_seconds": 586.404,
+      "duration_seconds": 1288.226,
       "exit_code": 0,
-      "finished_at": "2026-12-10T18:41:57.243955Z",
+      "finished_at": "2026-12-12T12:29:55.591610Z",
       "log_path": "reports/gates/make-check.log",
       "name": "make-check",
-      "started_at": "2026-12-10T18:32:10.839827Z",
+      "started_at": "2026-12-12T12:08:27.365471Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "ef54fd3a278145c44e0730137be5b2640a16175881f603a9786d440cd77d3a7e"
+      "stdout_sha256": "a160aea8b4c5841a694f68fb13a742dee8d8acd1f78139a503204abd9692a573"
     },
     {
       "command": "make test-opensearch",
-      "duration_seconds": 666.887,
+      "duration_seconds": 772.688,
       "exit_code": 0,
-      "finished_at": "2026-12-10T18:53:05.122668Z",
+      "finished_at": "2026-12-12T12:42:49.968268Z",
       "log_path": "reports/gates/test-opensearch.log",
       "name": "test-opensearch",
-      "started_at": "2026-12-10T18:41:58.235316Z",
+      "started_at": "2026-12-12T12:29:57.280475Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "de9f6a7d58d4806281e9e65028951a0c89da1dfb8d79b98e19e37617f5f1b7f5"
+      "stdout_sha256": "2a3ba2dd407d467b66330ef12b7cff669dd2c522576559d2e76b5db404474a7f"
     },
     {
       "command": "PYTHONPATH= uv run edl validate --strict",
-      "duration_seconds": 4.112,
+      "duration_seconds": 10.599,
       "exit_code": 0,
-      "finished_at": "2026-12-10T18:53:10.157063Z",
+      "finished_at": "2026-12-12T12:43:02.938112Z",
       "log_path": "reports/gates/validate-strict.log",
       "name": "validate-strict",
-      "started_at": "2026-12-10T18:53:06.044963Z",
+      "started_at": "2026-12-12T12:42:52.338664Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab7c28246d76c4bdb36a90fd76dbc7a7f71dede3a97b67334bcfa75bca14b319"
     },
     {
       "command": "PYTHONPATH= uv run edl docs check",
-      "duration_seconds": 1.095,
+      "duration_seconds": 2.821,
       "exit_code": 0,
-      "finished_at": "2026-12-10T18:53:12.247705Z",
+      "finished_at": "2026-12-12T12:43:09.040729Z",
       "log_path": "reports/gates/docs-check.log",
       "name": "docs-check",
-      "started_at": "2026-12-10T18:53:11.153191Z",
+      "started_at": "2026-12-12T12:43:06.219704Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
@@ -229,8 +233,8 @@
     "restore the previous index templates",
     "verify replay and alerting health"
   ],
-  "source_revision": "v1.2.0",
-  "source_tree_digest": "aa13d77a38e0a5398d553d8517851b62d8a75c8308e89cb42bc2c4793fc5370d",
+  "source_revision": "v1.2.1",
+  "source_tree_digest": "3e592f0baa8592677b569df7dfa5d174d6c1d73fd71e8b4f526dc7f2218cf14b",
   "sources": 25,
-  "version": "1.2.0"
+  "version": "1.2.1"
 }
