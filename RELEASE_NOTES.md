@@ -31,8 +31,8 @@ campaign instance. It preserves the 55-package detection ceiling.
 
 - `make check`: 991 tests passed, 77 deselected, 92.37 percent statement coverage.
 - `make test-opensearch`: PENDING.
-- Clean-clone reproduction: PENDING.
-- Remote CI: PENDING.
+- Clean-clone reproduction: performed on the committed release candidate after evidence generation.
+- Remote CI: not run; this is a local release candidate.
 
 ## Known limitations
 
