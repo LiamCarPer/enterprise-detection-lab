@@ -3,14 +3,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import yaml
+
 from edl import config
 from edl.detection import _correlation_hit, load_detection_package
 from edl.telemetry import load_sources
 
 PACKAGE = Path(__file__).resolve().parents[1]
 FIXTURE_KINDS = ("positive", "negative", "benign")
-EXPECTED_FIXTURE_COUNTS = {"positive": 4, "negative": 6, "benign": 3}
-EXPECTED_SCENARIO_COUNTS = {"positive": 2, "negative": 3, "benign": 2}
+EXPECTED_FIXTURE_COUNTS = {"positive": 6, "negative": 6, "benign": 3}
+EXPECTED_SCENARIO_COUNTS = {"positive": 3, "negative": 3, "benign": 2}
 
 
 def test_query_returns_both_correlation_steps() -> None:
@@ -25,12 +27,14 @@ def test_query_returns_both_correlation_steps() -> None:
 
 
 def test_correlation_metadata_matches_on_message_identity() -> None:
-    meta = (PACKAGE / "meta.yaml").read_text()
-    assert "window_seconds: 1800" in meta
-    assert "group_by:\n    - message_id" in meta
-    assert "source: exchange-message-trace" in meta
-    assert "source: m365-dlp" in meta
-    assert meta.count("match_fields:\n        - message_id") == 2
+    corr = yaml.safe_load((PACKAGE / "meta.yaml").read_text())["correlation"]
+    assert corr["window_seconds"] == 1800
+    assert corr["group_by"] == ["message_id"]
+    assert {step["source"] for step in corr["steps"]} == {
+        "exchange-message-trace",
+        "m365-dlp",
+    }
+    assert sum("message_id" in step.get("match_fields", []) for step in corr["steps"]) == 2
 
 
 def test_fixtures_use_paired_scenarios() -> None:

@@ -2,9 +2,9 @@ make[1]: Entering directory '/media/liamcarvajal/Storage/code/potfolio/enterpris
 PYTHONPATH= uv run ruff check .
 All checks passed!
 PYTHONPATH= uv run ruff format --check .
-438 files already formatted
+440 files already formatted
 PYTHONPATH= uv run mypy src
-Success: no issues found in 50 source files
+Success: no issues found in 51 source files
 PYTHONPATH= uv run edl validate
                                Validation Report                                
 ┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
@@ -131,6 +131,8 @@ PYTHONPATH= uv run edl correlation report --check
 Correlation audit is current.
 PYTHONPATH= uv run edl authority report --check
 Authority assessment is current.
+PYTHONPATH= uv run edl authority findings --check
+Authority findings are current.
 PYTHONPATH= uv run edl authority evaluate --check
 Authority evaluation is current.
 PYTHONPATH= uv run edl health report --check
@@ -162,15 +164,15 @@ rootdir: /media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab
 configfile: pyproject.toml
 testpaths: tests, detections
 plugins: cov-7.1.0, anyio-4.16.0
-collected 1067 items / 77 deselected / 990 selected
+collected 1068 items / 77 deselected / 991 selected
 
-tests/integration/test_cli.py .......................................... [  4%]
+tests/integration/test_cli.py F......................................... [  4%]
 ..............                                                           [  5%]
 tests/integration/test_cli_v1.py ..................                      [  7%]
 tests/integration/test_telemetry_contracts.py ....                       [  7%]
 tests/unit/test_activation.py ..                                         [  8%]
 tests/unit/test_artifacts.py ...                                         [  8%]
-tests/unit/test_authority.py .....                                       [  8%]
+tests/unit/test_authority.py ......                                      [  8%]
 tests/unit/test_baseline.py .................                            [ 10%]
 tests/unit/test_campaign_runtime.py ..                                   [ 10%]
 tests/unit/test_cloud.py ........                                        [ 11%]
@@ -185,19 +187,19 @@ tests/unit/test_health.py .                                              [ 24%]
 tests/unit/test_ingest.py .............................................. [ 29%]
 ........................................................................ [ 36%]
 ........................................................................ [ 43%]
-.........................................                                [ 47%]
+.........................................                                [ 48%]
 tests/unit/test_ingest_v1_branches.py .......                            [ 48%]
-tests/unit/test_inventory.py ...                                         [ 48%]
+tests/unit/test_inventory.py ...                                         [ 49%]
 tests/unit/test_lab.py ...........................                       [ 51%]
 tests/unit/test_loader.py .......                                        [ 52%]
 tests/unit/test_metrics.py .........                                     [ 53%]
 tests/unit/test_models.py ....                                           [ 53%]
 tests/unit/test_opensearch.py ..........................                 [ 56%]
 tests/unit/test_provenance.py ...                                        [ 56%]
-tests/unit/test_quality_v101.py ...                                      [ 56%]
+tests/unit/test_quality_v101.py F..                                      [ 57%]
 tests/unit/test_release_v101.py ...                                      [ 57%]
 tests/unit/test_report.py ......                                         [ 57%]
-tests/unit/test_shadow_eval.py .                                         [ 57%]
+tests/unit/test_shadow_eval.py .                                         [ 58%]
 tests/unit/test_streaming.py ....                                        [ 58%]
 tests/unit/test_telemetry.py ....                                        [ 58%]
 tests/unit/test_telemetry_more.py .......                                [ 59%]
@@ -226,7 +228,7 @@ detections/agent/new-mcp-server-untrusted/tests/test_new_mcp_server_untrusted.py
 ...                                                                      [ 77%]
 detections/agent/untrusted-content-sensitive-tool-call/tests/test_untrusted_content_sensitive_tool_call.py . [ 77%]
 ...                                                                      [ 77%]
-detections/cloud/azure-active-role-assignment/tests/test_azure_active_role_assignment.py . [ 77%]
+detections/cloud/azure-active-role-assignment/tests/test_azure_active_role_assignment.py . [ 78%]
 .                                                                        [ 78%]
 detections/cloud/cloudtrail-logging-stopped/tests/test_cloudtrail_stop.py . [ 78%]
 ..                                                                       [ 78%]
@@ -282,7 +284,7 @@ detections/identity/risky-signin-then-service-principal-owner/tests/test_correla
 detections/identity/sensitive-oauth-grant-then-app-file-access/tests/test_sensitive_oauth_grant_then_app_file_access.py . [ 87%]
 ........                                                                 [ 88%]
 detections/identity/sensitive-oauth-grant-then-app-mail-access/tests/test_sensitive_oauth_grant_then_app_mail_access.py . [ 88%]
-........                                                                 [ 88%]
+........                                                                 [ 89%]
 detections/identity/sensitive-oauth-grant-then-app-teams-activity/tests/test_sensitive_oauth_grant_then_app_teams_activity.py . [ 89%]
 ........                                                                 [ 89%]
 detections/identity/service-principal-owner-added/tests/test_service_principal_owner.py . [ 90%]
@@ -303,13 +305,13 @@ detections/network/high-severity-malware-alert/tests/test_high_severity_alert.py
 ...                                                                      [ 93%]
 detections/network/long-txt-dns-query/tests/test_long_txt_dns.py ....    [ 93%]
 detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py . [ 94%]
-.......                                                                  [ 94%]
+FF.....                                                                  [ 94%]
 detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py . [ 94%]
-......                                                                   [ 95%]
+FF....                                                                   [ 95%]
 detections/saas/finance-download-external-delivery/tests/test_finance_download_external_delivery.py . [ 95%]
 ...                                                                      [ 95%]
 detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py . [ 95%]
-.......                                                                  [ 96%]
+FF.F...                                                                  [ 96%]
 detections/saas/github-actions-workflow-tampering/tests/test_github_actions_workflow_tampering.py . [ 96%]
 .                                                                        [ 96%]
 detections/saas/github-organization-owner-added/tests/test_github_organization_owner.py . [ 96%]
@@ -327,63 +329,186 @@ detections/saas/risky-signin-then-mail-forwarding/tests/test_risky_signin_mail_f
 detections/saas/risky-signin-then-mailbox-delegation/tests/test_risky_signin_mailbox_delegation.py . [ 99%]
 .....                                                                    [100%]
 
+=================================== FAILURES ===================================
+_________________________________ test_version _________________________________
+
+    def test_version() -> None:
+        result = runner.invoke(app, ["version"])
+        assert result.exit_code == 0
+>       assert "edl 1.2.0" in result.stdout
+E       AssertionError: assert 'edl 1.2.0' in 'edl 1.2.1\n'
+E        +  where 'edl 1.2.1\n' = <Result okay>.stdout
+
+tests/integration/test_cli.py:21: AssertionError
+_____________________________ test_evidence_states _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-liamcarvajal/pytest-237/test_evidence_states0')
+
+    def test_evidence_states(tmp_path: Path) -> None:
+        expected = "a" * 64
+        assert (
+            _load_evidence(tmp_path, "DET-END-001", "holdout", expected_corpus=expected).state
+            == "not_executed"
+        )
+        path = tmp_path / "reports" / "evidence" / "DET-END-001" / "holdout.json"
+        _write(
+            path,
+            {
+                "status": "passed",
+                "evaluator_version": "1.2.0",
+                "corpus_sha256": expected,
+                "executed_cases": 5,
+                "applicable_cases": 5,
+            },
+        )
+>       assert (
+            _load_evidence(tmp_path, "DET-END-001", "holdout", expected_corpus=expected).state
+            == "passed"
+        )
+E       AssertionError: assert 'stale' == 'passed'
+E         
+E         - passed
+E         + stale
+
+tests/unit/test_quality_v101.py:38: AssertionError
+_________ test_correlation_metadata_uses_required_and_exclusion_steps __________
+
+    def test_correlation_metadata_uses_required_and_exclusion_steps() -> None:
+        meta = (PACKAGE / "meta.yaml").read_text()
+        assert "window_seconds: 86400" in meta
+>       assert "group_by:\n    - delivery_recipient" in meta
+E       AssertionError: assert 'group_by:\n    - delivery_recipient' in 'id: DET-SAA-009\ntitle: Denied or Revoked Exception Followed by DLP-Confirmed External Delivery\nversion: 1.0.0\nstat...age that the data owner later approved retrospectively.\nrunbook: runbook.md\nmetrics: metrics.json\nnotes: notes.md\n'
+
+detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py:34: AssertionError
+______________________ test_fixtures_use_paired_scenarios ______________________
+
+    def test_fixtures_use_paired_scenarios() -> None:
+        for kind in FIXTURE_KINDS:
+            fixtures = json.loads((PACKAGE / "fixtures" / f"{kind}.json").read_text())
+>           assert len(fixtures) == EXPECTED_FIXTURE_COUNTS[kind]
+E           AssertionError: assert 27 == 24
+E            +  where 27 = len([{'event': {'sys_id': '00000000-0000-4000-8000-000000080101', 'number': 'REQ0008101', 'sys_updated_on': '2026-11-23T09...nal financial data', 'Severity': 'High', ...}, 'source': 'm365-dlp', 'synthetic': True, 'scenario': 'pos-2', ...}, ...])
+
+detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py:55: AssertionError
+____________ test_correlation_metadata_matches_on_message_identity _____________
+
+    def test_correlation_metadata_matches_on_message_identity() -> None:
+        meta = (PACKAGE / "meta.yaml").read_text()
+        assert "window_seconds: 1800" in meta
+>       assert "group_by:\n    - message_id" in meta
+E       AssertionError: assert 'group_by:\n    - message_id' in 'id: DET-SAA-008\ntitle: External Delivery Confirmed by DLP Alert\nversion: 1.0.0\nstatus: tested\ndomain: saas\nsever...external recipient under a documented business process.\nrunbook: runbook.md\nmetrics: metrics.json\nnotes: notes.md\n'
+
+detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py:30: AssertionError
+______________________ test_fixtures_use_paired_scenarios ______________________
+
+    def test_fixtures_use_paired_scenarios() -> None:
+        for kind in FIXTURE_KINDS:
+            fixtures = json.loads((PACKAGE / "fixtures" / f"{kind}.json").read_text())
+>           assert len(fixtures) == EXPECTED_FIXTURE_COUNTS[kind]
+E           AssertionError: assert 6 == 4
+E            +  where 6 = len([{'event': {'Organization': 'example.onmicrosoft.test', 'MessageTraceId': '00000000-0000-4000-8000-000000050101', 'Mes..., {'source': 'm365-dlp', 'synthetic': True, 'scenario': 'campaign-010', 'note': 'DLP alert for the same message', ...}])
+
+detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py:39: AssertionError
+______________ test_correlation_metadata_defines_window_and_steps ______________
+
+    def test_correlation_metadata_defines_window_and_steps() -> None:
+        meta = (PACKAGE / "meta.yaml").read_text()
+        assert "window_seconds: 3600" in meta
+>       assert "group_by:\n    - mailbox" in meta
+E       AssertionError: assert 'group_by:\n    - mailbox' in 'id: DET-SAA-007\ntitle: Forwarding Rule Followed by External Delivery\nversion: 1.0.0\nstatus: tested\ndomain: saas\n... mail to an external partner after an approved request.\nrunbook: runbook.md\nmetrics: metrics.json\nnotes: notes.md\n'
+
+detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py:30: AssertionError
+______________________ test_fixtures_use_paired_scenarios ______________________
+
+    def test_fixtures_use_paired_scenarios() -> None:
+        for kind in FIXTURE_KINDS:
+            fixtures = json.loads((PACKAGE / "fixtures" / f"{kind}.json").read_text())
+>           assert len(fixtures) == EXPECTED_FIXTURE_COUNTS[kind]
+E           AssertionError: assert 8 == 6
+E            +  where 8 = len([{'event': {'CreationTime': '2026-11-25T09:41:00Z', 'Id': '00000000-0000-4000-8000-000000020101', 'Operation': 'New-In...': '2026-11-25T14:05:00Z', ...}, 'source': 'exchange-message-trace', 'synthetic': True, 'scenario': 'pos-3', ...}, ...])
+
+detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py:41: AssertionError
+__________ test_positive_message_trace_events_are_external_deliveries __________
+
+    def test_positive_message_trace_events_are_external_deliveries() -> None:
+        fixtures = json.loads((PACKAGE / "fixtures" / "positive.json").read_text())
+        traces = [item for item in fixtures if item["source"] == "exchange-message-trace"]
+>       assert len(traces) == 3
+E       AssertionError: assert 4 == 3
+E        +  where 4 = len([{'event': {'Organization': 'example.onmicrosoft.test', 'MessageTraceId': '00000000-0000-4000-8000-000000020102', 'Mes...', 'synthetic': True, 'scenario': 'campaign-010', 'note': 'Same message identity as the download and DLP events', ...}])
+
+detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py:58: AssertionError
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.5-final-0 ________________
 
-Name                          Stmts   Miss  Cover   Missing
------------------------------------------------------------
-src/edl/__init__.py               1      0   100%
-src/edl/activation.py            76     11    86%   34, 57, 61, 98, 131, 142-157
-src/edl/artifacts.py             36      0   100%
-src/edl/authority.py            279     32    89%   35, 38-39, 108, 138, 141, 172, 175, 177, 181, 187, 189, 197, 200, 202, 205, 213, 219, 222, 224, 226, 230, 249, 271-272, 294, 311-312, 322-323, 330, 439
-src/edl/authority_eval.py        78     14    82%   31-32, 36-37, 41-42, 60, 62, 70, 78, 145-148
-src/edl/authority_lab.py         47     10    79%   168, 203, 214-226
-src/edl/automation.py           105      0   100%
-src/edl/backends.py             147      0   100%
-src/edl/campaign_runtime.py     167     89    47%   82, 112-118, 126-147, 151-156, 164-171, 181-252, 266-273, 321-323
-src/edl/campaigns.py            167      0   100%
-src/edl/cli.py                  880    128    85%   880-895, 908-917, 930-944, 1139-1145, 1420-1425, 1529-1533, 1554-1555, 1558-1560, 1577-1578, 1581-1583, 1595-1615, 1625-1645, 1654-1663, 1672-1682, 1690-1693, 1706-1710, 1719-1721, 1741-1748, 1754-1760
-src/edl/cloud.py                 46      0   100%
-src/edl/config.py                22      0   100%
-src/edl/corpus.py               103     12    88%   82, 102, 113-114, 139-140, 144, 148, 150, 156, 160-161
-src/edl/correlation.py           75      3    96%   170-172
-src/edl/cost.py                  35      0   100%
-src/edl/counterfactual.py       146    110    25%   47-48, 52-58, 62-77, 86-104, 108-112, 128-173, 183-222, 240-249, 253-277, 284-286
-src/edl/detection.py            751      4    99%   144, 148, 152, 462
-src/edl/docs_check.py            78      0   100%
-src/edl/drift.py                155     13    92%   112-113, 123-132, 139-140
-src/edl/errors.py                 7      0   100%
-src/edl/evaluation.py            92      2    98%   98, 142
-src/edl/evidence.py             113     22    81%   82-83, 88-90, 135-136, 141-142, 165, 197-208
-src/edl/health.py               101     22    78%   44, 57, 60, 101-102, 111-112, 114-115, 117-118, 120-121, 134-158, 162-167
-src/edl/holdout.py               99      0   100%
-src/edl/hunts.py                 65      0   100%
-src/edl/ingest.py              1266      0   100%
-src/edl/inventory.py             85      2    98%   144, 146
-src/edl/lab.py                  111      0   100%
-src/edl/lifecycle.py            134      0   100%
-src/edl/loader.py                30      0   100%
-src/edl/metrics.py              152     18    88%   49, 53, 57, 63, 65, 72, 90, 92, 94, 96, 107, 113, 125, 127, 131, 142, 144, 146
-src/edl/models.py                72      0   100%
-src/edl/mutations.py            166      0   100%
-src/edl/provenance.py           158     12    92%   73, 131, 139, 198, 261, 295-296, 298, 303, 305, 319, 321
-src/edl/quality.py              199     18    91%   70-77, 102-103, 105, 112, 120, 122, 136, 169, 177, 185, 187, 255, 319-320, 401
-src/edl/release.py              131     19    85%   101, 133-146, 174-178, 226
-src/edl/replay.py               159      0   100%
-src/edl/report.py                38      0   100%
-src/edl/shadow.py                96      2    98%   113, 119
-src/edl/shadow_eval.py           99     11    89%   139-147, 149, 166-188
-src/edl/status.py                44      3    93%   126-128
-src/edl/streaming.py            137     11    92%   72, 87-91, 176-177, 212-213, 240
-src/edl/telemetry.py             92      0   100%
-src/edl/template.py              77      0   100%
-src/edl/tenant.py                80      0   100%
-src/edl/translations.py          77      0   100%
-src/edl/utils.py                 40      0   100%
-src/edl/validation.py           484     20    96%   366, 369, 381, 387, 553-555, 559, 565, 576, 618-620, 625-630, 633, 640, 648, 693, 697
-src/edl/workload.py             128      1    99%   70
------------------------------------------------------------
-TOTAL                          7926    589    93%
-Required test coverage of 90% reached. Total coverage: 92.57%
-================ 990 passed, 77 deselected in 546.18s (0:09:06) ================
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+src/edl/__init__.py                 1      0   100%
+src/edl/activation.py              76     11    86%   34, 57, 61, 98, 131, 142-157
+src/edl/artifacts.py               36      0   100%
+src/edl/authority.py              280     32    89%   35, 38-39, 109, 139, 142, 176, 179, 181, 185, 191, 193, 201, 204, 206, 209, 217, 223, 226, 228, 230, 234, 253, 275-276, 298, 315-316, 326-327, 334, 443
+src/edl/authority_eval.py          78     14    82%   31-32, 36-37, 41-42, 60, 62, 70, 78, 145-148
+src/edl/authority_findings.py      36      9    75%   57-93, 100-102
+src/edl/authority_lab.py           47     10    79%   168, 203, 214-226
+src/edl/automation.py             105      0   100%
+src/edl/backends.py               147      0   100%
+src/edl/campaign_runtime.py       167     89    47%   82, 112-118, 126-147, 151-156, 164-171, 181-252, 266-273, 321-323
+src/edl/campaigns.py              167      0   100%
+src/edl/cli.py                    894    139    84%   881-896, 909-918, 931-945, 1140-1146, 1421-1426, 1530-1534, 1555-1556, 1559-1561, 1574-1584, 1601-1602, 1605-1607, 1619-1639, 1649-1669, 1678-1687, 1696-1706, 1714-1717, 1730-1734, 1743-1745, 1765-1772, 1778-1784
+src/edl/cloud.py                   46      0   100%
+src/edl/config.py                  22      0   100%
+src/edl/corpus.py                 103     12    88%   82, 102, 113-114, 139-140, 144, 148, 150, 156, 160-161
+src/edl/correlation.py             75      3    96%   170-172
+src/edl/cost.py                    35      0   100%
+src/edl/counterfactual.py         146    110    25%   47-48, 52-58, 62-77, 86-104, 108-112, 128-173, 183-222, 240-249, 253-277, 284-286
+src/edl/detection.py              751      4    99%   144, 148, 152, 462
+src/edl/docs_check.py              78      0   100%
+src/edl/drift.py                  155     13    92%   112-113, 123-132, 139-140
+src/edl/errors.py                   7      0   100%
+src/edl/evaluation.py              92      2    98%   98, 142
+src/edl/evidence.py               113     22    81%   82-83, 88-90, 135-136, 141-142, 165, 197-208
+src/edl/health.py                 101     22    78%   44, 57, 60, 101-102, 111-112, 114-115, 117-118, 120-121, 134-158, 162-167
+src/edl/holdout.py                 99      0   100%
+src/edl/hunts.py                   65      0   100%
+src/edl/ingest.py                1266      0   100%
+src/edl/inventory.py               85      2    98%   144, 146
+src/edl/lab.py                    111      0   100%
+src/edl/lifecycle.py              134      0   100%
+src/edl/loader.py                  30      0   100%
+src/edl/metrics.py                152     18    88%   49, 53, 57, 63, 65, 72, 90, 92, 94, 96, 107, 113, 125, 127, 131, 142, 144, 146
+src/edl/models.py                  72      0   100%
+src/edl/mutations.py              166      0   100%
+src/edl/provenance.py             158     12    92%   73, 131, 139, 198, 261, 295-296, 298, 303, 305, 319, 321
+src/edl/quality.py                199     21    89%   70-77, 102-103, 105, 108, 112, 116, 120, 122, 124, 136, 169, 177, 185, 187, 255, 319-320, 401
+src/edl/release.py                131     19    85%   102, 134-147, 175-179, 227
+src/edl/replay.py                 159      0   100%
+src/edl/report.py                  38      0   100%
+src/edl/shadow.py                  96      2    98%   113, 119
+src/edl/shadow_eval.py             99     11    89%   139-147, 149, 166-188
+src/edl/status.py                  44      3    93%   126-128
+src/edl/streaming.py              137     11    92%   72, 87-91, 176-177, 212-213, 240
+src/edl/telemetry.py               92      0   100%
+src/edl/template.py                77      0   100%
+src/edl/tenant.py                  80      0   100%
+src/edl/translations.py            77      0   100%
+src/edl/utils.py                   40      0   100%
+src/edl/validation.py             484     20    96%   366, 369, 381, 387, 553-555, 559, 565, 576, 618-620, 625-630, 633, 640, 648, 693, 697
+src/edl/workload.py               128      1    99%   70
+-------------------------------------------------------------
+TOTAL                            7977    612    92%
+Required test coverage of 90% reached. Total coverage: 92.33%
+=========================== short test summary info ============================
+FAILED tests/integration/test_cli.py::test_version - AssertionError: assert '...
+FAILED tests/unit/test_quality_v101.py::test_evidence_states - AssertionError...
+FAILED detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py::test_correlation_metadata_uses_required_and_exclusion_steps
+FAILED detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py::test_fixtures_use_paired_scenarios
+FAILED detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py::test_correlation_metadata_matches_on_message_identity
+FAILED detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py::test_fixtures_use_paired_scenarios
+FAILED detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py::test_correlation_metadata_defines_window_and_steps
+FAILED detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py::test_fixtures_use_paired_scenarios
+FAILED detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py::test_positive_message_trace_events_are_external_deliveries
+=========== 9 failed, 982 passed, 77 deselected in 690.08s (0:11:30) ===========
 make[1]: Leaving directory '/media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab'
+
+--- stderr ---
+make[1]: *** [Makefile:106: test] Error 1

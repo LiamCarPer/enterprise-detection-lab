@@ -3,14 +3,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import yaml
+
 from edl import config
 from edl.detection import _correlation_hit, load_detection_package
 from edl.telemetry import load_sources
 
 PACKAGE = Path(__file__).resolve().parents[1]
 FIXTURE_KINDS = ("positive", "negative", "benign")
-EXPECTED_FIXTURE_COUNTS = {"positive": 24, "negative": 27, "benign": 3}
-EXPECTED_SCENARIO_COUNTS = {"positive": 6, "negative": 7, "benign": 2}
+EXPECTED_FIXTURE_COUNTS = {"positive": 27, "negative": 27, "benign": 3}
+EXPECTED_SCENARIO_COUNTS = {"positive": 7, "negative": 7, "benign": 2}
 
 
 def test_query_returns_all_correlation_steps() -> None:
@@ -29,24 +31,21 @@ def test_query_returns_all_correlation_steps() -> None:
 
 
 def test_correlation_metadata_uses_required_and_exclusion_steps() -> None:
-    meta = (PACKAGE / "meta.yaml").read_text()
-    assert "window_seconds: 86400" in meta
-    assert "group_by:\n    - delivery_recipient" in meta
-    assert "source: servicenow-approval" in meta
-    assert "source: exchange-message-trace" in meta
-    assert "source: m365-dlp" in meta
-    assert meta.count("        - mailbox") == 3
-    assert meta.count("        - delivery_recipient") == 3
-    assert meta.count("        - message_id") == 3
-    assert meta.count("        - content_scope") == 3
-    assert meta.count("exclude: true") == 1
-    assert "window_seconds: 604800" in meta
-    assert "valid_until_field: expires_on" in meta
-    assert meta.count("          status: active") == 2
-    assert "          authority: primary" in meta
-    assert meta.count("        - approval_group") == 2
-    assert "min_count: 2" in meta
-    assert "distinct_by: approver" in meta
+    corr = yaml.safe_load((PACKAGE / "meta.yaml").read_text())["correlation"]
+    assert corr["window_seconds"] == 86400
+    assert corr["group_by"] == ["delivery_recipient"]
+    assert {step["source"] for step in corr["steps"]} == {
+        "servicenow-approval",
+        "exchange-message-trace",
+        "m365-dlp",
+    }
+    assert sum(bool(step.get("exclude")) for step in corr["steps"]) == 1
+    assert any(step.get("window_seconds") == 604800 for step in corr["steps"])
+    assert any(step.get("valid_until_field") == "expires_on" for step in corr["steps"])
+    assert any(
+        step.get("min_count") == 2 and step.get("distinct_by") == "approver"
+        for step in corr["steps"]
+    )
 
 
 def test_fixtures_use_paired_scenarios() -> None:

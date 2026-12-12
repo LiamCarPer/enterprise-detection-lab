@@ -18,7 +18,7 @@ runner = CliRunner()
 def test_version() -> None:
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
-    assert "edl 1.2.0" in result.stdout
+    assert "edl 1.2.1" in result.stdout
 
 
 def test_validate_existing_repository() -> None:

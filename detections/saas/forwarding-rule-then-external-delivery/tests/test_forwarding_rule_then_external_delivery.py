@@ -3,13 +3,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import yaml
+
 from edl import config
 from edl.detection import _correlation_hit, load_detection_package
 from edl.telemetry import load_sources
 
 PACKAGE = Path(__file__).resolve().parents[1]
 FIXTURE_KINDS = ("positive", "negative", "benign")
-EXPECTED_FIXTURE_COUNTS = {"positive": 6, "negative": 6, "benign": 2}
+EXPECTED_FIXTURE_COUNTS = {"positive": 8, "negative": 6, "benign": 2}
+EXPECTED_SCENARIO_COUNTS = {"positive": 4, "negative": 3, "benign": 2}
 
 
 def test_query_returns_both_correlation_steps() -> None:
@@ -25,14 +28,18 @@ def test_query_returns_both_correlation_steps() -> None:
 
 
 def test_correlation_metadata_defines_window_and_steps() -> None:
-    meta = (PACKAGE / "meta.yaml").read_text()
-    assert "window_seconds: 3600" in meta
-    assert "group_by:\n    - mailbox" in meta
-    assert "source: m365-audit" in meta
-    assert "source: exchange-message-trace" in meta
-    assert meta.count("match_fields:\n        - mailbox") == 2
-    assert meta.count("- delivery_recipients") == 2
-    assert meta.count("match_any_fields:") == 2
+    corr = yaml.safe_load((PACKAGE / "meta.yaml").read_text())["correlation"]
+    assert corr["window_seconds"] == 3600
+    assert corr["group_by"] == ["mailbox"]
+    assert {step["source"] for step in corr["steps"]} == {
+        "m365-audit",
+        "exchange-message-trace",
+    }
+    assert sum("mailbox" in step.get("match_fields", []) for step in corr["steps"]) == 2
+    assert (
+        sum("delivery_recipients" in step.get("match_any_fields", []) for step in corr["steps"])
+        == 2
+    )
 
 
 def test_fixtures_use_paired_scenarios() -> None:
@@ -41,8 +48,7 @@ def test_fixtures_use_paired_scenarios() -> None:
         assert len(fixtures) == EXPECTED_FIXTURE_COUNTS[kind]
         assert all(item["synthetic"] is True for item in fixtures)
         assert all("scenario" in item for item in fixtures)
-        expected_scenarios = 3 if kind != "benign" else 2
-        assert len({item["scenario"] for item in fixtures}) == expected_scenarios
+        assert len({item["scenario"] for item in fixtures}) == EXPECTED_SCENARIO_COUNTS[kind]
 
 
 def test_metadata_declares_detection_identity() -> None:
@@ -55,7 +61,7 @@ def test_metadata_declares_detection_identity() -> None:
 def test_positive_message_trace_events_are_external_deliveries() -> None:
     fixtures = json.loads((PACKAGE / "fixtures" / "positive.json").read_text())
     traces = [item for item in fixtures if item["source"] == "exchange-message-trace"]
-    assert len(traces) == 3
+    assert len(traces) == 4
     for item in traces:
         event = item["event"]
         assert event["Event"] == "DELIVER"
