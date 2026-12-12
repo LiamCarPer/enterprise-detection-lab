@@ -388,5 +388,5 @@ src/edl/workload.py               128      1    99%   70
 -------------------------------------------------------------
 TOTAL                            7977    609    92%
 Required test coverage of 90% reached. Total coverage: 92.37%
-=============== 991 passed, 77 deselected in 1150.77s (0:19:10) ================
+================ 991 passed, 77 deselected in 738.57s (0:12:18) ================
 make[1]: Leaving directory '/media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab'

@@ -21,7 +21,7 @@
     "source_modules": "e27bbccff7e89d336e9105d64306929232e10313803137e61bae5082fc09b972",
     "telemetry_contracts": "b6d15e69c418abd617e16e8556298dcaab243954dd4a385e82937c66f4cfa25e"
   },
-  "bundle_digest": "8dff08dbb1a5b57ed8a1e199ea92e81a4441e34936f1011c736f10c1351a4d56",
+  "bundle_digest": "4c5cd051b94c14fb6c48641a4a29a76ad8b0dd2fec564b7e031b66a33b93f953",
   "environment": {
     "edl_version": "1.2.1",
     "lab": {
@@ -33,55 +33,55 @@
   "gates": [
     {
       "command": "make check",
-      "duration_seconds": 1288.226,
+      "duration_seconds": 797.544,
       "exit_code": 0,
-      "finished_at": "2026-12-12T12:29:55.591610Z",
+      "finished_at": "2026-12-12T12:57:26.879575Z",
       "log_path": "reports/gates/make-check.log",
       "name": "make-check",
-      "started_at": "2026-12-12T12:08:27.365471Z",
+      "started_at": "2026-12-12T12:44:09.335886Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "a160aea8b4c5841a694f68fb13a742dee8d8acd1f78139a503204abd9692a573"
+      "stdout_sha256": "5788fbaa8ca907d5a930c4bb44dade3695d77d4e8632187edd0c3a1d21eefe23"
     },
     {
       "command": "make test-opensearch",
-      "duration_seconds": 772.688,
+      "duration_seconds": 793.883,
       "exit_code": 0,
-      "finished_at": "2026-12-12T12:42:49.968268Z",
+      "finished_at": "2026-12-12T13:10:42.222677Z",
       "log_path": "reports/gates/test-opensearch.log",
       "name": "test-opensearch",
-      "started_at": "2026-12-12T12:29:57.280475Z",
+      "started_at": "2026-12-12T12:57:28.340731Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_sha256": "2a3ba2dd407d467b66330ef12b7cff669dd2c522576559d2e76b5db404474a7f"
+      "stdout_sha256": "83ee914c720d507b1235836e8682a47261ded598a08cef86c687557be491ae11"
     },
     {
       "command": "PYTHONPATH= uv run edl validate --strict",
-      "duration_seconds": 10.599,
+      "duration_seconds": 7.263,
       "exit_code": 0,
-      "finished_at": "2026-12-12T12:43:02.938112Z",
+      "finished_at": "2026-12-12T13:10:52.177734Z",
       "log_path": "reports/gates/validate-strict.log",
       "name": "validate-strict",
-      "started_at": "2026-12-12T12:42:52.338664Z",
+      "started_at": "2026-12-12T13:10:44.914425Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab7c28246d76c4bdb36a90fd76dbc7a7f71dede3a97b67334bcfa75bca14b319"
     },
     {
       "command": "PYTHONPATH= uv run edl docs check",
-      "duration_seconds": 2.821,
+      "duration_seconds": 1.746,
       "exit_code": 0,
-      "finished_at": "2026-12-12T12:43:09.040729Z",
+      "finished_at": "2026-12-12T13:10:55.334449Z",
       "log_path": "reports/gates/docs-check.log",
       "name": "docs-check",
-      "started_at": "2026-12-12T12:43:06.219704Z",
+      "started_at": "2026-12-12T13:10:53.587967Z",
       "status": "passed",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
     }
   ],
-  "generated_at": "2026-12-12T12:43:12.869680Z",
+  "generated_at": "2026-12-12T13:10:57.661357Z",
   "schema_version": "1",
-  "source_tree_digest": "3e592f0baa8592677b569df7dfa5d174d6c1d73fd71e8b4f526dc7f2218cf14b",
+  "source_tree_digest": "730a9962fc406b6c1a932c3cb7d2429a7ee770d130bdf3264753610c3406323e",
   "version": "1.2.1"
 }
