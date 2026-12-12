@@ -69,7 +69,7 @@ correlation:
     - session_id
 authority:
   assessment: true
-  report: reports/agent-authority-assessment.md
+  report: reports/agent-authority-findings.md
   dimensions:
   - behavioral
   - authorization

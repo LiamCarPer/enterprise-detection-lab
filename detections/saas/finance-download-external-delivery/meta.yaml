@@ -45,7 +45,7 @@ telemetry:
 queries:
   opensearch: queries/opensearch.json
 tests:
-  positive: 6
+  positive: 8
   negative: 6
   benign: 3
 false_positives:

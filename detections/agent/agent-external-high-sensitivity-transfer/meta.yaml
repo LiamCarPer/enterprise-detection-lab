@@ -75,7 +75,7 @@ quality:
   drift_status: clean
 authority:
   assessment: true
-  report: reports/agent-authority-assessment.md
+  report: reports/agent-authority-findings.md
   dimensions:
   - behavioral
   - authorization

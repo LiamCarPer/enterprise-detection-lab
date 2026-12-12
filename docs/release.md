@@ -56,13 +56,14 @@ external system.
 
 ## Evidence
 
-- `release/evidence/1.2.0/evidence.json`
+- `release/evidence/1.2.1/evidence.json`
 - `release/manifest.json`
 - `reports/campaign-execution.md`
 - `reports/correlation-audit.md`
 - `reports/counterfactual-results.md`
 - `reports/agent-authority-assessment.md`
 - `reports/agent-authority-evaluation.md`
+- `reports/agent-authority-findings.md`
 - `reports/workload-smoke.md`
 - `reports/workload-functional.md`
 - `reports/streaming-smoke.md`

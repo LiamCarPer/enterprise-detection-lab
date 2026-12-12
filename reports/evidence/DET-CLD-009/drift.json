@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 5 applicable drift cases detected for gcp-audit.",
   "detection_id": "DET-CLD-009",
-  "evaluated_at": "2026-12-10T17:50:22.812405Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T10:54:08.681498Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 5,
   "kind": "drift",
   "results": [

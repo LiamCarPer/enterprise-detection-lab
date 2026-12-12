@@ -56,6 +56,7 @@ ARTIFACTS = (
     "reports/counterfactual-results.md",
     "reports/agent-authority-assessment.md",
     "reports/agent-authority-evaluation.md",
+    "reports/agent-authority-findings.md",
     "reports/workload-smoke.md",
     "reports/workload-functional.md",
     "reports/streaming-smoke.md",

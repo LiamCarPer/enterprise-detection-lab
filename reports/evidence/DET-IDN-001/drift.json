@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 4 applicable drift cases detected for entra-signin.",
   "detection_id": "DET-IDN-001",
-  "evaluated_at": "2026-12-10T17:53:18.705397Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T10:57:19.077177Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 4,
   "kind": "drift",
   "results": [

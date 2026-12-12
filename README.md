@@ -9,7 +9,7 @@ behavior, records quality metrics with confidence intervals, and links to an
 investigation, campaign, and response playbook. The thesis is that the lifecycle, not
 the rule count, is the unit of engineering quality.
 
-**Status:** v1.2.0. The repository contains 25 telemetry sources, 55 active detections
+**Status:** v1.2.1. The repository contains 25 telemetry sources, 55 active detections
 plus 1 retired package, 26 correlated detections, 16 investigations, 10 adversary
 campaigns, 8 hunts, 3 executable backends, 2 translated backends, 5 drift classes, and 3
 approval-gated response playbooks.
@@ -57,14 +57,14 @@ the Kusto emulator has no authentication, and all ports bind to `127.0.0.1`.
 | Correlated or multi-event detections | 26 |
 | Lab-promoted candidates | 6 with recorded holdout, mutation, drift, owner, review date, and statistical evidence. No deployment is claimed. |
 | Investigations | 16, including 3 flagship cases |
-| Adversary campaigns | 10 campaigns with 10 executable instances. Instance execution currently validates 43 of 49 steps, with 4 missed steps and 2 unobservable steps. The 47 of 49 figure remains rule-fixture support, not campaign-instance recall. |
+| Adversary campaigns | 10 campaigns with 10 executable instances. Instance execution currently validates 47 of 49 steps, with 0 missed steps and 2 unobservable steps. The 47 of 49 figure remains rule-fixture support, not campaign-instance recall. |
 | Hunts | 8, including 4 conversions, 2 telemetry gaps, 1 negative, and 1 inconclusive |
 | Executable backends | OpenSearch, DuckDB, Kusto |
 | Translated backends | Splunk SPL, Elasticsearch Lucene |
 | Drift classes | Schema, enum, volume, latency, duplicate or identity |
 | Response playbooks | 3, approval gated and simulated |
 | Quality gate | `make check`, 90 percent statement-coverage floor, non-mutating verification |
-| Campaign execution | 10 instances, 43 validated, 4 missed, 2 unobservable |
+| Campaign execution | 10 instances, 47 validated, 0 missed, 2 unobservable |
 | Semantic counterfactuals | 6 suites covering principal, session, tenant, application, host, and risk conditions |
 | Agent authority lab | 10 scenarios across authorized, denied, unauthorized, expired, conflicting, and incomplete evidence conditions |
 | Streaming workload | Smoke 10,000 events; functional 100,000; benchmark 1,000,000; optional stress 10,000,000 |
@@ -314,7 +314,7 @@ release/                 release manifest
   EndpointSecurity streams.
 - Cost figures are planning estimates with explicit assumptions.
 - Response playbooks are simulated. No production containment is performed.
-- Campaign-instance execution is synthetic and currently validates 43 of 49 declared
+- Campaign-instance execution is synthetic and currently validates 47 of 49 declared
   steps. Missed and unobservable steps remain explicit rather than being counted as
   success.
 - Correlation keys are tenant-scoped, but weak and moderate keys do not establish a

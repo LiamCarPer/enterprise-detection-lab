@@ -56,9 +56,9 @@ mutation, drift, and review evidence. Missing evidence is not treated as success
 | `DET-SAA-004` | tested | scenario | 4/0/8/0 | 1.00 (0.51-1.00) | 1.00 (0.51-1.00) | 0.00 (0.00-0.32) | not_executed | passed | passed | current | not_candidate |
 | `DET-SAA-005` | tested | scenario | 2/0/5/0 | 1.00 (0.34-1.00) | 1.00 (0.34-1.00) | 0.00 (0.00-0.43) | not_executed | passed | passed | current | not_candidate |
 | `DET-SAA-006` | tested | scenario | 2/0/4/0 | 1.00 (0.34-1.00) | 1.00 (0.34-1.00) | 0.00 (0.00-0.49) | not_executed | passed | passed | current | not_candidate |
-| `DET-SAA-007` | tested | scenario | 3/0/5/0 | 1.00 (0.44-1.00) | 1.00 (0.44-1.00) | 0.00 (0.00-0.43) | not_executed | passed | passed | current | not_candidate |
-| `DET-SAA-008` | tested | scenario | 2/0/5/0 | 1.00 (0.34-1.00) | 1.00 (0.34-1.00) | 0.00 (0.00-0.43) | not_executed | passed | passed | current | not_candidate |
-| `DET-SAA-009` | tested | scenario | 6/0/9/0 | 1.00 (0.61-1.00) | 1.00 (0.61-1.00) | 0.00 (0.00-0.30) | not_executed | passed | passed | current | not_candidate |
+| `DET-SAA-007` | tested | scenario | 4/0/5/0 | 1.00 (0.51-1.00) | 1.00 (0.51-1.00) | 0.00 (0.00-0.43) | not_executed | passed | passed | current | not_candidate |
+| `DET-SAA-008` | tested | scenario | 3/0/5/0 | 1.00 (0.44-1.00) | 1.00 (0.44-1.00) | 0.00 (0.00-0.43) | not_executed | passed | passed | current | not_candidate |
+| `DET-SAA-009` | tested | scenario | 7/0/9/0 | 1.00 (0.65-1.00) | 1.00 (0.65-1.00) | 0.00 (0.00-0.30) | not_executed | passed | passed | current | not_candidate |
 | `DET-SAA-010` | tested | event | 5/0/10/0 | 1.00 (0.57-1.00) | 1.00 (0.57-1.00) | 0.00 (0.00-0.28) | not_executed | passed | passed | current | not_candidate |
 | `DET-SAA-011` | tested | event | 5/0/10/0 | 1.00 (0.57-1.00) | 1.00 (0.57-1.00) | 0.00 (0.00-0.28) | not_executed | passed | passed | current | not_candidate |
-| `DET-SAA-012` | tested | scenario | 3/0/6/0 | 1.00 (0.44-1.00) | 1.00 (0.44-1.00) | 0.00 (0.00-0.39) | not_executed | passed | passed | current | not_candidate |
+| `DET-SAA-012` | tested | scenario | 4/0/6/0 | 1.00 (0.51-1.00) | 1.00 (0.51-1.00) | 0.00 (0.00-0.39) | not_executed | passed | passed | current | not_candidate |

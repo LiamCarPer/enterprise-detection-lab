@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 4 applicable drift cases detected for zeek.",
   "detection_id": "DET-NET-001",
-  "evaluated_at": "2026-12-10T17:58:15.330643Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T11:03:02.289139Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 4,
   "kind": "drift",
   "results": [

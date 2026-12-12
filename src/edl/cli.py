@@ -17,6 +17,7 @@ from .activation import rollback as rollback_package
 from .artifacts import discover_artifacts
 from .authority import assess_authority, load_authority_scenarios, render_assessment_report
 from .authority_eval import evaluate_authority, render_authority_evaluation
+from .authority_findings import build_authority_findings, render_authority_findings
 from .automation import execute_playbook, issue_approval, load_playbooks, rollback_playbook
 from .backends import run_conformance, write_conformance
 from .campaign_runtime import (
@@ -1558,6 +1559,29 @@ def authority_report(
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(expected, encoding="utf-8")
     console.print(f"[green]Wrote authority assessment:[/green] {target}")
+
+
+@authority_app.command("findings")
+def authority_findings(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "agent-authority-findings.md",
+        "--output",
+        help="Authority-enriched findings report path.",
+    ),
+    check: bool = typer.Option(False, "--check", help="Fail if the committed report is stale."),
+) -> None:
+    """Write or verify authority-enriched agent findings."""
+    target = output if output.is_absolute() else config.ROOT / output
+    expected = render_authority_findings(build_authority_findings(config.ROOT))
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8").strip() != expected.strip():
+            console.print(f"[red]Authority findings are stale:[/red] {target}")
+            raise typer.Exit(1)
+        console.print("[green]Authority findings are current.[/green]")
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(expected, encoding="utf-8")
+    console.print(f"[green]Wrote authority findings:[/green] {target}")
 
 
 @authority_app.command("evaluate")

@@ -61,6 +61,7 @@ class AuthorityScenario:
     egress: dict[str, Any] | None
     content: dict[str, Any]
     expected: dict[str, Any]
+    expected_detections: tuple[str, ...]
     missing_evidence: tuple[str, ...]
     path: Path
 
@@ -160,6 +161,9 @@ def load_authority_scenarios(root: Path = config.ROOT) -> list[AuthorityScenario
                 egress=_as_mapping(data["egress"]) if data.get("egress") else None,
                 content=_as_mapping(data.get("content")),
                 expected=_as_mapping(data.get("expected")),
+                expected_detections=tuple(
+                    str(value) for value in data.get("expected_detections", [])
+                ),
                 missing_evidence=tuple(str(value) for value in data.get("missing_evidence", [])),
                 path=path,
             )

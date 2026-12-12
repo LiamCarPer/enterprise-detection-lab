@@ -25,7 +25,7 @@ certification.
 | **Release and lifecycle** | Promotion, rollback, ownership, review, retirement, and release manifest | `src/edl/shadow.py`, `src/edl/release.py`, `release/manifest.json`, `config/owners.yaml` | 6 lab-promoted candidates, 1 retired package, corpus-bound evidence bundle, manifest, deploy and rollback records | Complete |
 | **Agent authority and lineage** | Tenant-scoped principals, delegated grants, policy decisions, resource operations, egress, and evidence quality | `authority/scenarios/`, `src/edl/authority.py`, `src/edl/authority_lab.py`, `src/edl/authority_eval.py`, `telemetry/sources/agent-*.yaml` | 10 scenarios, 10/10 classification, 0 false confirmations, 0 cross-tenant false joins | Complete |
 | **Operational assurance** | Seeded workload, event-time streaming, checkpoints, health states, shadow comparison, and exact rollback | `src/edl/workload.py`, `src/edl/streaming.py`, `src/edl/health.py`, `src/edl/shadow_eval.py`, `src/edl/activation.py` | 10k smoke workload, 10k replay, health states, reject/promote/inconclusive shadow, exact rollback | Complete |
-| **Campaign and correlation correctness** | Executable scenarios, independent ground truth, tenant isolation, and attribution limits | `campaigns/instances/`, `src/edl/campaign_runtime.py`, `src/edl/correlation.py`, `reports/campaign-execution.md`, `reports/correlation-audit.md` | 43 of 49 steps validated, 4 missed, 2 unobservable; 26 correlations audited | Complete |
+| **Campaign and correlation correctness** | Executable scenarios, independent ground truth, tenant isolation, and attribution limits | `campaigns/instances/`, `src/edl/campaign_runtime.py`, `src/edl/correlation.py`, `reports/campaign-execution.md`, `reports/correlation-audit.md` | 47 of 49 steps validated, 0 missed, 2 unobservable; 26 correlations audited | Complete |
 | **Data safety and provenance** | Synthetic or licensed data, hashes, provenance, no production data, no secrets | `lab/datasets/manifest.yaml`, `telemetry/sources/`, validation | SHA-256 checks, manifest, synthetic samples, data rules | Complete |
 | **Operational documentation** | Architecture, setup, CLI, ingestion, quality, backends, flagships, limitations | `README.md`, `docs/`, `lab/README.md` | Reviewer guide, evidence index, ADRs, non-goals, generated reports | Complete |
 
@@ -41,7 +41,7 @@ certification.
 | Investigations | 16 |
 | Campaigns | 10 |
 | Campaign instances | 10 |
-| Campaign-instance validated steps | 43 of 49 |
+| Campaign-instance validated steps | 47 of 49 |
 | Correlation audit records | 26 |
 | Counterfactual suites | 6 |
 | Corpus entries | 7 |

@@ -38,9 +38,9 @@ fails the declared entity constraint does not satisfy the step.
 
 - Instances: 10
 - Steps: 49
-- Validated: 43
+- Validated: 47
 - Partial: 0
-- Missed: 4
+- Missed: 0
 - Unobservable: 2
 
 The missed steps are retained as evidence rather than being converted into fixture

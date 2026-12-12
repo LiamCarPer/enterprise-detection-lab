@@ -1,13 +1,13 @@
 {
   "detection_id": "DET-END-008",
-  "measured_at": "2026-12-10T17:45:36.218023Z",
+  "measured_at": "2026-12-12T10:46:05.307738Z",
   "sample_size": 15,
   "evaluation_unit": "event",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 2.225,
-  "latency_ms_p95": 2.307,
+  "latency_ms_p50": 2.201,
+  "latency_ms_p95": 2.552,
   "evaluation": {
     "schema_version": "2",
     "unit": "event",
@@ -20,7 +20,7 @@
       "version": "1.0.0"
     },
     "evaluator": {
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     "sufficient_statistics": {
       "true_positives": 5,

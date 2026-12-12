@@ -5,85 +5,86 @@ status: tested
 domain: saas
 severity: high
 hypothesis: A mailbox forwarding rule followed by an external delivery confirms that mail left the tenant.
-description: Correlates a successful Microsoft 365 inbox forwarding rule with a successful external Exchange Online message-trace delivery for the same mailbox within 60 minutes.
+description: Correlates a successful Microsoft 365 inbox forwarding rule with a successful external Exchange
+  Online message-trace delivery for the same mailbox within 60 minutes.
 owner: detection-engineering
 backup_owner: detection-platform
-review_date: "2027-05-31"
-created: "2026-11-25"
-updated: "2026-11-25"
+review_date: '2027-05-31'
+created: '2026-11-25'
+updated: '2026-11-25'
 attack:
-  - T1114.003
+- T1114.003
 tags:
-  - saas
-  - microsoft-365
-  - exchange-online
-  - email
-  - collection
-  - correlation
+- saas
+- microsoft-365
+- exchange-online
+- email
+- collection
+- correlation
 telemetry:
-  - source: m365-audit
-    event_class: mailbox
-    required_fields:
-      - CreationTime
-      - Id
-      - Operation
-      - UserId
-      - Workload
-      - RecordType
-      - ResultStatus
-      - ObjectId
-      - Parameters
-  - source: exchange-message-trace
-    event_class: deliver
-    required_fields:
-      - MessageTraceId
-      - MessageId
-      - SenderAddress
-      - RecipientAddress
-      - Date
-      - Event
-      - Status
-      - RelatedRecipientAddress
-      - TenantId
+- source: m365-audit
+  event_class: mailbox
+  required_fields:
+  - CreationTime
+  - Id
+  - Operation
+  - UserId
+  - Workload
+  - RecordType
+  - ResultStatus
+  - ObjectId
+  - Parameters
+- source: exchange-message-trace
+  event_class: deliver
+  required_fields:
+  - MessageTraceId
+  - MessageId
+  - SenderAddress
+  - RecipientAddress
+  - Date
+  - Event
+  - Status
+  - RelatedRecipientAddress
+  - TenantId
 queries:
   opensearch: queries/opensearch.json
 correlation:
   window_seconds: 3600
   group_by:
-    - mailbox
+  - mailbox
   steps:
-    - source: m365-audit
-      event_class: mailbox
-      filters:
-        all:
-          result: success
-          forward_external: true
-        any_of:
-          - action: New-InboxRule
-          - action: Set-InboxRule
-          - action: UpdateInboxRules
-      match_fields:
-        - mailbox
-      match_any_fields:
-        - delivery_recipients
-    - source: exchange-message-trace
-      event_class: deliver
-      filters:
-        all:
-          result: success
-          external_recipient: true
-      match_fields:
-        - mailbox
-      match_any_fields:
-        - delivery_recipients
+  - source: m365-audit
+    event_class: mailbox
+    filters:
+      all:
+        result: success
+        forward_external: true
+      any_of:
+      - action: New-InboxRule
+      - action: Set-InboxRule
+      - action: UpdateInboxRules
+    match_fields:
+    - mailbox
+    match_any_fields:
+    - delivery_recipients
+  - source: exchange-message-trace
+    event_class: deliver
+    filters:
+      all:
+        result: success
+        external_recipient: true
+    match_fields:
+    - mailbox
+    match_any_fields:
+    - delivery_recipients
 tests:
-  positive: 6
+  positive: 8
   negative: 6
   benign: 2
 false_positives:
-  - An approved external forwarding rule that the tenant intentionally uses to route mail.
-  - A journaling or migration process that forwards mail to an external archive.
-  - A user forwards mail to an external partner after an approved request.
+- An approved external forwarding rule that the tenant intentionally uses to route mail.
+- A journaling or migration process that forwards mail to an external archive.
+- A user forwards mail to an external partner after an approved request.
 runbook: runbook.md
 metrics: metrics.json
 notes: notes.md

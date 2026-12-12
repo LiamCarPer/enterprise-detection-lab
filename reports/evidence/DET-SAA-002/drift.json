@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 4 applicable drift cases detected for github-audit.",
   "detection_id": "DET-SAA-002",
-  "evaluated_at": "2026-12-10T17:59:07.560969Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T11:04:01.537542Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 4,
   "kind": "drift",
   "results": [

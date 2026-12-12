@@ -24,16 +24,16 @@ events:
 - detection_id: DET-SAA-012
   fixture: detections/saas/finance-download-external-delivery/fixtures/positive.json
   kind: positive
-  scenario: pos-1
+  scenario: campaign-010
 - detection_id: DET-SAA-007
   fixture: detections/saas/forwarding-rule-then-external-delivery/fixtures/positive.json
   kind: positive
-  scenario: pos-1
+  scenario: campaign-010
 - detection_id: DET-SAA-008
   fixture: detections/saas/external-delivery-dlp-match/fixtures/positive.json
   kind: positive
-  scenario: pos-1
+  scenario: campaign-010
 - detection_id: DET-SAA-009
   fixture: detections/saas/denied-exception-dlp-delivery/fixtures/positive.json
   kind: positive
-  scenario: pos-1
+  scenario: campaign-010

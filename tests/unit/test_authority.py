@@ -68,3 +68,18 @@ def test_authority_evaluation_is_execution_backed() -> None:
     assert result.cross_tenant_false_joins == 0
     assert result.true_positives == 3
     assert result.false_positives == 0
+
+
+def test_authority_enriched_findings_separate_behavior_from_authorization() -> None:
+    from edl.authority_findings import build_authority_findings
+
+    findings = {item.scenario_id: item for item in build_authority_findings()}
+    assert findings["AUTH-003"].behavioral == "suspicious"
+    assert findings["AUTH-003"].finding == "confirmed_unauthorized_operation"
+    assert findings["AUTH-004"].behavioral == "suspicious"
+    assert findings["AUTH-004"].authorization == "authorized"
+    assert findings["AUTH-004"].finding == "authorized_operation"
+    assert findings["AUTH-002"].finding == "denied_operation"
+    assert findings["AUTH-007"].finding == "indeterminate"
+    assert findings["AUTH-006"].finding == "insufficient_evidence"
+    assert all(item.detection_id for item in findings.values())

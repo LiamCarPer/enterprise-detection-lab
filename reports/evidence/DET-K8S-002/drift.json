@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 4 applicable drift cases detected for falco.",
   "detection_id": "DET-K8S-002",
-  "evaluated_at": "2026-12-10T17:57:40.926848Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T11:02:24.054622Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 4,
   "kind": "drift",
   "results": [

@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 4 applicable drift cases detected for kubernetes-audit.",
   "detection_id": "DET-K8S-001",
-  "evaluated_at": "2026-12-10T17:57:23.843639Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T11:01:57.468481Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 4,
   "kind": "drift",
   "results": [

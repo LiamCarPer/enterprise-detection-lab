@@ -1,52 +1,52 @@
 {
   "detection_id": "DET-SAA-009",
-  "measured_at": "2026-12-10T17:46:11.870903Z",
-  "sample_size": 15,
+  "measured_at": "2026-12-12T10:46:43.551503Z",
+  "sample_size": 16,
   "evaluation_unit": "scenario",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 4.024,
-  "latency_ms_p95": 6.636,
+  "latency_ms_p50": 5.362,
+  "latency_ms_p95": 7.026,
   "evaluation": {
     "schema_version": "2",
     "unit": "scenario",
     "corpus": {
       "id": "det-saa-009-fixtures-v1",
-      "sha256": "40df127f7894822b9a015bc498f8d94ca5958c1c77a03bc1e6c7ff43996c6615"
+      "sha256": "bdf1e3c9ec16dd760e2c648fc9efaeaea85300fd6f32c548897092ee5c8b15cc"
     },
     "detector": {
       "id": "DET-SAA-009",
       "version": "1.0.0"
     },
     "evaluator": {
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     "sufficient_statistics": {
-      "true_positives": 6,
+      "true_positives": 7,
       "false_positives": 0,
       "true_negatives": 9,
       "false_negatives": 0
     },
     "populations": {
-      "actual_positive": 6,
+      "actual_positive": 7,
       "actual_negative": 9,
-      "predicted_positive": 6
+      "predicted_positive": 7
     },
-    "candidate_query_hits": 54,
-    "completed_findings": 6
+    "candidate_query_hits": 57,
+    "completed_findings": 7
   },
   "confidence_intervals": {
     "precision": {
       "method": "wilson",
       "level": 0.95,
-      "lower": 0.609657,
+      "lower": 0.645661,
       "upper": 1.0
     },
     "recall": {
       "method": "wilson",
       "level": 0.95,
-      "lower": 0.609657,
+      "lower": 0.645661,
       "upper": 1.0
     },
     "false_positive_rate": {
@@ -70,7 +70,7 @@
   "lifecycle_state": "tested",
   "method": "Author-visible synthetic sequence replay against OpenSearch; native query plus correlation evaluation. Candidate query hits are reported separately from completed scenario findings.",
   "limitations": [
-    "Author-visible synthetic fixtures; sample size 15.",
+    "Author-visible synthetic fixtures; sample size 16.",
     "Evaluation unit is scenario; event and scenario units are not interchangeable.",
     "Local OpenSearch latency; not representative of production.",
     "Sigma rule is not executed; the native OpenSearch query is the tested path.",

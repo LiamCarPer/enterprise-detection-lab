@@ -38,9 +38,11 @@ counterfactual-run:
 
 authority-check:
 	PYTHONPATH= uv run edl authority report --check
+	PYTHONPATH= uv run edl authority findings --check
 	PYTHONPATH= uv run edl authority evaluate --check
 
 authority-evaluate:
+	PYTHONPATH= uv run edl authority findings
 	PYTHONPATH= uv run edl authority evaluate
 
 health-check:

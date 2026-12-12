@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 4 applicable drift cases detected for aws-cloudtrail.",
   "detection_id": "DET-CLD-001",
-  "evaluated_at": "2026-12-10T17:48:20.227016Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T10:51:59.166766Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 4,
   "kind": "drift",
   "results": [

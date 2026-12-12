@@ -92,3 +92,5 @@ expected:
 missing_evidence:
 - resource_operation
 - egress
+expected_detections:
+- DET-AGT-006

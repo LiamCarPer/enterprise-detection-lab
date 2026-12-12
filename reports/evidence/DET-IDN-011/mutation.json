@@ -85,8 +85,8 @@
   "corpus_sha256": "24c472966f695c12c146a7ccd63982bfe5ffdba26da65d51a7399707995b5a98",
   "detail": "8 applicable mutation cases passed.",
   "detection_id": "DET-IDN-011",
-  "evaluated_at": "2026-12-10T17:56:09.636463Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T11:00:35.000305Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 8,
   "kind": "mutation",
   "status": "passed"

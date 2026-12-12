@@ -6,7 +6,7 @@ corpora:
   status: available
   paths:
   - detections
-  sha256: e91ef07f5c7e0599538ad4fa040a6d7517db9f0823f54c326878ae23e33e6ce6
+  sha256: 8e26a7eeb2dc035f1299c6450fb27cb5991a285c240ced7222b4a37fed7a71b7
   provenance: Fixtures authored with each detection package. Author-visible and 
     not independent.
   independent: false
@@ -44,7 +44,7 @@ corpora:
   status: available
   paths:
   - campaigns
-  sha256: 82945670aedb3e069b73cd8612ec7372b6bdb4a0077609ef76db019562f6a5c5
+  sha256: 462be1266c0af2d08ddcdbf2164eaa248aed50a425685fbb137efccffc34c62e
   provenance: Synthetic campaign definitions and scenario instances authored for
     this repository.
   independent: false
@@ -78,4 +78,4 @@ corpora:
   independent: false
   description: Authorized, denied, unauthorized, expired, conflicting, and 
     incomplete authority scenarios for lineage and assessment evaluation.
-  sha256: d8bf670f4ec3f052ca09907524874a71e2f8c8da657080ddb5c4930b4989d690
+  sha256: 232e814933ca76cad955dd94d6746ca7a1e998d3a099b2c830b2ccec5c81b151

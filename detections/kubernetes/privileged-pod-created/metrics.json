@@ -1,13 +1,13 @@
 {
   "detection_id": "DET-K8S-001",
-  "measured_at": "2026-12-10T17:46:05.772896Z",
+  "measured_at": "2026-12-12T10:46:36.051456Z",
   "sample_size": 15,
   "evaluation_unit": "event",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 2.218,
-  "latency_ms_p95": 2.275,
+  "latency_ms_p50": 2.055,
+  "latency_ms_p95": 2.598,
   "evaluation": {
     "schema_version": "2",
     "unit": "event",
@@ -20,7 +20,7 @@
       "version": "1.0.0"
     },
     "evaluator": {
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     "sufficient_statistics": {
       "true_positives": 5,

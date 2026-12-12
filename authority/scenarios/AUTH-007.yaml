@@ -91,3 +91,5 @@ expected:
   lineage_complete: false
 missing_evidence:
 - authorization
+expected_detections:
+- DET-AGT-002

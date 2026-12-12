@@ -47,4 +47,4 @@ Document the decision, evidence, containment actions, verification, rollback, an
 
 ## Authority assessment
 
-Keep behavioral suspicion separate from authorization and operation outcome. A denied request is not a successful unauthorized operation. Missing or conflicting policy evidence produces an indeterminate finding, not a confirmation. See `reports/agent-authority-assessment.md`.
+Keep behavioral suspicion separate from authorization and operation outcome. A denied request is not a successful unauthorized operation. Missing or conflicting policy evidence produces an indeterminate finding, not a confirmation. See `reports/agent-authority-findings.md`.

@@ -90,3 +90,5 @@ expected:
   finding: denied_operation
   lineage_complete: true
 missing_evidence: []
+expected_detections:
+- DET-AGT-002

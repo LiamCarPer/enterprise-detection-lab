@@ -90,3 +90,5 @@ expected:
   finding: insufficient_evidence
   lineage_complete: false
 missing_evidence: []
+expected_detections:
+- DET-AGT-005

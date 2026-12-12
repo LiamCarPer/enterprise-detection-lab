@@ -3,8 +3,8 @@
   "corpus_sha256": "",
   "detail": "All 5 applicable drift cases detected for sysmon.",
   "detection_id": "DET-END-003",
-  "evaluated_at": "2026-12-10T17:51:26.169970Z",
-  "evaluator_version": "1.2.0",
+  "evaluated_at": "2026-12-12T10:55:14.325173Z",
+  "evaluator_version": "1.2.1",
   "executed_cases": 5,
   "kind": "drift",
   "results": [

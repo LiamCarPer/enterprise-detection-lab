@@ -94,5 +94,54 @@
     "synthetic": true,
     "scenario": "pos-2",
     "note": "High-severity DLP alert for the archive delivery"
+  },
+  {
+    "source": "exchange-message-trace",
+    "synthetic": true,
+    "scenario": "campaign-010",
+    "note": "Same message identity as the DLP alert",
+    "event": {
+      "Organization": "example.onmicrosoft.test",
+      "MessageTraceId": "campaign010-trace",
+      "MessageId": "<campaign010@example.org>",
+      "Date": "2026-12-02T10:05:00Z",
+      "Event": "DELIVER",
+      "Source": "SMTP",
+      "SenderAddress": "insider@example.test",
+      "RecipientAddress": "collector@example.org",
+      "Subject": "Customer dataset export",
+      "Status": "Delivered",
+      "Directionality": "Outbound",
+      "Action": "Deliver",
+      "Detail": "Message delivered to external recipient collector@example.org",
+      "Size": 4096,
+      "FromIP": "203.0.113.10",
+      "ToIP": "198.51.100.44",
+      "RelatedRecipientAddress": "insider@example.test",
+      "TenantId": "tenant-a",
+      "Reference": "campaign010-delivery",
+      "Index": 1
+    }
+  },
+  {
+    "source": "m365-dlp",
+    "synthetic": true,
+    "scenario": "campaign-010",
+    "note": "DLP alert for the same message",
+    "event": {
+      "AlertId": "campaign010-dlp",
+      "CreationTime": "2026-12-02T10:06:00Z",
+      "PolicyName": "Customer identifier protection",
+      "Severity": "High",
+      "Status": "Active",
+      "User": "insider@example.test",
+      "Workload": "Exchange",
+      "Recipient": "collector@example.org",
+      "Subject": "Customer dataset export",
+      "MessageId": "<campaign010@example.org>",
+      "DetectionMethod": "DLP",
+      "Action": "Notify",
+      "ContentScope": "customer-dataset.csv"
+    }
   }
 ]
