@@ -43,6 +43,7 @@ ARTIFACTS = (
     "reports/detection-metrics.md",
     "reports/campaign-coverage.md",
     "reports/backend-conformance.md",
+    "reports/correlation-conformance.md",
     "reports/backtest.md",
     "reports/cost-model.md",
     "reports/drift-results.md",

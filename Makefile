@@ -1,4 +1,4 @@
-.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check campaign-execute correlation-check counterfactual-run authority-check authority-evaluate health-check shadow-check activation-show workload-run stream-run hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report quality-evidence release-gates release-candidate test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
+.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check campaign-execute correlation-check counterfactual-run authority-check authority-evaluate health-check shadow-check activation-show workload-run stream-run correlation-conformance hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report quality-evidence release-gates release-candidate test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
 
 install:
 	uv sync --all-extras
@@ -32,6 +32,9 @@ campaign-execute:
 
 correlation-check:
 	PYTHONPATH= uv run edl correlation report --check
+
+correlation-conformance:
+	PYTHONPATH= uv run edl backend correlation
 
 counterfactual-run:
 	PYTHONPATH= uv run edl counterfactual run
@@ -125,6 +128,7 @@ test-opensearch:
 		tests/lab/test_campaign_instances.py \
 		tests/lab/test_counterfactuals.py \
 		tests/lab/test_authority_lab.py \
+		tests/lab/test_correlation_conformance.py \
 		tests/lab/test_quality_v1.py
 	PYTHONPATH= uv run edl correlation report --check
 	PYTHONPATH= uv run edl campaign execute --check

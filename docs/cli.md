@@ -171,6 +171,7 @@ edl shadow promote --id DET-END-001 --yes
 edl shadow rollback --id DET-END-001
 edl shadow report
 edl backend conformance
+edl backend correlation
 edl backtest run
 edl drift run
 edl drift health

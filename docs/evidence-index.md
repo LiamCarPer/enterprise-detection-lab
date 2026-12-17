@@ -17,6 +17,7 @@ three is treated as a gap.
 | Ten adversary campaigns with rule-fixture support math | `campaigns/*.yaml` | `edl campaign validate`, `edl campaign report` | `reports/campaign-coverage.md` |
 | Ten executable campaign instances with independent ground truth | `campaigns/instances/*.yaml` | `edl campaign execute`, `tests/lab/test_campaign_instances.py` | `reports/campaign-execution.md` |
 | Three-state ATT&CK Navigator layer | `src/edl/campaigns.py` | `edl campaign report` | `reports/attack-navigator.json` |
+| Native correlation conformance and semantic differential cases | `src/edl/correlation_conformance.py`, `detections/identity/sensitive-oauth-grant-then-app-mail-access/` | `edl backend correlation`, `tests/lab/test_correlation_conformance.py` | `reports/correlation-conformance.md` |
 | Three executable backends | `src/edl/backends.py` | `make test-lab`, `edl backend conformance` | `reports/backend-conformance.md` |
 | Two translated backends | `detections/*/queries/splunk.spl`, `elastic.json` | `edl translation check` | `reports/translation-report.md` |
 | Three approval-gated playbooks | `playbooks/*.yaml` | `edl playbook validate`, `tests/unit/test_v1_core.py` | `reports/release-deploy.json` |

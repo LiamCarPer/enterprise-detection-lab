@@ -41,6 +41,10 @@ from .correlation import (
     render_correlation_report,
     write_correlation_report,
 )
+from .correlation_conformance import (
+    render_correlation_conformance,
+    run_correlation_conformance,
+)
 from .cost import write_cost_model
 from .counterfactual import (
     render_counterfactual_report,
@@ -1357,6 +1361,25 @@ def backtest_run(
     write_replay_manifest(manifest_target, events)
     console.print(f"[green]Wrote backtest:[/green] {target}")
     console.print(f"[green]Wrote replay manifest:[/green] {manifest_target}")
+
+
+@backend_app.command("correlation")
+def backend_correlation(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "correlation-conformance.md",
+        "--output",
+    ),
+) -> None:
+    """Run native correlation conformance and semantic differential cases."""
+    try:
+        result, differential = run_correlation_conformance(config.ROOT)
+    except EDLError as exc:
+        console.print(f"[red]Correlation conformance failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    target = output if output.is_absolute() else config.ROOT / output
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render_correlation_conformance(result, differential), encoding="utf-8")
+    console.print(f"[green]Wrote correlation conformance:[/green] {target}")
 
 
 @backend_app.command("conformance")

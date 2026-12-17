@@ -27,6 +27,23 @@ flowchart LR
 documents to all three backends, and compares the returned case identifiers. The
 supported slice covers endpoint, identity, cloud, macOS, and GCP behavior.
 
+## Native correlation conformance
+
+`edl backend correlation` evaluates `DET-IDN-009` on two distinct execution
+boundaries:
+
+- OpenSearch executes the native query and applies the existing Python correlation
+  runner to query hits.
+- DuckDB evaluates the temporal join natively in SQL.
+
+Both engines produce the same three positive scenarios and the same results for
+null, missing, cross-tenant, case-sensitivity, and 3600/3601 second boundary cases.
+OpenSearch correlation for this detection remains Python post-query correlation;
+the documented boundary is not shared Python evaluation behind two adapters.
+
+See `reports/correlation-conformance.md` for the differential table and supported
+semantics.
+
 ## Translated backends
 
 `edl translation build` uses pySigma to write `queries/splunk.spl` and
