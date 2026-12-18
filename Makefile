@@ -1,4 +1,4 @@
-.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check campaign-execute correlation-check counterfactual-run authority-check authority-evaluate health-check shadow-check activation-show workload-run stream-run correlation-conformance hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report quality-evidence release-gates release-candidate test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
+.PHONY: install lint validate telemetry-check metrics-report metrics-check docs-check campaign-check campaign-execute correlation-check counterfactual-run authority-check authority-evaluate health-check shadow-check activation-show workload-run stream-run correlation-conformance economics-run oauth-authority hunt-check translation-check drift-check quality-check release-check status-check backend-check backtest-report quality-evidence release-gates release-candidate test test-lab test-detections test-opensearch coverage check lab-up lab-down lab-status lab-wait lab-bootstrap ingest-identity ingest-endpoint ingest-cloud ingest-saas ingest-network ingest-kubernetes ingest-agent lab-reset lab-logs
 
 install:
 	uv sync --all-extras
@@ -33,7 +33,7 @@ campaign-execute:
 correlation-check:
 	PYTHONPATH= uv run edl correlation report --check
 
-correlation-conformance:
+correlation-conformance economics-run oauth-authority:
 	PYTHONPATH= uv run edl backend correlation
 
 counterfactual-run:

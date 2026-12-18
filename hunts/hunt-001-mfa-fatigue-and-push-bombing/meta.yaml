@@ -18,5 +18,28 @@ limitations:
 - Small sample size.
 - No live adversary activity.
 created: '2026-12-01'
-updated: '2026-12-01'
+updated: '2026-12-18'
 converted_detection: DET-IDN-013
+population: Synthetic Okta reference sample for tenant example.test on 2026-11-30, five events from one
+  user and one admin.
+initial_query: queries/initial.json
+intermediate_queries:
+- name: denied_push_and_session_start
+  query: queries/refined.json
+  purpose: Separate denied MFA pushes and session starts for temporal review.
+observed_distributions:
+  total_events: 5
+  deny_push: 1
+  session_start: 1
+  api_token_create: 1
+  privilege_grant: 1
+  group_membership_add: 1
+competing_explanations:
+- A user accidentally denied a push before approving a later prompt.
+- An administrator legitimately created an API token and granted privilege.
+final_decision: Converted to DET-IDN-013 because denied push and session start occur in the same synthetic
+  window. The sample is too small to establish real-world precision.
+evidence:
+- lab/datasets/synthetic/okta-system-log/reference.json
+- hunts/hunt-001-mfa-fatigue-and-push-bombing/queries/initial.json
+- hunts/hunt-001-mfa-fatigue-and-push-bombing/queries/refined.json

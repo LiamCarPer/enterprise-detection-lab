@@ -18,4 +18,25 @@ limitations:
 - Small sample size.
 - No live adversary activity.
 created: '2026-12-01'
-updated: '2026-12-01'
+updated: '2026-12-18'
+population: 'Synthetic Zeek reference sample on 2026-11-30, four events: one DNS, one connection, one
+  HTTP, and one SSL event.'
+initial_query: queries/initial.json
+intermediate_queries:
+- name: dns_population
+  query: queries/refined.json
+  purpose: Restrict to DNS events and inspect query type and length.
+observed_distributions:
+  total_events: 4
+  dns_events: 1
+  long_txt_queries: 0
+  other_events: 3
+competing_explanations:
+- A single benign A query to example.test explains the DNS event.
+- No long TXT query is present in the reference sample.
+final_decision: Negative. The detection is not converted because the benign population contains no long
+  TXT query; the negative result remains part of the baseline evidence.
+evidence:
+- lab/datasets/synthetic/zeek/reference.json
+- hunts/hunt-004-dns-tunneling-negative/queries/initial.json
+- hunts/hunt-004-dns-tunneling-negative/queries/refined.json

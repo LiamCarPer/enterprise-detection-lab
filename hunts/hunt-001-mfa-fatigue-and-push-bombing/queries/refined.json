@@ -1,0 +1,20 @@
+{
+  "size": 25,
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "term": {
+            "eventType": "user.mfa.okta_verify.deny_push"
+          }
+        },
+        {
+          "term": {
+            "eventType": "user.session.start"
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

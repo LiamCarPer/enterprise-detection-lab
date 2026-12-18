@@ -172,6 +172,8 @@ edl shadow rollback --id DET-END-001
 edl shadow report
 edl backend conformance
 edl backend correlation
+edl cost measure --profile smoke --repetitions 3
+edl authority oauth
 edl backtest run
 edl drift run
 edl drift health

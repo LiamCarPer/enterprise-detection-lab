@@ -44,6 +44,14 @@ exactly-once semantics.
 `edl stream run --profile smoke` writes the accounting report to
 `reports/streaming-smoke.md`.
 
+## Measured resource economics
+
+`edl cost measure` runs the bounded streaming engine repeatedly, records wall time, CPU
+time, peak traced memory, checkpoint size, event throughput, and findings per event, and
+writes `reports/resource-economics.md`. Correctness is a prerequisite: repeated runs must
+produce the same finding count. Monetary costs remain in the separate hypothetical cost
+model.
+
 ## Observability-aware detection health
 
 `src/edl/health.py` evaluates the telemetry required by each active detection. States are:

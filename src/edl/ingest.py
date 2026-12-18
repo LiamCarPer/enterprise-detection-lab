@@ -2014,6 +2014,7 @@ def normalize_macos_endpoint(raw: Mapping[str, Any]) -> dict[str, Any]:
         "action": raw.get("event_type"),
         "result": raw.get("result"),
         "browser": session_raw.get("browser"),
+        "session_id": session_raw.get("id"),
         "process": _compact(
             {
                 "name": process_raw.get("name"),
@@ -2021,6 +2022,11 @@ def normalize_macos_endpoint(raw: Mapping[str, Any]) -> dict[str, Any]:
                 "command_line": process_raw.get("command_line"),
                 "parent_path": process_raw.get("parent_path"),
                 "parent_name": _basename(process_raw.get("parent_path")),
+                "pid": process_raw.get("pid"),
+                "guid": process_raw.get("guid"),
+                "start_time": process_raw.get("start_time"),
+                "parent_guid": process_raw.get("parent_guid"),
+                "executable_digest": process_raw.get("executable_digest"),
                 "code_signed": process_raw.get("code_signed"),
                 "team_id": process_raw.get("team_id"),
             }

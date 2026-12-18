@@ -1,0 +1,14 @@
+{
+  "size": 25,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "_path": "dns"
+          }
+        }
+      ]
+    }
+  }
+}

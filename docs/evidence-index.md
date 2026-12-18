@@ -17,6 +17,10 @@ three is treated as a gap.
 | Ten adversary campaigns with rule-fixture support math | `campaigns/*.yaml` | `edl campaign validate`, `edl campaign report` | `reports/campaign-coverage.md` |
 | Ten executable campaign instances with independent ground truth | `campaigns/instances/*.yaml` | `edl campaign execute`, `tests/lab/test_campaign_instances.py` | `reports/campaign-execution.md` |
 | Three-state ATT&CK Navigator layer | `src/edl/campaigns.py` | `edl campaign report` | `reports/attack-navigator.json` |
+| Measured resource economics | `src/edl/economics.py`, `src/edl/streaming.py` | `edl cost measure`, `tests/unit/test_economics.py` | `reports/resource-economics.md` |
+| macOS process attribution | `telemetry/sources/macos-endpoint.yaml`, `detections/endpoint/macos-browser-credential-store-access/` | `detections/endpoint/macos-browser-credential-store-access/tests/` | `detections/endpoint/macos-browser-credential-store-access/metrics.json` |
+| OAuth authority lineage mapping | `src/edl/oauth_authority.py` | `edl authority oauth`, `tests/unit/test_oauth_authority.py` | `reports/oauth-authority-lineage.md` |
+| Deepened hunts with intermediate queries and distributions | `hunts/hunt-001-*`, `hunts/hunt-004-*` | `edl hunt validate`, `edl hunt report` | `reports/hunt-results.md` |
 | Native correlation conformance and semantic differential cases | `src/edl/correlation_conformance.py`, `detections/identity/sensitive-oauth-grant-then-app-mail-access/` | `edl backend correlation`, `tests/lab/test_correlation_conformance.py` | `reports/correlation-conformance.md` |
 | Three executable backends | `src/edl/backends.py` | `make test-lab`, `edl backend conformance` | `reports/backend-conformance.md` |
 | Two translated backends | `detections/*/queries/splunk.spl`, `elastic.json` | `edl translation check` | `reports/translation-report.md` |

@@ -139,9 +139,7 @@ def _opensearch_scenarios(
 def _duckdb_scenarios(cases: tuple[DetectionCase, ...]) -> set[str]:
     connection = duckdb.connect(":memory:")
     try:
-        connection.execute(
-            "CREATE TABLE events (case_id VARCHAR, scenario VARCHAR, doc JSON)"
-        )
+        connection.execute("CREATE TABLE events (case_id VARCHAR, scenario VARCHAR, doc JSON)")
         for case in cases:
             connection.execute(
                 "INSERT INTO events VALUES (?, ?, ?)",
@@ -176,9 +174,7 @@ def run_correlation_conformance(
         detail=f"opensearch={len(open_scenarios)} duckdb={len(duck_scenarios)}",
     )
     positive = [
-        case
-        for case in package.cases
-        if case.kind == "positive" and case.scenario == "pos-1"
+        case for case in package.cases if case.kind == "positive" and case.scenario == "pos-1"
     ]
     differential: list[DifferentialCase] = []
     if len(positive) == 2:

@@ -22,6 +22,7 @@ certification.
 | **Incident investigation** | Timeline, evidence, scope, containment, recovery, lessons, and explicit claim states | `investigations/`, runbooks | 16 investigations with hashed evidence, timelines, response, linked detections, and claim uncertainty states | Complete |
 | **Automation and response safety** | Enrichment, triage, evidence capture, containment proposals, approval gates, and effect verification | `playbooks/`, `src/edl/automation.py`, `docs/automation.md` | 3 approval-gated simulated playbooks with audit, idempotency, verification, and rollback | Complete |
 | **Backend portability** | Sigma plus native queries, backend-specific translation, and query validation | `detections/*/queries/`, `src/edl/backends.py`, `src/edl/translations.py` | OpenSearch for all, DuckDB and Kusto for 7, SPL and Elastic for all | Complete |
+| **Resource economics and attribution depth** | Measured resource consumption, separate monetary model, macOS process identity, OAuth authority mapping, and deepened hunts | `src/edl/economics.py`, `src/edl/oauth_authority.py`, `src/edl/ingest.py`, `hunts/` | smoke benchmark 3 repetitions, process.guid correlation, OAuth lineage mapping, two deepened hunts | Complete |
 | **Native correlation conformance** | Independent OpenSearch/Python-runner and DuckDB SQL correlation semantics, shared corpus, differential cases | `src/edl/correlation_conformance.py`, `reports/correlation-conformance.md` | Same 3 scenarios, 6 differential cases pass | Complete |
 | **Release and lifecycle** | Promotion, rollback, ownership, review, retirement, and release manifest | `src/edl/shadow.py`, `src/edl/release.py`, `release/manifest.json`, `config/owners.yaml` | 6 lab-promoted candidates, 1 retired package, corpus-bound evidence bundle, manifest, deploy and rollback records | Complete |
 | **Agent authority and lineage** | Tenant-scoped principals, delegated grants, policy decisions, resource operations, egress, and evidence quality | `authority/scenarios/`, `src/edl/authority.py`, `src/edl/authority_lab.py`, `src/edl/authority_eval.py`, `telemetry/sources/agent-*.yaml` | 10 scenarios, 10/10 classification, 0 false confirmations, 0 cross-tenant false joins | Complete |
@@ -34,7 +35,7 @@ certification.
 
 | Metric | Current |
 |---|---|
-| Requirements mapped | 19 / 19 |
+| Requirements mapped | 20 / 20 |
 | Telemetry source contracts | 25 |
 | Detection packages implemented | 55 active (49 tested-only, 6 lab-promoted), 1 retired |
 | Correlated or multi-event detections | 26 |

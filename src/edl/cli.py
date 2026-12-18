@@ -54,6 +54,7 @@ from .counterfactual import (
 from .detection import BaselineResult, DetectionResult, run_baseline, run_detections
 from .docs_check import check_all
 from .drift import evaluate_drift, write_drift_report, write_telemetry_health
+from .economics import measure_stream, render_resource_report
 from .errors import EDLError, ValidationError
 from .evidence import write_all_evidence
 from .health import evaluate_detection_health, render_health_report, write_health_report
@@ -68,6 +69,7 @@ from .metrics import (
     metrics_report_is_current,
     write_metrics_report,
 )
+from .oauth_authority import build_oauth_lineage, render_oauth_lineage
 from .provenance import run_gate, write_evidence
 from .quality import (
     quality_summary,
@@ -1504,6 +1506,20 @@ def release_changelog() -> None:
     console.print(f"[green]Wrote changelog:[/green] {target}")
 
 
+@cost_app.command("measure")
+def cost_measure(
+    profile: str = typer.Option("smoke", "--profile"),
+    repetitions: int = typer.Option(3, "--repetitions", min=1),
+    output: Path = typer.Option(config.ROOT / "reports" / "resource-economics.md", "--output"),
+) -> None:
+    """Measure local streaming resource consumption and write a report."""
+    report = measure_stream(profile, repetitions)
+    target = output if output.is_absolute() else config.ROOT / output
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render_resource_report(report), encoding="utf-8")
+    console.print(f"[green]Wrote resource economics:[/green] {target}")
+
+
 @cost_app.command("report")
 def cost_report() -> None:
     """Generate the scale and cost model."""
@@ -1582,6 +1598,20 @@ def authority_report(
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(expected, encoding="utf-8")
     console.print(f"[green]Wrote authority assessment:[/green] {target}")
+
+
+@authority_app.command("oauth")
+def authority_oauth(
+    output: Path = typer.Option(
+        config.ROOT / "reports" / "oauth-authority-lineage.md",
+        "--output",
+    ),
+) -> None:
+    """Write the OAuth authority lineage mapping."""
+    target = output if output.is_absolute() else config.ROOT / output
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render_oauth_lineage(build_oauth_lineage(config.ROOT)), encoding="utf-8")
+    console.print(f"[green]Wrote OAuth authority lineage:[/green] {target}")
 
 
 @authority_app.command("findings")

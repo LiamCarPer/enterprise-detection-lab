@@ -105,6 +105,14 @@ The evaluation currently covers 10 scenarios with 3 confirmed unauthorized opera
 false confirmations, 0 cross-tenant false joins, and 6 complete lineage reconstructions.
 Four scenarios intentionally retain partial or conflicting evidence.
 
+## OAuth authority mapping
+
+`edl authority oauth` maps OAuth consent and application access evidence into the common
+authority model. It keeps the user principal, consent application, stable application ID,
+scopes, and observed mail-access application separate. Token issuance, exchange, refresh,
+and credential material are not invented where the telemetry cannot observe them. See
+`reports/oauth-authority-lineage.md`.
+
 ## Trust boundaries and non-goals
 
 - The local identity provider, policy evaluator, resource service, and egress observer are

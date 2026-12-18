@@ -12,7 +12,10 @@
         "command_line": "/Applications/Safari.app/Contents/MacOS/Safari --run",
         "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
         "code_signed": true,
-        "team_id": "TEAM"
+        "team_id": "TEAM",
+        "pid": 4201,
+        "guid": "guid-neg-1",
+        "start_time": "2026-12-01T09:59:50Z"
       }
     },
     "source": "macos-endpoint",
@@ -32,7 +35,10 @@
         "command_line": "/Users/analyst/Library/Caches/Updater --run",
         "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
         "code_signed": false,
-        "team_id": null
+        "team_id": null,
+        "pid": 4201,
+        "guid": "guid-neg-1",
+        "start_time": "2026-12-01T09:59:50Z"
       },
       "file": {
         "path": "/Users/analyst/Library/Application Support/Google/Chrome/Default/Login Data",
@@ -57,7 +63,10 @@
         "command_line": "/Users/analyst/Library/Caches/Updater --run",
         "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
         "code_signed": false,
-        "team_id": null
+        "team_id": null,
+        "pid": 4201,
+        "guid": "guid-neg-2",
+        "start_time": "2026-12-01T09:59:50Z"
       }
     },
     "source": "macos-endpoint",
@@ -77,7 +86,10 @@
         "command_line": "/Users/analyst/Library/Caches/Updater --run",
         "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
         "code_signed": false,
-        "team_id": null
+        "team_id": null,
+        "pid": 4201,
+        "guid": "guid-neg-2",
+        "start_time": "2026-12-01T09:59:50Z"
       },
       "file": {
         "path": "/Users/analyst/Documents/report.txt",
@@ -102,7 +114,10 @@
         "command_line": "/Users/analyst/Library/Caches/Updater --run",
         "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
         "code_signed": false,
-        "team_id": null
+        "team_id": null,
+        "pid": 4201,
+        "guid": "guid-neg-3",
+        "start_time": "2026-12-01T09:59:50Z"
       }
     },
     "source": "macos-endpoint",
@@ -122,7 +137,10 @@
         "command_line": "/Users/analyst/Library/Caches/Updater --run",
         "parent_path": "/Applications/Safari.app/Contents/MacOS/Safari",
         "code_signed": false,
-        "team_id": null
+        "team_id": null,
+        "pid": 4201,
+        "guid": "guid-neg-3",
+        "start_time": "2026-12-01T09:59:50Z"
       },
       "file": {
         "path": "/Users/analyst/Library/Application Support/Google/Chrome/Default/Login Data",

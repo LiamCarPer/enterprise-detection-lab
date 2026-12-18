@@ -29,6 +29,8 @@ telemetry:
   - timestamp
   - host
   - event_type
+  - process.guid
+  - process.pid
 - source: macos-endpoint
   event_class: file_access
   required_fields:
@@ -36,6 +38,8 @@ telemetry:
   - timestamp
   - host
   - event_type
+  - process.guid
+  - process.pid
 queries:
   opensearch: queries/opensearch.json
 tests:
@@ -53,6 +57,7 @@ correlation:
   group_by:
   - host
   - user
+  - process.guid
   steps:
   - source: macos-endpoint
     event_class: process_exec

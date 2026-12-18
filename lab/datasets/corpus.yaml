@@ -6,7 +6,7 @@ corpora:
   status: available
   paths:
   - detections
-  sha256: 8e26a7eeb2dc035f1299c6450fb27cb5991a285c240ced7222b4a37fed7a71b7
+  sha256: 200c9378be437d0fb69381921d32d20f63ac020cab02296d790381eec0a654e6
   provenance: Fixtures authored with each detection package. Author-visible and 
     not independent.
   independent: false

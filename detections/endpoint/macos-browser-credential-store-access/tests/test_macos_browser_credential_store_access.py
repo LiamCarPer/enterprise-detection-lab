@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import copy
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from edl import config
@@ -46,3 +48,19 @@ def test_negative_and_benign_scenarios_do_not_match() -> None:
         for scenario in scenarios:
             cases = [case for case in package.cases if case.scenario == scenario]
             assert not _correlation_hit(cases, package.correlation)  # type: ignore[arg-type]
+
+
+def test_unrelated_process_and_pid_reuse_do_not_match() -> None:
+    package = _load_package()
+    positive = [
+        case for case in package.cases if case.kind == "positive" and case.scenario == "pos-1"
+    ]
+    assert len(positive) == 2
+    first, second = positive
+    assert first.event.document["process"]["guid"] == second.event.document["process"]["guid"]
+    modified = copy.deepcopy(second.event.document)
+    modified["process"]["guid"] = "guid-unrelated"
+    modified_event = replace(second.event, document=modified)
+    cases = (first, replace(second, event=modified_event))
+    assert not _correlation_hit(cases, package.correlation)  # type: ignore[arg-type]
+    assert modified["process"]["pid"] == first.event.document["process"]["pid"]
