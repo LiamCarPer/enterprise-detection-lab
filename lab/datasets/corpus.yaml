@@ -32,7 +32,7 @@ corpora:
   status: available
   paths:
   - lab/datasets/synthetic/holdout
-  sha256: e8327534ea2595532bc3624558ec0d12845f5eadcb7734b5d66e0153f68162e9
+  sha256: eb94d8ba5c5d159270a1e42f3b53b7025c4c901e80c1b4f8a578af8b9396f54c
   provenance: Author-visible synthetic events derived from related fixture 
     shapes. Not blinded or independently authored.
   independent: false

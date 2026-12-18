@@ -370,7 +370,7 @@ datasets:
   synthetic: true
   license: synthetic
   provenance: Generated for this repository from altered synthetic fixtures. No real data.
-  sha256: ad9688cc1d6f8e0641a9a715cc4bcbf730703033cd72ef4b33715696943e6bf0
+  sha256: bea505f72fb9df4425ae0f631dde4754907856236f32510e87c21003e85804f9
 - id: synthetic-holdout-det-agt-001
   source: multi
   path: lab/datasets/synthetic/holdout/DET-AGT-001.json

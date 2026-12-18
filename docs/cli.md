@@ -192,9 +192,15 @@ edl hunt validate
 edl hunt report
 edl playbook validate
 edl playbook list
-edl playbook issue --id PB-001 --approver responder --role identity-incident-commander
+edl playbook seed --target-type identity --target-id analyst@example.test
+edl playbook issue --id PB-001 --incident INC-2026-001 \
+  --target-type identity --target-id analyst@example.test \
+  --approver responder --role identity-incident-commander
 edl playbook run --id PB-001 --token-file token.json --dry-run
+edl playbook run --id PB-001 --token-file token.json --apply
 edl playbook rollback --run-id PB-001-<nonce>
+edl playbook recover
+edl playbook state
 ```
 
 ## Release and status

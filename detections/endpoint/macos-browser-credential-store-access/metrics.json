@@ -1,26 +1,26 @@
 {
   "detection_id": "DET-END-006",
-  "measured_at": "2026-12-12T10:46:01.717389Z",
+  "measured_at": "2026-12-18T22:39:41.480411Z",
   "sample_size": 9,
   "evaluation_unit": "scenario",
   "precision": 1.0,
   "recall": 1.0,
   "false_positive_rate": 0.0,
-  "latency_ms_p50": 2.167,
-  "latency_ms_p95": 3.258,
+  "latency_ms_p50": 4.691,
+  "latency_ms_p95": 8.466,
   "evaluation": {
     "schema_version": "2",
     "unit": "scenario",
     "corpus": {
       "id": "det-end-006-fixtures-v1",
-      "sha256": "d4a38b0085f9f9665ab8eba513ed050621bee69d50f6a2c242cebd3b7555c7a6"
+      "sha256": "41356caf0f3f381636683590c0221b9bc50d1758609f9440fc10d78165060f25"
     },
     "detector": {
       "id": "DET-END-006",
       "version": "1.0.0"
     },
     "evaluator": {
-      "version": "1.2.1"
+      "version": "1.3.0"
     },
     "sufficient_statistics": {
       "true_positives": 3,

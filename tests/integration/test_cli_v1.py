@@ -75,7 +75,23 @@ def test_playbook_cli(tmp_path: Path) -> None:
     assert runner.invoke(app, ["playbook", "list"]).exit_code == 0
     assert (
         runner.invoke(
-            app, ["playbook", "issue", "--id", "PB-001", "--approver", "x", "--role", "wrong"]
+            app,
+            [
+                "playbook",
+                "issue",
+                "--id",
+                "PB-001",
+                "--incident",
+                "INC-2026-001",
+                "--target-type",
+                "identity",
+                "--target-id",
+                "analyst@example.test",
+                "--approver",
+                "x",
+                "--role",
+                "wrong",
+            ],
         ).exit_code
         == 1
     )
@@ -86,6 +102,12 @@ def test_playbook_cli(tmp_path: Path) -> None:
             "issue",
             "--id",
             "PB-001",
+            "--incident",
+            "INC-2026-001",
+            "--target-type",
+            "identity",
+            "--target-id",
+            "analyst@example.test",
             "--approver",
             "x",
             "--role",
@@ -333,7 +355,23 @@ def test_cli_error_paths(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Non
     monkeypatch.setattr("edl.cli.load_playbooks", lambda root: [])
     assert (
         runner.invoke(
-            app, ["playbook", "issue", "--id", "PB-001", "--approver", "x", "--role", "y"]
+            app,
+            [
+                "playbook",
+                "issue",
+                "--id",
+                "PB-001",
+                "--incident",
+                "INC-2026-001",
+                "--target-type",
+                "identity",
+                "--target-id",
+                "analyst@example.test",
+                "--approver",
+                "x",
+                "--role",
+                "y",
+            ],
         ).exit_code
         == 1
     )
@@ -399,6 +437,108 @@ def test_cli_stale_navigator(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) ->
             ],
         ).exit_code
         == 1
+    )
+
+
+def test_cli_playbook_seed_run_recover_state(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(
+        "edl.cli.seed_synthetic_target", lambda *a, **k: ["identity:analyst@example.test"]
+    )
+    seeded = runner.invoke(
+        app,
+        [
+            "playbook",
+            "seed",
+            "--target-type",
+            "identity",
+            "--target-id",
+            "analyst@example.test",
+        ],
+    )
+    assert seeded.exit_code == 0
+    monkeypatch.setattr(
+        "edl.cli.seed_synthetic_target",
+        lambda *a, **k: (_ for _ in ()).throw(AutomationError("bad")),
+    )
+    assert (
+        runner.invoke(
+            app,
+            [
+                "playbook",
+                "seed",
+                "--target-type",
+                "identity",
+                "--target-id",
+                "analyst@example.test",
+            ],
+        ).exit_code
+        == 2
+    )
+    monkeypatch.setattr("edl.cli.inspect_state", lambda: {"version": 1})
+    assert runner.invoke(app, ["playbook", "state"]).exit_code == 0
+    monkeypatch.setattr(
+        "edl.cli.inspect_state", lambda: (_ for _ in ()).throw(AutomationError("bad"))
+    )
+    assert runner.invoke(app, ["playbook", "state"]).exit_code == 2
+    monkeypatch.setattr("edl.cli.recover_playbook_run", lambda run_id: {"run_id": run_id})
+    assert runner.invoke(app, ["playbook", "recover", "--run-id", "r1"]).exit_code == 0
+    monkeypatch.setattr("edl.cli.recover_incomplete_runs", lambda: [])
+    assert runner.invoke(app, ["playbook", "recover"]).exit_code == 0
+    monkeypatch.setattr(
+        "edl.cli.recover_incomplete_runs",
+        lambda: (_ for _ in ()).throw(AutomationError("bad")),
+    )
+    assert runner.invoke(app, ["playbook", "recover"]).exit_code == 2
+    monkeypatch.setattr("edl.cli.execute_playbook", lambda *a, **k: {"status": "failed"})
+    token_file = tmp_path / "token.json"
+    token_file.write_text('{"token": "x"}', encoding="utf-8")
+    assert (
+        runner.invoke(
+            app, ["playbook", "run", "--id", "PB-001", "--token-file", str(token_file)]
+        ).exit_code
+        == 2
+    )
+    monkeypatch.setattr("edl.cli.execute_playbook", lambda *a, **k: {"status": "completed"})
+    assert (
+        runner.invoke(
+            app,
+            [
+                "playbook",
+                "run",
+                "--id",
+                "PB-001",
+                "--token-file",
+                str(token_file),
+                "--target-type",
+                "identity",
+            ],
+        ).exit_code
+        == 2
+    )
+    assert (
+        runner.invoke(
+            app,
+            [
+                "playbook",
+                "run",
+                "--id",
+                "PB-001",
+                "--token-file",
+                str(token_file),
+                "--target-type",
+                "identity",
+                "--target-id",
+                "analyst@example.test",
+                "--incident",
+                "INC-1",
+                "--actions",
+                "A01",
+                "--apply",
+            ],
+        ).exit_code
+        == 0
     )
 
 

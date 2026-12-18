@@ -13,6 +13,7 @@ from edl.automation import (
     load_playbooks,
     rollback_playbook,
     run_path,
+    seed_synthetic_target,
 )
 from edl.campaigns import (
     attack_navigator_layer,
@@ -82,46 +83,65 @@ def _write_owners(root: Path) -> None:
 
 def test_automation_issue_and_execute_round_trip(tmp_path: Path) -> None:
     playbook = load_playbooks()[0]
-    token = issue_approval(playbook, approved_by="responder", role=playbook.approval_role)
-    run = execute_playbook(playbook, token, state_dir=tmp_path)
-    assert run["status"] == "simulated"
-    assert run["dry_run"] is True
-    assert execute_playbook(playbook, token, state_dir=tmp_path) == run
-    token2 = issue_approval(playbook, approved_by="responder", role=playbook.approval_role)
-    applied = execute_playbook(playbook, token2, dry_run=False, state_dir=tmp_path)
-    assert applied["actions"][0]["status"] == "simulated_applied"
-    rolled = rollback_playbook(run["run_id"], state_dir=tmp_path)
-    assert rolled["status"] == "simulated_rolled_back"
-    assert run_path(run["run_id"], tmp_path).is_file()
+    target = {"type": "identity", "id": "analyst@example.test"}
+    seed_synthetic_target("identity", target["id"], state_dir=tmp_path)
+    token = issue_approval(
+        playbook,
+        incident_id="INC-2026-001",
+        target=target,
+        approved_by="responder",
+        role=playbook.approval_role,
+    )
+    dry_run = execute_playbook(playbook, token, state_dir=tmp_path)
+    assert dry_run["status"] == "planned"
+    assert dry_run["dry_run"] is True
+    assert dry_run["actions"][0]["status"] == "planned"
+    applied = execute_playbook(playbook, token, dry_run=False, state_dir=tmp_path)
+    assert applied["status"] == "completed"
+    assert applied["actions"][0]["status"] == "completed"
+    assert execute_playbook(playbook, token, dry_run=False, state_dir=tmp_path) == applied
+    rolled = rollback_playbook(applied["run_id"], state_dir=tmp_path)
+    assert rolled["status"] == "compensation_required"
+    assert run_path(applied["run_id"], tmp_path).is_file()
     with pytest.raises(AutomationError, match="unknown playbook run"):
         rollback_playbook("missing", state_dir=tmp_path)
 
 
 def test_automation_rejects_bad_tokens(tmp_path: Path) -> None:
     playbook = load_playbooks()[0]
+    target = {"type": "identity", "id": "analyst@example.test"}
+    seed_synthetic_target("identity", target["id"], state_dir=tmp_path)
+    kwargs = {
+        "incident_id": "INC-2026-001",
+        "target": target,
+        "approved_by": "responder",
+        "role": playbook.approval_role,
+    }
     with pytest.raises(AutomationError, match="not authorized"):
-        issue_approval(playbook, approved_by="responder", role="wrong")
+        issue_approval(playbook, **{**kwargs, "role": "wrong"})
     with pytest.raises(AutomationError, match="TTL"):
-        issue_approval(
-            playbook, approved_by="responder", role=playbook.approval_role, ttl_seconds=1
-        )
-    token = issue_approval(playbook, approved_by="responder", role=playbook.approval_role)
-    for field, value, match in (
-        ("playbook_id", "PB-999", "different playbook"),
-        ("role", "wrong", "role"),
-        ("approved_by", "", "no approver"),
-        ("expires_at", "bad", "valid expiry"),
-        ("expires_at", "2020-01-01T00:00:00Z", "expired"),
-        ("nonce", "", "nonce"),
+        issue_approval(playbook, **kwargs, ttl_seconds=1)
+    token = issue_approval(playbook, **kwargs)
+    raw = token["token"]
+    head, payload, signature = raw.split(".")
+    flipped = ("A" if signature[0] != "A" else "B") + signature[1:]
+    tampered = f"{head}.{payload}.{flipped}"
+    for broken, match in (
+        (tampered, "signature"),
+        ("not-a-jwt", "valid signed JWT"),
+        ({"token": raw, "algorithm": "none"}, "algorithm"),
+        ({"token": raw, "key_id": "unknown"}, "unknown synthetic key"),
+        ({"token": raw, "extra": "x"}, "unexpected fields"),
     ):
-        broken = dict(token)
-        broken[field] = value
         with pytest.raises(AutomationError, match=match):
             execute_playbook(playbook, broken, state_dir=tmp_path)
-    broken = dict(token)
-    broken.pop("expires_at")
-    with pytest.raises(AutomationError, match="valid expiry"):
-        execute_playbook(playbook, broken, state_dir=tmp_path)
+    with pytest.raises(AutomationError, match="target does not match"):
+        execute_playbook(
+            playbook,
+            token,
+            target={"type": "identity", "id": "other@example.test"},
+            state_dir=tmp_path,
+        )
 
 
 def test_campaign_loading_and_coverage(tmp_path: Path) -> None:
@@ -313,7 +333,7 @@ def test_recompute_derived_metrics_on_temp_repo(tmp_path: Path) -> None:
                     "unit": "event",
                     "corpus": {"id": "x", "sha256": "a" * 64},
                     "detector": {"id": "DET-IDN-999", "version": "1.0.0"},
-                    "evaluator": {"version": "1.2.1"},
+                    "evaluator": {"version": "1.3.0"},
                     "sufficient_statistics": {
                         "true_positives": 5,
                         "false_positives": 1,
@@ -354,10 +374,10 @@ def test_release_manifest_requires_evidence(tmp_path: Path) -> None:
 
 def test_release_deploy_and_rollback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     manifest = {
-        "version": "1.2.1",
-        "source_revision": "v1.2.1",
+        "version": "1.3.0",
+        "source_revision": "v1.3.0",
         "source_tree_digest": "a" * 64,
-        "evidence": {"path": "release/evidence/1.2.1/evidence.json", "sha256": "b" * 64},
+        "evidence": {"path": "release/evidence/1.3.0/evidence.json", "sha256": "b" * 64},
         "sources": 25,
         "detections": 55,
         "investigations": 16,

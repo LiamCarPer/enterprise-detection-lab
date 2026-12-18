@@ -9,7 +9,7 @@ behavior, records quality metrics with confidence intervals, and links to an
 investigation, campaign, and response playbook. The thesis is that the lifecycle, not
 the rule count, is the unit of engineering quality.
 
-**Status:** v1.2.1. The repository contains 25 telemetry sources, 55 active detections
+**Status:** v1.3.0. The repository contains 25 telemetry sources, 55 active detections
 plus 1 retired package, 26 correlated detections, 16 investigations, 10 adversary
 campaigns, 8 hunts, 3 executable backends, 2 translated backends, 5 drift classes, and 3
 approval-gated response playbooks.
@@ -62,7 +62,7 @@ the Kusto emulator has no authentication, and all ports bind to `127.0.0.1`.
 | Executable backends | OpenSearch, DuckDB, Kusto |
 | Translated backends | Splunk SPL, Elasticsearch Lucene |
 | Drift classes | Schema, enum, volume, latency, duplicate or identity |
-| Response playbooks | 3, approval gated and simulated |
+| Response playbooks | 3, signed approval gated, target bound, and simulated |
 | Quality gate | `make check`, 90 percent statement-coverage floor, non-mutating verification |
 | Campaign execution | 10 instances, 47 validated, 0 missed, 2 unobservable |
 | Semantic counterfactuals | 6 suites covering principal, session, tenant, application, host, and risk conditions |
@@ -229,8 +229,12 @@ See [Backends](docs/backends.md) and
 ## Response and release
 
 Three approval-gated playbooks cover identity compromise, OAuth application containment,
-and cloud key containment. Tokens are scoped, expiring, and role bound. Execution is
-simulated, audited, idempotent, verified, and reversible.
+and cloud key containment. Approvals are standard HS256 JWTs using a committed synthetic
+lab key and are bound to the incident, playbook, exact target, allowed action set,
+approver identity and role, and policy version. Execution uses a locked bounded synthetic
+resource registry with before and after state, verification, audit evidence, replay
+protection, explicit compensation for irreversible actions, and recovery that can complete
+only after verifying current state.
 
 `edl release gate`, `evidence`, `build`, `verify`, `deploy`, and `rollback` produce a
 source-bound evidence bundle, release manifest, and simulated deployment records. The
@@ -306,14 +310,16 @@ release/                 release manifest
   They are not independent, blinded, or sealed.
 - Samples are small. The lab does not model production scale, backpressure, retries,
   dead-letter queues, or multi-tenant isolation.
-- Backend conformance is a representative event-level slice. Correlation runs in the
-  Python runner on OpenSearch.
+- Backend conformance is a representative event-level slice. The native correlation
+  conformance suite compares OpenSearch query plus the Python runner against a native
+  DuckDB SQL temporal join; see `reports/correlation-conformance.md`.
 - Translation is validated for parser shape, not executed against live Splunk or Elastic.
 - The AI flagship does not inspect prompt or completion text.
 - The macOS flagship does not collect browser credential contents or live
   EndpointSecurity streams.
 - Cost figures are planning estimates with explicit assumptions.
-- Response playbooks are simulated. No production containment is performed.
+- Response playbooks are simulated. No production containment is performed. The approval
+  key is a public synthetic test key, and all resource state is local and synthetic.
 - Campaign-instance execution is synthetic and currently validates 47 of 49 declared
   steps. Missed and unobservable steps remain explicit rather than being counted as
   success.

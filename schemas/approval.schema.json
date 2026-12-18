@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LiamCarPer/enterprise-detection-lab/main/schemas/approval.schema.json",
+  "title": "Simulated response approval claims",
+  "description": "Signed JWT claims for the local synthetic response approval issuer and executor. These claims are not a production authorization format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "iss",
+    "aud",
+    "sub",
+    "jti",
+    "iat",
+    "nbf",
+    "exp",
+    "nonce",
+    "incident_id",
+    "playbook_id",
+    "target",
+    "actions",
+    "role",
+    "policy_version"
+  ],
+  "properties": {
+    "iss": {"const": "edl-approval-issuer"},
+    "aud": {"const": "edl-response-executor"},
+    "sub": {"type": "string", "minLength": 2, "maxLength": 200},
+    "jti": {"type": "string", "minLength": 8, "maxLength": 200},
+    "iat": {"type": "integer", "minimum": 0},
+    "nbf": {"type": "integer", "minimum": 0},
+    "exp": {"type": "integer", "minimum": 1},
+    "nonce": {"type": "string", "minLength": 8, "maxLength": 200},
+    "incident_id": {"type": "string", "minLength": 3, "maxLength": 200},
+    "playbook_id": {"type": "string", "pattern": "^PB-[0-9]{3}$"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 64},
+        "id": {"type": "string", "minLength": 1, "maxLength": 300}
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^A[0-9]{2}$"}
+    },
+    "role": {"type": "string", "minLength": 2, "maxLength": 100},
+    "policy_version": {"type": "string", "minLength": 1, "maxLength": 50}
+  }
+}

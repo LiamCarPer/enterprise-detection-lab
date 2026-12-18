@@ -68,6 +68,7 @@ ARTIFACTS = (
     "reports/shadow-comparison.md",
     "reports/activation-state.md",
     "docs/operational-assurance.md",
+    "docs/automation.md",
     "docs/agent-authority.md",
     "docs/adr/0006-agent-authority.md",
     "lab/datasets/corpus.yaml",

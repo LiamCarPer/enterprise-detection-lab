@@ -85,7 +85,9 @@ timeline, response, lessons, and linked detections.
 ## Response and release
 
 Read [Automation](automation.md) and [Release](release.md). Inspect `playbooks/`,
-`release/manifest.json`, `reports/release-deploy.json`, and `reports/release-rollback.json`.
+`src/edl/approvals.py`, `src/edl/approval_verifier.py`, `src/edl/response_state.py`,
+`lab/keys/README.md`, `tests/unit/test_response_safety.py`, `release/manifest.json`,
+`reports/release-deploy.json`, and `reports/release-rollback.json`.
 
 ## What not to infer
 

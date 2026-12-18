@@ -24,6 +24,9 @@ three is treated as a gap.
 | Native correlation conformance and semantic differential cases | `src/edl/correlation_conformance.py`, `detections/identity/sensitive-oauth-grant-then-app-mail-access/` | `edl backend correlation`, `tests/lab/test_correlation_conformance.py` | `reports/correlation-conformance.md` |
 | Three executable backends | `src/edl/backends.py` | `make test-lab`, `edl backend conformance` | `reports/backend-conformance.md` |
 | Two translated backends | `detections/*/queries/splunk.spl`, `elastic.json` | `edl translation check` | `reports/translation-report.md` |
+| Authenticated, target-bound simulated response approvals | `src/edl/approvals.py`, `src/edl/approval_verifier.py`, `schemas/approval.schema.json`, `lab/keys/` | `tests/unit/test_response_safety.py` | `docs/automation.md` |
+| Verifiable simulated response state machine | `src/edl/response_state.py`, `schemas/response-state.schema.json` | `edl playbook seed`, `edl playbook state`, `tests/unit/test_response_safety.py` | `docs/automation.md` |
+| Response concurrency, partial failure, rollback, and recovery | `src/edl/automation.py`, `docs/automation.md` | `tests/unit/test_response_safety.py` | `docs/automation.md` |
 | Three approval-gated playbooks | `playbooks/*.yaml` | `edl playbook validate`, `tests/unit/test_v1_core.py` | `reports/release-deploy.json` |
 | Release manifest, deploy, and rollback | `release/manifest.json` | `edl release verify`, `edl release deploy`, `edl release rollback` | `reports/release-deploy.json`, `reports/release-rollback.json` |
 | Sixteen investigations with evidence-linked claims and uncertainty states | `investigations/` | `make test-lab`, `tests/lab/test_investigations.py`, `edl validate --strict` | `reports/repository-status.md` |

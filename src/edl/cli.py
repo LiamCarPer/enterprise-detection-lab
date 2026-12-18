@@ -18,7 +18,16 @@ from .artifacts import discover_artifacts
 from .authority import assess_authority, load_authority_scenarios, render_assessment_report
 from .authority_eval import evaluate_authority, render_authority_evaluation
 from .authority_findings import build_authority_findings, render_authority_findings
-from .automation import execute_playbook, issue_approval, load_playbooks, rollback_playbook
+from .automation import (
+    execute_playbook,
+    inspect_state,
+    issue_approval,
+    load_playbooks,
+    recover_incomplete_runs,
+    recover_playbook_run,
+    rollback_playbook,
+    seed_synthetic_target,
+)
 from .backends import run_conformance, write_conformance
 from .campaign_runtime import (
     evaluate_campaign_instances,
@@ -54,7 +63,7 @@ from .counterfactual import (
 from .detection import BaselineResult, DetectionResult, run_baseline, run_detections
 from .docs_check import check_all
 from .drift import evaluate_drift, write_drift_report, write_telemetry_health
-from .economics import measure_stream, render_resource_report
+from .economics import measure_profiles, render_resource_report
 from .errors import EDLError, ValidationError
 from .evidence import write_all_evidence
 from .health import evaluate_detection_health, render_health_report, write_health_report
@@ -1069,19 +1078,50 @@ def playbook_list() -> None:
     console.print(table)
 
 
+@playbook_app.command("seed")
+def playbook_seed(
+    target_type: str = typer.Option(..., "--target-type", help="Synthetic target type."),
+    target_id: str = typer.Option(..., "--target-id", help="Synthetic target identity."),
+    overwrite: bool = typer.Option(False, "--overwrite", help="Reset existing synthetic state."),
+) -> None:
+    """Seed harmless synthetic resources for local response simulation."""
+    try:
+        keys = seed_synthetic_target(target_type, target_id, overwrite=overwrite)
+    except EDLError as exc:
+        console.print(f"[red]Seed failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    typer.echo(json.dumps({"seeded": keys}, indent=2, sort_keys=True))
+
+
 @playbook_app.command("issue")
 def playbook_issue(
     playbook_id: str = typer.Option(..., "--id", help="Playbook ID."),
+    incident_id: str = typer.Option(..., "--incident", help="Incident identity."),
+    target_type: str = typer.Option(..., "--target-type", help="Exact target type."),
+    target_id: str = typer.Option(..., "--target-id", help="Exact target identity."),
     approved_by: str = typer.Option(..., "--approver", help="Approver identity."),
     role: str = typer.Option(..., "--role", help="Approver role."),
+    ttl_seconds: int | None = typer.Option(None, "--ttl", help="Approval TTL in seconds."),
+    actions: str | None = typer.Option(
+        None, "--actions", help="Comma-separated allowed action IDs; defaults to all."
+    ),
 ) -> None:
-    """Issue a scoped approval token. The token is a simulation control."""
+    """Issue a signed, target-bound approval JWT for the local simulation."""
     playbooks = {playbook.id: playbook for playbook in load_playbooks(config.ROOT)}
     if playbook_id not in playbooks:
         console.print(f"[red]Unknown playbook:[/red] {playbook_id}")
         raise typer.Exit(1)
+    selected = actions.split(",") if actions else None
     try:
-        token = issue_approval(playbooks[playbook_id], approved_by=approved_by, role=role)
+        token = issue_approval(
+            playbooks[playbook_id],
+            incident_id=incident_id,
+            target={"type": target_type, "id": target_id},
+            approved_by=approved_by,
+            role=role,
+            actions=selected,
+            ttl_seconds=ttl_seconds,
+        )
     except EDLError as exc:
         console.print(f"[red]Approval failed:[/red] {exc}")
         raise typer.Exit(1) from exc
@@ -1092,39 +1132,88 @@ def playbook_issue(
 def playbook_run(
     playbook_id: str = typer.Option(..., "--id", help="Playbook ID."),
     token_file: Path = typer.Option(..., "--token-file", help="Approval token JSON file."),
+    incident_id: str | None = typer.Option(None, "--incident", help="Expected incident."),
+    target_type: str | None = typer.Option(None, "--target-type", help="Expected target type."),
+    target_id: str | None = typer.Option(None, "--target-id", help="Expected target identity."),
+    actions: str | None = typer.Option(
+        None, "--actions", help="Comma-separated requested action IDs; defaults to all."
+    ),
     apply: bool = typer.Option(
         False,
         "--apply/--dry-run",
         help="Simulate application. Real changes are never performed.",
     ),
 ) -> None:
-    """Run a playbook in simulation after token validation."""
+    """Run a playbook in simulation after approval verification."""
     playbooks = {playbook.id: playbook for playbook in load_playbooks(config.ROOT)}
     if playbook_id not in playbooks:
         console.print(f"[red]Unknown playbook:[/red] {playbook_id}")
         raise typer.Exit(1)
+    if (target_type is None) != (target_id is None):
+        console.print(
+            "[red]Playbook run failed:[/red] target type and id must be provided together"
+        )
+        raise typer.Exit(2)
+    target = {"type": target_type, "id": target_id} if target_type and target_id else None
+    selected = actions.split(",") if actions else None
     try:
         token = json.loads(token_file.read_text(encoding="utf-8"))
-        if not isinstance(token, dict):
-            raise ValueError("token must be a JSON object")
-        run = execute_playbook(playbooks[playbook_id], token, dry_run=not apply)
+        if not isinstance(token, (dict, str)):
+            raise ValueError("token must be a JSON object or signed JWT string")
+        run = execute_playbook(
+            playbooks[playbook_id],
+            token,
+            incident_id=incident_id,
+            target=target,
+            actions=selected,
+            dry_run=not apply,
+        )
     except (EDLError, OSError, ValueError) as exc:
         console.print(f"[red]Playbook run failed:[/red] {exc}")
         raise typer.Exit(2) from exc
     typer.echo(json.dumps(run, indent=2, sort_keys=True))
+    if run.get("status") in {"failed", "partially_applied"}:
+        raise typer.Exit(2)
 
 
 @playbook_app.command("rollback")
 def playbook_rollback(
     run_id: str = typer.Option(..., "--run-id", help="Playbook run ID."),
 ) -> None:
-    """Simulate rollback of a playbook run."""
+    """Roll back reversible simulated transitions or mark compensation required."""
     try:
         run = rollback_playbook(run_id)
     except EDLError as exc:
         console.print(f"[red]Rollback failed:[/red] {exc}")
         raise typer.Exit(2) from exc
     typer.echo(json.dumps(run, indent=2, sort_keys=True))
+
+
+@playbook_app.command("recover")
+def playbook_recover(
+    run_id: str | None = typer.Option(None, "--run-id", help="Specific interrupted run ID."),
+) -> None:
+    """Recover interrupted runs only when current synthetic state verifies."""
+    try:
+        if run_id is not None:
+            recovered = [recover_playbook_run(run_id)]
+        else:
+            recovered = recover_incomplete_runs()
+    except EDLError as exc:
+        console.print(f"[red]Recovery failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    typer.echo(json.dumps(recovered, indent=2, sort_keys=True))
+
+
+@playbook_app.command("state")
+def playbook_state() -> None:
+    """Show the local simulated response resource registry."""
+    try:
+        state = inspect_state()
+    except EDLError as exc:
+        console.print(f"[red]State inspection failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
+    typer.echo(json.dumps(state, indent=2, sort_keys=True))
 
 
 @quality_app.command("upgrade")
@@ -1508,12 +1597,19 @@ def release_changelog() -> None:
 
 @cost_app.command("measure")
 def cost_measure(
-    profile: str = typer.Option("smoke", "--profile"),
+    profile: str = typer.Option(
+        "smoke,functional", "--profile", help="Comma-separated workload profiles."
+    ),
     repetitions: int = typer.Option(3, "--repetitions", min=1),
     output: Path = typer.Option(config.ROOT / "reports" / "resource-economics.md", "--output"),
 ) -> None:
-    """Measure local streaming resource consumption and write a report."""
-    report = measure_stream(profile, repetitions)
+    """Measure local streaming resource consumption across strategies and profiles."""
+    profiles = [item.strip() for item in profile.split(",") if item.strip()]
+    try:
+        report = measure_profiles(profiles, repetitions)
+    except (ValueError, KeyError) as exc:
+        console.print(f"[red]Resource measurement failed:[/red] {exc}")
+        raise typer.Exit(2) from exc
     target = output if output.is_absolute() else config.ROOT / output
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(render_resource_report(report), encoding="utf-8")

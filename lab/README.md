@@ -109,6 +109,13 @@ uv run edl lab logs opensearch
 - Do not put production data, customer data, PII, credentials, or malware in the lab.
 - Use synthetic or public, license-compatible data only.
 
+## Synthetic response keys
+
+`synthetic-approval.key` under `lab/keys/` is a committed, public, non-secret test key for
+the local simulated response approver. It is not a credential and never authorizes a real
+system change. See [`lab/keys/README.md`](keys/README.md) and
+[`docs/automation.md`](../docs/automation.md).
+
 ## Pinned versions
 
 See [`lab/versions.lock`](versions.lock). The Compose file pins image digests for reproducibility. Treat a digest change as a dependency upgrade.

@@ -231,5 +231,5 @@ egress, expected assessment dimensions, and any intentionally missing evidence.
 - `campaigns/instances/*.yaml` declares scenario events, independent ground truth,
   expected entity attribution, evidence identity, and observability gaps.
 - `hunts/*/meta.yaml` records a hypothesis, data sources, findings, and outcome.
-- `playbooks/*.yaml` records approval role, actions, destructive flags, verification, and
-  rollback for simulated response.
+- `playbooks/*.yaml` records approval role, policy version, actions, resource types,
+  destructive flags, verification, and recovery semantics for simulated response.

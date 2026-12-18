@@ -46,11 +46,16 @@ exactly-once semantics.
 
 ## Measured resource economics
 
-`edl cost measure` runs the bounded streaming engine repeatedly, records wall time, CPU
-time, peak traced memory, checkpoint size, event throughput, and findings per event, and
-writes `reports/resource-economics.md`. Correctness is a prerequisite: repeated runs must
-produce the same finding count. Monetary costs remain in the separate hypothetical cost
-model.
+`edl cost measure` runs the bounded streaming engine repeatedly over smoke and functional
+workloads and compares checkpointed and no-checkpoint execution strategies. It records
+hardware, OS, runtime and backend versions, cache conditions, workload configuration,
+repetition count and variance, wall time, CPU time, peak traced memory, checkpoint size,
+state groups, queue depth, query count, input payload bytes, event throughput, batch
+completion latency, and resource consumption per event and finding, then writes
+`reports/resource-economics.md`. Correctness is a prerequisite: every repeated and strategy
+run must match the reference finding identity, evidence event, and revision set exactly,
+and comparisons are suppressed when correctness fails. Monetary costs remain in the
+separate hypothetical cost model.
 
 ## Observability-aware detection health
 
@@ -91,6 +96,17 @@ verified. Invalid rollback targets are rejected.
 
 `edl activation show` writes `reports/activation-state.md`.
 
+## Simulated response safety
+
+`src/edl/approvals.py` and `src/edl/approval_verifier.py` provide standard HS256 JWT
+approvals with a committed synthetic test key, separate issuer and executor roles, exact
+target and action binding, expiry, and an explicit replay ledger. `src/edl/response_state.py`
+stores a bounded synthetic resource registry and verifies before and after state for every
+simulated transition. Reversible actions can roll back with verification; irreversible
+actions record explicit compensation requirements. Local state updates use an exclusive lock
+and atomic replacement, and interrupted runs can be recovered only by verifying actual
+resource state. See [Automation](automation.md).
+
 ## Limits
 
 - Workloads are synthetic and use local Python generation.
@@ -99,3 +115,4 @@ verified. Invalid rollback targets are rejected.
 - Health evaluation uses source-contract status and injected observations.
 - Shadow comparison uses a small fixed corpus.
 - Activation is simulated and does not change a production detection engine.
+- Response approvals, keys, actions, and resource state are local simulation controls only.

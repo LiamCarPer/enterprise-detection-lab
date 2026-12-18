@@ -25,3 +25,11 @@ class DetectionError(EDLError):
 
 class AutomationError(EDLError):
     """Raised when an approval-gated playbook cannot run safely."""
+
+
+class StateConflictError(AutomationError):
+    """Raised when a simulated resource is not in the expected prerequisite state."""
+
+
+class VerificationError(AutomationError):
+    """Raised when an observed simulated state does not match the expected transition."""

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LiamCarPer/enterprise-detection-lab/main/schemas/response-state.schema.json",
+  "title": "Simulated response resource state",
+  "description": "Local bounded mock resource registry and approval replay ledger for the simulated response state machine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "resources", "used_approvals"],
+  "properties": {
+    "version": {"const": 1},
+    "resources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "id", "state", "provenance"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "identity",
+              "sessions",
+              "oauth_grant",
+              "service_identity",
+              "credential",
+              "permission",
+              "destination_policy"
+            ]
+          },
+          "id": {"type": "string", "minLength": 1, "maxLength": 300},
+          "state": {"type": "object"},
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["synthetic", "source"],
+            "properties": {
+              "synthetic": {"const": true},
+              "source": {"type": "string", "minLength": 1},
+              "label": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "used_approvals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "approval_id",
+          "nonce",
+          "playbook_id",
+          "incident_id",
+          "target",
+          "actions",
+          "run_id",
+          "consumed_at"
+        ],
+        "properties": {
+          "approval_id": {"type": "string"},
+          "nonce": {"type": "string"},
+          "playbook_id": {"type": "string"},
+          "incident_id": {"type": "string"},
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "id"],
+            "properties": {
+              "type": {"type": "string"},
+              "id": {"type": "string"}
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {"type": "string"},
+            "uniqueItems": true
+          },
+          "run_id": {"type": "string"},
+          "consumed_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  }
+}
