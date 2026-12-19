@@ -1,0 +1,88 @@
+{
+  "artifacts": {
+    "approval_keys": "56c7d6e4d392c5e8c04245a00b0fd844e8619be3397fdb01db8c4b0248a24698",
+    "authority_scenarios": "bd0dbd27809f342041b3cb0148e05824a9f29676576e959e88130f2bca3e0456",
+    "campaign_instances": "2d09bd3f03cb9e0ad23f0bb4c20cf9ab82cf9f6ce998b2fa3f48c84a71a98fbe",
+    "campaigns": "5968092b896e7120121975b6853b0927e2bb95ec2f096b95ee0ba08ed7606b8c",
+    "ci_workflows": "f50247731680ff8dcbbb98ce1baeeb8133d260a6dd01681326b200f0e2a038b4",
+    "compose": "fffed6f6a32f7fa88e0e1fbd09edd13aec4f6650fa1a4c90ba4d28551b6b7ee4",
+    "config": "90d74ae57f6265fcd86027afe5e235fd36c24fe61516e68b5af3e34189471154",
+    "corpus_manifest": "e8e580e97f018d653bf81a56a452a8582a698711726ab2e9b09ac47f7bf8dc64",
+    "counterfactuals": "a9f73a85f39e1adef2a488ff382db2867f667fe98a4d91e71ae142caadadb51d",
+    "datasets_manifest": "feca90bcdfae2e3f7fcc7ba69529245ac9eac2a90c874a210753363e8b770fd2",
+    "dependency_lock": "7196ffcfa6e1d799b2e40ead2a9a213e8fa7bbed9590d43c398d304995d0dd27",
+    "detection_packages": "4e8364625471789cd6e22aaf09ad0ff249bd3809200107ee584fbb62ae7e76b1",
+    "fixtures": "4a7999b252f90213dd110b2f97af8869d854d64738c5e0910c950cd91bab3631",
+    "holdout": "0a1ab9f3f1afe96fef9bc7318042c596afb55129449237aa2cc8007ffbacbeb1",
+    "hunts": "41211f342efae48ac7474a1564c3ab60df48af98f68132d59f0f0d3c35cd59d7",
+    "investigations": "8213f1951e0bc212505cf8b85a61cc05aa0b36cb578b47f0ffa7214000cc5ced",
+    "opensearch_templates": "2fff01dac78c6a4c057604165345c298bd973c9fdac029ec47476c9ad566b410",
+    "playbooks": "c5ecfa1545d32869a8ca65a33f77b3ca7044a150754e41d5123a1881fb41d664",
+    "schemas": "92d2d67048dc83e25740cb7bdf1866804ba200dc084b12323fe2fe5fa190d050",
+    "source_modules": "505c7c8a75ffa9f3839649617e4b798b3fbe0e30d5efac10bcf66c4caee5c11a",
+    "telemetry_contracts": "b6d15e69c418abd617e16e8556298dcaab243954dd4a385e82937c66f4cfa25e"
+  },
+  "bundle_digest": "9229c4487cfda8d60104ff451067cca5cddec89a218b2d3e5f81abaf03b25c0e",
+  "environment": {
+    "edl_version": "1.3.0",
+    "lab": {
+      "lab_versions_lock_sha256": "c300e75161a67e7e58dde9a2dccd7bd48c1140d26c9997ccc845b8d72caf1b3e"
+    },
+    "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+    "python": "3.12"
+  },
+  "gates": [
+    {
+      "command": "make check",
+      "duration_seconds": 386.44,
+      "exit_code": 0,
+      "finished_at": "2026-12-19T00:02:30.806498Z",
+      "log_path": "reports/gates/make-check.log",
+      "name": "make-check",
+      "started_at": "2026-12-18T23:56:04.366650Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b14e0a582da5dc228f0f6ac8d471d663fd215fd2aa4f2966cf86b83ba43eb645"
+    },
+    {
+      "command": "make test-opensearch",
+      "duration_seconds": 644.535,
+      "exit_code": 0,
+      "finished_at": "2026-12-19T00:22:59.788079Z",
+      "log_path": "reports/gates/test-opensearch.log",
+      "name": "test-opensearch",
+      "started_at": "2026-12-19T00:12:15.253551Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "36fbc57d6755b43c72fa61b331a67a3536447ab49dff8203157ab261acdccff1"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl validate --strict",
+      "duration_seconds": 3.194,
+      "exit_code": 0,
+      "finished_at": "2026-12-19T00:23:23.262012Z",
+      "log_path": "reports/gates/validate-strict.log",
+      "name": "validate-strict",
+      "started_at": "2026-12-19T00:23:20.068433Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ab7c28246d76c4bdb36a90fd76dbc7a7f71dede3a97b67334bcfa75bca14b319"
+    },
+    {
+      "command": "PYTHONPATH= uv run edl docs check",
+      "duration_seconds": 0.742,
+      "exit_code": 0,
+      "finished_at": "2026-12-19T00:23:24.686147Z",
+      "log_path": "reports/gates/docs-check.log",
+      "name": "docs-check",
+      "started_at": "2026-12-19T00:23:23.943761Z",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ab1fbcf1c93cd55f385149bf1c995a2792e8b277a63057e99e56bdae540dc5e9"
+    }
+  ],
+  "generated_at": "2026-12-19T00:23:26.247003Z",
+  "schema_version": "1",
+  "source_tree_digest": "75ff61f2514413a4dc262bb961cdea5f14bbec2538a849f25c78c99e132e28d9",
+  "version": "1.3.0"
+}

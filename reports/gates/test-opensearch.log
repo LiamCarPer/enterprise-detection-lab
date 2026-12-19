@@ -1,4 +1,3 @@
-make[1]: Entering directory '/media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab'
 PYTHONPATH= uv run pytest -m lab \
 	tests/lab/test_ingest_integration.py \
 	tests/lab/test_detection_runner.py \
@@ -9,30 +8,31 @@ PYTHONPATH= uv run pytest -m lab \
 	tests/lab/test_campaign_instances.py \
 	tests/lab/test_counterfactuals.py \
 	tests/lab/test_authority_lab.py \
+	tests/lab/test_correlation_conformance.py \
 	tests/lab/test_quality_v1.py
 ============================= test session starts ==============================
-platform linux -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
 rootdir: /media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab
 configfile: pyproject.toml
 plugins: cov-7.1.0, anyio-4.16.0
-collected 75 items
+collected 76 items
 
-tests/lab/test_ingest_integration.py ......                              [  8%]
-tests/lab/test_detection_runner.py ...                                   [ 12%]
-tests/lab/test_investigations.py ................                        [ 33%]
-tests/lab/test_benign_baseline.py ..                                     [ 36%]
-tests/lab/test_benign_baselines.py ....................................  [ 84%]
-tests/lab/test_campaigns.py .                                            [ 85%]
-tests/lab/test_campaign_instances.py .                                   [ 86%]
-tests/lab/test_counterfactuals.py .                                      [ 88%]
-tests/lab/test_authority_lab.py .                                        [ 89%]
+tests/lab/test_ingest_integration.py ......                              [  7%]
+tests/lab/test_detection_runner.py ...                                   [ 11%]
+tests/lab/test_investigations.py ................                        [ 32%]
+tests/lab/test_benign_baseline.py ..                                     [ 35%]
+tests/lab/test_benign_baselines.py ....................................  [ 82%]
+tests/lab/test_campaigns.py .                                            [ 84%]
+tests/lab/test_campaign_instances.py .                                   [ 85%]
+tests/lab/test_counterfactuals.py .                                      [ 86%]
+tests/lab/test_authority_lab.py .                                        [ 88%]
+tests/lab/test_correlation_conformance.py .                              [ 89%]
 tests/lab/test_quality_v1.py ........                                    [100%]
 
-======================== 75 passed in 705.69s (0:11:45) ========================
+======================== 76 passed in 588.67s (0:09:48) ========================
 PYTHONPATH= uv run edl correlation report --check
 Correlation audit is current.
 PYTHONPATH= uv run edl campaign execute --check
 Campaign execution report is current.
 PYTHONPATH= uv run edl counterfactual run --check
 Counterfactual report is current.
-make[1]: Leaving directory '/media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab'

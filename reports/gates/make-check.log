@@ -2,9 +2,9 @@ make[1]: Entering directory '/media/liamcarvajal/Storage/code/potfolio/enterpris
 PYTHONPATH= uv run ruff check .
 All checks passed!
 PYTHONPATH= uv run ruff format --check .
-440 files already formatted
+454 files already formatted
 PYTHONPATH= uv run mypy src
-Success: no issues found in 51 source files
+Success: no issues found in 57 source files
 PYTHONPATH= uv run edl validate
                                Validation Report                                
 ┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
@@ -159,16 +159,16 @@ PYTHONPATH= uv run edl status report --check
 Repository status is current.
 PYTHONPATH= uv run pytest -m "not lab" --cov=edl --cov-report=term-missing --cov-fail-under=90
 ============================= test session starts ==============================
-platform linux -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
 rootdir: /media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab
 configfile: pyproject.toml
 testpaths: tests, detections
 plugins: cov-7.1.0, anyio-4.16.0
-collected 1068 items / 77 deselected / 991 selected
+collected 1088 items / 78 deselected / 1010 selected
 
 tests/integration/test_cli.py .......................................... [  4%]
 ..............                                                           [  5%]
-tests/integration/test_cli_v1.py ..................                      [  7%]
+tests/integration/test_cli_v1.py ...................                     [  7%]
 tests/integration/test_telemetry_contracts.py ....                       [  7%]
 tests/unit/test_activation.py ..                                         [  8%]
 tests/unit/test_artifacts.py ...                                         [  8%]
@@ -177,124 +177,127 @@ tests/unit/test_baseline.py .................                            [ 10%]
 tests/unit/test_campaign_runtime.py ..                                   [ 10%]
 tests/unit/test_cloud.py ........                                        [ 11%]
 tests/unit/test_corpus.py ..                                             [ 11%]
-tests/unit/test_correlation_audit.py ..                                  [ 12%]
+tests/unit/test_correlation_audit.py ..                                  [ 11%]
 tests/unit/test_detection.py ........................................... [ 16%]
 ........................................................................ [ 23%]
 ..                                                                       [ 23%]
+tests/unit/test_economics.py ...                                         [ 23%]
 tests/unit/test_evaluation.py ....                                       [ 24%]
 tests/unit/test_evidence.py ...                                          [ 24%]
 tests/unit/test_health.py .                                              [ 24%]
 tests/unit/test_ingest.py .............................................. [ 29%]
 ........................................................................ [ 36%]
 ........................................................................ [ 43%]
-.........................................                                [ 48%]
+.........................................                                [ 47%]
 tests/unit/test_ingest_v1_branches.py .......                            [ 48%]
-tests/unit/test_inventory.py ...                                         [ 49%]
+tests/unit/test_inventory.py ...                                         [ 48%]
 tests/unit/test_lab.py ...........................                       [ 51%]
-tests/unit/test_loader.py .......                                        [ 52%]
-tests/unit/test_metrics.py .........                                     [ 53%]
+tests/unit/test_loader.py .......                                        [ 51%]
+tests/unit/test_metrics.py .........                                     [ 52%]
 tests/unit/test_models.py ....                                           [ 53%]
-tests/unit/test_opensearch.py ..........................                 [ 56%]
+tests/unit/test_oauth_authority.py .                                     [ 53%]
+tests/unit/test_opensearch.py ..........................                 [ 55%]
 tests/unit/test_provenance.py ...                                        [ 56%]
-tests/unit/test_quality_v101.py ...                                      [ 57%]
-tests/unit/test_release_v101.py ...                                      [ 57%]
+tests/unit/test_quality_v101.py ...                                      [ 56%]
+tests/unit/test_release_v101.py ...                                      [ 56%]
 tests/unit/test_report.py ......                                         [ 57%]
+tests/unit/test_response_safety.py .............                         [ 58%]
 tests/unit/test_shadow_eval.py .                                         [ 58%]
-tests/unit/test_streaming.py ....                                        [ 58%]
-tests/unit/test_telemetry.py ....                                        [ 58%]
-tests/unit/test_telemetry_more.py .......                                [ 59%]
-tests/unit/test_template.py ...........                                  [ 60%]
-tests/unit/test_tenant.py .............                                  [ 61%]
+tests/unit/test_streaming.py ....                                        [ 59%]
+tests/unit/test_telemetry.py ....                                        [ 59%]
+tests/unit/test_telemetry_more.py .......                                [ 60%]
+tests/unit/test_template.py ...........                                  [ 61%]
+tests/unit/test_tenant.py .............                                  [ 62%]
 tests/unit/test_utils.py ....                                            [ 62%]
-tests/unit/test_v1_branches.py ................                          [ 63%]
-tests/unit/test_v1_branches2.py .......                                  [ 64%]
-tests/unit/test_v1_branches3.py .........                                [ 65%]
-tests/unit/test_v1_branches4.py ..                                       [ 65%]
-tests/unit/test_v1_branches5.py .........                                [ 66%]
+tests/unit/test_v1_branches.py ................                          [ 64%]
+tests/unit/test_v1_branches2.py .......                                  [ 65%]
+tests/unit/test_v1_branches3.py .........                                [ 66%]
+tests/unit/test_v1_branches4.py ..                                       [ 66%]
+tests/unit/test_v1_branches5.py .........                                [ 67%]
 tests/unit/test_v1_core.py ...............                               [ 68%]
 tests/unit/test_v1_runtime.py ..........                                 [ 69%]
 tests/unit/test_validation.py .......................................... [ 73%]
 ..................                                                       [ 75%]
 tests/unit/test_workload.py ..                                           [ 75%]
 detections/agent/agent-external-high-sensitivity-transfer/tests/test_agent_external_high_sensitivity_transfer.py . [ 75%]
-...                                                                      [ 75%]
-detections/agent/agent-identity-privilege-change/tests/test_agent_identity_privilege_change.py . [ 75%]
+...                                                                      [ 76%]
+detections/agent/agent-identity-privilege-change/tests/test_agent_identity_privilege_change.py . [ 76%]
 ...                                                                      [ 76%]
 detections/agent/agent-secret-access-outside-allowlist/tests/test_agent_secret_access_outside_allowlist.py . [ 76%]
-...                                                                      [ 76%]
-detections/agent/agent-shell-execution-production/tests/test_agent_shell_execution_production.py . [ 76%]
+...                                                                      [ 77%]
+detections/agent/agent-shell-execution-production/tests/test_agent_shell_execution_production.py . [ 77%]
 ...                                                                      [ 77%]
 detections/agent/new-mcp-server-untrusted/tests/test_new_mcp_server_untrusted.py . [ 77%]
 ...                                                                      [ 77%]
 detections/agent/untrusted-content-sensitive-tool-call/tests/test_untrusted_content_sensitive_tool_call.py . [ 77%]
-...                                                                      [ 77%]
+...                                                                      [ 78%]
 detections/cloud/azure-active-role-assignment/tests/test_azure_active_role_assignment.py . [ 78%]
 .                                                                        [ 78%]
 detections/cloud/cloudtrail-logging-stopped/tests/test_cloudtrail_stop.py . [ 78%]
 ..                                                                       [ 78%]
 detections/cloud/gcp-service-account-key-created/tests/test_gcp_service_account_key_created.py . [ 78%]
 .                                                                        [ 78%]
-detections/cloud/guardduty-high-severity-or-suppression/tests/test_guardduty_high_severity_or_suppression.py . [ 78%]
-.                                                                        [ 78%]
+detections/cloud/guardduty-high-severity-or-suppression/tests/test_guardduty_high_severity_or_suppression.py . [ 79%]
+.                                                                        [ 79%]
 detections/cloud/iam-access-key-created/tests/test_iam_access_key.py ... [ 79%]
                                                                          [ 79%]
 detections/cloud/iam-policy-broad-permissions-attached/tests/test_iam_policy_broad_permissions_attached.py . [ 79%]
 ...                                                                      [ 79%]
 detections/cloud/iam-role-trust-external-principal/tests/test_iam_role_trust_external_principal.py . [ 79%]
-...                                                                      [ 79%]
+...                                                                      [ 80%]
 detections/cloud/lambda-code-unapproved-source/tests/test_lambda_code_unapproved_source.py . [ 80%]
 ...                                                                      [ 80%]
 detections/cloud/lambda-function-external-role/tests/test_lambda_function_external_role.py . [ 80%]
 ...                                                                      [ 80%]
-detections/cloud/s3-public-access-enabled/tests/test_s3_public_access_enabled.py . [ 80%]
+detections/cloud/s3-public-access-enabled/tests/test_s3_public_access_enabled.py . [ 81%]
 ...                                                                      [ 81%]
 detections/endpoint/_template/tests/test_reference.py .                  [ 81%]
 detections/endpoint/encoded-powershell-non-powershell-parent/tests/test_encoded_powershell.py . [ 81%]
 ..                                                                       [ 81%]
 detections/endpoint/lsass-credential-dump-access/tests/test_lsass_credential_dump_access.py . [ 81%]
-...                                                                      [ 81%]
-detections/endpoint/macos-browser-credential-store-access/tests/test_macos_browser_credential_store_access.py . [ 82%]
 ...                                                                      [ 82%]
+detections/endpoint/macos-browser-credential-store-access/tests/test_macos_browser_credential_store_access.py . [ 82%]
+....                                                                     [ 82%]
 detections/endpoint/macos-launch-agent-user-writable/tests/test_macos_launch_agent_user_writable.py . [ 82%]
 .                                                                        [ 82%]
 detections/endpoint/macos-tcc-full-disk-access-unsigned/tests/test_macos_tcc_full_disk_access_unsigned.py . [ 82%]
-.                                                                        [ 82%]
-detections/endpoint/macos-unsigned-user-writable-execution/tests/test_macos_unsigned_user_writable_execution.py . [ 82%]
-.                                                                        [ 82%]
+.                                                                        [ 83%]
+detections/endpoint/macos-unsigned-user-writable-execution/tests/test_macos_unsigned_user_writable_execution.py . [ 83%]
+.                                                                        [ 83%]
 detections/endpoint/office-spawns-scripting-host/tests/test_office_spawn.py . [ 83%]
 ..                                                                       [ 83%]
 detections/endpoint/retired-office-to-cloud-egress/tests/test_retired_office_to_cloud_egress.py . [ 83%]
                                                                          [ 83%]
 detections/endpoint/suspicious-service-install-path/tests/test_suspicious_service_install_path.py . [ 83%]
-...                                                                      [ 83%]
-detections/identity/admin-oauth-grant-untrusted-app/tests/test_admin_oauth_grant_untrusted_app.py . [ 83%]
+...                                                                      [ 84%]
+detections/identity/admin-oauth-grant-untrusted-app/tests/test_admin_oauth_grant_untrusted_app.py . [ 84%]
 ....                                                                     [ 84%]
 detections/identity/anomalous-token-mail-access/tests/test_anomalous_token_mail_access.py . [ 84%]
-.....                                                                    [ 84%]
-detections/identity/impossible-travel-new-country/tests/test_impossible_travel_new_country.py . [ 84%]
+.....                                                                    [ 85%]
+detections/identity/impossible-travel-new-country/tests/test_impossible_travel_new_country.py . [ 85%]
 .....                                                                    [ 85%]
 detections/identity/mfa-fatigue-then-signin/tests/test_mfa_fatigue_then_signin.py . [ 85%]
-...                                                                      [ 85%]
-detections/identity/risky-signin-single-factor/tests/test_risky_signin.py . [ 85%]
+...                                                                      [ 86%]
+detections/identity/risky-signin-single-factor/tests/test_risky_signin.py . [ 86%]
 ..                                                                       [ 86%]
 detections/identity/risky-signin-then-oauth-consent/tests/test_risky_signin_then_oauth_consent.py . [ 86%]
-......                                                                   [ 86%]
-detections/identity/risky-signin-then-service-principal-owner/tests/test_correlation.py . [ 86%]
+......                                                                   [ 87%]
+detections/identity/risky-signin-then-service-principal-owner/tests/test_correlation.py . [ 87%]
 ..                                                                       [ 87%]
 detections/identity/sensitive-oauth-grant-then-app-file-access/tests/test_sensitive_oauth_grant_then_app_file_access.py . [ 87%]
 ........                                                                 [ 88%]
 detections/identity/sensitive-oauth-grant-then-app-mail-access/tests/test_sensitive_oauth_grant_then_app_mail_access.py . [ 88%]
 ........                                                                 [ 89%]
 detections/identity/sensitive-oauth-grant-then-app-teams-activity/tests/test_sensitive_oauth_grant_then_app_teams_activity.py . [ 89%]
-........                                                                 [ 89%]
+........                                                                 [ 90%]
 detections/identity/service-principal-owner-added/tests/test_service_principal_owner.py . [ 90%]
 ..                                                                       [ 90%]
 detections/identity/session-replay-new-ip/tests/test_session_replay_new_ip.py . [ 90%]
 .....                                                                    [ 90%]
-detections/identity/unmanaged-device-admin-role-grant/tests/test_unmanaged_device_admin_role_grant.py . [ 90%]
+detections/identity/unmanaged-device-admin-role-grant/tests/test_unmanaged_device_admin_role_grant.py . [ 91%]
 ...                                                                      [ 91%]
 detections/identity/unused-sensitive-oauth-grant/tests/test_unused_sensitive_oauth_grant.py . [ 91%]
-......                                                                   [ 91%]
+......                                                                   [ 92%]
 detections/kubernetes/cluster-admin-role-binding/tests/test_cluster_admin_role_binding.py . [ 92%]
 ...                                                                      [ 92%]
 detections/kubernetes/privileged-pod-created/tests/test_privileged_pod.py . [ 92%]
@@ -303,90 +306,96 @@ detections/kubernetes/shell-spawned-in-container/tests/test_shell_in_container.p
 ...                                                                      [ 93%]
 detections/network/high-severity-malware-alert/tests/test_high_severity_alert.py . [ 93%]
 ...                                                                      [ 93%]
-detections/network/long-txt-dns-query/tests/test_long_txt_dns.py ....    [ 93%]
+detections/network/long-txt-dns-query/tests/test_long_txt_dns.py ....    [ 94%]
 detections/saas/denied-exception-dlp-delivery/tests/test_denied_exception_dlp_delivery.py . [ 94%]
 .......                                                                  [ 94%]
 detections/saas/external-delivery-dlp-match/tests/test_external_delivery_dlp_match.py . [ 94%]
 ......                                                                   [ 95%]
 detections/saas/finance-download-external-delivery/tests/test_finance_download_external_delivery.py . [ 95%]
 ...                                                                      [ 95%]
-detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py . [ 95%]
+detections/saas/forwarding-rule-then-external-delivery/tests/test_forwarding_rule_then_external_delivery.py . [ 96%]
 .......                                                                  [ 96%]
 detections/saas/github-actions-workflow-tampering/tests/test_github_actions_workflow_tampering.py . [ 96%]
 .                                                                        [ 96%]
-detections/saas/github-organization-owner-added/tests/test_github_organization_owner.py . [ 96%]
+detections/saas/github-organization-owner-added/tests/test_github_organization_owner.py . [ 97%]
 ..                                                                       [ 97%]
 detections/saas/github-secret-or-token-abuse/tests/test_github_secret_or_token_abuse.py . [ 97%]
 .                                                                        [ 97%]
 detections/saas/inbox-rule-mail-forwarding/tests/test_inbox_rule_forwarding.py . [ 97%]
 ....                                                                     [ 97%]
-detections/saas/risky-signin-delegation-mail-access-forwarding/tests/test_risky_signin_delegation_mail_access_forwarding.py . [ 97%]
+detections/saas/risky-signin-delegation-mail-access-forwarding/tests/test_risky_signin_delegation_mail_access_forwarding.py . [ 98%]
 ...                                                                      [ 98%]
 detections/saas/risky-signin-self-delegation-mail-access/tests/test_risky_signin_self_delegation_mail_access.py . [ 98%]
 .....                                                                    [ 98%]
-detections/saas/risky-signin-then-mail-forwarding/tests/test_risky_signin_mail_forwarding.py . [ 98%]
+detections/saas/risky-signin-then-mail-forwarding/tests/test_risky_signin_mail_forwarding.py . [ 99%]
 ....                                                                     [ 99%]
 detections/saas/risky-signin-then-mailbox-delegation/tests/test_risky_signin_mailbox_delegation.py . [ 99%]
 .....                                                                    [100%]
 
 ================================ tests coverage ================================
-_______________ coverage: platform linux, python 3.12.5-final-0 ________________
+_______________ coverage: platform linux, python 3.12.12-final-0 _______________
 
-Name                            Stmts   Miss  Cover   Missing
--------------------------------------------------------------
-src/edl/__init__.py                 1      0   100%
-src/edl/activation.py              76     11    86%   34, 57, 61, 98, 131, 142-157
-src/edl/artifacts.py               36      0   100%
-src/edl/authority.py              280     32    89%   35, 38-39, 109, 139, 142, 176, 179, 181, 185, 191, 193, 201, 204, 206, 209, 217, 223, 226, 228, 230, 234, 253, 275-276, 298, 315-316, 326-327, 334, 443
-src/edl/authority_eval.py          78     14    82%   31-32, 36-37, 41-42, 60, 62, 70, 78, 145-148
-src/edl/authority_findings.py      36      9    75%   57-93, 100-102
-src/edl/authority_lab.py           47     10    79%   168, 203, 214-226
-src/edl/automation.py             105      0   100%
-src/edl/backends.py               147      0   100%
-src/edl/campaign_runtime.py       167     89    47%   82, 112-118, 126-147, 151-156, 164-171, 181-252, 266-273, 321-323
-src/edl/campaigns.py              167      0   100%
-src/edl/cli.py                    894    139    84%   881-896, 909-918, 931-945, 1140-1146, 1421-1426, 1530-1534, 1555-1556, 1559-1561, 1574-1584, 1601-1602, 1605-1607, 1619-1639, 1649-1669, 1678-1687, 1696-1706, 1714-1717, 1730-1734, 1743-1745, 1765-1772, 1778-1784
-src/edl/cloud.py                   46      0   100%
-src/edl/config.py                  22      0   100%
-src/edl/corpus.py                 103     12    88%   82, 102, 113-114, 139-140, 144, 148, 150, 156, 160-161
-src/edl/correlation.py             75      3    96%   170-172
-src/edl/cost.py                    35      0   100%
-src/edl/counterfactual.py         146    110    25%   47-48, 52-58, 62-77, 86-104, 108-112, 128-173, 183-222, 240-249, 253-277, 284-286
-src/edl/detection.py              751      4    99%   144, 148, 152, 462
-src/edl/docs_check.py              78      0   100%
-src/edl/drift.py                  155     13    92%   112-113, 123-132, 139-140
-src/edl/errors.py                   7      0   100%
-src/edl/evaluation.py              92      2    98%   98, 142
-src/edl/evidence.py               113     22    81%   82-83, 88-90, 135-136, 141-142, 165, 197-208
-src/edl/health.py                 101     22    78%   44, 57, 60, 101-102, 111-112, 114-115, 117-118, 120-121, 134-158, 162-167
-src/edl/holdout.py                 99      0   100%
-src/edl/hunts.py                   65      0   100%
-src/edl/ingest.py                1266      0   100%
-src/edl/inventory.py               85      2    98%   144, 146
-src/edl/lab.py                    111      0   100%
-src/edl/lifecycle.py              134      0   100%
-src/edl/loader.py                  30      0   100%
-src/edl/metrics.py                152     18    88%   49, 53, 57, 63, 65, 72, 90, 92, 94, 96, 107, 113, 125, 127, 131, 142, 144, 146
-src/edl/models.py                  72      0   100%
-src/edl/mutations.py              166      0   100%
-src/edl/provenance.py             158     12    92%   73, 131, 139, 198, 261, 295-296, 298, 303, 305, 319, 321
-src/edl/quality.py                199     18    91%   70-77, 102-103, 105, 112, 120, 122, 136, 169, 177, 185, 187, 255, 319-320, 401
-src/edl/release.py                131     19    85%   102, 134-147, 175-179, 227
-src/edl/replay.py                 159      0   100%
-src/edl/report.py                  38      0   100%
-src/edl/shadow.py                  96      2    98%   113, 119
-src/edl/shadow_eval.py             99     11    89%   139-147, 149, 166-188
-src/edl/status.py                  44      3    93%   126-128
-src/edl/streaming.py              137     11    92%   72, 87-91, 176-177, 212-213, 240
-src/edl/telemetry.py               92      0   100%
-src/edl/template.py                77      0   100%
-src/edl/tenant.py                  80      0   100%
-src/edl/translations.py            77      0   100%
-src/edl/utils.py                   40      0   100%
-src/edl/validation.py             484     20    96%   366, 369, 381, 387, 553-555, 559, 565, 576, 618-620, 625-630, 633, 640, 648, 693, 697
-src/edl/workload.py               128      1    99%   70
--------------------------------------------------------------
-TOTAL                            7977    609    92%
-Required test coverage of 90% reached. Total coverage: 92.37%
-================ 991 passed, 77 deselected in 738.57s (0:12:18) ================
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+src/edl/__init__.py                      1      0   100%
+src/edl/activation.py                   76     11    86%   34, 57, 61, 98, 131, 142-157
+src/edl/approval_verifier.py            79      3    96%   90-91, 93
+src/edl/approvals.py                   118      3    97%   78, 100, 180
+src/edl/artifacts.py                    36      0   100%
+src/edl/authority.py                   280     32    89%   35, 38-39, 109, 139, 142, 176, 179, 181, 185, 191, 193, 201, 204, 206, 209, 217, 223, 226, 228, 230, 234, 253, 275-276, 298, 315-316, 326-327, 334, 443
+src/edl/authority_eval.py               78     14    82%   31-32, 36-37, 41-42, 60, 62, 70, 78, 145-148
+src/edl/authority_findings.py           36      9    75%   57-93, 100-102
+src/edl/authority_lab.py                47     10    79%   168, 203, 214-226
+src/edl/automation.py                  477     26    95%   100, 553-572, 742-762, 795-816, 964-967
+src/edl/backends.py                    147      0   100%
+src/edl/campaign_runtime.py            167     89    47%   82, 112-118, 126-147, 151-156, 164-171, 181-252, 266-273, 321-323
+src/edl/campaigns.py                   167      0   100%
+src/edl/cli.py                         960    162    83%   896-911, 924-933, 946-960, 1235-1241, 1465-1473, 1535-1540, 1607-1616, 1665-1669, 1690-1691, 1694-1696, 1707-1710, 1723-1733, 1750-1751, 1754-1756, 1768-1788, 1798-1818, 1827-1836, 1845-1855, 1863-1866, 1879-1883, 1892-1894, 1914-1921, 1927-1933
+src/edl/cloud.py                        46      0   100%
+src/edl/config.py                       22      0   100%
+src/edl/corpus.py                      103     12    88%   82, 102, 113-114, 139-140, 144, 148, 150, 156, 160-161
+src/edl/correlation.py                  75      5    93%   59-63, 170-172
+src/edl/correlation_conformance.py     119     80    33%   108-113, 122-132, 140-151, 157-249, 256-301, 308-311
+src/edl/cost.py                         35      0   100%
+src/edl/counterfactual.py              146    110    25%   47-48, 52-58, 62-77, 86-104, 108-112, 128-173, 183-222, 240-249, 253-277, 284-286
+src/edl/detection.py                   751      4    99%   144, 148, 152, 462
+src/edl/docs_check.py                   78      0   100%
+src/edl/drift.py                       155     13    92%   112-113, 123-132, 139-140
+src/edl/economics.py                   167     18    89%   63-64, 110, 160, 162, 301-319, 431-434
+src/edl/errors.py                        9      0   100%
+src/edl/evaluation.py                   92      2    98%   98, 142
+src/edl/evidence.py                    113     22    81%   82-83, 88-90, 135-136, 141-142, 165, 197-208
+src/edl/health.py                      101     22    78%   44, 57, 60, 101-102, 111-112, 114-115, 117-118, 120-121, 134-158, 162-167
+src/edl/holdout.py                      99      0   100%
+src/edl/hunts.py                        65      0   100%
+src/edl/ingest.py                     1266      0   100%
+src/edl/inventory.py                    85      2    98%   144, 146
+src/edl/lab.py                         111      0   100%
+src/edl/lifecycle.py                   134      0   100%
+src/edl/loader.py                       30      0   100%
+src/edl/metrics.py                     152     18    88%   49, 53, 57, 63, 65, 72, 90, 92, 94, 96, 107, 113, 125, 127, 131, 142, 144, 146
+src/edl/models.py                       72      0   100%
+src/edl/mutations.py                   166      0   100%
+src/edl/oauth_authority.py              68      8    88%   38, 41, 68, 70, 72, 139-141
+src/edl/provenance.py                  158     12    92%   74, 133, 141, 200, 263, 297-298, 300, 305, 307, 321, 323
+src/edl/quality.py                     199     18    91%   70-77, 102-103, 105, 112, 120, 122, 136, 169, 177, 185, 187, 255, 319-320, 401
+src/edl/release.py                     131     19    85%   106, 138-151, 179-183, 231
+src/edl/replay.py                      159      0   100%
+src/edl/report.py                       38      0   100%
+src/edl/response_state.py              241      7    97%   174-175, 180-182, 294-295
+src/edl/shadow.py                       96      2    98%   113, 119
+src/edl/shadow_eval.py                  99     11    89%   139-147, 149, 166-188
+src/edl/status.py                       44      3    93%   126-128
+src/edl/streaming.py                   137     11    92%   72, 87-91, 176-177, 212-213, 240
+src/edl/telemetry.py                    92      0   100%
+src/edl/template.py                     77      0   100%
+src/edl/tenant.py                       80      0   100%
+src/edl/translations.py                 77      0   100%
+src/edl/utils.py                        40      0   100%
+src/edl/validation.py                  484     22    95%   366, 369, 381, 387, 553-555, 559, 565, 576, 618-620, 625-630, 633, 640, 648, 674, 680, 693, 697
+src/edl/workload.py                    128      1    99%   70
+------------------------------------------------------------------
+TOTAL                                 9209    781    92%
+Required test coverage of 90% reached. Total coverage: 91.52%
+=============== 1010 passed, 78 deselected in 354.80s (0:05:54) ================
 make[1]: Leaving directory '/media/liamcarvajal/Storage/code/potfolio/enterprise-detection-lab'
